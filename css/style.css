@@ -48,12 +48,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .screen > * { pointer-events: auto; }
 .titleWrap { position: absolute; top: 9vh; left: 0; right: 0; text-align: center; pointer-events: none; }
 .logo {
-  margin: 0; font-family: var(--px); font-weight: 400; font-size: clamp(56px, 12.5vw, 160px); line-height: .9; letter-spacing: .04em;
-  color: var(--gold);
-  text-shadow: 4px 4px 0 #a8343f, 8px 8px 0 var(--ink);
+  position: relative; display: inline-block;
+  margin: 0; font-family: 'Lily Script One', var(--px), cursive; font-weight: 400; font-size: clamp(60px, 12vw, 156px); line-height: 1.05; letter-spacing: 0;
+  color: #c41e3a; /* the Queen of Hearts' red */
+  text-shadow: -3px -3px 0 #fbeee4, 3px -3px 0 #fbeee4, -3px 3px 0 #fbeee4, 3px 3px 0 #fbeee4, 0px -4px 0 #fbeee4, 0px 4px 0 #fbeee4, -4px 0px 0 #fbeee4, 4px 0px 0 #fbeee4, 8px 8px 0 #6e0f1e, 10px 10px 0 var(--ink);
   animation: bob 4s ease-in-out infinite;
 }
-.logo span:last-child { color: #fbeee4; }
+.logo::before, .logo::after { content: '\2726'; position: absolute; font-family: serif; color: #c41e3a; text-shadow: 0 0 6px #fbeee4, 2px 2px 0 #fbeee4; animation: twinkle 1.8s ease-in-out infinite; }
+.logo::before { font-size: .28em; left: -.32em; top: .12em; }
+.logo::after { font-size: .22em; right: -.3em; bottom: .18em; animation-delay: .9s; }
+@keyframes twinkle { 50% { transform: scale(.6) rotate(20deg); opacity: .6; } }
 @keyframes bob { 50% { transform: translateY(-4px); } }
 .sub { margin-top: 18px; font-family: var(--label); font-size: clamp(14px, 2vw, 22px); letter-spacing: .6em; color: #5b2a5e; }
 .rules { margin-top: 14px; font-size: clamp(18px, 2.3vw, 26px); color: #4a3550; letter-spacing: .06em; }
@@ -193,3 +197,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .drink { height: 56px; font-size: 12px; padding: 0 10px; }
 }
 .sText.low { align-self: end; margin: 0 0 9vh; }
+.rules, .tagline { text-shadow: 0 0 6px #f6f2d8, 0 0 12px #f6f2d8, 1px 1px 0 #f6f2d8; }

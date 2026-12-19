@@ -83,14 +83,27 @@
     const j = await fetchJSON(url);
     const n = norm(raw).replace(/ by .*$/, '');
     let best = null;
-    for (const d of j.docs || []) {
+    const docs = j.docs || [], popOf = (d) => d.readinglog_count != null ? d.readinglog_count : (d.edition_count || 1) * 10;
+    for (const d of docs) {
       const tn = norm(d.title);
       if (!tn || !(close(n, tn) || (tn.length >= 4 && n.startsWith(tn + ' ')))) continue;
       if (p.check && !p.check(d)) continue;
-      const pop = d.readinglog_count != null ? d.readinglog_count : (d.edition_count || 1) * 10;
-      if (!best || pop > best.pop) best = { name: d.title + (d.author_name ? ' \u2014 ' + d.author_name[0] : ''), pop };
+      const pop = popOf(d);
+      if (!best || pop > best.pop) best = { d, pop };
     }
-    return best && { name: best.name, pct: popToPct(best.pop, OL_SCALE), pop: best.pop };
+    if (!best) return null;
+    // a famous work's main record is often filed under its original-language title (the Odyssey is "Ὀδύσσεια"),
+    // so count a top-ranked record by the same author as the same book
+    const au = (best.d.author_name || [])[0];
+    for (const d of docs.slice(0, 3)) if (au && !latin(d.title) && (d.author_name || []).includes(au)) best.pop = Math.max(best.pop, popOf(d));
+    return { name: bookName(best.d, raw), pct: popToPct(best.pop, OL_SCALE), pop: best.pop };
+  }
+  const latin = (x) => !!x && !/\uFFFD/.test(x) && /^[\u0000-\u024F\u1E00-\u1EFF\u2000-\u206F\s]+$/.test(x);
+  function bookName(d, raw) {
+    let t = String(d.title || '').replace(/\s*[-\u2013\u2014:]\s*(a novel|book club edition|deluxe edition|special edition)\s*$/i, '').replace(/\s*\((?:[^)]*edition[^)]*)\)\s*$/i, '').trim();
+    if (!latin(t)) t = raw.trim().replace(/\s+/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+    const a = (d.author_name || []).find(latin);
+    return t + (a ? ' \u2014 ' + a : '');
   }
 
   function lastMonth() {
@@ -123,7 +136,11 @@
     return null;
   }
 
+  // TESTING ONLY: answers that always count as one in a bookillion. Empty this list before launch.
+  const TEST_BOOKILLION = { 'dating plan': 'Dating Plan \u2014 Sara Desai' };
   async function judge(p, raw) {
+    const test = TEST_BOOKILLION[norm(raw).replace(/ by .*$/, '')];
+    if (test) return { ok: true, name: test, pct: 0, src: 'library' };
     const hit = matchCurated(p, raw);
     if (hit) return { ok: true, name: hit.name, pct: hit.pct, src: 'crowd' };
     try {
@@ -400,14 +417,11 @@
     const prev = G.state; G.state = 'surprise';
     const box = $('#surprise'), cv = $('#sCanvas'), txt = $('#sText'), btn = $('#sBtn');
     const c = cv.getContext('2d');
-    let VW = 224, VH = 140; cv.width = VW; cv.height = VH;
-    const size = (w, h) => { if (VW !== w) { VW = w; VH = h; cv.width = w; cv.height = h; c.imageSmoothingEnabled = false; } };
+    const VW = 224, VH = 140; cv.width = VW; cv.height = VH;
     show(box, true); btn.hidden = true; txt.innerHTML = ''; txt.className = 'sText';
     const t0 = performance.now() / 1000;
     const cards = Array.from({ length: 70 }, (_, i) => ({ a: Math.random() * 6.28, v: 40 + Math.random() * 110, s: Math.random() * 10 - 5, red: i % 2 }));
-    const notes = [392, 523, 659, 784, 1047, 1319, 1568];
-    notes.forEach((f, i) => SND.beep(f, 0.3, 'triangle', 0.04, 0.9 + i * 0.12));
-    let shownTitle = false, phase = '';
+    let phase = '';
 
     /* ---- the Cheshire Cat: a starry night-black cat, revealed grin first ---- */
     const CW = 112, CH = 106, HX = 56;
@@ -556,30 +570,6 @@
       smile(ox, oy, gp, chuckle, wide, bob);
       c.globalAlpha = 1;
     }
-    function chess(t) {
-      const g = c.createLinearGradient(0, 0, 0, 60); g.addColorStop(0, '#1a1240'); g.addColorStop(1, '#e88ab8');
-      c.fillStyle = g; c.fillRect(0, 0, VW, 60);
-      for (let i = 0; i < 30; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.3 + 0.7 * Math.abs(Math.sin(t * 2 + i))) + ')'; c.fillRect((i * 37) % VW, (i * 13) % 40, 1, 1); }
-      for (let j = 0; j < 10; j++) {
-        const ya = 60 + 52 * Math.pow(j / 10, 1.6), yb = 60 + 52 * Math.pow((j + 1) / 10, 1.6);
-        const sc = 0.35 + (j + 1) / 10;
-        for (let i = -24; i < 24; i++) {
-          c.fillStyle = (i + j) % 2 ? '#f7f3ea' : '#d9293f';
-          const xa = VW / 2 + i * 14 * sc, xb = VW / 2 + (i + 1) * 14 * sc;
-          c.fillRect(Math.floor(xa), Math.floor(ya), Math.ceil(xb - xa), Math.ceil(yb - ya));
-        }
-      }
-      const q = window.SPRITES.alice.stand, qx = Math.round(VW / 2 - 14), qy = Math.round(98 - 53 + Math.sin(t * 2) * 1.5);
-      c.save(); c.translate(qx + 29, qy); c.scale(-1, 1); c.drawImage(q, 0, 0); c.restore();
-      c.fillStyle = '#8a5a14'; c.fillRect(qx + 10, qy - 2, 11, 4);
-      c.fillStyle = '#f1c34a'; c.fillRect(qx + 11, qy - 2, 9, 3); c.fillRect(qx + 11, qy - 5, 1, 3); c.fillRect(qx + 15, qy - 6, 1, 4); c.fillRect(qx + 19, qy - 5, 1, 3);
-      c.fillStyle = '#d9293f'; c.fillRect(qx + 15, qy - 1, 1, 1);
-      for (let i = 0; i < 16; i++) {
-        const a = t * 0.8 + i * 0.39, rr = 30 + (i % 3) * 6;
-        c.fillStyle = i % 2 ? '#f1c34a' : '#ffffff';
-        c.fillRect(Math.round(VW / 2 + Math.cos(a) * rr), Math.round(62 + Math.sin(a) * rr * 0.5), 1, 1);
-      }
-    }
     function burst(p) {
       for (const k of cards) {
         const d = k.v * p;
@@ -589,47 +579,31 @@
       }
     }
     const FREEZE = parseFloat(new URLSearchParams(location.search).get('st') || '0'); // test-only: hold one moment
+    const SPEED = 1.45, END = 8.2;  // the cat's whole act plays in about 5.6 seconds
+    let done = false;
+    function finish() {
+      if (done) return; done = true;
+      box.style.transition = 'opacity .45s'; box.style.opacity = '0';
+      setTimeout(() => { show(box, false); box.style.transition = ''; box.style.opacity = ''; box.onclick = null; G.state = prev; cb(); }, 450);
+    }
+    box.onclick = finish; // a tap skips straight to the result
     function step() {
-      const t = FREEZE || performance.now() / 1000 - t0;
+      const t = FREEZE || (performance.now() / 1000 - t0) * SPEED;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.fillStyle = '#05030a'; c.fillRect(0, 0, VW, VH);
       box.style.background = `rgba(5,3,10,${Math.min(1, t / 0.8)})`;
-      // background stars
       for (let i = 0; i < 40; i++) { const a = Math.min(1, t / 0.8) * (0.25 + 0.75 * Math.abs(Math.sin(t * 1.3 + i * 2.1))); c.fillStyle = `rgba(232,220,255,${a.toFixed(2)})`; c.fillRect((i * 53) % VW, (i * 29 + (i % 3) * 7) % VH, 1, 1); }
-      if (t < 8.2) {
-        size(224, 140);
-        cheshire(t);
-        if (t > 7.0) { c.setTransform(1, 0, 0, 1, 0, 0); burst((t - 7.0) / 1.2); }
-        if (phase === '' && t > 1.0) { phase = 'grin'; txt.className = 'sText low'; txt.innerHTML = '<span class="whisper">\u201cWe\u2019re all mad here.\u201d</span>'; }
-        if (phase === 'grin' && t > 1.8) { phase = 'eyes'; SND.beep(1568, 0.12, 'sine', 0.05); SND.beep(2093, 0.18, 'sine', 0.04, 0.08); }
-        if (phase === 'eyes' && t > 2.3) { phase = 'cat'; [523, 659, 784, 988, 1175].forEach((f, i) => SND.beep(f, 0.25, 'triangle', 0.03, i * 0.1)); }
-        if (phase === 'cat' && t > 5.0) { phase = 'chuckle'; [0, 0.18, 0.36].forEach((d) => SND.beep(330, 0.06, 'square', 0.025, d)); }
-        if (phase === 'chuckle' && t > 5.8) { phase = 'fade'; txt.innerHTML = '<span class="whisper">\u201c\u2026or you wouldn\u2019t have come here.\u201d</span>'; [1175, 988, 784, 659].forEach((f, i) => SND.beep(f, 0.3, 'triangle', 0.025, i * 0.14)); }
-        if (phase === 'fade' && t > 7.0) { phase = 'cards'; SND.pomf(7); }
-      } else if (t < 9.2) {
-        const p = (t - 8.2) / 1.0, sy = Math.cos(Math.PI * p);
-        c.setTransform(1, 0, 0, Math.max(0.02, Math.abs(sy)), 0, (VH / 2) * (1 - Math.abs(sy)));
-        if (sy > 0) burst(1 + p); else { size(200, 112); c.setTransform(1, 0, 0, Math.max(0.02, Math.abs(sy)), 0, (VH / 2) * (1 - Math.abs(sy))); chess(t); }
-        if (phase !== 'flip') { phase = 'flip'; txt.className = 'sText'; txt.innerHTML = '<span class="whisper mirror">\u201cCuriouser and curiouser!\u201d</span>'; }
-      } else {
-        size(200, 112); c.setTransform(1, 0, 0, 1, 0, 0);
-        chess(t);
-        if (!shownTitle) {
-          shownTitle = true;
-          const sub = entry.centre
-            ? 'You fell clean through the centre of the earth and out the other side of the looking-glass.'
-            : `Nobody else said \u201c${esc(entry.name)}\u201d. You\u2019ve reached the Eighth Square \u2014 Queen Alice.`;
-          txt.innerHTML = `<div class="sTitle">ONE IN A<br>BOOKILLION</div><div class="sSub">${sub}</div>`;
-          txt.className = 'sText final';
-          btn.hidden = false; btn.focus();
-          SND.arp(7);
-        }
-      }
-      if (G.state === 'surprise') requestAnimationFrame(step);
+      cheshire(t);
+      if (t > 7.0) burst((t - 7.0) / 1.2);
+      if (phase === '' && t > 1.0) { phase = 'grin'; txt.className = 'sText low'; txt.innerHTML = '<span class="whisper">\u201cWe\u2019re all mad here.\u201d</span>'; }
+      if (phase === 'grin' && t > 1.8) { phase = 'eyes'; SND.beep(1568, 0.12, 'sine', 0.05); SND.beep(2093, 0.18, 'sine', 0.04, 0.06); }
+      if (phase === 'eyes' && t > 2.3) { phase = 'cat'; [523, 659, 784, 988, 1175].forEach((f, i) => SND.beep(f, 0.22, 'triangle', 0.03, i * 0.07)); }
+      if (phase === 'cat' && t > 5.0) { phase = 'chuckle'; [0, 0.13, 0.26].forEach((d) => SND.beep(330, 0.05, 'square', 0.025, d)); }
+      if (phase === 'chuckle' && t > 5.8) { phase = 'fade'; txt.innerHTML = '<span class="whisper">\u201c\u2026or you wouldn\u2019t have come here.\u201d</span>'; }
+      if (phase === 'fade' && t > 7.0) { phase = 'cards'; SND.pomf(7); }
+      if (t >= END && !FREEZE) finish();
+      if (G.state === 'surprise' && !done) requestAnimationFrame(step);
     }
-    btn.onclick = () => {
-      show(box, false); G.state = prev; cb();
-    };
     requestAnimationFrame(step);
   }
 
@@ -767,10 +741,14 @@
     let target;
     if (G.state === 'start') target = -0.62 * Hu;
     else if (G.state === 'intro') target = Math.max(-0.62 * Hu, alice.y - 0.62 * Hu);
-    else if (G.state === 'result') target = alice.y - 0.28 * Hu;
-    else if (G.state === 'end') target = alice.y - 0.2 * Hu;
-    else if (G.state === 'falling') target = alice.y - 0.42 * Hu;
-    else target = alice.y - 0.6 * Hu;
+    else {
+      // follow her only while she drops; once she's floating the world holds still and only she bobs
+      const still = phys.phase === 'drop' && G.fall ? alice.y : W_.yOf(G.miles);
+      if (G.state === 'result') target = still - 0.28 * Hu;
+      else if (G.state === 'end') target = still - 0.2 * Hu;
+      else if (G.state === 'falling') target = still - 0.28 * Hu;
+      else target = still - 0.6 * Hu;
+    }
     cam.y += (target - cam.y) * Math.min(1, dt * (G.state === 'falling' || G.state === 'intro' ? 7 : 3.5));
 
     // HUD numbers roll

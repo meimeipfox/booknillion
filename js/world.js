@@ -173,7 +173,9 @@
     caterpillar(x, y, s, t) {
       this.mushroom(x, y + 14, 2);
       const fr = window.SPRITES.caterpillarFrames;
-      if (fr) ctx.drawImage(fr[Math.floor(t * 6) % fr.length], x - 15, y - 7, 48 * 0.6, 36 * 0.6);
+      // whole background pixels per sprite pixel, so no row of the face (or an eye) is dropped
+      const sc = Math.max(1, Math.round(0.6 * K)) / K, sn = (v) => Math.round(v * K) / K;
+      if (fr) ctx.drawImage(fr[Math.floor(t * 6) % fr.length], sn(x - 15), sn(y + 14.6 - 36 * sc), 48 * sc, 36 * sc);
     },
     fern(x, y, s) {
       for (let i = 0; i < 6; i++) { R('#3f7d4f', x - 0.5, y + i * 3, 1, 3); R('#5fa36d', x - 1 - (6 - i), y + i * 3, 6 - i, 1.2); R('#5fa36d', x + 1, y + i * 3 + 1.5, 6 - i, 1.2); }
@@ -323,50 +325,8 @@
       const x = (hash(i, 9, 2) * S) | 0, y = (hash(i, 10, 2) * S) | 0, w = 2 + ((hash(i, 11, 2) * 3) | 0), h = 1 + ((hash(i, 12, 2) * 2) | 0);
       blob(x, y, w, h + 1, '#5e5856'); blob(x, y, w, h, '#77716e'); dirt.set((x + 1) % S, y, '#9a9490'); blob(x, y + h, w, 1, '#3e3634');
     }
-    TEX = { dirt: dirt.canvas(), oak: makeOak() };
+    TEX = { dirt: dirt.canvas() };
     return TEX;
-  }
-  function makeOak() {
-    const { PX, ramp } = window.PIX;
-    const W = 120, H = 128, o = new PX(W, H);
-    const LEAF_BACK = ramp(['#16300f', '#21421a', '#2d5a22', '#3d7230', '#4f8a3a']);
-    const LEAF = ramp(['#1f3d14', '#2f5a1d', '#3f7a28', '#5c9a34', '#8cbf4a']);
-    const BARK = ['#2a1708', '#4a2c16', '#6b4423', '#8a5a32', '#a87444'];
-    // trunk with flared roots, light from the left
-    const tr = new PX(W, H);
-    for (let y = 52; y < H; y++) {
-      const f = (y - 52) / (H - 52), cx = 72 - f * 6;
-      let half = 7 + f * 4 + Math.pow(Math.max(0, f - 0.8) / 0.2, 2) * 12;
-      for (let x = Math.round(cx - half); x <= Math.round(cx + half); x++) {
-        const r = (x - cx) / half;
-        let c = BARK[r < -0.55 ? 3 : r < 0 ? 2 : r < 0.6 ? 1 : 0];
-        if (((x * 7 + ((y / 6) | 0) * 13) % 9 === 0) && Math.abs(r) < 0.8) c = BARK[0];
-        if (((x * 5 + y) % 23 === 0) && r < -0.2) c = BARK[4];
-        tr.set(x, y, c);
-      }
-    }
-    const branch = (x0, y0, x1, y1, w) => { tr.line(x0, y0, x1, y1, BARK[1], w); tr.line(x0, y0 - 1, x1, y1 - 1, BARK[3], 1); };
-    branch(70, 60, 30, 44, 5); branch(52, 52, 18, 52, 3); branch(74, 58, 96, 36, 5); branch(70, 56, 62, 26, 4); branch(84, 46, 112, 44, 3);
-    tr.outline(0, '#1a0f06');
-    // leaf clumps: back layer, then front layer, each outlined dark
-    const back = new PX(W, H), front = new PX(W, H);
-    const clumps = [[16, 40, 16, 11], [40, 22, 18, 12], [70, 12, 20, 12], [98, 22, 18, 12], [110, 46, 12, 10], [30, 50, 14, 9], [58, 34, 14, 9], [88, 52, 13, 9]];
-    for (const [x, y, rx, ry] of clumps) back.ellipse(x, y, rx, ry, LEAF_BACK);
-    const fr = [[10, 30, 12, 9], [28, 36, 13, 9], [46, 14, 14, 10], [62, 26, 13, 9], [80, 8, 14, 9], [94, 30, 14, 9], [112, 36, 10, 8], [44, 46, 10, 7], [76, 40, 11, 8], [104, 54, 9, 6], [20, 54, 10, 6]];
-    for (const [x, y, rx, ry] of fr) front.ellipse(x, y, rx, ry, LEAF);
-    const leafy = (L, R) => { // scalloped leafy texture
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-        const c = L.get(x, y); if (!c) continue;
-        const h = hash(x, y, 77);
-        if (h < 0.12) L.set(x, y, R[Math.max(0, R.indexOf(c) - 1)]);
-        else if (h > 0.93) L.set(x, y, R[Math.min(4, R.indexOf(c) + 1)]);
-        if (!L.get(x, y - 1) && h < 0.35) L.set(x, y, 0);
-      }
-    };
-    leafy(back, LEAF_BACK); leafy(front, LEAF);
-    back.outline(0, '#0f1f0a'); front.outline(0, '#10220b');
-    o.over(back).over(tr).over(front);
-    return o.canvas();
   }
   function pattern(name) {
     if (!patCache.has(name)) patCache.set(name, ctx.createPattern(textures()[name], 'repeat'));
@@ -548,22 +508,71 @@
   ];
 
   /* ---------------------------------------------------------- surface */
-  function drawSurface(x0, x1, y0, t, Wu) {
-    const top = Math.min(y0, -260);
-    R('#8fc4e8', x0, top, x1 - x0, -190 - top);
-    ditherGrad(x0, x1, -190, -26, ['#8fc4e8', '#a6d0ea', '#bedcec', '#d6e8ea', '#ebf0e2', '#f6f2d8']);
-    for (let i = 0; i < 7; i++) {
-      const w = 26 + hash(i, 1, 2) * 34, span = x1 - x0 + 120;
-      cloud(x0 - 60 + ((hash(i, 2, 3) * span + t * (1.2 + i * 0.3)) % span), -175 + hash(i, 3, 4) * 120, w);
+  // leafy clumps, lit from the bright sky in the middle (after the artist's forest-clearing picture)
+  const LEAF = ['#101924', '#183a37', '#2c6146', '#4f8f45', '#7cbf4a', '#a9d96c', '#d8e860'];
+  function foliage(cx, cy, rx, ry, lx, ly, seed, t, deep) {
+    // dark mass first, then clumps from back to front
+    for (let y = Math.floor(cy - ry); y <= cy + ry; y += 2) for (let x = Math.floor(cx - rx); x <= cx + rx; x += 2) {
+      const u = (x - cx) / rx, v = (y - cy) / ry, e = u * u + v * v + (hash(x, y, seed) - 0.5) * 0.35;
+      if (e < 1) R(LEAF[deep ? 0 : 1], x, y, 2, 2);
     }
+    for (let j = Math.floor((cy - ry) / 3); j * 3 <= cy + ry; j++) for (let i = Math.floor((cx - rx) / 4); i * 4 <= cx + rx; i++) {
+      const h = hash(i, j, seed + 1), x = i * 4 + Math.round(h * 3), y = j * 3;
+      const u = (x - cx) / rx, v = (y - cy) / ry, e = u * u + v * v;
+      if (e > 0.95 + (h - 0.5) * 0.3) continue;
+      const lit = (u * lx + v * ly) / Math.hypot(lx, ly) * 0.55 + (1 - e) * 0.25 + (h - 0.5) * 0.5;
+      const k = Math.max(1, Math.min(6, Math.round(2.6 + lit * 4.2) - (deep ? 1 : 0)));
+      const sway = e > 0.6 ? Math.round(Math.sin(t * 0.9 + i * 0.5 + seed) * 0.6) : 0;
+      const X = x + sway;
+      R(LEAF[k - 1], X, y + 1, 4, 2); R(LEAF[k], X + 1, y, 3, 2); if (k >= 5) R(LEAF[Math.min(6, k + 1)], X + 1, y, 1, 1);
+    }
+  }
+  function trunk(xb, yb, xt, yt, w0, w1) {
+    for (let y = Math.floor(yt); y < yb; y++) {
+      const f = (y - yt) / (yb - yt), x = xt + (xb - xt) * f, w = w1 + (w0 - w1) * f + (f > 0.88 ? (f - 0.88) * 40 : 0);
+      R('#101924', x - w / 2, y, w, 1); R('#2a2418', x - w / 2 + 1, y, w * 0.55, 1); R('#3e3422', x + w * 0.05, y, Math.max(1, w * 0.2), 1);
+      if (hash(0, y, 61) < 0.18) R('#101924', x - w / 4, y, w / 3, 1);
+    }
+  }
+  function drawSurface(x0, x1, y0, t, Wu, Hu) {
+    const top = Math.min(y0, -260), sTop = -0.62 * Hu, W = x1 - x0, mid = (x0 + x1) / 2;
+    // a bright summer sky
+    R('#4fb4ec', x0, top, W, -180 - top);
+    ditherGrad(x0, x1, -180, -30, ['#4fb4ec', '#62c0f0', '#7accf2', '#94d8f4', '#b2e2f2', '#cdeaf0']);
+    // shafts of sunlight fanning down from the top
+    for (let k = -4; k <= 4; k++) {
+      const a = k * 0.16 + Math.sin(t * 0.25 + k) * 0.01, wTop = 3 + Math.abs(k) % 3 * 2;
+      A(0.09 + 0.05 * Math.sin(t * 0.6 + k * 1.7));
+      for (let y = Math.floor(sTop); y < -30; y += 2) { const d = y - sTop; R('#ffffff', mid + a * d * 1.4 - (wTop + d * 0.06) / 2, y, wTop + d * 0.06, 2); }
+      A(1);
+    }
+    cloud(mid + W * 0.08 + Math.sin(t * 0.05) * 4, -78, 44); cloud(mid - W * 0.12 + Math.sin(t * 0.04 + 1) * 4, -60, 30);
+    // the far wood along the horizon
+    for (let i = Math.floor(x0 / 10) - 2; i * 10 < x1 + 10; i++) {
+      const h = hash(i, 0, 71), x = i * 10, hh = 8 + h * 8;
+      foliage(x + 5, -33 - hh * 0.3, 8, hh * 0.5, 0, -1, 300 + i, t, true);
+    }
+    R('#2c6146', x0, -36, W, 4);
     // the meadow: flat green with dark tufts and daisies (after the artist's grass), swaying in waves of wind
-    R('#9ccf78', x0, -34, x1 - x0, 2); R('#88bd66', x0, -32, x1 - x0, 32);
+    R('#9ccf78', x0, -34, W, 2); R('#88bd66', x0, -32, W, 32);
     meadow(x0, x1, -31, 0, t);
-    // the oak
-    const oak = textures().oak, tx = Math.round(x0 + Math.max(10, (x1 - x0) * 0.04));
-    ctx.drawImage(oak, tx, -126);
-    meadow(x0, x1, -6, 0, t, true); // tufts in front of the trunk
-    // the rabbit hole and the heap of earth dug out of it
+    // trees framing the clearing: trunks at the edges, canopies across the top corners
+    const L = x0, Rr = x1, cTop = sTop - 10;
+    trunk(L + W * 0.035, 0, L + W * 0.05, cTop + 20, 13, 9);
+    trunk(Rr - W * 0.02, -6, Rr - W * 0.07, cTop + 10, 8, 4);
+    foliage(L + W * 0.06, cTop + 26, W * 0.17, 40, 1, 0.6, 11, t);
+    foliage(L - W * 0.02, cTop + 52, W * 0.07, 24, 1, -0.3, 12, t);
+    foliage(Rr - W * 0.05, cTop + 22, W * 0.18, 38, -1, 0.6, 13, t);
+    foliage(Rr + W * 0.02, cTop + 50, W * 0.07, 22, -1, -0.3, 14, t);
+    // a few tall flowers at the edges, like the clearing's poppies
+    for (let i = 0; i < 14; i++) {
+      const side = i % 2 ? 1 : -1, x = side < 0 ? L + 4 + hash(i, 1, 81) * W * 0.14 : Rr - 4 - hash(i, 1, 81) * W * 0.14;
+      const ht = 6 + hash(i, 2, 81) * 10, sw = Math.round(Math.sin(t * 1.3 + i) * 0.7), y = -1 - hash(i, 3, 81) * 3;
+      R('#2c6146', x, y - ht, 1, ht); const c = ['#e0402e', '#f2c431', '#f07a8a'][i % 3];
+      R(c, x - 1 + sw, y - ht - 2, 3, 2); R(c, x + sw, y - ht - 3, 1, 1); R('#ffffff', x + sw, y - ht - 2, 1, 1);
+    }
+    meadow(x0, x1, -6, 0, t, true);
+    // the rabbit hole
     R('#3a2010', -15, -2, 30, 2); R('#0e0604', -12, -1, 24, 1);
   }
 
@@ -675,43 +684,51 @@
   };
   // the Queen's garden: a hedge maze hung with clocks and card-shaped frames
   SCENE[5] = function (x0, x1, top, Hs, t) {
-    const Y = (f) => top + f * Hs;
-    ditherGrad(x0, x1, top, Y(0.44), ['#6cbce8', '#8acbee', '#a8daf2', '#c8e8f4']);
-    for (let i = 0; i < 4; i++) cloud(x0 + ((hash(i, 1, 94) * (x1 - x0) + t * 2) % (x1 - x0)), Y(0.06 + hash(i, 2, 94) * 0.2), 24 + hash(i, 3, 94) * 20);
-    R('#5f9e5a', x0, Y(0.38), x1 - x0, Hs * 0.08);
-    for (let i = Math.floor(x0 / 8); i * 8 < x1; i++) { const h = hash(i, 4, 94), x = i * 8 + h * 4, hh = 5 + h * 7; for (let k = 0; k < hh; k++) R('#2f6b45', x - (k / hh) * 2, Y(0.4) - k, 1 + (k / hh) * 4, 1); }
-    R('#a0583a', -4, Y(0.26), 8, Hs * 0.14); R('#7a3a2a', -6, Y(0.24), 12, 3); R('#f2c84a', -1, Y(0.3), 2, 2);
-    const fg = ctx.createLinearGradient(0, Y(0.44), 0, Y(1)); fg.addColorStop(0, '#6fbe66'); fg.addColorStop(1, '#3f8f45');
-    ctx.fillStyle = fg; ctx.fillRect(x0, Y(0.44), x1 - x0, Hs * 0.56 + 2);
-    // white stone path winding toward us
-    for (let k = 0; k < 14; k++) {
-      const f = k / 13, y = Y(0.48 + f * 0.5), w = 4 + f * 22, x = Math.sin(f * 4) * 18 * f;
-      R('#c8ccc0', x - w / 2, y + 1, w, 2 + f * 3); R('#eef0e8', x - w / 2, y, w, 1.5 + f * 2.5);
+    const Y = (f) => Math.round(top + f * Hs), W2 = (x1 - x0) / 2;
+    // sky, two slow clouds
+    ditherGrad(x0, x1, top, Y(0.4), ['#7cc4ea', '#9ad2ee', '#b8e0f2', '#d4ecf2']);
+    cloud(x0 + W2 * 0.25 + Math.sin(t * 0.05) * 6, Y(0.1), 30); cloud(x0 + W2 * 1.45 + Math.sin(t * 0.04 + 2) * 6, Y(0.2), 24);
+    // far topiary on a soft hill
+    R('#8cc47a', x0, Y(0.36), x1 - x0, Y(0.42) - Y(0.36));
+    for (let i = Math.floor(x0 / 22) - 1; i * 22 < x1; i++) {
+      const x = i * 22 + 6, by = Y(0.38);
+      R('#5e9a5a', x + 2, by - 10, 6, 10); R('#5e9a5a', x, by - 8, 10, 6); R('#76b06a', x + 2, by - 10, 3, 2); R('#4f8a4c', x + 4, by - 1, 2, 2);
     }
-    const hedge = (x, y, w, h, deco) => {
-      R('rgba(10,50,20,.35)', x + 3, y + h - 2, w, 5);
-      for (let j = 0; j < h; j++) { const ro = j < 6 ? 6 - Math.sqrt(36 - (6 - j) * (6 - j)) : 0; R('#123a1c', x + ro - 1, y + j, w - ro * 2 + 2, 1); R('#2f7a3a', x + ro, y + j, w - ro * 2, 1); }
-      for (let j = 3; j < h - 2; j += 5) for (let i = 2; i < w - 2; i += 5) {
-        const hh = hash(Math.round(x) + i, Math.round(y) + j, 95);
-        disc(x + i + hh * 2, y + j + hh * 2, 2.2, hh < 0.45 ? '#46984a' : hh < 0.75 ? '#3a8a40' : '#25632f');
+    // the lawn, in the same tufts-and-daisies style as the meadow
+    R('#88bd66', x0, Y(0.4), x1 - x0, Hs);
+    meadow(x0, x1, Y(0.42), Y(1), t);
+    // the white path
+    for (let y = Y(0.42); y < Y(1); y++) {
+      const f = (y - Y(0.42)) / (Y(1) - Y(0.42)), w = 6 + f * 40;
+      R('#e9ebe2', -w / 2, y, w, 1); R('#c8ccc0', -w / 2, y, 1, 1); R('#c8ccc0', w / 2 - 1, y, 1, 1);
+      if (Math.floor(f * 14 * (1 + f)) !== Math.floor(((y - 1 - Y(0.42)) / (Y(1) - Y(0.42))) * 14 * (1 + f))) R('#d2d6ca', -w / 2, y, w, 1);
+    }
+    // two tall hedge walls
+    const hedge = (x, y, w, h) => {
+      R('#1a4d24', x - 1, y - 1, w + 2, h + 2);
+      R('#2f7a3a', x, y, w, h); R('#46984a', x, y, w, 2); R('#3a8a42', x, y + 2, w, 1); R('#245f2e', x, y + h - 3, w, 3);
+      for (let j = 0; j * 7 < h - 8; j++) for (let i = 0; i * 8 < w - 4; i++) {
+        const hh = hash(i + Math.round(x), j, 97); if (hh > 0.45) continue;
+        const px = x + 2 + i * 8 + Math.round(hh * 4), py = y + 6 + j * 7;
+        const c = hh < 0.2 ? '#245f2e' : '#46984a';
+        R(c, px, py, 1, 1); R(c, px + 2, py, 1, 1); R(c, px + 1, py + 1, 1, 1);
       }
-      R('rgba(0,0,0,.15)', x + w * 0.65, y + 4, w * 0.35 - 1, h - 4);
-      if (!deco) return;
-      const cx = x + w / 2, cy = y + h * 0.32, kind = deco % 4;
-      if (kind === 0) { disc(cx, cy, 7, '#c8901e'); disc(cx, cy, 6, '#f1c34a'); disc(cx, cy, 4.6, '#fbf6e8'); R('#2a1a24', cx - 0.5, cy - 4, 1, 4); R('#2a1a24', cx, cy - 0.5, 3, 1); }
-      if (kind === 1) { disc(cx - 3, cy - 2, 4, '#e06a8a'); disc(cx + 3, cy - 2, 4, '#e06a8a'); for (let k = 0; k < 7; k++) R('#e06a8a', cx - 7 + k, cy - 1 + k, 14 - k * 2, 1); disc(cx - 2.5, cy - 2, 2.4, '#fbe0ea'); disc(cx + 2.5, cy - 2, 2.4, '#fbe0ea'); R('#d9293f', cx - 1, cy, 2, 2); }
-      if (kind === 2) { for (let k = 0; k < 8; k++) { R('#3f6ac8', cx - k, cy - 8 + k, k * 2, 1); R('#3f6ac8', cx - k, cy + 8 - k, k * 2, 1); } for (let k = 0; k < 5; k++) { R('#eef2fb', cx - k, cy - 5 + k, k * 2, 1); R('#eef2fb', cx - k, cy + 5 - k, k * 2, 1); } }
-      if (kind === 3) for (let k = 0; k < 6; k++) { const rx = x + 3 + hash(deco, k, 96) * (w - 6), ry = y + 6 + hash(deco, k, 97) * (h - 12); R(k % 2 ? '#d9293f' : '#f7f3ea', rx, ry, 3, 3); R('#8a1a2a', rx + 2, ry + 2, 1, 1); }
     };
-    const W2 = (x1 - x0) / 2;
-    hedge(-W2 * 0.55, Y(0.38), W2 * 0.3, Hs * 0.18, 0); hedge(W2 * 0.22, Y(0.38), W2 * 0.32, Hs * 0.17, 3);
-    hedge(-W2 * 0.95, Y(0.3), W2 * 0.32, Hs * 0.4, 2); hedge(W2 * 0.62, Y(0.3), W2 * 0.3, Hs * 0.42, 1);
-    hedge(x0 - 6, Y(0.08), W2 * 0.36, Hs * 0.92, 4); hedge(x1 - W2 * 0.34 + 6, Y(0.1), W2 * 0.36, Hs * 0.9, 5);
-    // golden pocket-watch post
-    const px = W2 * 0.48, py = Y(0.52);
-    R('#8a5a14', px - 2, py, 4, Hs * 0.36); R('#f1c34a', px - 1, py, 1.5, Hs * 0.36); R('#c8901e', px - 6, py + Hs * 0.36, 12, 5);
-    disc(px, py - 6, 8, '#c8901e'); disc(px, py - 6, 7, '#f1c34a'); disc(px, py - 6, 5.4, '#fbf6e8');
-    R('#2a1a24', px - 0.5, py - 10.5, 1, 5); R('#2a1a24', px, py - 6.5, 3.5, 1); R('#f1c34a', px - 1.5, py - 16, 3, 3);
+    const hw = Math.max(30, W2 * 0.34);
+    hedge(x0 - 2, Y(0.12), hw, Y(1) - Y(0.12)); hedge(x1 - hw + 2, Y(0.12), hw, Y(1) - Y(0.12));
+    // a heart card frame on the left wall
+    const hx = x0 - 2 + hw / 2, hy = Y(0.36);
+    R('#f7f3ea', hx - 9, hy - 12, 18, 24); R('#d9293f', hx - 9, hy - 12, 18, 1); R('#d9293f', hx - 9, hy + 11, 18, 1); R('#d9293f', hx - 9, hy - 12, 1, 24); R('#d9293f', hx + 8, hy - 12, 1, 24);
+    R('#d9293f', hx - 5, hy - 4, 4, 3); R('#d9293f', hx + 1, hy - 4, 4, 3); R('#d9293f', hx - 5, hy - 2, 10, 2); R('#d9293f', hx - 4, hy, 8, 1); R('#d9293f', hx - 3, hy + 1, 6, 1); R('#d9293f', hx - 2, hy + 2, 4, 1); R('#d9293f', hx - 1, hy + 3, 2, 1);
+    // a clock on the right wall, its hand ticking
+    const cx = x1 + 2 - hw / 2, cy = Y(0.36), a = Math.floor(t) * (Math.PI / 30);
+    R('#c8901e', cx - 8, cy - 7, 16, 14); R('#c8901e', cx - 7, cy - 8, 14, 16); R('#fbf6e8', cx - 6, cy - 6, 12, 12); R('#fbf6e8', cx - 7, cy - 4, 14, 8);
+    R('#2a1a24', cx, cy - 5, 1, 5); R('#2a1a24', cx + Math.round(Math.sin(a) * 4), cy - Math.round(Math.cos(a) * 4), 1, 1); R('#d9293f', cx, cy, 1, 1);
+    // a few roses at the foot of each wall
+    for (const side of [-1, 1]) for (let k = 0; k < 4; k++) {
+      const rx = (side < 0 ? x0 + hw + 2 : x1 - hw - 6) + side * -k * 5, ry = Y(0.9) - (k % 2) * 4;
+      R('#2f6b2a', rx, ry, 4, 3); R(k % 3 ? '#d9293f' : '#f7f3ea', rx, ry - 3, 3, 3); R('#8a1a2a', rx + 2, ry - 1, 1, 1);
+    }
   };
 
   /* ---------------------------------------------------------- main draw */
@@ -720,7 +737,7 @@
     K = k;
     ctx.setTransform(k, 0, 0, k, Math.round(-cam.x * k), Math.round(-cam.y * k));
     const x0 = cam.x - 2, x1 = cam.x + Wu + 2, y0 = cam.y - 2, y1 = cam.y + Hu + 2;
-    if (y0 < 0) drawSurface(x0, x1, y0, t, Wu);
+    if (y0 < 0) drawSurface(x0, x1, y0, t, Wu, Hu);
     if (y0 < B0 && y1 > 0) drawTunnel(x0, x1, t);
     const first = Math.max(0, Math.floor((y0 - B0) / ZH));
     const last = Math.min(ZONES.length - 1, Math.floor((y1 - B0) / ZH));
@@ -737,7 +754,10 @@
       const scene = SCENE[i];
       if (scene) {
         const prog = Math.max(0, Math.min(1, (cam.y - B) / Math.max(1, ZH - Hu)));
-        scene(x0, x1, Math.max(B + 10, cam.y - 10 - prog * 30), Hu + 50, t);
+        // the scene drifts gently with the view, but its ground always rests on the dirt layer at the
+        // bottom of its world and its top hangs from the layer above; it never runs into either
+        const Hs = Hu + 50, lo = B + 16, hi = Math.max(lo, B + ZH - 16 - Hs);
+        scene(x0, x1, Math.min(hi, Math.max(lo, cam.y - 10 - prog * 30)), Hs, t);
       } else PAT[i](x0, ya, x1, yb, B, t);
       // curved walls of the well: darken the sides
       const wall = scene || i === 0 ? 0 : Math.min(46, Wu * 0.18);
@@ -756,7 +776,9 @@
         const inner = Math.min(46, half * 0.45);
         const x = side * (inner + hash(i, n, 2) * Math.max(4, half - inner - 22));
         const y = B + n * SL + hash(i, n, 4) * 14;
-        const it = list[Math.floor(hash(i, n, 3) * list.length)];
+        let it = list[Math.floor(hash(i, n, 3) * list.length)];
+        if (it === 'caterpillar' && n % 6 !== 3) it = 'mushroom';   // one caterpillar at a time, well apart
+        if (i === 3 && n % 6 === 3) it = 'caterpillar';
         D[it](x, y, n + i * 7, t);
       }
       ctx.restore();
