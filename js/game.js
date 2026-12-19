@@ -245,7 +245,7 @@
   function toast(text) {
     const el = $('#zoneToast');
     el.textContent = text; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("on"), 2800);
   }
 
   /* ------------------------------------------------------------ flow */
@@ -968,6 +968,7 @@
     }
     if (shot === 'end') { G.i = 7; G.answers = G.prompts.map((p, k) => ({ q: p.q, name: p.list[k * 4].name, pct: p.list[k * 4].pct, tier: tierFor(p.list[k * 4].pct) })); showEnd(); cam.y = alice.y - 0.2 * Hu; }
     if (shot === 'fall') { startPrompt(); setTimeout(() => land({ ok: true, name: 'Lud-in-the-Mist', pct: parseFloat(q.get('pct') || '0.03'), src: 'library' }, 'x'), parseInt(q.get('at') || '2000', 10)); }
+    if (q.get('toast')) setTimeout(() => toast('\u2014 ' + q.get('toast').toUpperCase() + ' \u2014'), 1200);
     if (shot === 'surprise') { G.state = 'result'; runSurprise({ name: 'Lud-in-the-Mist', tier: TIERS[7] }, () => {}); }
     G.zone = W_.zoneAtY(cam.y + Hu * 0.5);
   }

@@ -82,12 +82,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #progLabel { display: block; margin-top: 5px; font-family: var(--label); font-size: 10px; letter-spacing: .3em; color: var(--cream); text-shadow: 1px 1px 0 var(--ink); }
 
 #zoneToast {
-  position: fixed; left: 0; right: 0; top: 46%; text-align: center; z-index: 9; pointer-events: none;
-  font-family: var(--label); font-size: clamp(14px, 2vw, 20px); letter-spacing: .45em; color: var(--cream); text-shadow: 2px 2px 0 var(--ink);
+  position: fixed; left: 50%; top: 62px; transform: translateX(-50%); white-space: nowrap; text-align: center; z-index: 16; pointer-events: none;
+  padding: 5px 6px 5px calc(12px + .3em); background: rgba(26,16,34,.85); border: 2px solid var(--gold); box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--label); font-size: clamp(11px, 1.3vw, 14px); letter-spacing: .3em; color: var(--cream);
   opacity: 0;
 }
-#zoneToast.on { animation: toast 2.6s ease forwards; }
-@keyframes toast { 0% { opacity: 0; letter-spacing: .9em; } 15% { opacity: 1; letter-spacing: .45em; } 75% { opacity: 1; } 100% { opacity: 0; } }
+#zoneToast.on { animation: toast 2.8s ease forwards; }
+@keyframes toast { 0% { opacity: 0; letter-spacing: .6em; } 12% { opacity: 1; letter-spacing: .3em; } 80% { opacity: 1; } 100% { opacity: 0; } }
 
 /* ---------------- prompt card: a page torn from the book */
 .card {
@@ -187,6 +188,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #err { position: fixed; bottom: 0; left: 0; z-index: 99; margin: 0; background: #a8343f; color: #fff; font-size: 14px; padding: 6px; max-width: 60vw; white-space: pre-wrap; }
 
 @media (max-width: 600px) {
+  #zoneToast { top: 56px; letter-spacing: .2em; font-size: 10px; }
   #hud { padding: 0 60px 0 8px; }
   .panel { min-width: 92px; padding: 4px 8px 2px; }
   .panel b { font-size: 26px; }
