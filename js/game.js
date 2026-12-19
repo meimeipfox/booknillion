@@ -400,7 +400,8 @@
     const prev = G.state; G.state = 'surprise';
     const box = $('#surprise'), cv = $('#sCanvas'), txt = $('#sText'), btn = $('#sBtn');
     const c = cv.getContext('2d');
-    const VW = 200, VH = 112; cv.width = VW; cv.height = VH;
+    let VW = 224, VH = 140; cv.width = VW; cv.height = VH;
+    const size = (w, h) => { if (VW !== w) { VW = w; VH = h; cv.width = w; cv.height = h; c.imageSmoothingEnabled = false; } };
     show(box, true); btn.hidden = true; txt.innerHTML = ''; txt.className = 'sText';
     const t0 = performance.now() / 1000;
     const cards = Array.from({ length: 70 }, (_, i) => ({ a: Math.random() * 6.28, v: 40 + Math.random() * 110, s: Math.random() * 10 - 5, red: i % 2 }));
@@ -408,39 +409,152 @@
     notes.forEach((f, i) => SND.beep(f, 0.3, 'triangle', 0.04, 0.9 + i * 0.12));
     let shownTitle = false, phase = '';
 
-    function grin(p, q, r) { // p: teeth, q: eyes, r: face
-      const cx = VW / 2, cy = 52;
-      if (r > 0) {
-        c.globalAlpha = r * 0.55;
-        for (let y = -34; y < 34; y++) {
-          const w = Math.sqrt(Math.max(0, 1 - (y / 34) ** 2)) * 50;
-          c.fillStyle = (Math.floor((y + 34) / 5) % 2) ? '#8e55aa' : '#e18fd0';
-          c.fillRect(Math.round(cx - w), cy + y, Math.round(w * 2), 1);
-        }
-        c.fillStyle = '#8e55aa';
-        c.fillRect(cx - 46, cy - 44, 10, 14); c.fillRect(cx + 36, cy - 44, 10, 14);
-        c.globalAlpha = 1;
+    /* ---- the Cheshire Cat: a starry night-black cat, revealed grin first ---- */
+    const CW = 112, CH = 106, HX = 56;
+    const cat = (() => {
+      const { PX, ramp } = window.PIX;
+      const FUR = ramp(['#07040c', '#120a1e', '#1c1230', '#2c1d48', '#43306a']);
+      const head = new PX(CW, CH);
+      head.poly([[30, 30], [22, 2], [50, 22]], FUR[2]); head.poly([[82, 30], [90, 2], [62, 22]], FUR[1]);       // ears
+      head.poly([[32, 24], [26, 9], [43, 21]], '#4a1f44'); head.poly([[80, 24], [86, 9], [69, 21]], '#3a1838');
+      head.ellipse(HX, 42, 36, 26, FUR);
+      const fluff = (side) => { const s = side, b = HX + s * 30; // jagged cheek fluff
+        head.poly([[b, 34], [b + s * 18, 40], [b + s * 6, 45], [b + s * 20, 52], [b + s * 4, 55], [b + s * 14, 62], [b - s * 6, 62]], side < 0 ? FUR[2] : FUR[1]); };
+      fluff(-1); fluff(1);
+      head.poly([[HX - 6, 18], [HX - 2, 11], [HX, 17], [HX + 3, 10], [HX + 6, 18]], FUR[2]); // tuft
+      head.outline(0, '#6a3f9a');
+      return head;
+    })();
+    const noise = new Float32Array(CW * CH);
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++)
+      noise[y * CW + x] = Math.min(1, Math.hypot(x - HX, (y - 56) * 1.1) / 62) * 0.62 + W_.hash(x, y, 9) * 0.38;
+    const catCv = document.createElement('canvas'); catCv.width = CW; catCv.height = CH;
+    const catCtx = catCv.getContext('2d'), catImg = catCtx.createImageData(CW, CH), catBuf = new Uint32Array(catImg.data.buffer);
+    const hx = window.PIX.hex;
+    const SWIRL = ['#5a2f8a', '#8e55aa', '#c8547a', '#e88ab8', '#c8547a', '#8e55aa', '#5a2f8a', '#160c24'].map(hx);
+    const SPARK = [hx('#ffffff'), hx('#f6c8ff'), hx('#e18fd0')];
+    const STARS = [[18, 26], [94, 22], [12, 60], [100, 56], [40, 16], [74, 66], [28, 86], [88, 92], [58, 100]];
+    const F = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+
+    // reveal: 0 = nothing, 1 = whole cat; ears/tail/swirl animate with t
+    function body(t, reveal, ox, oy, bob) {
+      catBuf.fill(0);
+      // swirling coat, the round body under the head
+      for (let y = 64; y < CH; y++) for (let x = 14; x < CW - 14; x++) {
+        const dx = (x - HX) / 40, dy = (y - 84) / 21, q = dx * dx + dy * dy;
+        if (q > 1) continue;
+        const a = Math.atan2(dy, dx), r = Math.sqrt(q);
+        const band = Math.floor(((a / 6.283 + r * 1.4 - t * 0.35) * 8 % 8 + 8) % 8);
+        catBuf[y * CW + x] = q > 0.86 ? hx('#3a2058') : SWIRL[band];
       }
-      if (q > 0) {
-        c.globalAlpha = q;
-        for (const ex of [cx - 22, cx + 22]) {
-          for (let y = -5; y <= 5; y++) {
-            const w = Math.round(Math.sqrt(1 - (y / 5.5) ** 2) * 9);
-            c.fillStyle = '#e7f05a'; c.fillRect(ex - w, cy - 14 + y, w * 2, 1);
-          }
-          c.fillStyle = '#120a14'; c.fillRect(ex - 1, cy - 19, 2, 11);
-        }
-        c.globalAlpha = 1;
-      }
-      if (p > 0) {
-        const span = Math.round(36 * Math.min(1, p));
-        for (let x = -span; x <= span; x++) {
-          const f = Math.sqrt(Math.max(0, 1 - (x / 37) ** 2));
-          const outer = cy + 4 + f * 18, inner = outer - Math.max(2, f * 9);
-          c.fillStyle = '#ffffff'; c.fillRect(cx + x, Math.round(inner), 1, Math.round(outer - inner));
-          if ((x + 40) % 5 === 0) { c.fillStyle = '#b9b2c8'; c.fillRect(cx + x, Math.round(inner), 1, Math.round(outer - inner)); }
+      // a striped tail curling up on the right, swaying
+      for (let i = 0; i < 26; i++) {
+        const f = i / 25, sw = Math.sin(t * 1.8 - f * 3) * 6 * f;
+        const tx = 86 + f * 18 + sw, ty = 92 - f * 70 + Math.sin(f * 4) * 2, rr = 4 - f * 1.6;
+        const col = Math.floor(i / 3) % 2 ? hx('#e88ab8') : hx('#5a2f8a');
+        for (let yy = -rr; yy <= rr; yy++) for (let xx = -rr; xx <= rr; xx++) if (xx * xx + yy * yy <= rr * rr) {
+          const X = Math.round(tx + xx), Y = Math.round(ty + yy);
+          if (X >= 0 && Y >= 0 && X < CW && Y < CH) catBuf[Y * CW + X] = col;
         }
       }
+      // the head over everything, bobbing; ears flick
+      const ear = Math.sin(t * 9) > 0.96 ? 1 : 0;
+      for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) {
+        let sy = y - bob; if (ear && y < 26 && x > HX) sy = y + 2 - bob;
+        const v = cat.get(x, sy); if (v) catBuf[y * CW + x] = v;
+      }
+      // dissolve
+      for (let k = 0; k < catBuf.length; k++) {
+        if (!catBuf[k]) continue;
+        const n = noise[k];
+        if (n > reveal) catBuf[k] = 0;
+        else if (n > reveal - 0.05 && reveal < 1.05) catBuf[k] = SPARK[k % 3];
+      }
+      catCtx.putImageData(catImg, 0, 0);
+      c.drawImage(catCv, ox, oy);
+    }
+    function eyes(ox, oy, open, slit, look, bob) {
+      if (open <= 0) return;
+      for (const ex of [HX - 17, HX + 17]) {
+        const X = ox + ex, Y = oy + 38 + bob, rx = 9, ry = Math.max(0.6, 9 * open);
+        for (let yy = -Math.ceil(ry); yy <= Math.ceil(ry); yy++) {
+          const w = Math.round(Math.sqrt(Math.max(0, 1 - (yy / (ry + 0.4)) ** 2)) * rx);
+          if (w <= 0) continue;
+          F(X - w, Y + yy, w * 2, 1, '#c88a10');
+          F(X - w + 1, Y + yy, w * 2 - 2, 1, yy < -ry * 0.25 ? '#ffe36a' : '#f6c81e');
+        }
+        const ph = Math.round(ry * 1.5);
+        if (ph > 1) { F(X - Math.floor(slit / 2) + look, Y - ph / 2, slit, ph, '#0a0610'); F(X - Math.floor(slit / 2) + look - (slit > 2 ? 1 : 0), Y - ph / 2 + 2, slit + (slit > 2 ? 2 : 0), ph - 4, '#0a0610'); }
+        if (open > 0.6) { F(X - 5, Y - 5, 2, 2, '#ffffff'); F(X + 3, Y + 3, 1, 1, '#fff6c8'); }
+      }
+    }
+    function brows(ox, oy, a, up, bob) {
+      if (a <= 0) return;
+      c.globalAlpha = a;
+      for (const ex of [HX - 17, HX + 17]) for (let x = -9; x <= 9; x++) {
+        const y = oy + 38 + bob - 14 - up - Math.round(Math.sqrt(1 - (x / 10) ** 2) * 4);
+        F(ox + ex + x, y, 1, Math.abs(x) > 7 ? 1 : 2, '#f4eefc');
+      }
+      c.globalAlpha = 1;
+    }
+    // the grin: p reveals it from the middle out, open parts the teeth, wide stretches it
+    function smile(ox, oy, p, open, wide, bob) {
+      if (p <= 0) return;
+      const cx = ox + HX, base = oy + 44 + bob, half = 35 * wide, span = Math.round(half * Math.min(1, p));
+      for (let x = -span; x <= span; x++) {
+        const f = Math.sqrt(Math.max(0, 1 - (x / (half + 1)) ** 2));
+        const u = Math.round(base + f * 9), th = Math.max(1, Math.round(f * 4));
+        const gap = Math.round(open * f * 5), l = u + th * 2 + gap;
+        if (gap > 0) F(cx + x, u + th, 1, gap, '#2a0a1e');
+        const tooth = Math.abs(x) % 4 === 0;
+        F(cx + x, u, 1, th, tooth ? '#a89cc0' : '#ffffff');
+        F(cx + x, u + th + gap, 1, th, tooth ? '#a89cc0' : '#ffffff');
+        if (!tooth && Math.abs(x) % 4 === 2) { F(cx + x, u + th, 1, 1, '#ffffff'); F(cx + x, u + th + gap - 1, 1, gap > 0 ? 1 : 0, '#ffffff'); } // pointy tips
+        F(cx + x, u - 1, 1, 1, '#05030a'); F(cx + x, l, 1, 1, '#05030a');
+      }
+      if (p >= 1) for (const s of [-1, 1]) { // curled corners
+        const X = cx + s * (span + 1);
+        F(X, base - 1, 1, 2, '#ffffff'); F(X + s, base - 3, 1, 2, '#ffffff'); F(X, base - 4, 1, 1, '#ffffff');
+      }
+    }
+    function twinkles(ox, oy, a, t) {
+      if (a <= 0) return;
+      c.globalAlpha = a;
+      STARS.forEach(([x, y], i) => {
+        const L = Math.sin(t * 3.2 + i * 1.7) > 0.4 ? 2 : 1, X = ox + x, Y = oy + y;
+        F(X, Y, 1, 1, '#ffffff'); F(X - L, Y, L, 1, '#e8dcff'); F(X + 1, Y, L, 1, '#e8dcff'); F(X, Y - L, 1, L, '#e8dcff'); F(X, Y + 1, 1, L, '#e8dcff');
+      });
+      c.globalAlpha = 1;
+    }
+    const ease = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    const back = (x) => { x = Math.max(0, Math.min(1, x)); const s = 1.9; return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2; };
+    const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+    // the whole performance, by time
+    function cheshire(t) {
+      const ox = Math.round(VW / 2 - HX), oy = 6;
+      const bob = Math.round(Math.sin(t * 2.2) * 1.5);
+      // purple glow
+      const glow = ease(seg(t, 2.3, 3.6)) * (1 - ease(seg(t, 5.8, 6.8)));
+      if (glow > 0) { const g = c.createRadialGradient(VW / 2, 60, 4, VW / 2, 60, 74); g.addColorStop(0, `rgba(142,85,170,${0.45 * glow})`); g.addColorStop(1, 'rgba(142,85,170,0)'); c.fillStyle = g; c.fillRect(0, 0, VW, VH); }
+      const reveal = seg(t, 2.3, 3.7) * 1.1 - seg(t, 5.8, 6.8) * 1.1;
+      if (reveal > 0) body(t, reveal, ox, oy, bob);
+      twinkles(ox, oy, Math.max(0, reveal), t);
+      // eyes: open with a spring, blink once, pupils go wide then thin, glance about
+      let open = back(seg(t, 1.8, 2.3));
+      const blink = seg(t, 4.2, 4.42); if (blink > 0 && blink < 1) open = Math.abs(Math.cos(blink * Math.PI));
+      open *= 1 - ease(seg(t, 6.5, 6.75));
+      const dil = Math.sin(Math.PI * seg(t, 4.6, 5.4));
+      const slit = 1 + Math.round(dil * 5);
+      const look = Math.round(Math.sin(Math.PI * 2 * seg(t, 3.7, 4.2)) * 2);
+      eyes(ox, oy, open, slit, look, bob);
+      brows(ox, oy, Math.max(0, Math.min(reveal, 1)), Math.round(Math.sin(Math.PI * seg(t, 4.8, 5.4)) * 3), bob);
+      // the grin: first and last
+      const chuckle = seg(t, 5.0, 5.6) > 0 && seg(t, 5.0, 5.6) < 1 ? Math.abs(Math.sin(seg(t, 5.0, 5.6) * Math.PI * 3)) : 0;
+      const wide = 1 + ease(seg(t, 6.8, 7.1)) * 0.12;
+      const gp = ease(seg(t, 0.8, 1.8));
+      c.globalAlpha = 1 - ease(seg(t, 7.3, 7.9));
+      smile(ox, oy, gp, chuckle, wide, bob);
+      c.globalAlpha = 1;
     }
     function chess(t) {
       const g = c.createLinearGradient(0, 0, 0, 60); g.addColorStop(0, '#1a1240'); g.addColorStop(1, '#e88ab8');
@@ -469,26 +583,36 @@
     function burst(p) {
       for (const k of cards) {
         const d = k.v * p;
-        c.save(); c.translate(VW / 2 + Math.cos(k.a) * d, 56 + Math.sin(k.a) * d + p * p * 40); c.rotate(k.s * p);
+        c.save(); c.translate(VW / 2 + Math.cos(k.a) * d, 62 + Math.sin(k.a) * d + p * p * 40); c.rotate(k.s * p);
         c.fillStyle = '#ffffff'; c.fillRect(-3, -4, 6, 8); c.fillStyle = k.red ? '#d9293f' : '#120a14'; c.fillRect(-1, -1, 2, 2);
         c.restore();
       }
     }
+    const FREEZE = parseFloat(new URLSearchParams(location.search).get('st') || '0'); // test-only: hold one moment
     function step() {
-      const t = performance.now() / 1000 - t0;
+      const t = FREEZE || performance.now() / 1000 - t0;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.fillStyle = '#05030a'; c.fillRect(0, 0, VW, VH);
       box.style.background = `rgba(5,3,10,${Math.min(1, t / 0.8)})`;
-      if (t < 3.6) {
-        grin((t - 0.8) / 0.8, Math.min(1, Math.max(0, (t - 1.6) / 0.5)), Math.min(1, Math.max(0, (t - 2.2) / 0.6)));
-        if (t > 2.8) burst((t - 2.8) / 1.2);
-        if (phase !== 'grin' && t > 1.0) { phase = 'grin'; txt.innerHTML = '<span class="whisper">\u201cWe\u2019re all mad here.\u201d</span>'; }
-      } else if (t < 4.6) {
-        const p = (t - 3.6) / 1.0, sy = Math.cos(Math.PI * p);
+      // background stars
+      for (let i = 0; i < 40; i++) { const a = Math.min(1, t / 0.8) * (0.25 + 0.75 * Math.abs(Math.sin(t * 1.3 + i * 2.1))); c.fillStyle = `rgba(232,220,255,${a.toFixed(2)})`; c.fillRect((i * 53) % VW, (i * 29 + (i % 3) * 7) % VH, 1, 1); }
+      if (t < 8.2) {
+        size(224, 140);
+        cheshire(t);
+        if (t > 7.0) { c.setTransform(1, 0, 0, 1, 0, 0); burst((t - 7.0) / 1.2); }
+        if (phase === '' && t > 1.0) { phase = 'grin'; txt.className = 'sText low'; txt.innerHTML = '<span class="whisper">\u201cWe\u2019re all mad here.\u201d</span>'; }
+        if (phase === 'grin' && t > 1.8) { phase = 'eyes'; SND.beep(1568, 0.12, 'sine', 0.05); SND.beep(2093, 0.18, 'sine', 0.04, 0.08); }
+        if (phase === 'eyes' && t > 2.3) { phase = 'cat'; [523, 659, 784, 988, 1175].forEach((f, i) => SND.beep(f, 0.25, 'triangle', 0.03, i * 0.1)); }
+        if (phase === 'cat' && t > 5.0) { phase = 'chuckle'; [0, 0.18, 0.36].forEach((d) => SND.beep(330, 0.06, 'square', 0.025, d)); }
+        if (phase === 'chuckle' && t > 5.8) { phase = 'fade'; txt.innerHTML = '<span class="whisper">\u201c\u2026or you wouldn\u2019t have come here.\u201d</span>'; [1175, 988, 784, 659].forEach((f, i) => SND.beep(f, 0.3, 'triangle', 0.025, i * 0.14)); }
+        if (phase === 'fade' && t > 7.0) { phase = 'cards'; SND.pomf(7); }
+      } else if (t < 9.2) {
+        const p = (t - 8.2) / 1.0, sy = Math.cos(Math.PI * p);
         c.setTransform(1, 0, 0, Math.max(0.02, Math.abs(sy)), 0, (VH / 2) * (1 - Math.abs(sy)));
-        if (sy > 0) { grin(1, 1, 1); burst(0.8 + p); } else chess(t);
-        if (phase !== 'flip') { phase = 'flip'; txt.innerHTML = '<span class="whisper mirror">\u201cCuriouser and curiouser!\u201d</span>'; }
+        if (sy > 0) burst(1 + p); else { size(200, 112); c.setTransform(1, 0, 0, Math.max(0.02, Math.abs(sy)), 0, (VH / 2) * (1 - Math.abs(sy))); chess(t); }
+        if (phase !== 'flip') { phase = 'flip'; txt.className = 'sText'; txt.innerHTML = '<span class="whisper mirror">\u201cCuriouser and curiouser!\u201d</span>'; }
       } else {
+        size(200, 112); c.setTransform(1, 0, 0, 1, 0, 0);
         chess(t);
         if (!shownTitle) {
           shownTitle = true;
