@@ -566,7 +566,7 @@
     foliage(Rr + W * 0.02, cTop + 50, W * 0.07, 22, -1, -0.3, 14, t);
     // a few tall flowers at the edges, like the clearing's poppies
     for (let i = 0; i < 14; i++) {
-      const side = i % 2 ? 1 : -1, x = side < 0 ? L + 4 + hash(i, 1, 81) * W * 0.14 : Rr - 4 - hash(i, 1, 81) * W * 0.14;
+      const side = i % 2 ? 1 : -1, x = side < 0 ? L + W * 0.035 + 16 + hash(i, 1, 81) * W * 0.12 : Rr - W * 0.02 - 12 - hash(i, 1, 81) * W * 0.12;
       const ht = 6 + hash(i, 2, 81) * 10, sw = Math.round(Math.sin(t * 1.3 + i) * 0.7), y = -1 - hash(i, 3, 81) * 3;
       R('#2c6146', x, y - ht, 1, ht); const c = ['#e0402e', '#f2c431', '#f07a8a'][i % 3];
       R(c, x - 1 + sw, y - ht - 2, 3, 2); R(c, x + sw, y - ht - 3, 1, 1); R('#ffffff', x + sw, y - ht - 2, 1, 1);

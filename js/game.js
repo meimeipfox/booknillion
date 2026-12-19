@@ -47,6 +47,8 @@
     });
   }
 
+  // a near-miss spelling (not just extra or missing words at the end): offer it, don't take it
+  const typo = (n, k) => n !== k && !n.startsWith(k + ' ') && !k.startsWith(n + ' ');
   function matchCurated(p, raw) {
     const tries = [norm(raw)];
     const noBy = tries[0].replace(/ by .*$/, '');
@@ -56,10 +58,10 @@
       let best = null, bd = 999;
       for (const a of p.list) for (const k of a.keys) {
         if (!close(n, k)) continue;
-        const d = lev(n, k);
+        const d = typo(n, k) ? 100 + lev(n, k) : 0;
         if (d < bd) { bd = d; best = a; }
       }
-      if (best) return best;
+      if (best) return bd >= 100 ? { ...best, suggest: true } : best;
     }
     return null;
   }
@@ -82,15 +84,17 @@
     const url = 'https://openlibrary.org/search.json?limit=10&fields=title,author_name,readinglog_count,edition_count,first_publish_year,subject&q=' + encodeURIComponent(raw);
     const j = await fetchJSON(url);
     const n = norm(raw).replace(/ by .*$/, '');
-    let best = null;
+    let best = null, near = null;
     const docs = j.docs || [], popOf = (d) => d.readinglog_count != null ? d.readinglog_count : (d.edition_count || 1) * 10;
     for (const d of docs) {
       const tn = norm(d.title);
       if (!tn || !(close(n, tn) || (tn.length >= 4 && n.startsWith(tn + ' ')))) continue;
       if (p.check && !p.check(d)) continue;
       const pop = popOf(d);
+      if (typo(n, tn)) { if (!near || pop > near.pop) near = { d, pop }; continue; }
       if (!best || pop > best.pop) best = { d, pop };
     }
+    if (!best && near) return { suggest: bookName(near.d, raw).split(' \u2014 ')[0] };
     if (!best) return null;
     // a famous work's main record is often filed under its original-language title (the Odyssey is "Ὀδύσσεια"),
     // so count a top-ranked record by the same author as the same book
@@ -122,10 +126,12 @@
     const n = norm(raw);
     const q = 'https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=6&format=json&origin=*&srsearch=' + encodeURIComponent(raw + ' ' + (p.hint || ''));
     const s = await fetchJSON(q);
+    let near = null;
     for (const h of (s.query && s.query.search) || []) {
       const tn = norm(h.title.replace(/\s*\(.*\)\s*$/, ''));
       const ok = close(n, tn) || (n.length >= 4 && tn.endsWith(' ' + n)) || (tn.length >= 4 && n.startsWith(tn + ' '));
       if (!ok) continue;
+      if (typo(n, tn) && !tn.endsWith(' ' + n)) { near = near || h; continue; }
       const sum = await fetchJSON('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(h.title.replace(/ /g, '_')));
       const text = (sum.description || '') + ' ' + (sum.extract || '');
       if (!p.re.test(text)) continue;
@@ -133,18 +139,25 @@
       try { views = await pageviews(sum.titles ? sum.titles.canonical : h.title); } catch (e) { /* ignore */ }
       return { name: sum.title || h.title, pct: views == null ? 0.5 : popToPct(views, WIKI_SCALE), pop: views };
     }
+    if (near) {
+      const sum = await fetchJSON('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(near.title.replace(/ /g, '_')));
+      if (p.re.test((sum.description || '') + ' ' + (sum.extract || ''))) return { suggest: (sum.title || near.title).replace(/\s*\(.*\)\s*$/, '') };
+    }
     return null;
   }
 
   // TESTING ONLY: answers that always count as one in a bookillion. Empty this list before launch.
   const TEST_BOOKILLION = { 'dating plan': 'Dating Plan \u2014 Sara Desai' };
   async function judge(p, raw) {
-    const test = TEST_BOOKILLION[norm(raw).replace(/ by .*$/, '')];
+    const n = norm(raw), key = Object.keys(TEST_BOOKILLION).find((k) => n === k || n.startsWith(k + ' '));
+    const test = key && TEST_BOOKILLION[key];
     if (test) return { ok: true, name: test, pct: 0, src: 'library' };
     const hit = matchCurated(p, raw);
-    if (hit) return { ok: true, name: hit.name, pct: hit.pct, src: 'crowd' };
+    if (hit && !hit.suggest) return { ok: true, name: hit.name, pct: hit.pct, src: 'crowd' };
+    if (hit) return { ok: false, suggest: hit.name };
     try {
       const r = p.kind === 'book' ? await olLookup(raw, p) : await wikiLookup(raw, p);
+      if (r && r.suggest) return { ok: false, suggest: r.suggest };
       if (r) return { ok: true, name: r.name, pct: r.pct, src: 'library' };
       return { ok: false };
     } catch (e) {
@@ -291,6 +304,16 @@
     G.checking = false;
     if (res.ok) return land(res, raw);
     if (G.timeLeft <= 0 || fromTimeout) return land(null);
+    if (res.suggest) {
+      const msg = $('#pMsg'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'sugg'; b.textContent = res.suggest;
+      b.onclick = () => { const i = $('#answer'); i.value = res.suggest; i.focus(); msg.textContent = 'Press DRINK ME to answer.'; };
+      msg.textContent = 'Did you mean '; msg.append(b, '? Tap it, then DRINK ME.');
+      SND.beep(330, 0.08);
+      const inp = $('#answer'); inp.disabled = false; inp.focus();
+      $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'DRINK ME';
+      return;
+    }
     $('#pMsg').innerHTML = '\u201cWho\u2026 are\u2026 YOU?\u201d \u2014 the Caterpillar has never heard of that. Try another!';
     SND.beep(180, 0.2, 'sawtooth', 0.03);
     face.over = 'worried'; face.until = performance.now() / 1000 + 1.8; tilt.v += 9; shake = 4;
@@ -920,7 +943,11 @@
 
     $('#startBtn').onclick = () => begin('daily');
     $('#unlimitedBtn').onclick = () => begin('unlimited');
-    $('#howBtn').onclick = () => { const h = $('#howto'); h.hidden = !h.hidden; $('#howBtn').textContent = (h.hidden ? '\u25b8' : '\u25be') + ' HOW TO PLAY'; };
+    const howDlg = $('#howDlg');
+    $('#howBtn').onclick = () => howDlg.showModal();
+    howDlg.addEventListener('click', (e) => { if (e.target === howDlg) howDlg.close(); });
+    // first visit: show how to play once
+    try { if (!localStorage.getItem('bookillion.seenHow') && !new URLSearchParams(location.search).get('shot')) { localStorage.setItem('bookillion.seenHow', '1'); setTimeout(() => howDlg.showModal(), 600); } } catch (e) { /* private mode */ }
     $('#answerBar').onsubmit = (e) => { e.preventDefault(); submit(false); };
     $('#answer').addEventListener('input', () => {
       face.typeT = performance.now() / 1000; hop.v -= 22; SND.tick();
