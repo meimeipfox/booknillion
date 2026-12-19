@@ -7,8 +7,25 @@
 
   /* ================================================================ Alice (artist's sprites) */
   const POSES = ['stand', 'walk', 'twirl', 'sit'];
-  const aliceImgs = {};
-  for (const p of POSES) { const im = new Image(); im.src = 'assets/alice-' + p + '.png?v=4'; aliceImgs[p] = im; }
+  // Outfits (cosmetics). Classic is the artist's original; the others are recoloured/reshaped from it.
+  const OUTFITS = [
+    { id: 'classic', name: 'Classic Alice', note: 'Blue dress, white apron' },
+    { id: 'queen', name: 'Queen of Hearts', note: 'Black hair, golden crown, red & white' },
+    { id: 'casual', name: 'Day Off', note: 'Brown hair, cosy top, wide-leg jeans' },
+    { id: 'gothic', name: 'Emerald & Gold', note: 'Green hair, black & gold dress' },
+  ];
+  const outfitImgs = {};
+  for (const o of OUTFITS) {
+    outfitImgs[o.id] = {};
+    for (const p of POSES) {
+      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=9';
+      outfitImgs[o.id][p] = im;
+    }
+  }
+  const OKEY = 'bookillion.outfit';
+  let outfit = 'classic';
+  try { const saved = localStorage.getItem(OKEY); if (outfitImgs[saved]) outfit = saved; } catch (e) {}
+  const aliceImgs = outfitImgs[outfit];
 
   /* ---- emote bubbles: how Alice is feeling, without touching her face */
   const EMOTES = {
@@ -222,7 +239,15 @@
 
   window.SPRITES = {
     alice: aliceImgs,
-    ready: () => POSES.every((p) => aliceImgs[p].complete && aliceImgs[p].naturalWidth),
+    outfits: OUTFITS,
+    outfitImgs,
+    get outfit() { return outfit; },
+    setOutfit(id) {
+      if (!outfitImgs[id]) return;
+      outfit = id; this.alice = outfitImgs[id];
+      try { localStorage.setItem(OKEY, id); } catch (e) {}
+    },
+    ready() { return POSES.every((p) => this.alice[p].complete && this.alice[p].naturalWidth); },
     emote,
     build() {
       this.rabbit = makeRabbit();

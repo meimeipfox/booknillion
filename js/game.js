@@ -976,10 +976,23 @@
     snd.onclick = toggleSnd; $('#setSound').onclick = toggleSnd;
     paintSnd();
     // the icon buttons and their windows
+    // Cosmetics: one card per outfit, showing Alice standing in it
+    const paintOutfits = () => {
+      const grid = $('#outfitGrid'), S = window.SPRITES; grid.innerHTML = '';
+      for (const o of S.outfits) {
+        const b = document.createElement('button'), on = S.outfit === o.id;
+        b.type = 'button'; b.className = 'outfit' + (on ? ' on' : ''); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on));
+        const img = S.outfitImgs[o.id].stand.cloneNode(); img.alt = '';
+        b.append(img);
+        b.insertAdjacentHTML('beforeend', `<b>${o.name}</b><small>${on ? 'WEARING' : o.note}</small>`);
+        b.onclick = () => { S.setOutfit(o.id); paintOutfits(); };
+        grid.append(b);
+      }
+    };
     const openDlg = (id) => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#' + id).showModal(); };
     $('#menuBtn').onclick = () => openDlg('menuDlg');
     $('#shopBtn').onclick = () => openDlg('shopDlg');
-    $('#wardrobeBtn').onclick = () => openDlg('wardrobeDlg');
+    $('#wardrobeBtn').onclick = () => { paintOutfits(); openDlg('wardrobeDlg'); };
     $('#settingsBtn').onclick = () => openDlg('settingsDlg');
     for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => openDlg(b.dataset.open);
     for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
@@ -994,6 +1007,7 @@
   // ?shot=play|result|end|surprise&miles=1234 — jump to a state (for screenshots)
   function debugShot() {
     const q = new URLSearchParams(location.search);
+    if (q.get('outfit')) window.SPRITES.setOutfit(q.get('outfit'));
     const shot = q.get('shot'); if (!shot) return;
     const miles = parseFloat(q.get('miles') || '0');
     G.prompts = pickPrompts(G.day); G.mode = 'daily';
@@ -1010,7 +1024,7 @@
     }
     if (shot === 'end') { G.i = 7; G.answers = G.prompts.map((p, k) => ({ q: p.q, name: p.list[k * 4].name, pct: p.list[k * 4].pct, tier: tierFor(p.list[k * 4].pct) })); showEnd(); cam.y = alice.y - 0.2 * Hu; }
     if (shot === 'fall') { startPrompt(); setTimeout(() => land({ ok: true, name: 'Lud-in-the-Mist', pct: parseFloat(q.get('pct') || '0.03'), src: 'library' }, 'x'), parseInt(q.get('at') || '2000', 10)); }
-    if (q.get('dlg')) setTimeout(() => $('#' + q.get('dlg')).showModal(), 300);
+    if (q.get('dlg')) setTimeout(() => (q.get('dlg') === 'wardrobeDlg' ? $('#wardrobeBtn').click() : $('#' + q.get('dlg')).showModal()), 300);
     if (q.get('toast')) setTimeout(() => toast('\u2014 ' + q.get('toast').toUpperCase() + ' \u2014'), 1200);
     if (shot === 'surprise') { G.state = 'result'; runSurprise({ name: 'Lud-in-the-Mist', tier: TIERS[7] }, () => {}); }
     G.zone = W_.zoneAtY(cam.y + Hu * 0.5);
