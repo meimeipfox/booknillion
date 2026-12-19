@@ -11,7 +11,6 @@
   const OUTFITS = [
     { id: 'classic', name: 'Classic Alice', note: 'Blue dress, white apron' },
     { id: 'queen', name: 'Queen of Hearts', note: 'Black hair, golden crown, red & white' },
-    { id: 'casual', name: 'Day Off', note: 'Brown hair, cosy top, wide-leg jeans' },
     { id: 'gothic', name: 'Emerald & Gold', note: 'Green hair, black & gold dress' },
   ];
   const outfitImgs = {};
