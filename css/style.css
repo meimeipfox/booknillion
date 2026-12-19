@@ -21,10 +21,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(10, 4, 12, .45) 100%); }
 
 .iconbtn {
-  position: fixed; top: 14px; right: 14px; z-index: 30; width: 44px; height: 44px;
-  background: var(--plum); border: 3px solid var(--gold); color: var(--gold); font-size: 22px; line-height: 1;
-  box-shadow: 3px 3px 0 rgba(0,0,0,.4);
+  width: 48px; height: 48px; padding: 6px; display: grid; place-items: center;
+  background: rgba(171, 28, 14, .72); border: 2px solid #fff6ec; color: #fff;
+  box-shadow: 0 0 0 2px rgba(110, 15, 30, .85), 3px 3px 0 2px rgba(60, 8, 16, .45);
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); transition: transform .08s, background .15s;
 }
+.iconbtn svg { width: 32px; height: 32px; display: block; }
+.iconbtn:hover, .iconbtn:focus-visible { background: rgba(196, 30, 58, .9); outline: none; transform: translateY(-1px); }
+.iconbtn:active { transform: translate(1px, 1px); }
+.iconbtn.off svg { opacity: .45; }
+.iconbtn.off::after { content: ''; position: absolute; width: 34px; height: 3px; background: #fff; transform: rotate(-45deg); box-shadow: 0 0 0 1px #6e0f1e; }
+.iconbtn { position: relative; }
+#tools { position: fixed; top: 14px; right: 14px; z-index: 30; display: flex; gap: 10px; }
+body.playing #tools .extra { display: none; }
+.menuList { display: grid; gap: 10px; padding: 20px 24px 24px; }
+.menuItem { display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-family: var(--label); font-size: 16px; letter-spacing: .2em; text-align: left;
+  background: rgba(171, 28, 14, .72); color: #fff; border: 2px solid #fff6ec; text-shadow: 2px 2px 0 #6e0f1e; }
+.menuItem:hover, .menuItem:focus-visible { background: rgba(196, 30, 58, .9); outline: none; }
+.menuItem i { width: 32px; height: 32px; flex: none; display: block; }
+.menuItem i svg { width: 100%; height: 100%; display: block; }
+.dlgArt { width: 96px; height: 96px; margin: 22px auto 4px; color: #e0473a; }
+.dlgArt svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 600px) { #tools { top: 8px; right: 8px; gap: 6px; } .iconbtn { width: 44px; height: 44px; padding: 4px; } }
 
 /* ---------------- buttons */
 .big {
@@ -91,7 +109,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dlgBtns .big { width: 100%; padding: 18px 16px; font-size: 18px; }
 
 /* ---------------- HUD */
-#hud { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); width: min(860px, 100vw); display: flex; justify-content: space-between; align-items: flex-start; padding: 0 70px 0 12px; z-index: 12; pointer-events: none; }
+#hud { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); width: min(860px, 100vw); display: flex; justify-content: space-between; align-items: flex-start; padding: 0 128px 0 12px; z-index: 12; pointer-events: none; }
 .panel { background: rgba(36, 20, 43, .9); border: 3px solid var(--gold); box-shadow: 3px 3px 0 rgba(0,0,0,.4); padding: 6px 14px 4px; min-width: 130px; }
 .panel label { display: block; font-family: var(--label); font-size: 10px; letter-spacing: .35em; opacity: .8; }
 .panel b { font-family: var(--body); font-weight: 400; font-size: 34px; color: var(--teal); line-height: 1; }
@@ -215,7 +233,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 @media (max-width: 600px) {
   #zoneToast { top: 56px; letter-spacing: .2em; font-size: 10px; }
-  #hud { padding: 0 60px 0 8px; }
+  #hud { padding: 0 104px 0 8px; }
   .panel { min-width: 92px; padding: 4px 8px 2px; }
   .panel b { font-size: 26px; }
   #pips i { width: 10px; height: 15px; }
@@ -227,7 +245,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sText.low { align-self: end; margin: 0 0 9vh; }
 .sub, .rules { color: #fff6e2;
   text-shadow: -2px 0 0 #3a1430, 2px 0 0 #3a1430, 0 -2px 0 #3a1430, 0 2px 0 #3a1430, -2px -2px 0 #3a1430, 2px 2px 0 #3a1430, -2px 2px 0 #3a1430, 2px -2px 0 #3a1430, 3px 4px 0 #3a1430; }
-.sub { color: #f6c84a; }
+.sub { color: #ffffff; }
 #howBtn { background: rgba(26,16,34,.82); border: 2px solid var(--gold); padding: 9px 16px 8px; font-size: 14px; opacity: 1; box-shadow: 3px 3px 0 var(--ink); }
 #howBtn:hover, #howBtn:focus-visible { color: var(--gold); outline: none; }
 .msg .sugg { border-color: var(--gold); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
+/* buttons in the title's colours: see-through Queen-of-Hearts red, white lettering and edge */
+.big, .chip, #howBtn {
+  background: rgba(171, 28, 14, .72); color: #fff; border: 3px solid #fff6ec; text-shadow: 2px 2px 0 #6e0f1e;
+  box-shadow: 0 0 0 3px rgba(110, 15, 30, .85), 5px 5px 0 3px rgba(60, 8, 16, .45);
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+}
+.chip, #howBtn { border-width: 2px; box-shadow: 0 0 0 2px rgba(110, 15, 30, .85), 3px 3px 0 2px rgba(60, 8, 16, .45); }
+.big:hover, .big:focus-visible, .chip:hover, .chip:focus-visible, #howBtn:hover, #howBtn:focus-visible {
+  background: rgba(196, 30, 58, .88); color: #fff; border-color: #fff; outline: none;
+}
+#howBtn { margin-bottom: 14px; }

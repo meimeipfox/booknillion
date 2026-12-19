@@ -810,7 +810,10 @@
   const PIV = 0.55;                               // Alice's pivot: her hips, 55% down the sprite
   function standY() { return -(53 * (1 - PIV) * spx()) / U; }
 
+  let playingCls = null;
   function render(t) {
+    const playing = G.state !== 'start' && G.state !== 'end';
+    if (playing !== playingCls) { playingCls = playing; document.body.classList.toggle('playing', playing); }
     const shx = (rnd() - 0.5) * shake, shy = (rnd() - 0.5) * shake;
     const camR = { x: cam.x + shx / U, y: cam.y + shy / U };
     // background at this depth's pixel dimension
@@ -965,9 +968,21 @@
       setTimeout(() => ($('#shareBtn').textContent = 'SHARE'), 1600);
     };
     const snd = $('#soundBtn');
-    const paintSnd = () => { snd.textContent = SND.on ? '\u266b' : '\u00d7'; snd.title = SND.on ? 'Sound on' : 'Sound off'; };
-    snd.onclick = () => { SND.on = !SND.on; localStorage.setItem('bn.sound', SND.on ? '1' : '0'); paintSnd(); };
+    const paintSnd = () => {
+      snd.classList.toggle('off', !SND.on); snd.title = SND.on ? 'Sound on' : 'Sound off'; snd.setAttribute('aria-pressed', String(SND.on));
+      $('#setSound span').textContent = 'SOUND: ' + (SND.on ? 'ON' : 'OFF');
+    };
+    const toggleSnd = () => { SND.on = !SND.on; localStorage.setItem('bn.sound', SND.on ? '1' : '0'); paintSnd(); };
+    snd.onclick = toggleSnd; $('#setSound').onclick = toggleSnd;
     paintSnd();
+    // the icon buttons and their windows
+    const openDlg = (id) => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#' + id).showModal(); };
+    $('#menuBtn').onclick = () => openDlg('menuDlg');
+    $('#shopBtn').onclick = () => openDlg('shopDlg');
+    $('#wardrobeBtn').onclick = () => openDlg('wardrobeDlg');
+    $('#settingsBtn').onclick = () => openDlg('settingsDlg');
+    for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => openDlg(b.dataset.open);
+    for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
     addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && G.state === 'result') { e.preventDefault(); next(); }
     });
@@ -995,6 +1010,7 @@
     }
     if (shot === 'end') { G.i = 7; G.answers = G.prompts.map((p, k) => ({ q: p.q, name: p.list[k * 4].name, pct: p.list[k * 4].pct, tier: tierFor(p.list[k * 4].pct) })); showEnd(); cam.y = alice.y - 0.2 * Hu; }
     if (shot === 'fall') { startPrompt(); setTimeout(() => land({ ok: true, name: 'Lud-in-the-Mist', pct: parseFloat(q.get('pct') || '0.03'), src: 'library' }, 'x'), parseInt(q.get('at') || '2000', 10)); }
+    if (q.get('dlg')) setTimeout(() => $('#' + q.get('dlg')).showModal(), 300);
     if (q.get('toast')) setTimeout(() => toast('\u2014 ' + q.get('toast').toUpperCase() + ' \u2014'), 1200);
     if (shot === 'surprise') { G.state = 'result'; runSurprise({ name: 'Lud-in-the-Mist', tier: TIERS[7] }, () => {}); }
     G.zone = W_.zoneAtY(cam.y + Hu * 0.5);

@@ -556,14 +556,15 @@
     // the meadow: flat green with dark tufts and daisies (after the artist's grass), swaying in waves of wind
     R('#9ccf78', x0, -34, W, 2); R('#88bd66', x0, -32, W, 32);
     meadow(x0, x1, -31, 0, t);
-    // trees framing the clearing: trunks at the edges, canopies across the top corners
     const L = x0, Rr = x1, cTop = sTop - 10;
-    trunk(L + W * 0.035, 0, L + W * 0.05, cTop + 20, 13, 9);
-    trunk(Rr - W * 0.02, -6, Rr - W * 0.07, cTop + 10, 8, 4);
-    foliage(L + W * 0.06, cTop + 26, W * 0.17, 40, 1, 0.6, 11, t);
-    foliage(L - W * 0.02, cTop + 52, W * 0.07, 24, 1, -0.3, 12, t);
-    foliage(Rr - W * 0.05, cTop + 22, W * 0.18, 38, -1, 0.6, 13, t);
-    foliage(Rr + W * 0.02, cTop + 50, W * 0.07, 22, -1, -0.3, 14, t);
+    // two smaller trees set back in the meadow, between the edge trees and the title
+    for (const [fx, sd] of [[0.2, 1], [0.8, -1]]) {
+      const tx = L + W * fx;
+      trunk(tx, -24, tx - sd * 2, -62, 7, 4);
+      foliage(tx, -78, W * 0.06, 20, sd, 0.5, 31 + fx * 10, t);
+      foliage(tx - sd * W * 0.035, -64, W * 0.035, 12, sd, 0.2, 33 + fx * 10, t);
+      foliage(tx + sd * W * 0.03, -66, W * 0.03, 11, sd, 0.2, 35 + fx * 10, t);
+    }
     // a few tall flowers at the edges, like the clearing's poppies
     for (let i = 0; i < 14; i++) {
       const side = i % 2 ? 1 : -1, x = side < 0 ? L + W * 0.035 + 16 + hash(i, 1, 81) * W * 0.12 : Rr - W * 0.02 - 12 - hash(i, 1, 81) * W * 0.12;
@@ -572,6 +573,13 @@
       R(c, x - 1 + sw, y - ht - 2, 3, 2); R(c, x + sw, y - ht - 3, 1, 1); R('#ffffff', x + sw, y - ht - 2, 1, 1);
     }
     meadow(x0, x1, -6, 0, t, true);
+    // trees framing the clearing, drawn last so the grass never sits on top of them
+    trunk(L + W * 0.035, 0, L + W * 0.05, cTop + 20, 13, 9);
+    trunk(Rr - W * 0.02, -6, Rr - W * 0.07, cTop + 10, 8, 4);
+    foliage(L + W * 0.06, cTop + 26, W * 0.17, 40, 1, 0.6, 11, t);
+    foliage(L - W * 0.02, cTop + 52, W * 0.07, 24, 1, -0.3, 12, t);
+    foliage(Rr - W * 0.05, cTop + 22, W * 0.18, 38, -1, 0.6, 13, t);
+    foliage(Rr + W * 0.02, cTop + 50, W * 0.07, 22, -1, -0.3, 14, t);
     // the rabbit hole
     R('#3a2010', -15, -2, 30, 2); R('#0e0604', -12, -1, 24, 1);
   }

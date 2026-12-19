@@ -8,14 +8,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <canvas id="bg"></canvas>
   <canvas id="fg"></canvas>
   <div id="vignette"></div>
 
-  <button id="soundBtn" class="iconbtn" aria-label="Toggle sound">♫</button>
+  <nav id="tools" aria-label="Game menu">
+    <button id="shopBtn" class="iconbtn extra" data-icon="shop" aria-label="Shop" title="Shop"></button>
+    <button id="wardrobeBtn" class="iconbtn extra" data-icon="cosmetics" aria-label="Cosmetics" title="Cosmetics"></button>
+    <button id="settingsBtn" class="iconbtn extra" data-icon="settings" aria-label="Settings" title="Settings"></button>
+    <button id="soundBtn" class="iconbtn" data-icon="music" aria-label="Sound" title="Sound"></button>
+    <button id="menuBtn" class="iconbtn" data-icon="menu" aria-label="Menu" title="Menu"></button>
+  </nav>
 
   <!-- ============ the meadow ============ -->
   <section id="start" class="screen">
@@ -87,6 +93,38 @@
     <button id="sBtn" class="big small" hidden>CURIOUSER &amp; CURIOUSER ▼</button>
   </section>
 
+  <dialog id="menuDlg" class="dlg" aria-labelledby="menuTitle">
+    <form method="dialog" class="dlgTop"><h2 id="menuTitle">MENU</h2><button class="dlgX" aria-label="Close">✕</button></form>
+    <div class="menuList">
+      <button class="menuItem" data-open="howDlg">? &nbsp;HOW TO PLAY</button>
+      <button class="menuItem" data-open="shopDlg"><i data-icon="shop"></i>SHOP</button>
+      <button class="menuItem" data-open="wardrobeDlg"><i data-icon="cosmetics"></i>COSMETICS</button>
+      <button class="menuItem" data-open="settingsDlg"><i data-icon="settings"></i>SETTINGS</button>
+    </div>
+  </dialog>
+
+  <dialog id="shopDlg" class="dlg" aria-labelledby="shopTitle">
+    <form method="dialog" class="dlgTop"><h2 id="shopTitle">SHOP</h2><button class="dlgX" aria-label="Close">✕</button></form>
+    <div class="dlgArt" data-icon="shop"></div>
+    <p class="dlgNote">The White Rabbit is still unpacking his wares. The shop opens soon!</p>
+    <form method="dialog" class="dlgBtns"><button class="big">OKAY</button></form>
+  </dialog>
+
+  <dialog id="wardrobeDlg" class="dlg" aria-labelledby="wardTitle">
+    <form method="dialog" class="dlgTop"><h2 id="wardTitle">COSMETICS</h2><button class="dlgX" aria-label="Close">✕</button></form>
+    <div class="dlgArt" data-icon="cosmetics"></div>
+    <p class="dlgNote">Alice’s wardrobe opens soon: new dresses, bows and umbrellas for the fall.</p>
+    <form method="dialog" class="dlgBtns"><button class="big">OKAY</button></form>
+  </dialog>
+
+  <dialog id="settingsDlg" class="dlg" aria-labelledby="setTitle">
+    <form method="dialog" class="dlgTop"><h2 id="setTitle">SETTINGS</h2><button class="dlgX" aria-label="Close">✕</button></form>
+    <div class="menuList">
+      <button class="menuItem" id="setSound" type="button"><i data-icon="music"></i><span>SOUND: ON</span></button>
+      <button class="menuItem" data-open="howDlg">? &nbsp;HOW TO PLAY</button>
+    </div>
+  </dialog>
+
   <dialog id="howDlg" class="dlg" aria-labelledby="howTitle">
     <form method="dialog" class="dlgTop"><h2 id="howTitle">HOW TO PLAY</h2><button class="dlgX" aria-label="Close">✕</button></form>
     <ol class="steps">
@@ -100,11 +138,12 @@
 
   <pre id="err" hidden></pre>
 
-  <script src="js/title.js?v=13"></script>
-  <script src="js/prompts.js?v=13"></script>
-  <script src="js/pixel.js?v=13"></script>
-  <script src="js/sprites.js?v=13"></script>
-  <script src="js/world.js?v=13"></script>
-  <script src="js/game.js?v=13"></script>
+  <script src="js/icons.js?v=17"></script>
+  <script src="js/title.js?v=17"></script>
+  <script src="js/prompts.js?v=17"></script>
+  <script src="js/pixel.js?v=17"></script>
+  <script src="js/sprites.js?v=17"></script>
+  <script src="js/world.js?v=17"></script>
+  <script src="js/game.js?v=17"></script>
 </body>
 </html>
