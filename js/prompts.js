@@ -1,4 +1,4 @@
-/* BOOKNILLION — prompt pool.
+/* BOOKILLION — prompt pool.
  *
  * Each prompt has a curated "crowd" list: Name|alias|alias:pct
  * where pct is the (simulated) share of readers who gave that answer.

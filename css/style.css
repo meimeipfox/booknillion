@@ -7,7 +7,7 @@
   --rose: #d9455f;
   --teal: #6fc7c1;
   --sky: #4fa7c9;
-  --px: 'Pixelify Sans', 'Silkscreen', monospace;
+  --px: 'Jersey 10', 'Silkscreen', monospace;
   --label: 'Silkscreen', monospace;
   --body: 'VT323', monospace;
 }
@@ -48,7 +48,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .screen > * { pointer-events: auto; }
 .titleWrap { position: absolute; top: 9vh; left: 0; right: 0; text-align: center; pointer-events: none; }
 .logo {
-  margin: 0; font-family: var(--px); font-weight: 700; font-size: clamp(46px, 10.5vw, 132px); line-height: 1; letter-spacing: .03em;
+  margin: 0; font-family: var(--px); font-weight: 400; font-size: clamp(56px, 12.5vw, 160px); line-height: .9; letter-spacing: .04em;
   color: var(--gold);
   text-shadow: 4px 4px 0 #a8343f, 8px 8px 0 var(--ink);
   animation: bob 4s ease-in-out infinite;
@@ -96,7 +96,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card .suit { position: absolute; color: #c0392b; font-size: 22px; line-height: 1; }
 .card .tl { top: 8px; left: 10px; } .card .br { bottom: 8px; right: 10px; transform: rotate(180deg); }
 .kicker { font-family: var(--label); font-size: 12px; letter-spacing: .35em; color: #a8343f; }
-.q { font-family: var(--px); font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 10px 0 10px; }
+.q { font-family: var(--px); font-size: clamp(30px, 4.6vw, 48px); line-height: 1.15; margin: 10px 0 10px; }
 .hint { font-family: var(--body); font-size: 19px; letter-spacing: .14em; color: #6b4f6e; }
 .msg { min-height: 0; font-size: 20px; color: #a8343f; margin-top: 4px; }
 
@@ -136,12 +136,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #tierArt { height: 120px; width: auto; image-rendering: pixelated; animation: float 2.2s ease-in-out infinite; }
 #tierArt.pop { animation: pop .55s cubic-bezier(.2,1.6,.4,1), float 2.2s ease-in-out .55s infinite; }
 @keyframes pop { 0% { transform: scale(.1, .1); } 45% { transform: scale(1.25, .8); } 70% { transform: scale(.9, 1.12); } 100% { transform: scale(1, 1); } }
-.floater { position: fixed; z-index: 13; pointer-events: none; transform: translateX(-50%); font-family: var(--px); font-weight: 700; font-size: 42px; text-shadow: 3px 3px 0 var(--ink), 0 0 18px currentColor; animation: floatUp 1.2s cubic-bezier(.2,.9,.3,1) forwards; }
+.floater { position: fixed; z-index: 13; pointer-events: none; transform: translateX(-50%); font-family: var(--px); font-weight: 400; font-size: 42px; text-shadow: 3px 3px 0 var(--ink), 0 0 18px currentColor; animation: floatUp 1.2s cubic-bezier(.2,.9,.3,1) forwards; }
 @keyframes floatUp { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.4); } 20% { opacity: 1; transform: translate(-50%, -10px) scale(1.3); } 100% { opacity: 0; transform: translate(-50%, -90px) scale(1); } }
 .panel.bump { animation: bump .45s cubic-bezier(.2,1.8,.4,1); }
 @keyframes bump { 40% { transform: scale(1.18) rotate(-2deg); } }
 @keyframes float { 50% { transform: translateY(-8px); } }
-.tierName { font-family: var(--px); font-weight: 700; font-size: clamp(30px, 6vw, 58px); letter-spacing: .12em; text-shadow: 3px 3px 0 var(--ink), 0 0 24px currentColor; margin-top: 6px; }
+.tierName { font-family: var(--px); font-weight: 400; font-size: clamp(30px, 6vw, 58px); letter-spacing: .12em; text-shadow: 3px 3px 0 var(--ink), 0 0 24px currentColor; margin-top: 6px; }
 .rAnswer { font-size: 30px; margin-top: 6px; letter-spacing: .06em; }
 .rPts { font-size: 30px; margin-top: 6px; }
 .rPts b { color: var(--teal); font-weight: 400; }
@@ -175,7 +175,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sText .whisper { font-family: var(--px); font-size: clamp(22px, 3.5vw, 36px); color: #e18fd0; letter-spacing: .1em; text-shadow: 0 0 20px #8e55aa; animation: fadein .8s; display: inline-block; }
 @keyframes fadein { from { opacity: 0; } }
 .sText .mirror { transform: scaleX(-1); }
-.sTitle { font-family: var(--px); font-weight: 700; font-size: clamp(40px, 8vw, 92px); line-height: .95; color: var(--gold); text-shadow: 4px 4px 0 #a8343f, 8px 8px 0 var(--ink), 0 0 40px rgba(241,195,74,.6); animation: crown 1s cubic-bezier(.2,1.5,.4,1); }
+.sTitle { font-family: var(--px); font-weight: 400; font-size: clamp(40px, 8vw, 92px); line-height: .95; color: var(--gold); text-shadow: 4px 4px 0 #a8343f, 8px 8px 0 var(--ink), 0 0 40px rgba(241,195,74,.6); animation: crown 1s cubic-bezier(.2,1.5,.4,1); }
 @keyframes crown { from { transform: scale(.3) rotate(-8deg); opacity: 0; } }
 .sSub { margin: 14px auto 0; max-width: 560px; font-size: 24px; color: var(--cream); text-shadow: 2px 2px 0 var(--ink); }
 #sBtn { position: absolute; bottom: 6vh; left: 50%; transform: translateX(-50%); }

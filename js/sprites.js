@@ -1,237 +1,38 @@
-/* BOOKNILLION — characters & creatures, drawn procedurally with PIX. */
+/* BOOKILLION — characters & creatures, drawn procedurally with PIX. */
 (function () {
   const { PX, ramp, hex } = window.PIX;
 
   /* ================================================================ palettes */
-  const HAIR = ramp(['#a3621c', '#d39a2a', '#f2c443', '#f9dc6e', '#fff2b0']);
-  const SKIN = ramp(['#c97b66', '#eaa98a', '#ffd9bd', '#ffe7d2', '#fff3e8']);
-  const DRESS = ramp(['#1d4f9e', '#2c6fc9', '#3f8fe6', '#6fb3f5', '#a8d6ff']);
-  const SLEEVE = ramp(['#2c6fc9', '#3f8fe6', '#6fb3f5', '#9fd0ff', '#d0ecff']);
-  const APRON = ramp(['#8d9ab8', '#c2cde2', '#eef2f8', '#ffffff', '#ffffff']);
-  const STOCK = ramp(['#9aa3bf', '#cdd4e6', '#f2f4fa', '#ffffff', '#ffffff']);
-  const SHOE = ramp(['#120f1c', '#1d1a2c', '#2b2740', '#4a4566', '#8a86a8']);
-  const CANOPY_A = ramp(['#7d1d34', '#b02e48', '#dd4a62', '#f2788a', '#ffb0bb']);
-  const CANOPY_B = ramp(['#b89a8e', '#e5d2c6', '#fbeee4', '#fff8f2', '#ffffff']);
   const GOLD = ramp(['#8a5a14', '#c8901e', '#f1c34a', '#fbe07c', '#fff6c8']);
 
-  const FACE = {
-    k: '#2a2140', b: '#2f6fd0', d: '#1c3a7a', l: '#8ccfff', w: '#ffffff', y: '#ffd54a',
-    t: '#a8e4ff', m: '#a8434f', r: '#d65a6a', p: '#f29aa4', h: '#9a5f1c',
+  /* ================================================================ Alice (artist's sprites) */
+  const POSES = ['stand', 'walk', 'twirl', 'sit'];
+  const aliceImgs = {};
+  for (const p of POSES) { const im = new Image(); im.src = 'assets/alice-' + p + '.png?v=4'; aliceImgs[p] = im; }
+
+  /* ---- emote bubbles: how Alice is feeling, without touching her face */
+  const EMOTES = {
+    surprised: { m: ['.r.', '.r.', '.r.', '...', '.r.'], p: { r: '#e0304a' } },
+    curious:   { m: ['bbb.', '...b', '.bb.', '....', '.b..'], p: { b: '#2f6fd0' } },
+    thinking:  { m: ['.....', '.....', 'k.k.k'], p: { k: '#2a2140' } },
+    worried:   { m: ['..b', '.bb', 'bbb', 'bbb', '.b.'], p: { b: '#5ab3ef' } },
+    happy:     { m: ['.r.r.', 'rrrrr', 'rrrrr', '.rrr.', '..r..'], p: { r: '#e0405e' } },
+    ecstatic:  { m: ['..y..', '.yyy.', 'yyyyy', '.yyy.', '..y..'], p: { y: '#f1b81c' } },
+    sleepy:    { m: ['kkk..', '.k...', 'kkk..', '..kk.', '...kk'], p: { k: '#4a4a7a' } },
+    sad:       { m: ['.ggg.', 'ggggg', '.....', 'b.b.b', '.b.b.'], p: { g: '#8a93a8', b: '#5ab3ef' } },
   };
-  // eye maps (top-left anchored), per expression
-  const EYES = {
-    calm:      ['.kk', 'kwb', 'bbd', '.ll'],
-    blink:     ['...', '...', 'kkk', '...'],
-    happy:     ['...', '.k.', 'k.k', '...'],
-    surprised: ['kkk', 'wbb', 'bdb', 'lll'],
-    sleepy:    ['...', '...', 'kkk', '.l.'],
-    ecstatic:  ['.y.', 'ywy', '.y.', '...'],
-    worried:   ['.kk', 'kwb', 'bbd', '.ll'],
-    sad:       ['.kk', 'kwb', 'bbd', '.ll', 't..'],
-    curious:   ['.kk', 'kbw', 'bbd', '.ll'],
-    thinking:  ['...', 'kkk', 'bwd', '.l.'],
-  };
-  const BROWS = {
-    worried:   [['..h', 'hh.'], ['h..', '.hh']],
-    sad:       [['..h', 'hh.'], ['h..', '.hh']],
-    surprised: [['hhh'], ['hhh']],
-    thinking:  [['hh.', '..h'], ['.hh', 'h..']],
-    curious:   [['...', 'hhh'], ['hhh', '...']],
-  };
-  const MOUTH = {
-    calm: ['m..m', '.mm.'],
-    happy: ['mmmm', 'mrrm', '.pp.'],
-    ecstatic: ['mmmmm', 'mrrrm', '.rpr.'],
-    surprised: ['.m.', 'mrm', '.m.'],
-    worried: ['.mm.', 'm..m'],
-    sad: ['.mm.', 'm..m'],
-    sleepy: ['.m.'],
-    thinking: ['mmm'],
-    curious: ['..m', 'mm.'],
-  };
-
-  /* ================================================================ Alice */
-  // o: { expr, blink, wind (0..1 air from below), t, armL (rad), armLLen, legs: 'stand'|'walk'|'dangle', phase,
-  //      parasol: { inv (-1..1), open (0..1) } | null, crown }
-  const AW = 64, AH = 104;
-  const aliceCanvas = document.createElement('canvas');
-  function renderAlice(o) {
-    const w = Math.max(0, Math.min(1, o.wind || 0)), t = o.t || 0;
-    const hx = 32, hy = 44;
-    const L = () => new PX(AW, AH);
-    const back = L(), legs = L(), skirt = L(), arms = L(), body = L(), head = L(), front = L(), bow = L(), para = L();
-
-    /* ---- parasol (behind everything) */
-    const sh = [hx + 7, hy + 10];                     // right shoulder
-    const aR = -1.32 + Math.sin(t * 1.1) * 0.05 - (o.parasol && o.parasol.inv < 0 ? 0.15 : 0);
-    const hand = [sh[0] + Math.cos(aR) * 10, sh[1] + Math.sin(aR) * 10];
-    if (o.parasol) {
-      const inv = o.parasol.inv, open = o.parasol.open == null ? 1 : o.parasol.open;
-      const apex = [hand[0] + 2, hand[1] - 22];
-      const rx = (8 + 9 * open) * (inv < 0 ? 0.88 : 1), ry = 10 * inv * open;
-      // shaft + crook handle
-      para.line(hand[0] + 1, hand[1] + 4, apex[0], apex[1], '#6b3f24', 1);
-      para.set(hand[0], hand[1] + 5, '#6b3f24'); para.set(hand[0] - 1, hand[1] + 4, '#6b3f24');
-      if (Math.abs(ry) < 1.2) {
-        para.rect(apex[0] - rx, apex[1], rx * 2, 2, CANOPY_A[2]);
-      } else {
-        for (let x = -Math.floor(rx); x <= Math.floor(rx); x++) {
-          const f = Math.sqrt(Math.max(0, 1 - (x / rx) ** 2));
-          const yd = apex[1] + ry * (1 - f), rim = apex[1] + ry;
-          const seg = Math.floor(((x + rx) / (2 * rx)) * 6);
-          const R = seg % 2 ? CANOPY_B : CANOPY_A;
-          const a = Math.min(yd, rim), b = Math.max(yd, rim);
-          for (let y = Math.floor(a); y <= Math.ceil(b); y++) {
-            const k = (y - a) / Math.max(1, b - a);              // 0 at top
-            let s = inv > 0 ? (k < 0.25 ? 3 : k < 0.7 ? 2 : 1) : (k < 0.4 ? 1 : 2);
-            if (x > rx * 0.45) s = Math.max(0, s - 1);
-            if (x < -rx * 0.55 && inv > 0 && k < 0.5) s = 4;
-            para.set(apex[0] + x, y, R[s]);
-          }
-          // scalloped rim
-          if ((x + 40) % 3 === 0) para.set(apex[0] + x, rim + (inv > 0 ? 1 : -1), R[1]);
-        }
-        para.rect(apex[0] - 0.5, apex[1] - (inv > 0 ? 3 : -1), 1, 2, GOLD[2]);
-      }
-      para.outline(0.4);
-    }
-
-    /* ---- back hair: strands that react to the wind */
-    back.ellipse(hx, hy - 1, 9.5, 9, HAIR);
-    const N = 14;
-    for (let i = 0; i < N; i++) {
-      const f = i / (N - 1) - 0.5;
-      let x = hx + f * 17, y = hy - 3 + Math.abs(f) * 7;
-      const rest = Math.PI / 2 - f * 0.55;
-      const up = f < 0 ? Math.PI * 1.5 + f * 1.5 : -Math.PI / 2 + f * 1.5;
-      let a = rest + (up - rest) * w + Math.sin(t * 1.7 + i) * 0.04;
-      const len = 23 - w * 5 + (i % 3) * 2;
-      for (let s = 0; s < len; s++) {
-        a += Math.sin(t * 11 + i * 0.8 + s * 0.35) * 0.05 * w + (f < 0 ? 0.012 : -0.012) * (1 - w);
-        x += Math.cos(a); y += Math.sin(a);
-        const sz = s > len - 4 ? 2 : 3;
-        const c = s > len - 3 ? HAIR[1] : (i + (s >> 3)) % 3 === 0 ? HAIR[3] : HAIR[2];
-        back.rect(Math.round(x - 1), Math.round(y - 1), sz, sz, c);
-      }
-    }
-    back.outline(0.45);
-
-    /* ---- legs */
-    const hemY = hy + 31 - Math.round(w * 6);
-    const legA = (k) => {
-      if (o.legs === 'stand') return Math.PI / 2;
-      if (o.legs === 'walk') return Math.PI / 2 + Math.sin((o.phase || 0) + k * Math.PI) * 0.45;
-      const spread = (k ? -1 : 1) * 0.22 * w;
-      return Math.PI / 2 + spread + Math.sin(t * (2 + w * 14) + k * Math.PI) * (0.08 + 0.42 * w);
-    };
-    for (let k = 0; k < 2; k++) {
-      const x0 = hx + (k ? 3 : -3), y0 = hemY - 3, a = legA(k);
-      const x1 = x0 + Math.cos(a) * 11, y1 = y0 + Math.sin(a) * 11;
-      legs.line(x0, y0, x1, y1, STOCK[2], 3);
-      legs.line(x0 + 1, y0, x1 + 1, y1, STOCK[1], 1);
-      const fx = Math.round(x1), fy = Math.round(y1);
-      legs.rect(fx - 2, fy, 5, 2, SHOE[2]); legs.rect(fx - 2, fy + 1, 5, 1, SHOE[1]);
-      legs.set(fx - 1, fy, SHOE[4]);
-    }
-    legs.outline(0.45);
-
-    /* ---- skirt with apron, billowing in the wind */
-    const waist = hy + 17;
-    for (let y = waist; y <= hemY + 2; y++) {
-      const p = (y - waist) / (hemY - waist);
-      const half = 5.5 + (8 + w * 7) * Math.pow(Math.min(1, p), 0.72);
-      for (let x = Math.round(hx - half); x <= Math.round(hx + half); x++) {
-        const wave = Math.round(Math.sin(t * (3 + w * 12) + x * 0.55) * (0.6 + w * 1.6));
-        const hem = hemY + wave + ((x & 1) && w > 0.2 ? 1 : 0);
-        if (y > hem) continue;
-        const rel = (x - hx) / half;
-        let c;
-        if (Math.abs(rel) < 0.48 && y < hem - 2 && y > waist) {
-          c = APRON[rel > 0.25 ? 1 : rel < -0.3 ? 3 : 2];
-          if (y === hem - 3) c = APRON[1];
-        } else {
-          c = DRESS[rel < -0.6 ? 3 : rel > 0.55 ? 1 : 2];
-          if ((x - hx + 40) % 5 === 0 && p > 0.2) c = DRESS[rel > 0 ? 0 : 1];
-        }
-        if (y >= hem - 1 && w > 0.15) c = APRON[(x & 1) ? 2 : 3]; // petticoat lace
-        skirt.set(x, y, c);
-      }
-    }
-    skirt.outline(0.45);
-
-    /* ---- arms */
-    const shL = [hx - 7, hy + 10];
-    const aL = o.armL != null ? o.armL : 1.95, lenL = o.armLLen || 10;
-    const handL = [shL[0] + Math.cos(aL) * lenL, shL[1] + Math.sin(aL) * lenL];
-    arms.line(shL[0], shL[1], handL[0], handL[1], SKIN[2], 2);
-    arms.rect(Math.round(handL[0] - 1), Math.round(handL[1] - 1), 3, 3, SKIN[3]);
-    arms.line(sh[0], sh[1], hand[0], hand[1], SKIN[2], 2);
-    arms.rect(Math.round(hand[0] - 1), Math.round(hand[1] - 1), 3, 3, SKIN[3]);
-    arms.outline(0.45);
-
-    /* ---- bodice, collar, sleeves */
-    body.rect(hx - 1, hy + 7, 3, 2, SKIN[1]);
-    for (let y = hy + 8; y < waist + 1; y++) for (let x = hx - 5; x <= hx + 5; x++) body.set(x, y, DRESS[x < hx - 2 ? 3 : x > hx + 2 ? 1 : 2]);
-    body.rect(hx - 3, hy + 10, 7, 8, APRON[2]); body.rect(hx + 2, hy + 10, 2, 8, APRON[1]);
-    body.rect(hx - 3, hy + 8, 7, 2, APRON[3]);
-    body.rect(hx - 1, hy + 9, 3, 2, DRESS[2]); body.set(hx - 2, hy + 9, DRESS[3]); body.set(hx + 2, hy + 9, DRESS[1]);
-    body.ellipse(hx - 6, hy + 10, 3.3, 2.8, SLEEVE);
-    body.ellipse(hx + 6, hy + 10, 3.3, 2.8, SLEEVE);
-    body.outline(0.45);
-
-    /* ---- head */
-    head.ellipse(hx, hy + 1, 7.4, 7.2, SKIN, { bias: 0.25 });
-    head.outline(0.5);
-
-    /* ---- bangs & side locks */
-    front.ellipse(hx, hy - 3, 8.6, 6.8, HAIR, { clipY: hy - 4 });
-    const fringe = [[-7, 4], [-4, 2], [-1, 3], [2, 2], [5, 3], [7, 5]];
-    for (const [fx, fl] of fringe) for (let k = 0; k < fl; k++) front.rect(hx + fx - 1 + (k > 1 ? (fx < 0 ? 1 : 0) : 0), hy - 4 + k, k > 1 ? 1 : 3, 1, HAIR[k > 1 ? 1 : 2]);
-    for (const side of [-1, 1]) {
-      let x = hx + side * 7.5, y = hy - 2, a = Math.PI / 2 - side * 0.12;
-      const up = side < 0 ? Math.PI * 1.35 : -Math.PI * 0.35;
-      a = a + (up - a) * w * 0.85;
-      for (let s = 0; s < 12 - w * 4; s++) {
-        a += Math.sin(t * 9 + s * 0.4 + side) * 0.04 * w;
-        x += Math.cos(a); y += Math.sin(a);
-        front.rect(Math.round(x - 1), Math.round(y), 2, 1, s > 8 ? HAIR[1] : HAIR[2]);
-      }
-    }
-    for (let x = -5; x <= 1; x++) front.set(hx + x, hy - 7 + (Math.abs(x + 2) > 2 ? 1 : 0), HAIR[4]); // shine
-    front.outline(0.45);
-
-    /* ---- bow or crown */
-    if (o.crown) {
-      bow.rect(hx - 5, hy - 10, 11, 3, GOLD[2]);
-      for (const cx of [-5, -1, 3]) { bow.rect(hx + cx, hy - 13, 3, 3, GOLD[3]); bow.set(hx + cx + 1, hy - 14, GOLD[4]); }
-      bow.set(hx, hy - 9, '#d9293f'); bow.set(hx - 3, hy - 9, '#2f78aa'); bow.set(hx + 3, hy - 9, '#2f78aa');
-    } else {
-      const by = hy - 10 + Math.round(Math.sin(t * 2) * 0.4);
-      bow.ellipse(hx + 1, by, 2, 1.6, DRESS); bow.ellipse(hx + 5, by, 2, 1.6, DRESS);
-      bow.rect(hx + 2, by - 1, 2, 2, DRESS[1]);
-    }
-    bow.outline(0.45);
-
-    /* ---- composite */
-    const out = L();
-    out.over(para).over(back).over(legs).over(skirt).over(arms).over(body).over(head).over(front).over(bow);
-
-    if (!o.crown) for (let x = -7; x <= 4; x++) out.set(hx + x, hy - 6 - Math.round(Math.sqrt(Math.max(0, 1 - (x / 9) ** 2)) * 3), DRESS[x < -2 ? 3 : 2]);
-
-    /* ---- face */
-    const ex = o.blink && !['happy', 'sleepy', 'ecstatic'].includes(o.expr) ? 'blink' : o.expr || 'calm';
-    const E = EYES[ex] || EYES.calm;
-        out.map(E, FACE, hx - 6, hy);
-    out.map(E, FACE, hx + 3, hy);
-    const B = BROWS[o.expr];
-    if (B) { out.map(B[0], FACE, hx - 6, hy - 3 - (o.expr === 'surprised' ? 1 : 0)); out.map(B[1], FACE, hx + 3, hy - 3 - (o.expr === 'surprised' ? 1 : 0)); }
-    const M = MOUTH[o.expr] || MOUTH.calm;
-    out.map(M, FACE, hx - Math.floor(M[0].length / 2), hy + 6);
-    const blush = ['happy', 'ecstatic', 'surprised'].includes(o.expr) ? 3 : 2;
-    out.rect(hx - 7, hy + 4, blush, 1, '#f6a1a8'); out.rect(hx + 6 - (blush - 2), hy + 4, blush, 1, '#f6a1a8');
-
-    out.canvas(aliceCanvas);
-    return { canvas: aliceCanvas, pivotX: hx, pivotY: hy + 18, feetY: hemY + 10, hand };
+  const emoteCache = {};
+  function emote(kind) {
+    if (!EMOTES[kind]) return null;
+    if (emoteCache[kind]) return emoteCache[kind];
+    const { m, p } = EMOTES[kind];
+    const iw = m[0].length, ih = m.length, w = iw + 4, h = ih + 4;
+    const b = new PX(w, h + 3);
+    b.rect(1, 0, w - 2, h, '#ffffff'); b.rect(0, 1, w, h - 2, '#ffffff');
+    b.rect(2, h, 2, 1, '#ffffff'); b.set(2, h + 1, '#ffffff');
+    b.outline(0, '#2a1a24');
+    b.map(m, p, 2, 2);
+    return (emoteCache[kind] = b.canvas());
   }
 
   /* ================================================================ White Rabbit */
@@ -239,28 +40,27 @@
     const WHITE = ramp(['#8f93b0', '#c8cbe0', '#f3f3f8', '#ffffff', '#ffffff']);
     const PINK = ramp('#f2a0b4');
     const RED = ramp(['#6e1424', '#a3253a', '#d33e55', '#ec6b7e', '#ffa3b0']);
-    const g = new PX(36, 50), body = new PX(36, 50), head = new PX(36, 50), ears = new PX(36, 50), extra = new PX(36, 50);
-    ears.ellipse(13, 10, 2.6, 9, WHITE, { rot: -0.25 }); ears.ellipse(20, 9, 2.6, 9, WHITE, { rot: 0.18 });
-    ears.ellipse(13.3, 11, 1, 6, PINK[2], { rot: -0.25 }); ears.ellipse(19.8, 10, 1, 6, PINK[2], { rot: 0.18 });
+    const N = () => new PX(26, 34);
+    const g = N(), body = N(), head = N(), ears = N(), extra = N();
+    ears.ellipse(9, 6.5, 1.8, 6, WHITE, { rot: -0.25 }); ears.ellipse(13.5, 6, 1.8, 6, WHITE, { rot: 0.2 });
+    ears.ellipse(9.2, 7, 0.6, 4, PINK[2], { rot: -0.25 }); ears.ellipse(13.4, 6.5, 0.6, 4, PINK[2], { rot: 0.2 });
     ears.outline(0.45);
-    body.ellipse(9, 37, 3.4, 3.4, WHITE); // tail
-    body.ellipse(16, 34, 7.5, 9, WHITE);
-    body.ellipse(12, 45, 4.5, 2.5, WHITE); body.ellipse(21, 45, 4.5, 2.5, WHITE);
+    body.ellipse(6, 24, 2.3, 2.3, WHITE);
+    body.ellipse(11, 23, 5, 6.2, WHITE);
+    body.ellipse(8, 30.5, 3, 1.6, WHITE); body.ellipse(14, 30.5, 3, 1.6, WHITE);
     body.outline(0.45);
-    extra.ellipse(18, 33, 5.2, 6.5, RED); // waistcoat
-    extra.rect(18, 28, 2, 11, '#f3f3f8'); extra.set(19, 31, GOLD[3]); extra.set(19, 35, GOLD[3]);
-    extra.ellipse(24, 31, 2.2, 3.6, WHITE, { rot: -0.6 });   // paw
-    extra.ellipse(28, 30, 3.4, 3.4, GOLD);                    // pocket watch
-    extra.ellipse(28, 30, 2, 2, '#fffbe8'); extra.set(28, 29, '#2a1a24'); extra.set(29, 30, '#2a1a24');
-    extra.line(25, 31, 19, 34, GOLD[1], 1);
+    extra.ellipse(12, 22.5, 3.4, 4.2, RED);
+    extra.rect(12, 19, 1, 7, '#f3f3f8'); extra.set(12, 21, GOLD[3]);
+    extra.ellipse(16, 21, 1.4, 2.3, WHITE, { rot: -0.6 });
+    extra.ellipse(18.5, 20.5, 2.3, 2.3, GOLD); extra.set(18, 20, '#fffbe8'); extra.set(19, 21, '#2a1a24');
     extra.outline(0.45);
-    head.ellipse(18, 21, 6.8, 6.2, WHITE, { bias: 0.15 });
-    head.ellipse(23, 23, 3, 2.4, WHITE);
+    head.ellipse(12, 14, 4.6, 4.2, WHITE, { bias: 0.15 });
+    head.ellipse(15.5, 15.5, 2, 1.6, WHITE);
     head.outline(0.45);
     g.over(ears).over(body).over(extra).over(head);
-    g.rect(20, 19, 2, 3, '#d13c5c'); g.set(20, 19, '#ffffff');      // eye
-    g.set(26, 22, '#f2788a'); g.set(25, 23, '#f2788a');               // nose
-    g.set(17, 23, '#f6b8c4'); g.set(16, 23, '#f6b8c4');               // cheek
+    g.rect(13, 13, 1, 2, '#d13c5c');
+    g.set(18, 15, '#f2788a');
+    g.set(11, 16, '#f6b8c4');
     return g.canvas();
   }
 
@@ -421,8 +221,9 @@
   }
 
   window.SPRITES = {
-    AW, AH,
-    renderAlice,
+    alice: aliceImgs,
+    ready: () => POSES.every((p) => aliceImgs[p].complete && aliceImgs[p].naturalWidth),
+    emote,
     build() {
       this.rabbit = makeRabbit();
       this.tiers = {
@@ -431,10 +232,6 @@
         booknillion: crown().canvas(), timeout: watch().canvas(),
       };
       this.caterpillarFrames = [0, 0.3, 0.6, 0.9, 1.2, 1.5].map((t) => caterpillar(t).canvas());
-      // a still, crowned Alice for the Looking-Glass
-      const q = renderAlice({ expr: 'ecstatic', crown: true, wind: 0, t: 0, legs: 'stand', armL: -2.2, parasol: null });
-      const c = document.createElement('canvas'); c.width = AW; c.height = AH; c.getContext('2d').drawImage(q.canvas, 0, 0);
-      this.aliceQueen = c;
     },
   };
 })();

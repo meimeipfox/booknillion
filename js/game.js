@@ -1,4 +1,4 @@
-/* BOOKNILLION — the daily fall. */
+/* BOOKILLION — the daily fall. */
 (function () {
   const $ = (s) => document.querySelector(s);
   const W_ = window.WORLD;
@@ -13,7 +13,7 @@
     { id: 'hatter',      name: 'MAD HATTER',          min: 0.2,  pts: 70,  mi: 600,  emoji: '🎩', color: '#7fd08a', quote: 'Entirely bonkers. All the best people are.' },
     { id: 'cheshire',    name: 'CHESHIRE CAT',        min: 0.05, pts: 100, mi: 800,  emoji: '😼', color: '#e18fd0', quote: 'Hardly anyone saw that coming. Only a grin remains.' },
     { id: 'jabberwock',  name: 'JABBERWOCK',          min: 0.01, pts: 150, mi: 1000, emoji: '🐉', color: '#b6e35a', quote: 'Frumious! The jaws that bite, the claws that catch!' },
-    { id: 'booknillion', name: 'ONE IN A BOOKNILLION', min: 0,   pts: 250, mi: 1400, emoji: '👑', color: '#f1c34a', quote: 'Not a single other reader went there.' },
+    { id: 'booknillion', name: 'ONE IN A BOOKILLION', min: 0,   pts: 250, mi: 1400, emoji: '👑', color: '#f1c34a', quote: 'Not a single other reader went there.' },
   ];
   const TIMEOUT = { id: 'timeout', name: 'TOO LATE!', pts: 0, mi: 20, emoji: '⏱️', color: '#9aa3ad', quote: '\u201cOh dear! Oh dear! I shall be too late!\u201d' };
   const tierFor = (pct) => TIERS.find((t) => pct >= t.min) || TIERS[TIERS.length - 1];
@@ -157,7 +157,7 @@
     for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
     return idx.slice(0, 7).map((i) => window.PROMPTS[i]);
   }
-  const STORE_KEY = 'booknillion.v1';
+  const STORE_KEY = 'bookillion.v1';
   const store = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } })();
   store.days = store.days || {};
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* private mode */ } };
@@ -354,7 +354,7 @@
 
   function shareText() {
     const zi = W_.zoneIndexForMiles(G.miles);
-    const head = G.mode === 'daily' ? `BOOKNILLION #${G.day}` : 'BOOKNILLION \u221e';
+    const head = G.mode === 'daily' ? `BOOKILLION #${G.day}` : 'BOOKILLION \u221e';
     return `${head} \u00b7 ${fmt(G.miles)} mi \u00b7 ${fmt(G.score)} pts\n${G.answers.map((a) => a.tier.emoji).join('')}\nLanded: ${W_.ZONES[zi].name}`;
   }
 
@@ -455,8 +455,11 @@
           c.fillRect(Math.floor(xa), Math.floor(ya), Math.ceil(xb - xa), Math.ceil(yb - ya));
         }
       }
-      const q = window.SPRITES.aliceQueen;
-      c.drawImage(q, Math.round(VW / 2 - 32), Math.round(98 - 85 + Math.sin(t * 2) * 1.5));
+      const q = window.SPRITES.alice.stand, qx = Math.round(VW / 2 - 14), qy = Math.round(98 - 53 + Math.sin(t * 2) * 1.5);
+      c.save(); c.translate(qx + 29, qy); c.scale(-1, 1); c.drawImage(q, 0, 0); c.restore();
+      c.fillStyle = '#8a5a14'; c.fillRect(qx + 10, qy - 2, 11, 4);
+      c.fillStyle = '#f1c34a'; c.fillRect(qx + 11, qy - 2, 9, 3); c.fillRect(qx + 11, qy - 5, 1, 3); c.fillRect(qx + 15, qy - 6, 1, 4); c.fillRect(qx + 19, qy - 5, 1, 3);
+      c.fillStyle = '#d9293f'; c.fillRect(qx + 15, qy - 1, 1, 1);
       for (let i = 0; i < 16; i++) {
         const a = t * 0.8 + i * 0.39, rr = 30 + (i % 3) * 6;
         c.fillStyle = i % 2 ? '#f1c34a' : '#ffffff';
@@ -492,7 +495,7 @@
           const sub = entry.centre
             ? 'You fell clean through the centre of the earth and out the other side of the looking-glass.'
             : `Nobody else said \u201c${esc(entry.name)}\u201d. You\u2019ve reached the Eighth Square \u2014 Queen Alice.`;
-          txt.innerHTML = `<div class="sTitle">ONE IN A<br>BOOKNILLION</div><div class="sSub">${sub}</div>`;
+          txt.innerHTML = `<div class="sTitle">ONE IN A<br>BOOKILLION</div><div class="sSub">${sub}</div>`;
           txt.className = 'sText final';
           btn.hidden = false; btn.focus();
           SND.arp(7);
@@ -508,7 +511,8 @@
 
   /* ------------------------------------------------------------ physics & juice */
   const phys = { v: 0, phase: 'idle' };          // Alice's fall, in miles
-  const para = { inv: 1, v: 0 };                 // parasol: 1 open, -1 blown inside-out
+  const spin = { a: 0 };                         // horizontal twirl while dropping
+  const bubble = { kind: null, at: 0 };
   const tilt = { a: 0, v: 0 }, squash = { s: 0, v: 0 }, hop = { y: 0, v: 0 };
   let wind = 0, prevBaseY = null, shake = 0, parts = [];
   const face = { over: null, until: 0, nextBlink: 2, blinkUntil: 0, typeT: -9, hover: false };
@@ -558,23 +562,10 @@
     }
     return 'calm';
   }
-  function armFor(expr, t) {
-    if (wind > 0.3) return [-2.5 + Math.sin(t * 13) * 0.45 * wind, 10];
-    switch (expr) {
-      case 'happy': return [-2.1 + Math.sin(t * 9) * 0.35, 10];
-      case 'ecstatic': return [-2.35 + Math.sin(t * 13) * 0.4, 10];
-      case 'surprised': return [-2.6 + Math.sin(t * 6) * 0.2, 10];
-      case 'worried': case 'thinking': return [-0.7, 7];
-      case 'sad': case 'sleepy': return [1.7, 10];
-    }
-    return [1.95 + Math.sin(t * 1.3) * 0.08, 10];
-  }
-
   function catchFall() {
     const f = G.fall, idx = Math.max(0, TIERS.indexOf(f.tier));
     shake = f.tier.id === 'timeout' ? 2 : 3 + idx * 2.4;
     squash.v = -5 - idx * 0.6;
-    para.v += 30;
     burst(alice.x, alice.y + 4, f.tier.color, 16 + idx * 7, 1 + idx * 0.12);
     if (f.tier.id !== 'timeout') floater(`+${f.tier.pts}`, f.tier.color);
     SND.pomf(idx);
@@ -597,7 +588,7 @@
       if (it < 1.9) baseY = stand - (it > 1.6 ? Math.sin(((it - 1.6) / 0.3) * Math.PI) * 8 : 0);
       else { const p = Math.min(1, (it - 1.9) / 1.5); baseY = stand + (W_.yOf(0) - stand) * p * p; }
       if (it > 1.9 && it - dt <= 1.9) SND.fall();
-      if (it > 3.4) { G.milesShown = 0; phys.v = 120; phys.phase = 'idle'; squash.v = -5; para.v += 30; shake = 4; burst(0, W_.yOf(0), '#f1c34a', 18); SND.pomf(1); startPrompt(); }
+      if (it > 3.4) { G.milesShown = 0; phys.v = 120; phys.phase = 'idle'; squash.v = -5; shake = 4; burst(0, W_.yOf(0), '#f1c34a', 18); SND.pomf(1); startPrompt(); }
     } else if (G.state === 'start') {
       alice.x = -34; baseY = standY();
       rabbit.x = -14 + Math.sin(t * 0.6) * 2; rabbit.y = -Math.abs(Math.sin(t * 4)) * (Math.sin(t * 0.6) > 0.3 ? 3 : 0);
@@ -619,8 +610,8 @@
     const vy = prevBaseY == null ? 0 : (baseY - prevBaseY) / Math.max(dt, 1e-3);
     prevBaseY = baseY;
     wind += (Math.max(0, Math.min(1, (vy - 15) / 110)) - wind) * Math.min(1, dt * 7);
-    para.v += ((wind > 0.45 ? -1 : 1) - para.inv) * 150 * dt - para.v * 7 * dt;
-    para.inv = Math.max(-1.25, Math.min(1.3, para.inv + para.v * dt));
+    if (phys.phase === 'drop' && G.fall) spin.a += dt * (2 + wind * 9);
+    else { const tgt = Math.round(spin.a / (Math.PI * 2)) * Math.PI * 2; spin.a += (tgt - spin.a) * Math.min(1, dt * 6); }
     let tiltTarget = G.state === 'start' ? 0 : Math.sin(t * 0.9 + 1) * 0.06 + Math.sin(t * 9) * 0.1 * wind;
     if (G.fall && G.fall.tumble && phys.phase === 'drop') {
       const p = Math.min(1, (G.milesShown - G.fall.from) / (G.fall.to - G.fall.from));
@@ -690,8 +681,9 @@
     rEff = Math.round((rBase + rPulse * rPulse * 2.2) * 8) / 8;
   }
 
-  function spx() { return Math.max(2, Math.round(U * 0.55)); }
-  function standY() { return -((85 - 62) * spx()) / U; }
+  function spx() { return Math.max(2, Math.round(U * 0.42)); }
+  const PIV = 0.55;                               // Alice's pivot: her hips, 55% down the sprite
+  function standY() { return -(53 * (1 - PIV) * spx()) / U; }
 
   function render(t) {
     const shx = (rnd() - 0.5) * shake, shy = (rnd() - 0.5) * shake;
@@ -750,20 +742,35 @@
     }
     c.globalAlpha = 1;
 
-    // Alice
-    if (G.state !== 'surprise') {
-      const expr = expressFor(G.state, t);
-      const [armL, armLLen] = armFor(expr, t);
-      let legs = 'dangle', phase = 0;
-      if (G.state === 'start') legs = 'stand';
-      if (G.state === 'intro' && G.introT < 1.9) { legs = G.introT > 0.5 && G.introT < 1.6 ? 'walk' : 'stand'; phase = t * 14; }
-      const ar = window.SPRITES.renderAlice({ expr, blink: t < face.blinkUntil, wind, t, armL, armLLen, legs, phase, parasol: { inv: para.inv, open: 1 } });
-      const sY = 1 + wind * 0.08 + squash.s * 0.06, sX = 1 - wind * 0.05 - squash.s * 0.045;
+    // Alice (the artist's own sprite poses)
+    if (G.state !== 'surprise' && window.SPRITES.ready()) {
+      let pose = 'twirl', flip = 1;
+      if (G.state === 'start') { pose = 'stand'; flip = -1; }
+      if (G.state === 'intro' && G.introT < 1.9) { pose = G.introT > 0.5 && G.introT < 1.6 && Math.floor(t * 7) % 2 ? 'walk' : 'stand'; flip = -1; }
+      if (G.state === 'result' || (G.state === 'prompt' && G.checking)) pose = 'sit';
+      if (G.state === 'end') pose = 'stand';
+      const im = window.SPRITES.alice[pose], w = im.naturalWidth, h = im.naturalHeight;
+      const breathe = pose === 'stand' ? Math.sin(t * 2.2) * 0.012 : 0;
+      const sY = 1 + wind * 0.08 + squash.s * 0.06 + breathe, sX = 1 - wind * 0.05 - squash.s * 0.045;
+      let fx = Math.cos(spin.a); if (Math.abs(fx) < 0.15) fx = fx < 0 ? -0.15 : 0.15;
       c.save();
       c.translate(Math.round(sx(alice.x)), Math.round(sy(alice.y)));
-      c.rotate(tilt.a); c.scale(sX, sY);
-      c.drawImage(ar.canvas, -ar.pivotX * S, -ar.pivotY * S, window.SPRITES.AW * S, window.SPRITES.AH * S);
+      c.rotate(tilt.a);
+      c.scale(sX * flip * fx, sY);
+      c.drawImage(im, Math.round(-w * S / 2), Math.round(-h * PIV * S), w * S, h * S);
       c.restore();
+      // feelings pop up in a little bubble over her head
+      const expr = expressFor(G.state, t);
+      const kind = expr === 'calm' ? null : expr;
+      if (kind !== bubble.kind) { bubble.kind = kind; bubble.at = t; }
+      if (kind) {
+        const b = window.SPRITES.emote(kind), age = t - bubble.at;
+        const pop = age < 0.25 ? 1 + Math.sin((age / 0.25) * Math.PI) * 0.35 : 1, sc = Math.min(1, age * 8) * pop;
+        const bx = sx(alice.x) + (w * 0.32) * S, by = sy(alice.y) - h * PIV * S - 2 + Math.sin(t * 3) * 2;
+        c.save(); c.translate(Math.round(bx), Math.round(by)); c.scale(sc, sc);
+        c.drawImage(b, 0, -b.height * S, b.width * S, b.height * S);
+        c.restore();
+      }
     }
 
     // depth ruler

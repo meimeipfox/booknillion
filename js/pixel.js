@@ -1,4 +1,4 @@
-/* BOOKNILLION — tiny pixel-art engine.
+/* BOOKILLION — tiny pixel-art engine.
  * Draw into an integer pixel buffer with shaded shapes, then give every
  * layer a "sel-out" outline (a darker version of the colour it borders),
  * the way hand-made pixel art is usually outlined.

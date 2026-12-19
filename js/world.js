@@ -1,4 +1,4 @@
-/* BOOKNILLION — the world down the rabbit hole.
+/* BOOKILLION — the world down the rabbit hole.
  * Everything here is drawn in "world units" (≈ one art pixel at density 1).
  * y grows downward; y = 0 is the meadow surface; x = 0 is the rabbit hole.
  */
@@ -14,7 +14,7 @@
     { name: 'The Pool of Tears',        from: 800,  to: 1400, r: 1.25, top: '#1f5d70', bot: '#103447' },
     { name: 'The Caterpillar\u2019s Wood', from: 1400, to: 2000, r: 0.6,  top: '#163a33', bot: '#0a1f1a' },
     { name: 'The Mad Tea Party',        from: 2000, to: 2700, r: 1.0,  top: '#56406b', bot: '#3a2a4c' },
-    { name: 'The Queen\u2019s Rose Garden', from: 2700, to: 3400, r: 0.5,  top: '#2c5229', bot: '#1b3519' },
+    { name: 'The Queen\u2019s Garden', from: 2700, to: 3400, r: 0.75,  top: '#2c5229', bot: '#1b3519' },
     { name: 'The Court of Hearts',      from: 3400, to: 4000, r: 1.5,  top: '#4a0f1c', bot: '#2a0810' },
     { name: 'Through the Looking-Glass', from: 4000, to: 6000, r: 0.75, top: '#151033', bot: '#05030f', secret: true },
   ];
@@ -292,58 +292,86 @@
   ];
 
 
-  /* ---------------------------------------------------------- textures */
+  /* ---------------------------------------------------------- textures & sprites */
   let TEX = null;
   const patCache = new Map();
+  const DIRT = ['#7a4a2a', '#8a5632', '#6a3e22', '#9a6438', '#b07a3c', '#4e2c18'];
   function textures() {
     if (TEX) return TEX;
     const { PX, ramp } = window.PIX;
-    const S = 64, rnd = hash;
-    // packed earth with shaded pebbles (tiles seamlessly)
+    const S = 64;
+    // mottled earth with grey stones (after the dirt-mound reference)
     const dirt = new PX(S, S);
-    dirt.rect(0, 0, S, S, '#7a3d2d');
-    for (let i = 0; i < 70; i++) {
-      const x = (rnd(i, 1, 1) * S) | 0, y = (rnd(i, 2, 1) * S) | 0, c = rnd(i, 3, 1) < 0.5 ? '#6c3427' : '#86463a';
-      dirt.set(x, y, c);
-      if (rnd(i, 4, 1) < 0.25) { dirt.set((x + 1) % S, y, c); dirt.set((x + S - 1) % S, y, c); dirt.set(x, (y + 1) % S, c); dirt.set(x, (y + S - 1) % S, c); }
+    dirt.rect(0, 0, S, S, DIRT[0]);
+    const blob = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (!((i === 0 || i === w - 1) && (j === 0 || j === h - 1))) dirt.set((x + i + S) % S, (y + j + S) % S, c); };
+    for (let i = 0; i < 110; i++) blob((hash(i, 1, 1) * S) | 0, (hash(i, 2, 1) * S) | 0, 2 + ((hash(i, 3, 1) * 3) | 0), 1 + ((hash(i, 4, 1) * 3) | 0), [DIRT[1], DIRT[2], DIRT[3], DIRT[1]][(hash(i, 5, 1) * 4) | 0]);
+    for (let i = 0; i < 40; i++) dirt.set((hash(i, 6, 1) * S) | 0, (hash(i, 7, 1) * S) | 0, hash(i, 8, 1) < 0.5 ? DIRT[4] : DIRT[5]);
+    for (let i = 0; i < 9; i++) { // stones
+      const x = (hash(i, 9, 2) * S) | 0, y = (hash(i, 10, 2) * S) | 0, w = 2 + ((hash(i, 11, 2) * 3) | 0), h = 1 + ((hash(i, 12, 2) * 2) | 0);
+      blob(x, y, w, h + 1, '#5e5856'); blob(x, y, w, h, '#77716e'); dirt.set((x + 1) % S, y, '#9a9490'); blob(x, y + h, w, 1, '#3e3634');
     }
-    const PEB = ramp(['#5a2a1d', '#9a5636', '#c27a4e', '#dc9862', '#f2b97c']);
-    const placed = [];
-    const wrapD = (a, b) => { const d = Math.abs(a - b); return Math.min(d, S - d); };
-    for (let i = 0, n = 0; i < 400 && n < 15; i++) {
-      const x = rnd(i, 5, 2) * S, y = rnd(i, 6, 2) * S, rx = 2.5 + rnd(i, 7, 2) * 4.5, ry = 1.8 + rnd(i, 8, 2) * 2.2, rot = rnd(i, 9, 2) * 3.14;
-      if (placed.some((q) => Math.hypot(wrapD(q[0], x), wrapD(q[1], y)) < q[2] + rx + 1)) continue;
-      placed.push([x, y, rx]); n++;
-      for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) {
-        dirt.ellipse(x + ox + 1, y + oy + 1.2, rx, ry, '#4a1f17', { rot });
-        dirt.ellipse(x + ox, y + oy, rx, ry, PEB, { rot });
-      }
-    }
-    for (let i = 0; i < 4; i++) { // twigs
-      const x = rnd(i, 11, 3) * S, y = rnd(i, 12, 3) * S, a = rnd(i, 13, 3) * 3;
-      for (let k = 0; k < 6; k++) { dirt.set((x + Math.cos(a) * k + S) % S, (y + Math.sin(a) * k + S) % S, '#a5673f'); dirt.set((x + Math.cos(a) * k + S) % S, (y + Math.sin(a) * k + 1 + S) % S, '#6c3427'); }
-    }
-    // meadow grass with tufts and daisies
-    const grass = new PX(S, S);
-    grass.rect(0, 0, S, S, '#62a03b');
-    for (let i = 0; i < 90; i++) grass.set((rnd(i, 1, 5) * S) | 0, (rnd(i, 2, 5) * S) | 0, rnd(i, 3, 5) < 0.5 ? '#5a9636' : '#6aa843');
-    const TUFTS = [['m...m', '.m.m.', '..D..'], ['m.m.m', '.mDm.', '..D..'], ['l.l', '.l.'], ['d..d', '.dd.', '.D..'], ['m.m', '.D.']];
-    const tp = { m: '#4f8c31', D: '#2f5e1f', d: '#3f7a2a', l: '#8cc56a' };
-    for (let i = 0; i < 22; i++) {
-      const x = (rnd(i, 4, 5) * S) | 0, y = (rnd(i, 5, 5) * S) | 0, m = TUFTS[(rnd(i, 6, 5) * TUFTS.length) | 0];
-      for (const ox of [-S, 0]) for (const oy of [-S, 0]) grass.map(m, tp, x + ox, y + oy);
-    }
-    for (let i = 0; i < 4; i++) {
-      const x = 2 + ((rnd(i, 7, 5) * (S - 4)) | 0), y = 2 + ((rnd(i, 8, 5) * (S - 4)) | 0);
-      grass.map(['.w.', 'wyw', '.w.'], { w: '#ffffff', y: '#ffd23f' }, x - 1, y - 1);
-    }
-    TEX = { dirt: dirt.canvas(), grass: grass.canvas() };
+    TEX = { dirt: dirt.canvas(), oak: makeOak(), mound: makeMound() };
     return TEX;
   }
+  function makeOak() {
+    const { PX, ramp } = window.PIX;
+    const W = 120, H = 128, o = new PX(W, H);
+    const LEAF_BACK = ramp(['#16300f', '#21421a', '#2d5a22', '#3d7230', '#4f8a3a']);
+    const LEAF = ramp(['#1f3d14', '#2f5a1d', '#3f7a28', '#5c9a34', '#8cbf4a']);
+    const BARK = ['#2a1708', '#4a2c16', '#6b4423', '#8a5a32', '#a87444'];
+    // trunk with flared roots, light from the left
+    const tr = new PX(W, H);
+    for (let y = 52; y < H; y++) {
+      const f = (y - 52) / (H - 52), cx = 72 - f * 6;
+      let half = 7 + f * 4 + Math.pow(Math.max(0, f - 0.8) / 0.2, 2) * 12;
+      for (let x = Math.round(cx - half); x <= Math.round(cx + half); x++) {
+        const r = (x - cx) / half;
+        let c = BARK[r < -0.55 ? 3 : r < 0 ? 2 : r < 0.6 ? 1 : 0];
+        if (((x * 7 + ((y / 6) | 0) * 13) % 9 === 0) && Math.abs(r) < 0.8) c = BARK[0];
+        if (((x * 5 + y) % 23 === 0) && r < -0.2) c = BARK[4];
+        tr.set(x, y, c);
+      }
+    }
+    const branch = (x0, y0, x1, y1, w) => { tr.line(x0, y0, x1, y1, BARK[1], w); tr.line(x0, y0 - 1, x1, y1 - 1, BARK[3], 1); };
+    branch(70, 60, 30, 44, 5); branch(52, 52, 18, 52, 3); branch(74, 58, 96, 36, 5); branch(70, 56, 62, 26, 4); branch(84, 46, 112, 44, 3);
+    tr.outline(0, '#1a0f06');
+    // leaf clumps: back layer, then front layer, each outlined dark
+    const back = new PX(W, H), front = new PX(W, H);
+    const clumps = [[16, 40, 16, 11], [40, 22, 18, 12], [70, 12, 20, 12], [98, 22, 18, 12], [110, 46, 12, 10], [30, 50, 14, 9], [58, 34, 14, 9], [88, 52, 13, 9]];
+    for (const [x, y, rx, ry] of clumps) back.ellipse(x, y, rx, ry, LEAF_BACK);
+    const fr = [[10, 30, 12, 9], [28, 36, 13, 9], [46, 14, 14, 10], [62, 26, 13, 9], [80, 8, 14, 9], [94, 30, 14, 9], [112, 36, 10, 8], [44, 46, 10, 7], [76, 40, 11, 8], [104, 54, 9, 6], [20, 54, 10, 6]];
+    for (const [x, y, rx, ry] of fr) front.ellipse(x, y, rx, ry, LEAF);
+    const leafy = (L, R) => { // scalloped leafy texture
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const c = L.get(x, y); if (!c) continue;
+        const h = hash(x, y, 77);
+        if (h < 0.12) L.set(x, y, R[Math.max(0, R.indexOf(c) - 1)]);
+        else if (h > 0.93) L.set(x, y, R[Math.min(4, R.indexOf(c) + 1)]);
+        if (!L.get(x, y - 1) && h < 0.35) L.set(x, y, 0);
+      }
+    };
+    leafy(back, LEAF_BACK); leafy(front, LEAF);
+    back.outline(0, '#0f1f0a'); front.outline(0, '#10220b');
+    o.over(back).over(tr).over(front);
+    return o.canvas();
+  }
+  function makeMound() {
+    const { PX } = window.PIX;
+    const W = 40, H = 18, m = new PX(W, H);
+    for (let y = 2; y < H; y++) {
+      const f = (y - 2) / (H - 2), half = 6 + Math.sqrt(f) * 13 + (y > H - 4 ? 2 : 0);
+      for (let x = Math.round(20 - half); x <= Math.round(20 + half); x++) {
+        const h = hash(x, y, 33);
+        m.set(x, y, y > H - 4 ? DIRT[5] : h < 0.15 ? DIRT[3] : h < 0.3 ? DIRT[2] : h < 0.36 ? DIRT[4] : h < 0.4 ? '#6e6866' : DIRT[1]);
+      }
+    }
+    m.outline(0, '#3a2010');
+    m.line(9, 9, 9, 6, '#3fae3a'); m.set(8, 5, '#3fae3a'); m.line(27, 8, 27, 5, '#3fae3a'); m.set(28, 4, '#3fae3a'); m.line(19, 14, 20, 11, '#3fae3a');
+    return m.canvas();
+  }
   function pattern(name) {
-    const key = name;
-    if (!patCache.has(key)) patCache.set(key, ctx.createPattern(textures()[name], 'repeat'));
-    return patCache.get(key);
+    if (!patCache.has(name)) patCache.set(name, ctx.createPattern(textures()[name], 'repeat'));
+    return patCache.get(name);
   }
   function dither(a, b) {
     const key = 'd' + a + b;
@@ -354,13 +382,28 @@
     }
     return patCache.get(key);
   }
-  // banded gradient with checkerboard dithering between bands
   function ditherGrad(x0, x1, ya, yb, cols) {
     const h = (yb - ya) / cols.length;
     for (let i = 0; i < cols.length; i++) {
       const y = ya + i * h;
       R(cols[i], x0, Math.floor(y), x1 - x0, Math.ceil(h) + 1);
       if (i < cols.length - 1) { ctx.fillStyle = dither(cols[i], cols[i + 1]); ctx.fillRect(x0, Math.floor(y + h) - 3, x1 - x0, 3); }
+    }
+  }
+  function disc(cx, cy, r, c) { for (let dy = -r; dy <= r; dy++) { const w = Math.sqrt(Math.max(0, r * r - dy * dy)); R(c, cx - w, cy + dy, w * 2, 1); } }
+  function cloud(x, y, w) {
+    const r = w / 5;
+    disc(x + r * 1.2, y + r * 0.4, r * 1.0, '#e4eef4'); disc(x + r * 2.6, y - r * 0.2, r * 1.4, '#e4eef4'); disc(x + r * 3.9, y + r * 0.4, r * 0.9, '#e4eef4');
+    disc(x + r * 1.2, y, r * 1.0, '#ffffff'); disc(x + r * 2.6, y - r * 0.6, r * 1.4, '#ffffff'); disc(x + r * 3.9, y, r * 0.9, '#ffffff');
+    R('#e4eef4', x + r * 0.4, y + r * 0.6, w - r * 0.6, r * 0.6);
+  }
+  // tufted grass blades, swaying
+  function blades(x0, x1, yBase, hMin, hMax, cols, t, seed, step) {
+    for (let i = Math.floor(x0 / step); i * step < x1; i++) {
+      const h = hash(i, seed, 5), x = i * step + h * step;
+      const len = hMin + h * (hMax - hMin), sw = Math.sin(t * 1.6 + i * 0.4) * len * 0.08;
+      const c = cols[(hash(i, seed, 6) * cols.length) | 0];
+      for (let k = 0; k < len; k += 1) R(c, x + sw * (k / len) * (k / len) * 3, yBase - k, 1, 1.05);
     }
   }
 
@@ -479,104 +522,201 @@
   ];
 
   /* ---------------------------------------------------------- surface */
-  function willow(tx, t) {
-    // canopy shadow mass
-    for (let k = 0; k < 9; k++) R(k % 2 ? '#3d4416' : '#4a4f18', tx - 44 + k * 10, -104 + Math.abs(k - 4) * 2.5, 12, 18);
-    // trunk leaning toward the river
-    for (let y = -80; y < -8; y++) {
-      const f = (-8 - y) / 72, cx = tx + Math.pow(f, 1.6) * 12 - 3, w = 9 - f * 5;
-      R('#2e1a0e', cx - w / 2, y, w, 1); R('#5a3a22', cx - w / 2, y, 2, 1); R('#3f2614', cx + w / 2 - 2, y, 2, 1);
-    }
-    R('#2e1a0e', tx - 11, -11, 16, 3); R('#2e1a0e', tx - 14, -9, 7, 2); R('#2e1a0e', tx + 3, -9, 6, 2);
-    // drooping strands, golden where the sun catches them
-    const cols = ['#3d4416', '#5d6b1e', '#8a8a24', '#c9a021', '#efbe3a', '#fbe39a'];
-    for (let i = 0; i < 82; i++) {
-      const sx = tx - 54 + i * 1.4 + hash(i, 1, 9) * 1.2;
-      const d = (sx - (tx + 6)) / 56, topY = -104 + d * d * 26 + hash(i, 2, 9) * 4;
-      const len = 30 + hash(i, 3, 9) * 30 + Math.abs(d) * 16;
-      for (let s = 0; s < len; s += 3) {
-        const k = s / len, off = Math.sin(t * 1.3 + i * 0.35) * k * k * 3.5;
-        const L = 0.9 + hash(i, s, 4) * 2.3 + d * 1.8 - k * 1.1 + (k < 0.15 ? -0.6 : 0);
-        R(cols[Math.max(0, Math.min(5, Math.round(L)))], sx + off, topY + s, 1.4, 3.3);
-      }
-    }
-  }
-
   function drawSurface(x0, x1, y0, t, Wu) {
     const top = Math.min(y0, -260);
-    R('#9ccbe0', x0, top, x1 - x0, -200 - top);
-    ditherGrad(x0, x1, -200, -18, ['#9ccbe0', '#b5d8e2', '#cfe2dc', '#e6e6c8', '#f4e2b0', '#f8d696', '#f6c47c']);
-    // low golden sun with soft rays
-    const sx = x0 + (x1 - x0) * 0.74, sy = -36;
-    const sg = ctx.createRadialGradient(sx, sy, 4, sx, sy, 90); sg.addColorStop(0, 'rgba(255,240,190,.75)'); sg.addColorStop(1, 'rgba(255,220,150,0)');
-    ctx.fillStyle = sg; ctx.fillRect(sx - 90, sy - 90, 180, 180);
-    for (let k = 0; k < 6; k++) {
-      const a = 2.0 + k * 0.28 + Math.sin(t * 0.3 + k) * 0.03;
-      ctx.fillStyle = `rgba(255,236,180,${(0.07 + 0.03 * Math.sin(t + k)).toFixed(3)})`;
-      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(a - 0.05) * 260, sy + Math.sin(a - 0.05) * 260); ctx.lineTo(sx + Math.cos(a + 0.05) * 260, sy + Math.sin(a + 0.05) * 260); ctx.fill();
+    R('#8fc4e8', x0, top, x1 - x0, -190 - top);
+    ditherGrad(x0, x1, -190, -26, ['#8fc4e8', '#a6d0ea', '#bedcec', '#d6e8ea', '#ebf0e2', '#f6f2d8']);
+    for (let i = 0; i < 7; i++) {
+      const w = 26 + hash(i, 1, 2) * 34, span = x1 - x0 + 120;
+      cloud(x0 - 60 + ((hash(i, 2, 3) * span + t * (1.2 + i * 0.3)) % span), -175 + hash(i, 3, 4) * 120, w);
     }
-    for (let y = -11; y <= 11; y++) { const w = Math.round(Math.sqrt(121 - y * y)); R(Math.abs(y) < 7 && w > 6 ? '#fffdf0' : '#fff2c8', sx - w, sy + y, w * 2, 1); }
-    // clouds, warm-lit
-    for (let i = 0; i < 6; i++) {
-      const w = 22 + hash(i, 1, 2) * 26, span = x1 - x0 + 80;
-      const cx = x0 - 40 + ((hash(i, 2, 3) * span + t * (1.5 + i * 0.4)) % span), cy = -190 + hash(i, 3, 4) * 100;
-      R('#fffaf0', cx, cy + 4, w, 5); R('#fffaf0', cx + w * 0.15, cy + 1, w * 0.4, 4); R('#fffaf0', cx + w * 0.45, cy - 2, w * 0.3, 6);
-      R('#f6d9b0', cx + 2, cy + 8, w - 4, 1.5);
+    // the open meadow rolling to the horizon
+    R('#b9d982', x0, -30, x1 - x0, 6); R('#a6cf6c', x0, -25, x1 - x0, 6); R('#93c45c', x0, -20, x1 - x0, 8);
+    for (let i = Math.floor(x0 / 9); i * 9 < x1; i++) { // sunlit streaks
+      const h = hash(i, 4, 7);
+      R(h < 0.5 ? '#c8e28a' : '#7fb24a', i * 9 + h * 6, -28 + h * 14, 5 + h * 8, 1);
     }
-    // hazy hills
-    for (let x = Math.floor(x0 / 3) * 3; x < x1; x += 3) { const h = 18 + Math.sin(x * 0.03) * 7 + Math.sin(x * 0.011 + 2) * 9; R('#d9c48c', x, -h - 20, 3, h); }
-    for (let x = Math.floor(x0 / 3) * 3; x < x1; x += 3) { const h = 9 + Math.sin(x * 0.05 + 1) * 4 + Math.sin(x * 0.017) * 4; R('#b4b066', x, -h - 20, 3, h); }
-    // far bank & golden river
-    R('#8f9a44', x0, -24, x1 - x0, 3);
-    R('#e3c27c', x0, -21, x1 - x0, 6); R('#d0ae6a', x0, -16, x1 - x0, 1);
-    for (let i = Math.floor(x0 / 14); i * 14 < x1; i++) {
-      const h = hash(i, 3, 3); A(0.5 + 0.5 * Math.sin(t * 2 + i));
-      R(h < 0.5 ? '#fff4c8' : '#f6d48a', i * 14 + ((t * 5 + h * 14) % 14), -20 + (h * 4 | 0), 4, 1); A(1);
+    R('#7fb24a', x0, -12, x1 - x0, 12);
+    blades(x0, x1, -12, 2, 5, ['#a6cf6c', '#c8e28a', '#6fa63e'], t, 11, 1.3);
+    blades(x0, x1, -5, 2, 7, ['#5f9a38', '#7fb24a', '#a6cf6c', '#4a8a30'], t, 12, 1.1);
+    // the oak, Alice's sister reading in its shade
+    const oak = textures().oak, tx = x0 + Math.max(10, (x1 - x0) * 0.04);
+    R('rgba(30,60,20,.28)', tx + 20, -9, 110, 5);
+    ctx.drawImage(oak, Math.round(tx), -126);
+    const qx = tx + 50;
+    R('#8a6aa8', qx, -12, 10, 8); R('#6e5490', qx + 6, -12, 4, 8); R('#8a6aa8', qx - 2, -6, 15, 3);
+    R('#f8d4b0', qx + 2, -18, 5, 5); R('#7a4a2a', qx + 1, -19, 7, 3); R('#7a4a2a', qx + 6, -17, 2, 7);
+    R('#a8343f', qx + 7, -11, 5, 4); R('#f7f3ea', qx + 7.5, -10.5, 4, 3);
+    // wildflowers
+    for (let i = Math.floor(x0 / 7); i * 7 < x1; i++) {
+      const h = hash(i, 5, 61), x = i * 7 + h * 5;
+      if (Math.abs(x) < 20 || h > 0.4) continue;
+      const y = -2 - hash(i, 6, 61) * 9, c = ['#e0402e', '#4a7ae0', '#f2c431', '#ffffff'][(hash(i, 7, 61) * 4) | 0], sw = Math.sin(t * 1.5 + i) * 0.5;
+      R('#3f7a2a', x + sw * 0.5, y + 1, 1, 3); R(c, x - 0.5 + sw, y - 0.5, 2, 2);
     }
-    // the meadow
-    ctx.fillStyle = pattern('grass'); ctx.fillRect(x0, -15, x1 - x0, 15);
-    const lg = ctx.createLinearGradient(0, -15, 0, 0); lg.addColorStop(0, 'rgba(255,210,120,.25)'); lg.addColorStop(1, 'rgba(255,210,120,0)');
-    ctx.fillStyle = lg; ctx.fillRect(x0, -15, x1 - x0, 15);
-    const tx = x0 + Math.max(40, (x1 - x0) * 0.17);
-    willow(tx, t);
-    // Alice's sister reading under the willow
-    const qx = tx + 8;
-    R('#8a6aa8', qx, -15, 10, 8); R('#6e5490', qx + 6, -15, 4, 8); R('#8a6aa8', qx - 2, -9, 15, 3);
-    R('#f8d4b0', qx + 2, -21, 5, 5); R('#7a4a2a', qx + 1, -22, 7, 3); R('#7a4a2a', qx + 6, -20, 2, 7);
-    R('#a8343f', qx + 7, -14, 5, 4); R('#f7f3ea', qx + 7.5, -13.5, 4, 3);
-    // wildflowers in the golden grass
-    const FL = ['#e88ad0', '#a35bc4', '#e8473a', '#f2a531', '#ffffff'];
-    for (let i = Math.floor(x0 / 6); i * 6 < x1; i++) {
-      const h = hash(i, 5, 61), x = i * 6 + h * 4;
-      if (Math.abs(x) < 20 || h > 0.6) continue;
-      const y = -2 - hash(i, 6, 61) * 11, c = FL[(hash(i, 7, 61) * FL.length) | 0], sw = Math.sin(t * 1.5 + i) * 0.5;
-      R('#3f7a2a', x + sw * 0.5, y + 1, 1, 3);
-      R(c, x - 1 + sw, y, 3, 1); R(c, x + sw, y - 1, 1, 3); R('#ffd23f', x + sw, y, 1, 1);
-      if (h < 0.2) { R(FL[(h * 50 | 0) % 5], x + 3 + sw, y + 2, 2, 2); }
-    }
-    // rabbit hole mouth
-    R('#4a2a1a', -16, -3, 32, 3); R('#120806', -12, -2, 24, 2);
-    R('#3f7a2a', -19, -4, 4, 1.5); R('#3f7a2a', 15, -4, 4, 1.5);
+    blades(x0, x1, 1, 3, 9, ['#2f6b2a', '#3f8a34', '#4f9a3a', '#2a5a22'], t, 13, 1.6); // dark front blades
+    // the rabbit hole and the heap of earth dug out of it
+    R('#3a2010', -15, -3, 30, 3); R('#0e0604', -12, -2, 24, 3);
+    ctx.drawImage(textures().mound, 16, -16);
   }
 
   function drawTunnel(x0, x1, t) {
     ctx.fillStyle = pattern('dirt'); ctx.fillRect(x0, 0, x1 - x0, B0);
-    const g = ctx.createLinearGradient(0, 0, 0, B0); g.addColorStop(0, 'rgba(20,6,2,0)'); g.addColorStop(1, 'rgba(20,6,2,.45)');
+    const g = ctx.createLinearGradient(0, 0, 0, B0); g.addColorStop(0, 'rgba(20,6,2,0)'); g.addColorStop(1, 'rgba(20,6,2,.4)');
     ctx.fillStyle = g; ctx.fillRect(x0, 0, x1 - x0, B0);
-    // grass lip with tufts
-    R('#4f8c31', x0, 0, x1 - x0, 3); R('#2f5e1f', x0, 3, x1 - x0, 1);
-    for (let i = Math.floor(x0 / 3); i * 3 < x1; i++) { const h = hash(i, 8, 71); if (h < 0.45) R(h < 0.2 ? '#2f5e1f' : '#4f8c31', i * 3, 4, 1, 1 + h * 6); }
-    // the shaft, opening out into the well
+    R('#4a8a30', x0, 0, x1 - x0, 2); R('#2f5e1f', x0, 2, x1 - x0, 1);
+    for (let i = Math.floor(x0 / 2); i * 2 < x1; i++) { const h = hash(i, 8, 71); if (h < 0.35) R(h < 0.15 ? '#2f5e1f' : '#3f7a2a', i * 2, 3, 1, 1 + h * 5); }
     for (let y = 0; y < B0; y += 1) {
       const f = Math.max(0, (y - 30) / (B0 - 30)), w = 12 + Math.pow(f, 2.2) * 90;
-      R('#5a2a1d', -w - 1.5, y, 1.5, 1.05); R('#5a2a1d', w, y, 1.5, 1.05);
-      R('#140906', -w, y, w * 2, 1.05);
+      R('#3a2010', -w - 1.5, y, 1.5, 1.05); R('#3a2010', w, y, 1.5, 1.05);
+      R(`rgba(18,8,4,${(0.95 - f * 0.6).toFixed(3)})`, -w, y, w * 2, 1.05);
     }
-    for (let i = 0; i < 9; i++) { // roots dangling into the hole
+    for (let i = 0; i < 9; i++) {
       const x = -11 + hash(i, 1, 81) * 22, len = 6 + hash(i, 2, 81) * 18;
       for (let k = 0; k < len; k += 2) R('#4a2616', x + Math.sin(t + i + k * 0.2) * 1, k, 1, 2);
     }
   }
+
+  /* ---------------------------------------------------------- the dirt layers between worlds */
+  function stratum(x0, x1, B, t) {
+    const top = B - 16, bot = B + 16;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x0, bot);
+    for (let x = Math.floor(x0 / 3) * 3; x <= x1 + 3; x += 3) ctx.lineTo(x, top + hash(x, B, 1) * 5);
+    for (let x = Math.ceil(x1 / 3) * 3; x >= x0 - 3; x -= 3) ctx.lineTo(x, bot - hash(x, B, 2) * 5);
+    ctx.closePath(); ctx.clip();
+    ctx.fillStyle = pattern('dirt'); ctx.fillRect(x0, top, x1 - x0, bot - top + 1);
+    ctx.restore();
+    for (let x = Math.floor(x0 / 3) * 3; x <= x1; x += 3) {
+      R('#3a2010', x, top + hash(x, B, 1) * 5 - 1, 3, 1.4);
+      R('#2a1408', x, bot - hash(x, B, 2) * 5 - 0.4, 3, 1.4);
+      if (hash(x, B, 3) < 0.12) for (let k = 0; k < 4 + hash(x, B, 4) * 10; k++) R('#3a1d12', x + Math.sin(k * 0.6 + t) * 0.8, bot - hash(x, B, 2) * 5 + k, 1, 1); // roots
+      if (hash(x, B, 5) < 0.05) { R('#3fae3a', x, top + hash(x, B, 1) * 5 - 3, 1, 2); R('#3fae3a', x + 1, top + hash(x, B, 1) * 5 - 4, 1, 1); }
+    }
+  }
+
+  /* ---------------------------------------------------------- scenes */
+  const SCENE = {};
+  // the Mad Tea Party: a garden under paper lanterns, a long pink table, mismatched chairs
+  SCENE[4] = function (x0, x1, top, Hs, t) {
+    const Y = (f) => top + f * Hs, half = Math.min((x1 - x0) * 0.42, 130);
+    const g = ctx.createLinearGradient(0, top, 0, Y(0.6)); g.addColorStop(0, '#173d24'); g.addColorStop(1, '#3a7d42');
+    ctx.fillStyle = g; ctx.fillRect(x0, top, x1 - x0, Hs);
+    for (let i = Math.floor(x0 / 12) - 1; i * 12 < x1; i++) for (let j = 0; j < 7; j++) { const h = hash(i, j, 91); disc(i * 12 + h * 10, Y(0.04 + j * 0.075) + h * 6, 3 + h * 5, h < 0.5 ? '#245a30' : '#2f6c38'); }
+    for (let k = 0; k < 5; k++) { // trees
+      const tx = x0 + (x1 - x0) * (0.06 + k * 0.22) + hash(k, 1, 92) * 14;
+      R('#2e2016', tx, Y(0), 5, Y(0.6) - Y(0)); R('#4a3626', tx, Y(0), 2, Y(0.6) - Y(0));
+      for (let b = 0; b < 3; b++) { const by = Y(0.12 + b * 0.12), dir = (b + k) % 2 ? 1 : -1; for (let s = 0; s < 14; s++) R('#2e2016', tx + 2 + dir * s, by - s * 0.5, 2, 2); }
+    }
+    R('#4f9a3e', x0, Y(0.6), x1 - x0, Hs * 0.3);
+    for (let j = 0; j < 5; j++) R(j % 2 ? '#56a344' : '#4a933a', x0, Y(0.6) + j * Hs * 0.06, x1 - x0, Hs * 0.03);
+    // stone path
+    R('#7f8a86', x0, Y(0.87), x1 - x0, Hs * 0.13 + 2);
+    const ST = ['#c9d2d0', '#b8c4c8', '#d9d6c6', '#a9b8c0', '#c2bcc8'];
+    for (let r = 0; r < 3; r++) for (let i = Math.floor(x0 / 14) - 1; i * 14 < x1; i++) {
+      const h = hash(i, r, 93), x = i * 14 + (r % 2) * 7, y = Y(0.88) + r * 7;
+      R(ST[(h * 5) | 0], x + 1, y + 1, 11 + h * 2, 5); R('rgba(255,255,255,.35)', x + 2, y + 1, 8, 1);
+    }
+    // lanterns on a sagging string
+    ctx.strokeStyle = '#2a2018'; ctx.lineWidth = 0.6;
+    const ly = Y(0.1);
+    ctx.beginPath(); for (let x = x0; x <= x1; x += 4) { const p = ((x - x0) % 80) / 80; const yy = ly + Math.sin(p * Math.PI) * 8; x === x0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); } ctx.stroke();
+    const LC = ['#f0a040', '#f4d040', '#f080b0', '#60b0e0', '#c070d0'];
+    for (let x = Math.floor(x0 / 20) * 20 + 10; x < x1; x += 20) {
+      const p = ((x - x0) % 80) / 80, yy = ly + Math.sin(p * Math.PI) * 8 + 2, sw = Math.sin(t * 1.4 + x) * 0.8, c = LC[((x / 20) | 0) % 5 < 0 ? 0 : ((x / 20) | 0) % 5];
+      const gl = ctx.createRadialGradient(x, yy + 6, 0, x, yy + 6, 14); gl.addColorStop(0, 'rgba(255,220,150,.35)'); gl.addColorStop(1, 'rgba(255,220,150,0)');
+      ctx.fillStyle = gl; ctx.fillRect(x - 14, yy - 8, 28, 28);
+      R('#2a2018', x - 1.5 + sw, yy, 3, 1.5); R(c, x - 3.5 + sw, yy + 1.5, 7, 9); R(c, x - 2.5 + sw, yy + 0.8, 5, 10.5);
+      for (let k = 0; k < 4; k++) R('rgba(0,0,0,.15)', x - 3.5 + sw, yy + 3 + k * 2, 7, 0.6);
+      R('rgba(255,255,255,.4)', x - 2.5 + sw, yy + 2.5, 1, 6); R('#2a2018', x - 1.5 + sw, yy + 10.5, 3, 1.2);
+    }
+    // chairs behind the table
+    const CH = [['#d94f8c', 'wing'], ['#e0a040', 'fan'], ['#9cc060', 'stripe'], ['#7a68b8', 'fan'], ['#8a5a32', 'slat'], ['#e06a6a', 'wing'], ['#5aa0c8', 'stripe']];
+    const tableY = Y(0.58);
+    for (let k = 0, x = -half + 6; x < half - 10; x += 30, k++) {
+      const [c, kind] = CH[k % CH.length], h = kind === 'wing' ? 26 : 18, w = kind === 'wing' ? 18 : 12;
+      R('#2a1a14', x - 1, tableY - h - 1, w + 2, h + 2); R(c, x, tableY - h, w, h);
+      if (kind === 'wing') { disc(x + w / 2, tableY - h, w / 2, c); for (let s = 2; s < w; s += 4) R('rgba(0,0,0,.15)', x + s, tableY - h - 4, 1, h); }
+      if (kind === 'stripe') for (let s = 1; s < w; s += 3) R('rgba(255,255,255,.35)', x + s, tableY - h, 1, h);
+      if (kind === 'slat') { R('#2a1a14', x + 2, tableY - h + 3, w - 4, h - 3); for (let s = 3; s < w - 2; s += 3) R(c, x + s, tableY - h + 3, 1.5, h - 3); }
+      if (kind === 'fan') { disc(x + w / 2, tableY - h, w / 2 + 1, c); R('rgba(255,255,255,.25)', x + 2, tableY - h, 2, h); }
+    }
+    // the table: pink cloth, scalloped drape, shadow
+    R('rgba(10,40,10,.35)', -half - 6, Y(0.78), half * 2 + 16, 6);
+    R('#f8c6cf', -half, tableY, half * 2, Hs * 0.05); R('#fbd8de', -half, tableY, half * 2, 1.5);
+    R('#e88fa2', -half - 2, tableY + Hs * 0.05, half * 2 + 4, Hs * 0.12);
+    for (let x = -half - 2; x < half + 2; x += 6) { disc(x + 3, tableY + Hs * 0.17, 3, '#e88fa2'); R('rgba(0,0,0,.08)', x, tableY + Hs * 0.05, 1, Hs * 0.12); }
+    // things on the table
+    const items = ['teapot', 'teacup', 'cake', 'teacup', 'teapot', 'stack', 'teacup', 'teapot', 'plate'];
+    for (let k = 0, x = -half + 14; x < half - 10; x += 24, k++) {
+      const it = items[k % items.length], y = tableY - 2;
+      const PC = [['#f7f3ea', '#3f8fd0'], ['#f2c84a', '#c8901e'], ['#f19ab0', '#c8547a'], ['#9fd0e6', '#3f7fb0'], ['#b8e0a0', '#5a9a48']][k % 5];
+      if (it === 'teapot') {
+        const st = Math.sin(t * 2 + k);
+        disc(x, y - 6, 6, '#2a1a24'); disc(x, y - 6, 5, PC[0]); R(PC[1], x - 5, y - 6, 10, 1.4); R('rgba(255,255,255,.6)', x - 3, y - 9, 2, 2);
+        R('#2a1a24', x - 3, y - 12, 6, 2); R(PC[1], x - 2, y - 12, 4, 1.4); R('#2a1a24', x - 0.75, y - 14, 1.5, 2);
+        for (let q = 0; q < 5; q++) R(PC[0], x + 5 + q, y - 6 - q * 0.9, 1.4, 1.4);                     // spout
+        R('#2a1a24', x - 9, y - 9, 1.4, 6); R('#2a1a24', x - 9, y - 9, 3, 1.4); R('#2a1a24', x - 9, y - 4, 3, 1.4); // handle
+        for (let q = 0; q < 3; q++) R('rgba(255,255,255,.35)', x + 10 + Math.sin(t * 3 + q + k) * 1.2, y - 12 - q * 3 - st, 1, 1.4);
+      } else if (it === 'teacup') {
+        R('#2a1a24', x - 6, y - 1, 12, 1.5); R('#f7f3ea', x - 5, y - 1.2, 10, 1);
+        R('#2a1a24', x - 4, y - 6, 8, 5.5); R(PC[0], x - 3, y - 6, 6, 4.5); R(PC[1], x - 3, y - 4, 6, 1); R('#8a5a32', x - 3, y - 6, 6, 1);
+        R('#2a1a24', x + 4, y - 5, 2, 1); R('#2a1a24', x + 5, y - 5, 1, 3);
+      } else if (it === 'cake') {
+        R('#2a1a24', x - 6, y - 1, 12, 1.5);
+        R('#2a1a24', x - 5, y - 8, 10, 7.5); R('#f2c890', x - 4, y - 7, 8, 6); R('#f7f3ea', x - 4, y - 8, 8, 2); R('#f19ab0', x - 4, y - 4, 8, 1);
+        R('#d9293f', x - 1, y - 10, 2, 2); R('#f7f3ea', x - 6, y - 0.5, 12, 0.5); }
+      else if (it === 'stack') { for (let s = 0; s < 4; s++) { R('#f7f3ea', x - 4, y - 6 - s * 5, 8, 4); R('#9fd0e6', x - 4, y - 5 - s * 5, 8, 1); } }
+      else { R('#f7f3ea', x - 7, y - 2, 14, 2); for (let s = 0; s < 5; s++) disc(x - 4 + s * 2, y - 3, 1.4, '#c98a4a'); }
+    }
+    // chairs in front, backs to us
+    for (let k = 0, x = -half + 18; x < half - 16; x += 36, k++) {
+      const c = ['#6e4a2e', '#7a68b8', '#a8a040', '#8a5a32'][k % 4], fy = Y(0.74);
+      R('#2a1a14', x - 1, fy - 1, 14, 16); R(c, x, fy, 12, 14); R('rgba(0,0,0,.2)', x + 2, fy + 2, 8, 10);
+      R(c, x, fy + 14, 2, 8); R(c, x + 10, fy + 14, 2, 8);
+    }
+  };
+  // the Queen's garden: a hedge maze hung with clocks and card-shaped frames
+  SCENE[5] = function (x0, x1, top, Hs, t) {
+    const Y = (f) => top + f * Hs;
+    ditherGrad(x0, x1, top, Y(0.44), ['#6cbce8', '#8acbee', '#a8daf2', '#c8e8f4']);
+    for (let i = 0; i < 4; i++) cloud(x0 + ((hash(i, 1, 94) * (x1 - x0) + t * 2) % (x1 - x0)), Y(0.06 + hash(i, 2, 94) * 0.2), 24 + hash(i, 3, 94) * 20);
+    R('#5f9e5a', x0, Y(0.38), x1 - x0, Hs * 0.08);
+    for (let i = Math.floor(x0 / 8); i * 8 < x1; i++) { const h = hash(i, 4, 94), x = i * 8 + h * 4, hh = 5 + h * 7; for (let k = 0; k < hh; k++) R('#2f6b45', x - (k / hh) * 2, Y(0.4) - k, 1 + (k / hh) * 4, 1); }
+    R('#a0583a', -4, Y(0.26), 8, Hs * 0.14); R('#7a3a2a', -6, Y(0.24), 12, 3); R('#f2c84a', -1, Y(0.3), 2, 2);
+    const fg = ctx.createLinearGradient(0, Y(0.44), 0, Y(1)); fg.addColorStop(0, '#6fbe66'); fg.addColorStop(1, '#3f8f45');
+    ctx.fillStyle = fg; ctx.fillRect(x0, Y(0.44), x1 - x0, Hs * 0.56 + 2);
+    // white stone path winding toward us
+    for (let k = 0; k < 14; k++) {
+      const f = k / 13, y = Y(0.48 + f * 0.5), w = 4 + f * 22, x = Math.sin(f * 4) * 18 * f;
+      R('#c8ccc0', x - w / 2, y + 1, w, 2 + f * 3); R('#eef0e8', x - w / 2, y, w, 1.5 + f * 2.5);
+    }
+    const hedge = (x, y, w, h, deco) => {
+      R('rgba(10,50,20,.35)', x + 3, y + h - 2, w, 5);
+      for (let j = 0; j < h; j++) { const ro = j < 6 ? 6 - Math.sqrt(36 - (6 - j) * (6 - j)) : 0; R('#123a1c', x + ro - 1, y + j, w - ro * 2 + 2, 1); R('#2f7a3a', x + ro, y + j, w - ro * 2, 1); }
+      for (let j = 3; j < h - 2; j += 5) for (let i = 2; i < w - 2; i += 5) {
+        const hh = hash(Math.round(x) + i, Math.round(y) + j, 95);
+        disc(x + i + hh * 2, y + j + hh * 2, 2.2, hh < 0.45 ? '#46984a' : hh < 0.75 ? '#3a8a40' : '#25632f');
+      }
+      R('rgba(0,0,0,.15)', x + w * 0.65, y + 4, w * 0.35 - 1, h - 4);
+      if (!deco) return;
+      const cx = x + w / 2, cy = y + h * 0.32, kind = deco % 4;
+      if (kind === 0) { disc(cx, cy, 7, '#c8901e'); disc(cx, cy, 6, '#f1c34a'); disc(cx, cy, 4.6, '#fbf6e8'); R('#2a1a24', cx - 0.5, cy - 4, 1, 4); R('#2a1a24', cx, cy - 0.5, 3, 1); }
+      if (kind === 1) { disc(cx - 3, cy - 2, 4, '#e06a8a'); disc(cx + 3, cy - 2, 4, '#e06a8a'); for (let k = 0; k < 7; k++) R('#e06a8a', cx - 7 + k, cy - 1 + k, 14 - k * 2, 1); disc(cx - 2.5, cy - 2, 2.4, '#fbe0ea'); disc(cx + 2.5, cy - 2, 2.4, '#fbe0ea'); R('#d9293f', cx - 1, cy, 2, 2); }
+      if (kind === 2) { for (let k = 0; k < 8; k++) { R('#3f6ac8', cx - k, cy - 8 + k, k * 2, 1); R('#3f6ac8', cx - k, cy + 8 - k, k * 2, 1); } for (let k = 0; k < 5; k++) { R('#eef2fb', cx - k, cy - 5 + k, k * 2, 1); R('#eef2fb', cx - k, cy + 5 - k, k * 2, 1); } }
+      if (kind === 3) for (let k = 0; k < 6; k++) { const rx = x + 3 + hash(deco, k, 96) * (w - 6), ry = y + 6 + hash(deco, k, 97) * (h - 12); R(k % 2 ? '#d9293f' : '#f7f3ea', rx, ry, 3, 3); R('#8a1a2a', rx + 2, ry + 2, 1, 1); }
+    };
+    const W2 = (x1 - x0) / 2;
+    hedge(-W2 * 0.55, Y(0.38), W2 * 0.3, Hs * 0.18, 0); hedge(W2 * 0.22, Y(0.38), W2 * 0.32, Hs * 0.17, 3);
+    hedge(-W2 * 0.95, Y(0.3), W2 * 0.32, Hs * 0.4, 2); hedge(W2 * 0.62, Y(0.3), W2 * 0.3, Hs * 0.42, 1);
+    hedge(x0 - 6, Y(0.08), W2 * 0.36, Hs * 0.92, 4); hedge(x1 - W2 * 0.34 + 6, Y(0.1), W2 * 0.36, Hs * 0.9, 5);
+    // golden pocket-watch post
+    const px = W2 * 0.48, py = Y(0.52);
+    R('#8a5a14', px - 2, py, 4, Hs * 0.36); R('#f1c34a', px - 1, py, 1.5, Hs * 0.36); R('#c8901e', px - 6, py + Hs * 0.36, 12, 5);
+    disc(px, py - 6, 8, '#c8901e'); disc(px, py - 6, 7, '#f1c34a'); disc(px, py - 6, 5.4, '#fbf6e8');
+    R('#2a1a24', px - 0.5, py - 10.5, 1, 5); R('#2a1a24', px, py - 6.5, 3.5, 1); R('#f1c34a', px - 1.5, py - 16, 3, 3);
+  };
 
   /* ---------------------------------------------------------- main draw */
   function draw(c, cam, k, Wu, Hu, t) {
@@ -597,14 +737,18 @@
       const g = ctx.createLinearGradient(0, B, 0, B + ZH);
       g.addColorStop(0, z.top); g.addColorStop(1, z.bot);
       ctx.fillStyle = g; ctx.fillRect(x0, ya, x1 - x0, yb - ya);
-      PAT[i](x0, ya, x1, yb, B, t);
+      const scene = SCENE[i];
+      if (scene) {
+        const prog = Math.max(0, Math.min(1, (cam.y - B) / Math.max(1, ZH - Hu)));
+        scene(x0, x1, Math.max(B + 10, cam.y - 10 - prog * 30), Hu + 50, t);
+      } else PAT[i](x0, ya, x1, yb, B, t);
       if (i === 0) { // daylight from the hole above
         const lg = ctx.createLinearGradient(0, B, 0, B + 160);
         lg.addColorStop(0, 'rgba(255,220,160,.22)'); lg.addColorStop(1, 'rgba(255,220,160,0)');
         ctx.fillStyle = lg; ctx.fillRect(x0, ya, x1 - x0, yb - ya);
       }
       // curved walls of the well: darken the sides
-      const wall = Math.min(46, Wu * 0.18);
+      const wall = scene ? 0 : Math.min(46, Wu * 0.18);
       let wg = ctx.createLinearGradient(x0, 0, x0 + wall, 0);
       wg.addColorStop(0, 'rgba(0,0,0,.55)'); wg.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = wg; ctx.fillRect(x0, ya, wall, yb - ya);
@@ -612,10 +756,10 @@
       wg.addColorStop(0, 'rgba(0,0,0,.55)'); wg.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = wg; ctx.fillRect(x1 - wall, ya, wall, yb - ya);
       // decor in slots
-      const SL = 40, list = DECOR[i];
+      const SL = 40, list = scene ? [] : DECOR[i];
       const half = Wu / 2;
       for (let n = Math.floor((ya - B) / SL) - 2; n * SL + B < yb + 10; n++) {
-        if (n < 0) continue;
+        if (n < 0 || !list.length) break;
         const side = hash(i, n, 1) < 0.5 ? -1 : 1;
         const inner = Math.min(46, half * 0.45);
         const x = side * (inner + hash(i, n, 2) * Math.max(4, half - inner - 22));
@@ -623,9 +767,11 @@
         const it = list[Math.floor(hash(i, n, 3) * list.length)];
         D[it](x, y, n + i * 7, t);
       }
-      // seam between zones
-      if (ya <= B + 4 && i > 0) { R('rgba(0,0,0,.35)', x0, B, x1 - x0, 3); R('rgba(255,255,255,.06)', x0, B + 3, x1 - x0, 1); }
       ctx.restore();
+    }
+    for (let i = Math.max(1, first); i <= last + 1 && i < ZONES.length; i++) {
+      const B = B0 + i * ZH;
+      if (B + 20 > y0 && B - 20 < y1) stratum(x0, x1, B, t);
     }
   }
 
