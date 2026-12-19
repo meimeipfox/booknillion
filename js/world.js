@@ -556,30 +556,33 @@
     // the meadow: flat green with dark tufts and daisies (after the artist's grass), swaying in waves of wind
     R('#9ccf78', x0, -34, W, 2); R('#88bd66', x0, -32, W, 32);
     meadow(x0, x1, -31, 0, t);
-    const L = x0, Rr = x1, cTop = sTop - 10;
-    // two smaller trees set back in the meadow, between the edge trees and the title
-    for (const [fx, sd] of [[0.2, 1], [0.8, -1]]) {
-      const tx = L + W * fx;
+    // On narrow (phone) screens the scenery keeps its desktop proportions: sizes come from a width of at least
+    // 200 units, and the edge trees are pushed outward so they are cropped by the screen instead of squeezed.
+    const Wh = Math.max(W, 200), g = Math.min(1, Wh / 288), sh = (Wh - W) * 0.05;
+    const L = x0 - sh, Rr = x1 + sh, cTop = sTop - 10;
+    // two smaller trees set back in the meadow, between the edge trees and the title (only where there is room)
+    if (W >= 200) for (const [fx, sd] of [[0.2, 1], [0.8, -1]]) {
+      const tx = x0 + W * fx;
       trunk(tx, -24, tx - sd * 2, -62, 7, 4);
-      foliage(tx, -78, W * 0.06, 20, sd, 0.5, 31 + fx * 10, t);
-      foliage(tx - sd * W * 0.035, -64, W * 0.035, 12, sd, 0.2, 33 + fx * 10, t);
-      foliage(tx + sd * W * 0.03, -66, W * 0.03, 11, sd, 0.2, 35 + fx * 10, t);
+      foliage(tx, -78, Wh * 0.06, 20, sd, 0.5, 31 + fx * 10, t);
+      foliage(tx - sd * Wh * 0.035, -64, Wh * 0.035, 12, sd, 0.2, 33 + fx * 10, t);
+      foliage(tx + sd * Wh * 0.03, -66, Wh * 0.03, 11, sd, 0.2, 35 + fx * 10, t);
     }
     // a few tall flowers at the edges, like the clearing's poppies
     for (let i = 0; i < 14; i++) {
-      const side = i % 2 ? 1 : -1, x = side < 0 ? L + W * 0.035 + 16 + hash(i, 1, 81) * W * 0.12 : Rr - W * 0.02 - 12 - hash(i, 1, 81) * W * 0.12;
+      const side = i % 2 ? 1 : -1, x = side < 0 ? L + Wh * 0.035 + 16 + hash(i, 1, 81) * Wh * 0.12 : Rr - Wh * 0.02 - 12 - hash(i, 1, 81) * Wh * 0.12;
       const ht = 6 + hash(i, 2, 81) * 10, sw = Math.round(Math.sin(t * 1.3 + i) * 0.7), y = -1 - hash(i, 3, 81) * 3;
       R('#2c6146', x, y - ht, 1, ht); const c = ['#e0402e', '#f2c431', '#f07a8a'][i % 3];
       R(c, x - 1 + sw, y - ht - 2, 3, 2); R(c, x + sw, y - ht - 3, 1, 1); R('#ffffff', x + sw, y - ht - 2, 1, 1);
     }
     meadow(x0, x1, -6, 0, t, true);
     // trees framing the clearing, drawn last so the grass never sits on top of them
-    trunk(L + W * 0.035, 0, L + W * 0.05, cTop + 20, 13, 9);
-    trunk(Rr - W * 0.02, -6, Rr - W * 0.07, cTop + 10, 8, 4);
-    foliage(L + W * 0.06, cTop + 26, W * 0.17, 40, 1, 0.6, 11, t);
-    foliage(L - W * 0.02, cTop + 52, W * 0.07, 24, 1, -0.3, 12, t);
-    foliage(Rr - W * 0.05, cTop + 22, W * 0.18, 38, -1, 0.6, 13, t);
-    foliage(Rr + W * 0.02, cTop + 50, W * 0.07, 22, -1, -0.3, 14, t);
+    trunk(L + Wh * 0.035, 0, L + Wh * 0.05, cTop + 20, 13, 9);
+    trunk(Rr - Wh * 0.02, -6, Rr - Wh * 0.07, cTop + 10, 8, 4);
+    foliage(L + Wh * 0.06, cTop + 26, Wh * 0.17, 40 * g, 1, 0.6, 11, t);
+    foliage(L - Wh * 0.02, cTop + 26 + 26 * g, Wh * 0.07, 24 * g, 1, -0.3, 12, t);
+    foliage(Rr - Wh * 0.05, cTop + 22, Wh * 0.18, 38 * g, -1, 0.6, 13, t);
+    foliage(Rr + Wh * 0.02, cTop + 22 + 28 * g, Wh * 0.07, 22 * g, -1, -0.3, 14, t);
     // the rabbit hole
     R('#3a2010', -15, -2, 30, 2); R('#0e0604', -12, -1, 24, 1);
   }

@@ -242,10 +242,14 @@ body.playing #tools .extra { display: none; }
   .watch { width: 56px; height: 56px; } .watch span { font-size: 26px; }
   #answer { height: 56px; font-size: 26px; }
   .drink { height: 56px; font-size: 12px; padding: 0 10px; }
+  .titleWrap { top: 19vh; padding: 0 60px; }
+  .logo { width: min(72vw, calc(100vw - 120px), 400px); }
+  .sub { margin-top: 12px; font-size: 13px; letter-spacing: .4em; }
+  .rules { margin-top: 10px; font-size: 16px; line-height: 1.35; letter-spacing: .03em; text-wrap: balance; }
 }
 .sText.low { align-self: end; margin: 0 0 9vh; }
 .sub, .rules { color: #fff6e2;
-  text-shadow: -2px 0 0 #3a1430, 2px 0 0 #3a1430, 0 -2px 0 #3a1430, 0 2px 0 #3a1430, -2px -2px 0 #3a1430, 2px 2px 0 #3a1430, -2px 2px 0 #3a1430, 2px -2px 0 #3a1430, 3px 4px 0 #3a1430; }
+  text-shadow: 0 1px 2px rgba(90, 12, 24, .9), 0 0 4px rgba(90, 12, 24, .75), 0 0 12px rgba(90, 12, 24, .45); }
 .sub { color: #ffffff; }
 #howBtn { background: rgba(26,16,34,.82); border: 2px solid var(--gold); padding: 9px 16px 8px; font-size: 14px; opacity: 1; box-shadow: 3px 3px 0 var(--ink); }
 #howBtn:hover, #howBtn:focus-visible { color: var(--gold); outline: none; }
