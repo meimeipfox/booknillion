@@ -798,6 +798,11 @@
 
   /* ------------------------------------------------------------ wiring */
   function init() {
+    if (!window.PIX || !window.SPRITES || !window.WORLD) {
+      const d = document.getElementById('err'); d.hidden = false;
+      d.textContent = 'Some game files did not load (an old copy may be cached). Hard-refresh the page: Cmd+Shift+R (Mac) or Ctrl+Shift+R.';
+      return;
+    }
     window.SPRITES.build();
     resize(); addEventListener('resize', resize);
     cam.y = -0.62 * Hu;
