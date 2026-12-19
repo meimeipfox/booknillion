@@ -32,7 +32,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .iconbtn.off svg { opacity: .45; }
 .iconbtn.off::after { content: ''; position: absolute; width: 34px; height: 3px; background: #fff; transform: rotate(-45deg); box-shadow: 0 0 0 1px #6e0f1e; }
 .iconbtn { position: relative; }
-#tools { position: fixed; top: 14px; right: 14px; z-index: 30; display: flex; gap: 10px; }
+#tools { position: fixed; top: 14px; right: 14px; z-index: 30; display: flex; flex-direction: column; gap: 10px; }
+#menuBtn { position: fixed; top: 14px; left: 14px; z-index: 30; }
 body.playing #tools .extra { display: none; }
 .menuList { display: grid; gap: 10px; padding: 20px 24px 24px; }
 .menuItem { display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-family: var(--label); font-size: 16px; letter-spacing: .2em; text-align: left;
@@ -42,7 +43,7 @@ body.playing #tools .extra { display: none; }
 .menuItem i svg { width: 100%; height: 100%; display: block; }
 .dlgArt { width: 96px; height: 96px; margin: 22px auto 4px; color: #e0473a; }
 .dlgArt svg { width: 100%; height: 100%; display: block; }
-@media (max-width: 600px) { #tools { top: 8px; right: 8px; gap: 6px; } .iconbtn { width: 44px; height: 44px; padding: 4px; } }
+@media (max-width: 600px) { #tools { top: 8px; right: 8px; gap: 6px; } #menuBtn { top: 8px; left: 8px; } .iconbtn { width: 44px; height: 44px; padding: 4px; } }
 
 /* ---------------- buttons */
 .big {
@@ -109,7 +110,7 @@ body.playing #tools .extra { display: none; }
 .dlgBtns .big { width: 100%; padding: 18px 16px; font-size: 18px; }
 
 /* ---------------- HUD */
-#hud { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); width: min(860px, 100vw); display: flex; justify-content: space-between; align-items: flex-start; padding: 0 128px 0 12px; z-index: 12; pointer-events: none; }
+#hud { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); width: min(860px, 100vw); display: flex; justify-content: space-between; align-items: flex-start; padding: 0 72px; z-index: 12; pointer-events: none; }
 .panel { background: rgba(36, 20, 43, .9); border: 3px solid var(--gold); box-shadow: 3px 3px 0 rgba(0,0,0,.4); padding: 6px 14px 4px; min-width: 130px; }
 .panel label { display: block; font-family: var(--label); font-size: 10px; letter-spacing: .35em; opacity: .8; }
 .panel b { font-family: var(--body); font-weight: 400; font-size: 34px; color: var(--teal); line-height: 1; }
@@ -233,7 +234,7 @@ body.playing #tools .extra { display: none; }
 
 @media (max-width: 600px) {
   #zoneToast { top: 56px; letter-spacing: .2em; font-size: 10px; }
-  #hud { padding: 0 104px 0 8px; }
+  #hud { padding: 0 60px; }
   .panel { min-width: 92px; padding: 4px 8px 2px; }
   .panel b { font-size: 26px; }
   #pips i { width: 10px; height: 15px; }
