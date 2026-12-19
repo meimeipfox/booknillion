@@ -994,7 +994,7 @@
     $('#shopBtn').onclick = () => openDlg('shopDlg');
     $('#wardrobeBtn').onclick = () => { paintOutfits(); openDlg('wardrobeDlg'); };
     $('#settingsBtn').onclick = () => openDlg('settingsDlg');
-    for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => openDlg(b.dataset.open);
+    for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => { if (b.dataset.open === 'wardrobeDlg') paintOutfits(); openDlg(b.dataset.open); };
     for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
     addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && G.state === 'result') { e.preventDefault(); next(); }
