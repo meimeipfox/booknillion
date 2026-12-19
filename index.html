@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Booknillion — The Daily Fall</title>
+  <meta name="description" content="A daily book game. Follow the White Rabbit — the rarer your answer, the deeper you fall.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <canvas id="fg"></canvas>
+  <div id="vignette"></div>
+
+  <button id="soundBtn" class="iconbtn" aria-label="Toggle sound">♫</button>
+
+  <!-- ============ the meadow ============ -->
+  <section id="start" class="screen">
+    <div class="titleWrap">
+      <h1 class="logo"><span>BOOK</span><span>NILLION</span></h1>
+      <div class="sub">THE DAILY FALL</div>
+      <div class="rules">7 prompts · 25 seconds each · rarer answers fall deeper</div>
+    </div>
+    <div class="startBottom">
+      <button id="howBtn" class="link">▸ HOW TO PLAY</button>
+      <div id="howto" hidden>
+        <p>Each day there are <b>7 prompts</b> about books and the films made from them. Type <b>one answer</b> before the White Rabbit’s watch runs out.</p>
+        <p>Obvious answers barely move you. <b>Rare answers</b> send Alice tumbling deeper down the rabbit hole: past the Hall of Doors, the Pool of Tears, the Mad Tea Party and the Queen’s Rose Garden…</p>
+        <p class="tiers">🐭 Dormouse · 🃏 Playing Card · 🐇 March Hare · 🐛 Caterpillar · 🎩 Mad Hatter · 😼 Cheshire Cat · 🐉 Jabberwock · <b>??? </b></p>
+        <p>Answers nobody on our list has heard of are looked up in the library. Real but rare books count. Made-up ones don’t.</p>
+      </div>
+      <button id="startBtn" class="big">▼ FOLLOW THE WHITE RABBIT ▼</button>
+      <div class="startMeta">
+        <span id="fallNo">FALL #1 · STREAK 0</span>
+        <button id="unlimitedBtn" class="chip">UNLIMITED ∞</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ in-game HUD ============ -->
+  <header id="hud" hidden>
+    <div class="panel depth"><label>DEPTH</label><b id="depthVal">0 mi</b></div>
+    <div class="progress"><div id="pips"></div><small id="progLabel">PROMPT 1 OF 7</small></div>
+    <div class="panel score"><label>SCORE</label><b id="scoreVal">0</b></div>
+  </header>
+  <div id="zoneToast"></div>
+
+  <section id="promptCard" class="card" hidden>
+    <span class="suit tl">♥</span><span class="suit br">♥</span>
+    <div class="kicker" id="pKicker">PROMPT 1 OF 7</div>
+    <div class="q" id="pText"></div>
+    <div class="hint">▼ rarer answers fall deeper ▼</div>
+    <div class="msg" id="pMsg"></div>
+  </section>
+
+  <form id="answerBar" hidden autocomplete="off">
+    <div class="watch" id="watch"><span id="timeVal">25</span></div>
+    <input id="answer" placeholder="type one answer…" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">
+    <button id="drinkBtn" class="drink" type="submit">DRINK ME</button>
+  </form>
+
+  <section id="result" hidden>
+    <canvas id="tierArt" width="16" height="16"></canvas>
+    <div class="tierName" id="rTier"></div>
+    <div class="rAnswer" id="rAnswer"></div>
+    <div class="rPts" id="rPts"></div>
+    <div class="rQuote" id="rQuote"></div>
+    <div class="rPct" id="rPct"></div>
+    <button id="nextBtn" class="big small">KEEP FALLING ▼</button>
+  </section>
+
+  <section id="end" hidden>
+    <div class="eKicker">ALICE LANDED IN</div>
+    <h2 id="eZone"></h2>
+    <div id="eStats"></div>
+    <div id="eQuip"></div>
+    <ol id="eList"></ol>
+    <div class="eBtns">
+      <button id="shareBtn" class="big small">SHARE</button>
+      <button id="againBtn" class="chip">UNLIMITED ∞</button>
+      <button id="meadowBtn" class="chip">BACK TO THE MEADOW</button>
+    </div>
+    <div id="eNext"></div>
+  </section>
+
+  <!-- ============ ??? ============ -->
+  <section id="surprise" hidden>
+    <canvas id="sCanvas"></canvas>
+    <div id="sText" class="sText"></div>
+    <button id="sBtn" class="big small" hidden>CURIOUSER &amp; CURIOUSER ▼</button>
+  </section>
+
+  <pre id="err" hidden></pre>
+
+  <script src="js/prompts.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
