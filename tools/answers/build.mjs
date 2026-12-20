@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, find, entities, wbsearch, resolveTitles } from './lib.mjs';
 import { PROMPTS, DESC } from './spec.mjs';
+import { harvest } from './harvest.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const OUT = path.join(ROOT, 'data/answers');
@@ -232,6 +233,16 @@ async function build(p) {
   }
   if (p.src.type === 'works' && !p.src.plays) es.push(...await olWorks([...p.src.authors, ...(p.src.also || [])]));
   if (p.src.alsoTitles) es.push(...p.src.alsoTitles.map((t) => ({ qid: null, name: clean(t), article: t, sl: 0, author: '', aliases: [] })));
+  // the long tail from categories, list pages and fan wikis (tools/answers/harvest.mjs); answers already here keep their place
+  { const have = new Map(); for (const e of es) for (const k of [e.name, ...(e.aliases || [])]) if (!have.has(norm(k))) have.set(norm(k), e);
+    let added = 0;
+    for (const h of await harvest(p)) {
+      const o = have.get(norm(h.name));
+      if (o) { o.aliases = [...new Set([...(o.aliases || []), ...h.aliases])]; continue; }
+      const e = { qid: null, name: h.name, article: h.article, sl: 0, author: '', aliases: h.aliases, harvested: h.host };
+      es.push(e); added++; for (const k of [h.name, ...h.aliases]) if (!have.has(norm(k))) have.set(norm(k), e);
+    }
+    if (added) p.harvested = added; }
   // one entry per name: keep the best-known item when two share a title (Wikidata first, Open Library fills gaps)
   const byName = new Map();
   for (const e of es) {
@@ -250,7 +261,7 @@ async function build(p) {
   for (const e of es) e.pv = (e.article ? pvs.get(e.article) || 0 : 0) * (e.redirectViews ? 4 : 1) * (e.w || 1);   // w: a hand-set weight (a general page like "Vampire" in a Harry Potter list)
   // hand-picked lists are written best-known first, and one month of views is noisy ("Ancalagon" spiked past Smaug):
   // the i-th item gets the i-th highest view count, blended 3:1 with its own views
-  if (plan.items) { const s = es.map((e) => e.pv).sort((x, y) => y - x); es.forEach((e, i) => { e.pv = Math.pow(s[i] + 1, 0.75) * Math.pow(e.pv + 1, 0.25); }); }
+  if (plan.items) { const hand = es.filter((e) => !e.harvested), s = hand.map((e) => e.pv).sort((x, y) => y - x); hand.forEach((e, i) => { e.pv = Math.pow(s[i] + 1, 0.75) * Math.pow(e.pv + 1, 0.25); }); }
   // an author is as well known as their books (of this kind), not as famous as they are: Madonna wrote a children's book, Churchill won a Nobel…
   if (plan.byWorks !== undefined) {
     es = es.sort((x, y) => y.pv - x.pv).slice(0, 2500);
@@ -282,7 +293,7 @@ async function build(p) {
     e.pop = e.pv + readers * 40 + (plan.byWorks !== undefined ? 0 : e.sl * 30) + 1;
   }
   const minPop = plan.minPop || 0;
-  es = es.filter((e) => e.pop >= minPop || (e.ol && e.ol.readers >= 300)).sort((x, y) => y.pop - x.pop).slice(0, 1500);
+  es = es.filter((e) => e.pop >= minPop || (e.ol && e.ol.readers >= 300)).sort((x, y) => y.pop - x.pop).slice(0, 6000);
   if (!es.length) return { p, es, skipped: 'no answers' };
 
   const kind = p.src.type === 'chars' || p.src.type === 'inst' && p.src.fiction ? 'char' : ['people', 'genreAuth'].includes(p.src.type) || p.src.people ? 'person' : 'book';

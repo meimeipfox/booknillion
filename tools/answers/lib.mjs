@@ -229,3 +229,75 @@ export async function resolveTitles(titles) {
   }
   return out;
 }
+
+/* ---------------------------------------------------------------- harvesting: categories, list pages and fan wikis
+ * Any MediaWiki site works: 'en.wikipedia.org' (api at /w/api.php) or a Fandom wiki like 'roalddahl.fandom.com' (/api.php). */
+const apiOf = (host) => `https://${host}${host.endsWith('wikipedia.org') ? '/w' : ''}/api.php`;
+async function mw(host, params) {
+  const out = [];
+  let cont = {};
+  for (let i = 0; i < 200; i++) {
+    const q = new URLSearchParams({ format: 'json', formatversion: '2', ...params, ...cont });
+    const j = await getJSON(apiOf(host) + '?' + q);
+    if (!j) break;
+    out.push(j);
+    if (!j.continue) break;
+    cont = j.continue;
+  }
+  return out;
+}
+
+// every article in a category, down `depth` levels of subcategories (skipping subcategories that match `skip`)
+export function wikiCategory(host, cat, depth = 0, skip = null) {
+  return cached('cat', `${host}|${cat}|${depth}|${skip}`, async () => {
+    const pages = new Set(), seen = new Set();
+    const walk = async (c, d) => {
+      if (seen.has(c)) return; seen.add(c);
+      for (const j of await mw(host, { action: 'query', list: 'categorymembers', cmtitle: 'Category:' + c, cmlimit: '500', cmtype: 'page|subcat' })) {
+        for (const m of (j.query && j.query.categorymembers) || []) {
+          if (m.ns === 0) pages.add(m.title);
+          else if (m.ns === 14 && d > 0) { const sub = m.title.replace(/^Category:/, ''); if (!(skip && new RegExp(skip, 'i').test(sub))) await walk(sub, d - 1); }
+        }
+      }
+    };
+    await walk(cat, depth);
+    return [...pages];
+  });
+}
+
+// the articles a page links to (a "List of …" page), optionally only from some of its sections (by heading)
+export function wikiLinks(host, page, sections = null) {
+  return cached('links', `${host}|${page}|${sections}`, async () => {
+    if (!sections) {
+      const out = [];
+      for (const j of await mw(host, { action: 'query', prop: 'links', titles: page, plnamespace: '0', pllimit: '500' }))
+        for (const p of (j.query && j.query.pages) || []) for (const l of p.links || []) out.push(l.title);
+      return out;
+    }
+    const [toc] = await mw(host, { action: 'parse', page, prop: 'sections' });
+    const re = new RegExp(sections, 'i'), idx = ((toc && toc.parse && toc.parse.sections) || []).filter((s) => re.test(s.line)).map((s) => s.index);
+    const out = [];
+    for (const i of idx) { const [j] = await mw(host, { action: 'parse', page, prop: 'links', section: String(i) });
+      for (const l of (j && j.parse && j.parse.links) || []) if (l.ns === 0 && l.exists !== false) out.push(l.title); }
+    return out;
+  });
+}
+
+// the other names that redirect to each title (50 per request): { title -> [aliases] }
+export async function wikiRedirects(host, titles) {
+  const out = new Map(), need = [];
+  const file = (t) => path.join(CACHE, 'rd-' + crypto.createHash('sha1').update(host + '|' + t).digest('hex').slice(0, 20) + '.json');
+  for (const t of new Set(titles)) { if (fs.existsSync(file(t))) out.set(t, JSON.parse(fs.readFileSync(file(t), 'utf8'))); else need.push(t); }
+  const chunks = []; for (let i = 0; i < need.length; i += 50) chunks.push(need.slice(i, i + 50));
+  await pool(chunks, 3, async (batch) => {
+    const got = new Map(batch.map((t) => [t, []]));
+    for (const j of await mw(host, { action: 'query', prop: 'redirects', titles: batch.join('|'), rdlimit: '500', rdnamespace: '0', redirects: '1' })) {
+      const q = j.query || {}, back = new Map();
+      for (const n of q.normalized || []) back.set(n.to, n.from);
+      for (const r of q.redirects || []) back.set(r.to, back.get(r.from) || r.from);
+      for (const p of q.pages || []) { const t = got.has(p.title) ? p.title : back.get(p.title); if (got.has(t)) got.get(t).push(...(p.redirects || []).map((r) => r.title)); }
+    }
+    for (const [t, v] of got) { out.set(t, v); fs.writeFileSync(file(t), JSON.stringify(v)); }
+  });
+  return out;
+}
