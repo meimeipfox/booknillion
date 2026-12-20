@@ -1,6 +1,7 @@
 # Not part of the public site: server code, tools, config and repo files.
 worker/
 tools/
+migrations/
 wrangler.jsonc
 .assetsignore
 README.md

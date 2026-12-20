@@ -1,0 +1,107 @@
+// The player's account: profile and stats, nickname, saving falls, importing old falls, deleting everything.
+import { json, fail, readJson, sameOrigin, now, serverDay, HttpError } from './http.js';
+import { requireUser, currentUser } from './auth.js';
+import { RULES, scoreFall } from './scoring.js';
+
+// ---- nicknames: 3–16 letters, numbers or underscores; unique; nothing rude or official-looking
+const BLOCK = ['fuck', 'shit', 'cunt', 'nigg', 'fag', 'bitch', 'whore', 'slut', 'rape', 'nazi', 'hitler', 'dick', 'cock',
+  'pussy', 'porn', 'penis', 'vagina', 'anal', 'cum', 'retard', 'kike', 'spic', 'chink', 'twat', 'wank', 'kkk'];
+const RESERVED = ['admin', 'administrator', 'mod', 'moderator', 'bookillion', 'owner', 'support', 'official', 'staff', 'system'];
+export function nicknameProblem(n) {
+  if (typeof n !== 'string' || !/^[A-Za-z0-9_]{3,16}$/.test(n)) return 'Use 3\u201316 letters, numbers or _';
+  const low = n.toLowerCase().replace(/_/g, '');
+  if (RESERVED.includes(low) || BLOCK.some((w) => low.includes(w))) return 'Please pick a different name';
+  return null;
+}
+
+async function stats(env, userId, today) {
+  const rows = (await env.DB.prepare(
+    "SELECT day, miles FROM results WHERE user_id = ? AND mode = 'daily' ORDER BY day DESC").bind(userId).all()).results;
+  const best = rows.reduce((m, r) => Math.max(m, r.miles), 0);
+  let streak = 0;
+  if (rows.length && Number.isInteger(today) && rows[0].day >= today - 1) {
+    streak = 1;
+    for (let i = 1; i < rows.length && rows[i].day === rows[i - 1].day - 1; i++) streak++;
+  }
+  return { falls: rows.length, best, streak, recent: rows.slice(0, 14) };
+}
+
+const publicUser = (u) => ({ nickname: u.nickname, code: u.friend_code, since: u.created_at });
+
+// GET /api/me?day=N
+export async function me({ request, env }) {
+  const u = await currentUser(request, env);
+  if (!u) return json({ user: null });
+  const day = parseInt(new URL(request.url).searchParams.get('day'), 10);
+  return json({ user: publicUser(u), stats: await stats(env, u.id, day) });
+}
+
+// POST /api/me/nickname { nickname }
+export async function setNickname({ request, env }) {
+  if (!sameOrigin(request)) return fail('bad_origin', 403);
+  const u = await requireUser(request, env);
+  const { nickname } = await readJson(request);
+  const problem = nicknameProblem(nickname);
+  if (problem) return fail('bad_nickname', 400, { message: problem });
+  try {
+    await env.DB.prepare('UPDATE users SET nickname = ? WHERE id = ?').bind(nickname, u.id).run();
+  } catch (e) {
+    if (/UNIQUE/i.test(String(e))) return fail('taken', 409, { message: 'That name is taken' });
+    throw e;
+  }
+  return json({ ok: true, nickname });
+}
+
+async function saveFall(env, request, userId, mode, day, answers) {
+  const s = await scoreFall(env, request, mode, day, answers);
+  const r = await env.DB.prepare(
+    'INSERT OR IGNORE INTO results (user_id, mode, day, miles, score, answers, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(userId, mode, day, s.miles, s.score, JSON.stringify(s.answers), now()).run();
+  return { ...s, saved: r.meta.changes > 0 };
+}
+
+// POST /api/results { mode, day, answers }  — a fall just played. Only the first fall of each day counts.
+export async function submitResult({ request, env }) {
+  if (!sameOrigin(request)) return fail('bad_origin', 403);
+  const u = await requireUser(request, env);
+  const { mode, day, answers } = await readJson(request);
+  const today = serverDay(RULES);
+  if (!Number.isInteger(day) || day < today - 1 || day > today + 1) return fail('bad_day');
+  const s = await saveFall(env, request, u.id, mode, day, answers);
+  if (!s.saved) {                                    // already had a fall that day: report the one that counts
+    const kept = await env.DB.prepare('SELECT miles, score FROM results WHERE user_id = ? AND mode = ? AND day = ?').bind(u.id, mode, day).first();
+    return json({ ok: true, saved: false, miles: kept.miles, score: kept.score });
+  }
+  return json({ ok: true, saved: true, miles: s.miles, score: s.score });
+}
+
+// POST /api/results/import { results: [{ mode, day, answers }] }  — falls played on this device before signing in
+export async function importResults({ request, env }) {
+  if (!sameOrigin(request)) return fail('bad_origin', 403);
+  const u = await requireUser(request, env);
+  const { results } = await readJson(request, 256 * 1024);
+  if (!Array.isArray(results)) return fail('bad_results');
+  const today = serverDay(RULES);
+  let saved = 0, skipped = 0;
+  for (const r of results.slice(0, 120)) {
+    if (!r || !Number.isInteger(r.day) || r.day > today + 1) { skipped++; continue; }
+    try { if ((await saveFall(env, request, u.id, r.mode, r.day, r.answers)).saved) saved++; else skipped++; }
+    catch (e) { if (e instanceof HttpError) skipped++; else throw e; }
+  }
+  return json({ ok: true, saved, skipped });
+}
+
+// POST /api/me/delete { confirm: "DELETE" }  — removes the account, its falls, friends and sessions
+export async function deleteAccount({ request, env }) {
+  if (!sameOrigin(request)) return fail('bad_origin', 403);
+  const u = await requireUser(request, env);
+  const { confirm } = await readJson(request);
+  if (confirm !== 'DELETE') return fail('confirm');
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM friends WHERE user_a = ? OR user_b = ?').bind(u.id, u.id),
+    env.DB.prepare('DELETE FROM results WHERE user_id = ?').bind(u.id),
+    env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
+    env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id),
+  ]);
+  return json({ ok: true }, 200, { 'Set-Cookie': 'bk_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0' });
+}

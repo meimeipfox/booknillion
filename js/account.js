@@ -1,0 +1,322 @@
+/* Bookillion accounts: Sign in with Google, a public nickname, falls saved to the account, today's leaderboard
+ * (worldwide and friends) and friends by code or invite link. The server side lives in worker/ (account.js, social.js).
+ * Playing never needs an account: everything here is optional. */
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const G = () => window.BK_GAME;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+  const SITE = location.origin;
+  const IMPORTED = 'bookillion.imported';        // which signed-in account this device's old falls were copied to
+  const INVITE = 'bookillion.invite';           // a friend code from an invite link, waiting for sign-in
+
+  const S = { cfg: null, user: undefined, stats: null, scope: 'world', gisReady: null, msg: '' };
+
+  async function api(path, body) {
+    const opt = body === undefined ? { credentials: 'same-origin' }
+      : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+    let r;
+    try { r = await fetch(path, opt); } catch (e) { return { ok: false, status: 0, data: { error: 'offline', message: 'You seem to be offline.' } }; }
+    let data = {};
+    try { data = await r.json(); } catch (e) { /* not JSON */ }
+    return { ok: r.ok, status: r.status, data };
+  }
+  const nicePlease = (d, fallback) => (d && d.message) || fallback || 'Something went wrong. Please try again.';
+
+  function openDlg(id) {
+    for (const d of document.querySelectorAll('dialog[open]')) if (d.id !== id) d.close();
+    const d = document.getElementById(id);
+    if (!d.open) d.showModal();
+  }
+
+  /* ------------------------------------------------------------ session */
+  async function config() {
+    if (S.cfg) return S.cfg;
+    const r = await api('/api/config');
+    S.cfg = r.ok ? r.data : { googleClientId: null, accounts: false };
+    return S.cfg;
+  }
+  async function refreshMe() {
+    const r = await api('/api/me?day=' + G().day());
+    if (r.ok) { S.user = r.data.user; S.stats = r.data.stats || null; }
+    else if (S.user === undefined) S.user = null;
+    return S.user;
+  }
+
+  function loadGoogle() {
+    if (S.gisReady) return S.gisReady;
+    S.gisReady = new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+      s.onload = () => ok(window.google);
+      s.onerror = () => { S.gisReady = null; fail(new Error('google')); };
+      document.head.append(s);
+    });
+    return S.gisReady;
+  }
+
+  async function onGoogleCredential(resp) {
+    S.msg = 'Signing in\u2026'; renderAccount();
+    const r = await api('/api/auth/google', { credential: resp.credential });
+    if (!r.ok) { S.msg = nicePlease(r.data, 'Sign-in didn\u2019t work. Please try again.'); renderAccount(); return; }
+    S.msg = '';
+    await afterSignIn();
+  }
+
+  async function afterSignIn() {
+    await refreshMe();
+    await importLocal();
+    await refreshMe();
+    renderAccount();
+    if (S.user && S.user.nickname) await useInvite();
+  }
+
+  // copy falls already played on this device into the account, once per account
+  async function importLocal() {
+    if (!S.user) return;
+    let done = null;
+    try { done = localStorage.getItem(IMPORTED); } catch (e) { /* private mode */ }
+    if (done === S.user.code) return;
+    const st = G().store(), results = [];
+    for (const [mode, key] of [['daily', 'days'], ['sequel', 'seq']]) {
+      for (const [d, rec] of Object.entries(st[key] || {})) {
+        const day = parseInt(d, 10);
+        if (!rec || !Array.isArray(rec.answers) || rec.answers.length !== 7) continue;
+        const ids = G().promptIds(mode, day);
+        results.push({ mode, day, answers: rec.answers.map((a, i) => ({ p: ids[i], name: a.tier === 'timeout' || a.name === '\u2014' ? null : a.name })) });
+      }
+    }
+    if (results.length) await api('/api/results/import', { results });
+    try { localStorage.setItem(IMPORTED, S.user.code); } catch (e) { /* private mode */ }
+  }
+
+  /* ------------------------------------------------------------ after each fall */
+  async function onFall(mode, day, ids, names) {
+    const box = $('#eAcct');
+    await refreshMe();                        // they may have signed in or out in another tab
+    if (!S.user) {
+      if (box) box.innerHTML = '<button type="button" class="link" data-acct-open>\u2606 SIGN IN TO JOIN THE LEADERBOARD</button>';
+      return;
+    }
+    const r = await api('/api/results', { mode, day, answers: ids.map((p, i) => ({ p, name: names[i] })) });
+    if (!box) return;
+    if (!r.ok) { box.textContent = r.data && r.data.error === 'unknown_answer' ? 'This fall couldn\u2019t be checked, so it isn\u2019t on the leaderboard.' : 'Couldn\u2019t save this fall to your account.'; return; }
+    if (mode !== 'daily') { box.textContent = 'Saved to your account.'; return; }
+    if (!S.user.nickname) { box.innerHTML = 'Saved! <button type="button" class="link" data-acct-open>PICK A NICKNAME</button> to appear on the leaderboard.'; return; }
+    const b = await api(`/api/board?day=${day}&scope=world`);
+    const m = b.ok && b.data.mine;
+    box.innerHTML = m ? `Saved \u00b7 <b>#${fmt(m.rank)}</b> of ${fmt(b.data.total)} worldwide today` : 'Saved to your account.';
+  }
+
+  /* ------------------------------------------------------------ account dialog */
+  async function renderAccount() {
+    const el = $('#acctBody');
+    const cfg = await config();
+    if (!cfg.accounts || !cfg.googleClientId) {
+      el.innerHTML = '<p class="dlgNote">Accounts are coming soon. Your falls are saved on this device in the meantime.</p>';
+      return;
+    }
+    if (S.user === undefined) { el.innerHTML = '<p class="dlgNote">Loading\u2026</p>'; await refreshMe(); }
+    const msg = S.msg ? `<p class="acctMsg" role="status">${esc(S.msg)}</p>` : '';
+    if (!S.user) {
+      el.innerHTML = `
+        <p class="acctLede">Sign in to save your falls, keep your streak on every device, add friends and join today\u2019s leaderboard.</p>
+        <div id="gBtn" class="gBtn"></div>${msg}
+        <p class="dlgNote small">We only use your Google account to sign you in. Other players see just the nickname you pick, never your name or email. <a href="privacy.html#accounts">Privacy</a></p>`;
+      try {
+        const google = await loadGoogle();
+        google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: onGoogleCredential, ux_mode: 'popup', context: 'signin' });
+        google.accounts.id.renderButton($('#gBtn'), { theme: 'filled_black', size: 'large', text: 'signin_with', shape: 'rectangular', logo_alignment: 'left', width: 260 });
+      } catch (e) {
+        $('#gBtn').innerHTML = '<p class="acctMsg">Google sign-in couldn\u2019t load. Check your connection or ad blocker, then try again.</p>';
+      }
+      return;
+    }
+    if (!S.user.nickname) { renderNickname(el, msg, true); return; }
+    const st = S.stats || { streak: 0, best: 0, falls: 0 };
+    el.innerHTML = `
+      <div class="who"><span class="whoName">${esc(S.user.nickname)}</span><button type="button" class="link" id="acctRename">CHANGE</button></div>
+      <div class="statGrid">
+        <div><b>${fmt(st.streak)}</b><label>STREAK</label></div>
+        <div><b>${fmt(st.best)}</b><label>BEST (MI)</label></div>
+        <div><b>${fmt(st.falls)}</b><label>FALLS</label></div>
+      </div>
+      <div class="codeRow"><label>YOUR FRIEND CODE</label><span class="code">BK-${esc(S.user.code)}</span></div>
+      ${msg}
+      <div class="acctBtns">
+        <button type="button" class="big small" data-open-dlg="friendsDlg">\u2665 FRIENDS</button>
+        <button type="button" class="big small" data-open-dlg="boardDlg">\u265b LEADERBOARD</button>
+      </div>
+      <div class="acctFoot">
+        <button type="button" class="link" id="acctOut">SIGN OUT</button>
+        <button type="button" class="link danger" id="acctDelete">DELETE ACCOUNT</button>
+      </div>`;
+    $('#acctRename').onclick = () => renderNickname(el, '', false);
+    $('#acctOut').onclick = async () => {
+      await api('/api/auth/logout', {});
+      S.user = null; S.stats = null; S.msg = 'Signed out. Your falls stay saved to your account.';
+      try { if (window.google) google.accounts.id.disableAutoSelect(); } catch (e) { /* not loaded */ }
+      renderAccount();
+    };
+    $('#acctDelete').onclick = () => renderDelete(el);
+  }
+
+  function renderNickname(el, msg, first) {
+    el.innerHTML = `
+      <form class="nickForm" id="nickForm">
+        <p class="acctLede">${first ? 'Welcome! ' : ''}Pick a nickname. It\u2019s what other players see on the leaderboard and in friend lists.</p>
+        <input id="nickInput" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. MadHatter42"
+          value="${esc((S.user && S.user.nickname) || '')}" aria-label="Nickname" pattern="[A-Za-z0-9_]{3,16}">
+        <p class="dlgNote small">3\u201316 letters, numbers or _. Please keep it friendly.</p>
+        <p class="acctMsg" id="nickMsg" role="status">${esc(msg ? S.msg : '')}</p>
+        <div class="acctBtns">
+          <button class="big small" type="submit">SAVE</button>
+          ${first ? '' : '<button class="chip" type="button" id="nickCancel">CANCEL</button>'}
+        </div>
+      </form>`;
+    const input = $('#nickInput'); input.focus();
+    if (!first) $('#nickCancel').onclick = () => renderAccount();
+    $('#nickForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const r = await api('/api/me/nickname', { nickname: input.value.trim() });
+      if (!r.ok) { $('#nickMsg').textContent = nicePlease(r.data); return; }
+      S.user.nickname = r.data.nickname; S.msg = '';
+      renderAccount();
+      useInvite();
+    };
+  }
+
+  function renderDelete(el) {
+    el.innerHTML = `
+      <p class="acctLede">Delete your account? This removes your nickname, saved falls, leaderboard places and friends for good. Falls saved on this device stay here.</p>
+      <p class="dlgNote small">Type DELETE to confirm.</p>
+      <input id="delInput" autocomplete="off" aria-label="Type DELETE to confirm">
+      <p class="acctMsg" id="delMsg" role="status"></p>
+      <div class="acctBtns"><button class="big small danger" type="button" id="delGo">DELETE FOREVER</button><button class="chip" type="button" id="delCancel">CANCEL</button></div>`;
+    $('#delCancel').onclick = () => renderAccount();
+    $('#delGo').onclick = async () => {
+      if ($('#delInput').value.trim() !== 'DELETE') { $('#delMsg').textContent = 'Type DELETE to confirm.'; return; }
+      const r = await api('/api/me/delete', { confirm: 'DELETE' });
+      if (!r.ok) { $('#delMsg').textContent = nicePlease(r.data); return; }
+      try { localStorage.removeItem(IMPORTED); } catch (e) { /* private mode */ }
+      S.user = null; S.stats = null; S.msg = 'Your account has been deleted.';
+      renderAccount();
+    };
+  }
+
+  /* ------------------------------------------------------------ friends dialog */
+  async function renderFriends() {
+    const el = $('#friendsBody');
+    const cfg = await config();
+    if (!cfg.accounts) { el.innerHTML = '<p class="dlgNote">Friends are coming soon.</p>'; return; }
+    if (S.user === undefined) { el.innerHTML = '<p class="dlgNote">Loading\u2026</p>'; await refreshMe(); }
+    if (!S.user) { el.innerHTML = signInPrompt('Sign in to add friends and see how deep they fell today.'); return; }
+    if (!S.user.nickname) { el.innerHTML = '<p class="acctLede">Pick a nickname first, so your friends know it\u2019s you.</p><div class="acctBtns"><button type="button" class="big small" data-acct-open>PICK A NICKNAME</button></div>'; return; }
+    const r = await api('/api/friends?day=' + G().day());
+    if (!r.ok) { el.innerHTML = `<p class="acctMsg">${esc(nicePlease(r.data))}</p>`; return; }
+    const f = r.data, link = `${SITE}/?friend=${f.code}`;
+    const row = (x, btns) => `<li><span class="fName">${esc(x.nickname)}</span><span class="fMi">${x.today != null ? fmt(x.today) + ' mi today' : ''}</span>${btns}</li>`;
+    el.innerHTML = `
+      <div class="codeRow"><label>YOUR FRIEND CODE</label><span class="code">BK-${esc(f.code)}</span></div>
+      <div class="acctBtns"><button type="button" class="big small" id="frInvite">\u2709 SHARE INVITE LINK</button></div>
+      <p class="acctMsg" id="frMsg" role="status">${esc(S.msg)}</p>
+      <form class="addForm" id="frAdd"><input id="frCode" placeholder="BK-XXXXXX" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend code"><button class="chip" type="submit">ADD</button></form>
+      ${f.incoming.length ? `<h3 class="fHead">REQUESTS</h3><ul class="fList">${f.incoming.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-accept="${esc(x.code)}">ACCEPT</button><button type="button" class="chip" data-remove="${esc(x.code)}" aria-label="Decline">\u2715</button></span>`)).join('')}</ul>` : ''}
+      <h3 class="fHead">FRIENDS${f.friends.length ? ` (${f.friends.length})` : ''}</h3>
+      ${f.friends.length ? `<ul class="fList">${f.friends.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-remove="${esc(x.code)}" data-confirm="Remove ${esc(x.nickname)} from your friends?" aria-label="Remove">\u2715</button></span>`)).join('')}</ul>`
+        : '<p class="dlgNote small">No friends yet. Share your invite link, or add someone\u2019s code above.</p>'}
+      ${f.outgoing.length ? `<h3 class="fHead">WAITING FOR</h3><ul class="fList">${f.outgoing.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-remove="${esc(x.code)}" aria-label="Cancel request">\u2715</button></span>`)).join('')}</ul>` : ''}`;
+    S.msg = '';
+    $('#frInvite').onclick = async () => {
+      const text = `Fall down the rabbit hole with me on Bookillion! Add me as a friend: ${link}`;
+      try { if (navigator.share) { await navigator.share({ title: 'Bookillion', text, url: link }); return; } } catch (e) { return; }
+      try { await navigator.clipboard.writeText(link); $('#frMsg').textContent = 'Invite link copied!'; }
+      catch (e) { $('#frMsg').textContent = link; }
+    };
+    $('#frAdd').onsubmit = async (e) => {
+      e.preventDefault();
+      const r2 = await api('/api/friends/add', { code: $('#frCode').value });
+      S.msg = r2.ok ? (r2.data.status === 'friends' ? `You and ${r2.data.nickname} are now friends!` : `Request sent to ${r2.data.nickname}.`) : nicePlease(r2.data);
+      renderFriends();
+    };
+    for (const b of el.querySelectorAll('[data-accept]')) b.onclick = async () => { const r2 = await api('/api/friends/accept', { code: b.dataset.accept }); S.msg = r2.ok ? 'Friend added!' : nicePlease(r2.data); renderFriends(); };
+    for (const b of el.querySelectorAll('[data-remove]')) b.onclick = async () => {
+      if (b.dataset.confirm && !confirm(b.dataset.confirm)) return;
+      const r2 = await api('/api/friends/remove', { code: b.dataset.remove }); S.msg = r2.ok ? '' : nicePlease(r2.data); renderFriends();
+    };
+  }
+
+  // a friend code from an invite link (?friend=CODE): add it once signed in with a nickname
+  async function useInvite() {
+    let code = null;
+    try { code = sessionStorage.getItem(INVITE); } catch (e) { /* private mode */ }
+    if (!code || !S.user || !S.user.nickname) return;
+    try { sessionStorage.removeItem(INVITE); } catch (e) { /* private mode */ }
+    if (code === S.user.code) return;
+    const r = await api('/api/friends/add', { code });
+    if (r.ok) {
+      S.msg = r.data.status === 'friends' ? `You and ${r.data.nickname} are now friends!` : `Friend request sent to ${r.data.nickname}.`;
+      openDlg('friendsDlg'); renderFriends();
+    }
+  }
+
+  /* ------------------------------------------------------------ leaderboard dialog */
+  async function renderBoard() {
+    const el = $('#boardBody');
+    for (const t of document.querySelectorAll('#boardDlg .tab')) t.setAttribute('aria-selected', String(t.dataset.scope === S.scope));
+    const cfg = await config();
+    if (!cfg.accounts) { el.innerHTML = '<p class="dlgNote">The leaderboard is coming soon.</p>'; return; }
+    if (S.user === undefined) await refreshMe();
+    if (S.scope === 'friends' && !S.user) { el.innerHTML = signInPrompt('Sign in to compare today\u2019s fall with your friends.'); return; }
+    el.innerHTML = '<p class="dlgNote">Loading\u2026</p>';
+    const day = G().day();
+    $('#boardSub').textContent = `TODAY\u2019S FALL \u00b7 #${day}`;
+    const r = await api(`/api/board?day=${day}&scope=${S.scope}`);
+    if (!r.ok) { el.innerHTML = `<p class="acctMsg">${esc(nicePlease(r.data))}</p>`; return; }
+    const b = r.data;
+    const rows = b.top.map((t) => `<li class="${t.me ? 'me' : ''}"><span class="bRank">${t.rank}</span><span class="bName">${esc(t.nickname)}</span><span class="bMi">${fmt(t.miles)} mi</span></li>`).join('');
+    let foot = '';
+    if (!S.user) foot = `<div class="boardFoot">${signInPrompt('Sign in to put your fall on the board.')}</div>`;
+    else if (!S.user.nickname) foot = '<div class="boardFoot"><button type="button" class="link" data-acct-open>PICK A NICKNAME TO APPEAR HERE</button></div>';
+    else if (b.mine && !b.top.some((t) => t.me)) foot = `<ol class="board"><li class="me"><span class="bRank">${b.mine.rank}</span><span class="bName">${esc(b.mine.nickname)}</span><span class="bMi">${fmt(b.mine.miles)} mi</span></li></ol>`;
+    else if (!b.mine) foot = '<p class="dlgNote small">Play today\u2019s fall to get on the board.</p>';
+    el.innerHTML = (rows ? `<ol class="board">${rows}</ol>` : `<p class="dlgNote">${S.scope === 'friends' ? 'None of your friends have fallen today yet.' : 'Nobody has fallen today yet. Be the first!'}</p>`)
+      + (b.total > 50 ? `<p class="dlgNote small">${fmt(b.total)} players today</p>` : '') + foot;
+  }
+
+  const signInPrompt = (why) => `<p class="acctLede">${esc(why)}</p><div class="acctBtns"><button type="button" class="big small" data-acct-open>SIGN IN</button></div>`;
+
+  /* ------------------------------------------------------------ wiring */
+  function wire() {
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest && e.target.closest('[data-open], [data-open-dlg], [data-acct-open]');
+      if (!t) return;
+      const id = t.dataset.openDlg || (t.hasAttribute('data-acct-open') ? 'accountDlg' : t.dataset.open);
+      if (t.dataset.openDlg || t.hasAttribute('data-acct-open')) openDlg(id);
+      if (!['accountDlg', 'friendsDlg', 'boardDlg'].includes(id)) return;
+      // always show fresh info: they may have signed in elsewhere, or just finished a fall
+      const go = () => (id === 'accountDlg' ? renderAccount() : id === 'friendsDlg' ? renderFriends() : renderBoard());
+      config().then((c) => (c.accounts ? refreshMe() : null)).then(go, go);
+    });
+    for (const t of document.querySelectorAll('#boardDlg .tab')) t.onclick = () => { S.scope = t.dataset.scope; renderBoard(); };
+
+    // invite links: bookillion.com/?friend=CODE
+    const q = new URLSearchParams(location.search), code = q.get('friend');
+    if (code && /^[A-Za-z0-9-]{6,9}$/.test(code)) {
+      try { sessionStorage.setItem(INVITE, code.toUpperCase().replace(/^BK-?/, '')); } catch (e) { /* private mode */ }
+      q.delete('friend');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+      setTimeout(async () => {
+        await refreshMe();
+        if (S.user && S.user.nickname) useInvite();
+        else { S.msg = 'Sign in to add your friend.'; openDlg('accountDlg'); renderAccount(); }
+      }, 900);
+    } else {
+      // quietly check whether this browser is signed in (no Google script needed)
+      config().then((c) => { if (c.accounts) refreshMe(); });
+    }
+  }
+
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+})();
