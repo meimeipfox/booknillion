@@ -45,7 +45,7 @@ Answers are checked only against lists built ahead of time (no live lookups in t
 - Falling uses real gravity, then she settles on a spring. While dropping she spins, and rare answers make her tumble. Landings add squash and stretch, screen shake and particle bursts.
 
 ## Debug
-- `?sequel=1` unlocks today's Sequel Pack for testing (it's a $1.99 one-day purchase; payments aren't wired up yet). `?shot=sequel&sequel=1&it=2.5` holds the looking-glass intro at a moment.
+- The Sequel Pack is free while it's being tested (`SEQUEL_FREE` in `js/game.js`). Once it's a paid one-day purchase, `?sequel=1` unlocks today's for testing. `?shot=sequel&sequel=1&it=2.5` holds the looking-glass intro at a moment.
 `index.html?shot=play|result|end|surprise|fall&miles=2400` jumps straight to a state. Add `&sim=6` to run fixed physics steps per frame, for headless screenshots. With `shot=surprise`, add `&st=4` to hold the Cheshire Cat at one moment (in seconds of its act).
 
 ## The surprise

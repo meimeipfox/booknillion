@@ -207,9 +207,10 @@
     $('#startBtn').innerHTML = done ? '\u25bc SEE TODAY\u2019S FALL \u25bc' : '\u25bc FOLLOW THE WHITE RABBIT \u25bc';
   }
 
-  // The Sequel Pack is bought for one day at a time. Until payments are set up, only a stored purchase for today
-  // (or ?sequel=1 for testing) opens it.
-  const hasSequel = () => { try { return localStorage.getItem('bookillion.sequel') === String(G.day) || new URLSearchParams(location.search).get('sequel') === '1'; } catch (e) { return false; } };
+  // The Sequel Pack is FREE while we test it. When it becomes a paid one-day purchase, set SEQUEL_FREE to false:
+  // then only a stored purchase for today (or ?sequel=1 for testing) opens it.
+  const SEQUEL_FREE = true;
+  const hasSequel = () => { if (SEQUEL_FREE) return true; try { return localStorage.getItem('bookillion.sequel') === String(G.day) || new URLSearchParams(location.search).get('sequel') === '1'; } catch (e) { return false; } };
   const results = (mode) => (mode === 'sequel' ? store.seq : store.days);
   let starting = false;
   async function begin(mode) {
@@ -960,7 +961,7 @@
     $('#startBtn').addEventListener('mouseleave', () => { face.hover = false; });
     $('#nextBtn').onclick = next;
     $('#againBtn').onclick = () => begin('sequel');
-    $('#buySequel').onclick = () => { $('#buyMsg').textContent = 'Coming soon \u2014 the White Rabbit is still setting up the till.'; };
+    $('#buySequel').onclick = () => { $('#shopDlg').close(); begin('sequel'); };
     $('#meadowBtn').onclick = toMeadow;
     $('#shareBtn').onclick = async () => {
       const txt = shareText();
