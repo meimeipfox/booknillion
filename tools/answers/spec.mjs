@@ -214,3 +214,33 @@ export const DESC = {
   series: /series|novels|books|trilogy|sequence/i,
   universe: /fictional|universe|franchise|world|continent/i,
 };
+
+/* ---------------- the pool from NEW_DAY on (js/rules.js): no author prompts, easy for everyone ----------------
+ * Prompts above keep their `level`, which only replays the launch days. The new pool is set by `pool` ('daily' | 'sequel')
+ * and `cat` (a theme: no day gets two prompts of the same theme when it can be helped). */
+const KEEP = {
+  'chars-harry-potter': ['daily', 'potter'], 'chars-tolkien': ['daily', 'chars'], 'chars-narnia': ['daily', 'chars'], 'chars-alice': ['daily', 'chars'],
+  'chars-dahl': ['daily', 'kids'], 'chars-seuss': ['daily', 'kids'], 'chars-pooh': ['daily', 'kids'], 'chars-peter-pan': ['daily', 'chars'],
+  'chars-oz': ['daily', 'chars'], 'chars-sherlock': ['daily', 'chars'], 'chars-hunger-games': ['daily', 'chars'], 'chars-percy-jackson': ['daily', 'chars'],
+  'chars-twilight': ['daily', 'chars'], 'chars-asoiaf': ['daily', 'chars'],
+  'book-to-movie': ['daily', 'books'], 'book-to-tv': ['daily', 'books'], 'book-to-animated': ['daily', 'books'],
+  'fairy-tales': ['daily', 'fairytale'], 'fictional-dogs': ['daily', 'kinds'], 'fictional-cats': ['daily', 'kinds'],
+  'picture-books': ['sequel', 'kids'], 'horror-books': ['sequel', 'books'], 'fantasy-books': ['sequel', 'books'], 'scifi-books': ['sequel', 'books'],
+  'mystery-books': ['sequel', 'books'], 'dystopian-books': ['sequel', 'books'], 'shakespeare-plays': ['sequel', 'books'],
+  'chars-shakespeare': ['sequel', 'chars'], 'chars-austen': ['sequel', 'chars'], 'chars-dickens': ['sequel', 'chars'], 'chars-christie': ['sequel', 'chars'],
+  'chars-discworld': ['sequel', 'chars'], 'chars-potter-beatrix': ['sequel', 'kids'], 'graphic-novels': ['sequel', 'comics'],
+};
+for (const p of PROMPTS) if (KEEP[p.id]) [p.pool, p.cat] = KEEP[p.id];
+
+// hand-picked lists (tools/answers/easy/*.json): [{ id, q, cat, level: 1 daily | 2 sequel, items: [{ t: Wikipedia title, a: [aliases] }] }]
+{
+  const fs = await import('node:fs'), path = await import('node:path');
+  const dir = path.join(path.dirname(new URL(import.meta.url).pathname), 'easy');
+  const taken = new Set(PROMPTS.map((p) => p.id));
+  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+    for (const e of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))) {
+      if (taken.has(e.id)) continue; taken.add(e.id);
+      PROMPTS.push({ id: e.id, q: e.q, pool: e.level === 2 ? 'sequel' : 'daily', cat: String(e.cat || 'misc').split('-')[0], src: { type: 'fixed', items: e.items } });
+    }
+  }
+}

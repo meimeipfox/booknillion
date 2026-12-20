@@ -290,14 +290,20 @@
   }
 
   /* ------------------------------------------------------------ hints: the commonest answer, mostly hidden.
-   * 1 free a day; more cost Books (js/account.js asks the server). A hinted answer falls no deeper than a Dormouse. */
+   * Free a day: 1 for guests, 3 when signed in; more cost Books (js/account.js asks the server). A hinted answer falls no deeper than a Dormouse. */
   const HINTS = 'bookillion.hints';
   const hintsUsed = () => { try { const h = JSON.parse(localStorage.getItem(HINTS)); return h && h.day === G.day ? h.ids : []; } catch (e) { return []; } };
   const noteHint = (id) => { try { localStorage.setItem(HINTS, JSON.stringify({ day: G.day, ids: [...new Set([...hintsUsed(), id])] })); } catch (e) { /* private mode */ } };
+  // signed-in players get more free hints a day than guests
+  const freeHintsLeft = () => {
+    const signedIn = !!(window.BK_ACCOUNT && window.BK_ACCOUNT.signedIn());
+    return Math.max(0, (signedIn ? R_.BOOKS.freeHints : R_.BOOKS.freeHintsGuest) - hintsUsed().length);
+  };
   function paintHint(msg) {
     const p = G.prompts[G.i], on = !!G.hints[G.i], btn = $('#hintBtn'), txt = $('#hintText');
     btn.hidden = on; btn.disabled = false;
-    $('#hintLbl').textContent = hintsUsed().length < R_.BOOKS.freeHints ? 'HINT \u00b7 FREE' : `HINT \u00b7 ${R_.BOOKS.hint} BOOKS`;
+    const left = freeHintsLeft();
+    $('#hintLbl').textContent = left > 0 ? `HINT \u00b7 ${left} FREE` : `HINT \u00b7 ${R_.BOOKS.hint} BOOKS`;
     txt.hidden = !on && !msg;
     if (on) txt.innerHTML = `<b>${esc(R_.hintAnswer(p.list))}</b><small>a hinted answer falls like a Dormouse</small>`;
     else if (msg) txt.innerHTML = msg;
@@ -306,7 +312,7 @@
     if (G.state !== 'prompt' || G.hints[G.i]) return;
     const i = G.i, p = G.prompts[i], btn = $('#hintBtn');
     btn.disabled = true; $('#hintLbl').textContent = '\u2026';
-    const free = hintsUsed().length < R_.BOOKS.freeHints;
+    const free = freeHintsLeft() > 0;
     const r = window.BK_ACCOUNT ? await window.BK_ACCOUNT.hint(G.mode, G.day, p.id, free) : { ok: free, msg: 'You\u2019ve used today\u2019s free hint.' };
     if (G.state !== 'prompt' || G.i !== i) return;               // time ran out meanwhile
     if (!r.ok) { paintHint(r.msg); btn.disabled = false; return; }

@@ -32,18 +32,53 @@
     for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
     return idx;
   }
-  // the day's seven (daily: level-1 prompts only)
+  /* ---- the launch days (before NEW_DAY): 7 random prompts a day from the original pool (`level`), kept so those days replay */
+  const legacy = (prompts) => prompts.filter((p) => p.level === 1 || p.level === 2);
   function pickPrompts(prompts, seed, daily) {
-    const pool = daily ? prompts.filter((p) => p.level === 1) : prompts;
+    const all = legacy(prompts), pool = daily ? all.filter((p) => p.level === 1) : all;
     return shuffled(pool.length, rng(seed * 9973 + 7)).slice(0, 7).map((i) => pool[i]);
   }
-  // the Sequel Pack: 7 more prompts for the day (the same for everyone), never one of the day's daily seven
   function pickSequel(prompts, day) {
     const daily = new Set(pickPrompts(prompts, day, true).map((p) => p.id));
-    const pool = prompts.filter((p) => !daily.has(p.id));
+    const pool = legacy(prompts).filter((p) => !daily.has(p.id));
     return shuffled(pool.length, rng(day * 7919 + 13)).slice(0, 7).map((i) => pool[i]);
   }
-  const promptsFor = (prompts, mode, day) => (mode === 'sequel' ? pickSequel(prompts, day) : pickPrompts(prompts, day, true));
+
+  /* ---- from NEW_DAY: a deck. Every prompt in the pool (`pool: 'daily' | 'sequel'`) is played once before any comes back,
+   * and each day's seven come from different themes (`cat`) whenever the deck allows. Same for everyone.
+   * Prompts added later carry `since` (the first day they may appear): a new deck starts that day, so days already
+   * played never change. */
+  const NEW_DAY = 3;                       // 21 Dec 2026
+  const decks = new Map();
+  function deckDay(prompts, which, day) {
+    const live = prompts.filter((p) => p.pool === which && (p.since || NEW_DAY) <= day);
+    const start = live.reduce((m, p) => Math.max(m, p.since || NEW_DAY), NEW_DAY), n = day - start;
+    const pool = live.sort((a, b) => (a.id < b.id ? -1 : 1));
+    if (pool.length < 7) return [];
+    const key = which + ':' + pool.map((p) => p.id).join(',');
+    let d = decks.get(key);
+    if (!d) { d = { seq: [], cycle: 0, left: [] }; decks.set(key, d); }
+    while (d.seq.length < (n + 1) * 7) {
+      if (!d.left.length) {
+        const r = rng(start * 131 + d.cycle * 7717 + (which === 'daily' ? 101 : 202)), order = shuffled(pool.length, r).map((i) => pool[i]);
+        // a new round: what was played in the last half-round waits until the end, so nothing comes back too soon
+        const recent = new Set(d.seq.slice(-Math.floor(pool.length / 2)).map((p) => p.id));
+        d.left = [...order.filter((p) => !recent.has(p.id)), ...order.filter((p) => recent.has(p.id))];
+        d.cycle++;
+      }
+      const day = d.seq.slice(d.seq.length - (d.seq.length % 7));               // this day's prompts so far
+      const ids = new Set(day.map((p) => p.id)), cats = new Set(day.map((p) => p.cat));
+      let k = d.left.findIndex((p) => !ids.has(p.id) && !cats.has(p.cat));
+      if (k < 0) k = d.left.findIndex((p) => !ids.has(p.id));
+      if (k < 0) { d.left = []; continue; }   // only repeats of today left in this cycle: start the next one
+      d.seq.push(d.left.splice(k, 1)[0]);
+    }
+    return d.seq.slice(n * 7, n * 7 + 7);
+  }
+  const promptsFor = (prompts, mode, day) => {
+    if (day >= NEW_DAY) return deckDay(prompts, mode === 'sequel' ? 'sequel' : 'daily', day);
+    return mode === 'sequel' ? pickSequel(prompts, day) : pickPrompts(prompts, day, true);
+  };
 
   // an answer file's text ("Name|alias:pct; …") → [{ name, pct, names }]
   function parseList(raw) {
@@ -60,7 +95,8 @@
     streakPer: 2,         // + 2 a day of streak…
     streakMax: 20,        // …up to 20
     hint: 15,             // each hint after the free one
-    freeHints: 1,         // free hints a day
+    freeHints: 3,         // free hints a day when signed in…
+    freeHintsGuest: 1,    // …and when not
     outfits: { classic: 0, gothic: 500, queen: 1200 },   // Alice's outfits, bought once with Books
   };
   // tierIds: the fall's seven tier ids; streak: the daily streak including this fall
@@ -79,5 +115,5 @@
   // A hinted answer can't fall deeper than the commonest tier.
   const capHinted = (tier) => (tier === TIMEOUT ? tier : TIERS[0]);
 
-  root.BK_RULES = { BOOKS, booksFor, hintAnswer, capHinted, TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, parseList };
+  root.BK_RULES = { NEW_DAY, BOOKS, booksFor, hintAnswer, capHinted, TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, parseList };
 })(typeof window !== 'undefined' ? window : globalThis);

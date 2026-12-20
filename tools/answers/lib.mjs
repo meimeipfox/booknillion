@@ -209,3 +209,23 @@ export function wbsearch(expr) {
     return out;
   });
 }
+
+// Where English Wikipedia titles really point: { title -> { to, fragment, missing } }, following redirects (50 per request).
+export async function resolveTitles(titles) {
+  const out = new Map(), need = [];
+  const file = (t) => path.join(CACHE, 'rt-' + crypto.createHash('sha1').update(t).digest('hex').slice(0, 20) + '.json');
+  for (const t of new Set(titles)) { if (fs.existsSync(file(t))) out.set(t, JSON.parse(fs.readFileSync(file(t), 'utf8'))); else need.push(t); }
+  for (let i = 0; i < need.length; i += 50) {
+    const batch = need.slice(i, i + 50);
+    const j = await getJSON('https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&titles=' + encodeURIComponent(batch.join('|')));
+    const q = (j && j.query) || {}, norm = new Map((q.normalized || []).map((n) => [n.from, n.to]));
+    const red = new Map((q.redirects || []).map((r) => [r.from, r]));
+    const pages = new Map((q.pages || []).map((p) => [p.title, p]));
+    for (const t of batch) {
+      const n = norm.get(t) || t, r = red.get(n), to = r ? r.to : n, pg = pages.get(to);
+      const v = { to, fragment: r && r.tofragment ? r.tofragment : '', missing: !pg || !!pg.missing || !!pg.invalid };
+      out.set(t, v); fs.writeFileSync(file(t), JSON.stringify(v));
+    }
+  }
+  return out;
+}

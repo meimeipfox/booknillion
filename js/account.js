@@ -318,14 +318,14 @@
     if (!cfg.accounts || !S.user) {
       if (free) return { ok: true, cost: 0 };
       return { ok: false, msg: cfg.accounts
-        ? 'That was today\u2019s free hint. <button type="button" class="link" data-acct-open>SIGN IN</button> to use Books for more.'
+        ? `That was today\u2019s free hint. <button type="button" class="link" data-acct-open>SIGN IN</button> for ${window.BK_RULES.BOOKS.freeHints} free hints a day.`
         : 'That was today\u2019s free hint. More hints come with Books, soon.' };
     }
     const r = await api('/api/hint', { mode, day, p });
     if (r.ok) { S.user.books = r.data.books; return { ok: true, cost: r.data.cost, books: r.data.books }; }
     if (r.status === 401) { S.user = null; return hint(mode, day, p, free); }
     if (r.data && r.data.error === 'not_enough_books')
-      return { ok: false, msg: `A hint costs ${r.data.cost} Books, and you have ${fmt(r.data.books)}. Every fall earns more!` };
+      return { ok: false, msg: `You\u2019ve used today\u2019s free hints. More cost ${r.data.cost} Books, and you have ${fmt(r.data.books)}. Every fall earns more!` };
     return { ok: false, msg: esc(nicePlease(r.data, 'The hint couldn\u2019t load. Try again.')) };
   }
 
@@ -375,6 +375,6 @@
     }
   }
 
-  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Try again.' })) };
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Try again.' })) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();
