@@ -9,6 +9,17 @@
     shop: "<svg viewBox=\"-12 -12 536 536\" fill=\"currentColor\" fill-rule=\"evenodd\" aria-hidden=\"true\"><path d=\"M189.5 69.0L192.0 68.5L197.0 69.8L203.5 74.0L207.2 81.0L207.2 88.0L204.2 95.0L157.8 172.0L156.9 174.0L158.0 175.4L353.8 175.0L353.2 172.0L306.8 95.0L303.8 88.0L303.8 81.0L307.5 74.0L314.0 69.8L320.0 68.5L329.0 71.8L332.2 75.0L392.7 175.0L471.0 175.5L477.0 177.8L482.2 183.0L484.4 188.0L484.5 194.0L481.5 201.0L475.0 206.2L471.0 207.5L462.0 207.8L460.5 210.0L429.2 400.0L424.2 412.0L417.0 422.3L412.0 427.5L404.0 433.2L388.0 440.2L374.0 442.5L136.0 442.5L123.0 440.2L107.0 433.2L95.0 423.5L86.8 412.0L81.8 400.0L79.6 390.0L50.2 209.0L48.0 207.5L39.0 207.2L33.0 204.5L29.0 200.3L26.8 196.0L26.8 187.0L29.0 182.7L33.0 178.5L40.0 175.5L118.3 175.0L178.8 75.0L182.0 71.8ZM165.5 251.0L174.0 250.5L179.0 252.8L183.2 257.0L186.5 265.0L186.5 352.0L185.2 357.0L181.5 363.0L173.0 367.5L168.0 367.5L162.0 365.2L157.0 360.4L154.5 355.0L154.5 263.0L155.8 259.0L158.5 255.0ZM250.5 251.0L259.0 250.5L264.0 252.8L269.2 258.0L271.5 264.0L271.5 354.0L268.0 361.5L264.0 365.2L258.0 367.5L253.0 367.5L246.6 365.0L241.8 360.0L239.5 354.0L239.5 264.0L242.5 257.0L246.6 253.0ZM335.5 251.0L344.0 250.5L348.0 251.8L353.0 255.6L356.5 263.0L356.5 355.0L354.2 360.0L350.0 364.5L343.0 367.5L337.0 367.2L330.0 363.5L325.8 357.0L324.5 352.0L324.5 265.0L328.0 256.6L331.6 253.0Z\"/></svg>",
   };
 
+  // Line icons drawn to match the traced ones' size and stroke weight.
+  const line = (body) => `<svg viewBox="-12 -12 536 536" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  const DRAWN = {
+    home: line('<path d="M40 248L256 56l216 192"/><path d="M104 200v264h304V200"/><path d="M208 464V328h96v136"/>'),
+    account: line('<circle cx="256" cy="256" r="216"/><circle cx="184" cy="208" r="14" fill="currentColor"/><circle cx="328" cy="208" r="14" fill="currentColor"/><path d="M160 312q96 88 192 0"/>'),
+    friends: line('<path d="M256 452L84 280a104 104 0 0 1 172-152a104 104 0 0 1 172 152z"/>'),
+    board: line('<path d="M56 144l104 144 96-192 96 192 104-144-40 248H96z"/><path d="M96 448h320"/>'),
+    help: line('<circle cx="256" cy="256" r="216"/><path d="M188 200a68 68 0 1 1 100 60c-22 12-32 28-32 52"/><circle cx="256" cy="384" r="10" fill="currentColor"/>'),
+    cookie: line('<path d="M256 40a216 216 0 1 0 216 216a80 80 0 0 1-104-88a80 80 0 0 1-112-128z"/><circle cx="176" cy="216" r="12" fill="currentColor"/><circle cx="224" cy="352" r="12" fill="currentColor"/><circle cx="336" cy="312" r="12" fill="currentColor"/>'),
+  };
+
   const GRIDS = {
     menu: [ // three bars
       '................',
@@ -44,7 +55,7 @@
     return `<svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;
   };
 
-  const ICONS = { ...TRACED };
+  const ICONS = { ...TRACED, ...DRAWN };
   for (const k in GRIDS) ICONS[k] = toSvg(GRIDS[k]);
   window.ICONS = ICONS;
   for (const el of document.querySelectorAll('[data-icon]')) el.insertAdjacentHTML('afterbegin', ICONS[el.dataset.icon] || '');
