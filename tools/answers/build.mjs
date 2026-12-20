@@ -1,0 +1,333 @@
+// Builds Bookillion's answer lists from Wikidata (facts), Wikipedia page views and Open Library reading logs (popularity).
+// Usage: node tools/answers/build.mjs [prompt-id ...]
+// Output: data/answers/<id>.js (one per prompt), js/prompts.js (the prompt pool), tools/answers/report.md (for review)
+import fs from 'node:fs';
+import path from 'node:path';
+import { sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, find, entities, wbsearch } from './lib.mjs';
+import { PROMPTS, DESC } from './spec.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const OUT = path.join(ROOT, 'data/answers');
+fs.mkdirSync(OUT, { recursive: true });
+
+// Wikidata classes, checked by hand against their descriptions
+const CLASS = {
+  "children's writer": 'Q4853732', poet: 'Q49757', playwright: 'Q214917', novelist: 'Q6625963', 'science fiction writer': 'Q18844224',
+  'fairy tale': 'Q699', poem: 'Q5185279', 'graphic novel': 'Q725377', 'picture book': 'Q254554', 'book series': 'Q277759',
+  'young adult literature': 'Q1233720', 'dystopian fiction': 'Q15062348', 'science fiction': 'Q24925', fantasy: 'Q132311',
+  'horror literature': 'Q193606', 'horror fiction': 'Q16575965', 'romance novel': 'Q858330', 'detective fiction': 'Q186424',
+  'crime novel': 'Q208505', 'Gothic fiction': 'Q20669641', 'historical novel': 'Q192239', 'war novel': 'Q908667', thriller: 'Q182015',
+  memoir: 'Q112983', autobiography: 'Q4184', 'fictional dog': 'Q15720625', 'fictional cat': 'Q27120684', 'fictional detective': 'Q3656924',
+  'fictional robot': 'Q18327510', 'fictional horse': 'Q2962925', 'fictional bear': 'Q27132946', 'fictional location': 'Q3895768',
+  'fictional school': 'Q89375447', wizard: 'Q148401', 'Newbery Medal': 'Q622813', 'Booker Prize': 'Q160082',
+  'Pulitzer Prize for Fiction': 'Q833633', 'Caldecott Medal': 'Q1026417', 'Nobel Prize in Literature': 'Q37922', 'Hugo Award for Best Novel': 'Q255032',
+};
+const BOOK_T = 'wd:Q8261 wd:Q7725634 wd:Q571 wd:Q47461344 wd:Q277759 wd:Q149537 wd:Q254554 wd:Q725377 wd:Q1279564';
+const NOT_EDITION = 'FILTER NOT EXISTS { ?item wdt:P629 ?ed }';
+
+/* ---------------------------------------------------------------- queries */
+// wrap an inner pattern that binds ?item: label, enwiki article, sitelinks, English aliases, an author's name
+function wrap(inner, { needArticle = true, author = false } = {}) {
+  return { q: `SELECT DISTINCT ?item WHERE { ${inner} }`, needArticle, author };
+}
+const wrapQ = (w) => ({ q: w.q, needArticle: w.needArticle, withAuthor: w.author });
+const ids = (xs) => xs.map((x) => 'wd:' + x).join(' ');
+// every subclass of some classes/genres, fetched in a small query of its own: walking the tree inside a big query is what times out
+async function subList(qids) {
+  const rows = await sparql(`SELECT DISTINCT ?c WHERE { VALUES ?top { ${ids(qids)} } ?c wdt:P279* ?top }`);
+  return [...new Set([...qids, ...rows.map((r) => r.c.split('/').pop())])].filter((q) => /^Q\d+$/.test(q));
+}
+const subs = async (qids) => ids(await subList(qids));
+// Wikidata search expressions: "prop is one of vals" split into pieces that fit the search box (300 characters) next to `rest`
+function searches(prop, vals, rest) {
+  const out = []; let cur = [];
+  const expr = (xs) => `haswbstatement:"${xs.map((v) => prop + '=' + v).join('|')}" ${rest}`.trim();
+  for (const v of vals) { if (cur.length && expr([...cur, v]).length > 295) { out.push(expr(cur)); cur = []; } cur.push(v); }
+  if (cur.length) out.push(expr(cur));
+  return out;
+}
+const BOOK_S = 'haswbstatement:"P31=Q7725634|P31=Q8261|P31=Q571|P31=Q47461344|P31=Q277759|P31=Q149537|P31=Q254554|P31=Q725377"';
+
+async function authorIds(names) {
+  const out = [];
+  for (const n of names) { const r = await find(n, DESC.author); out.push(r); }
+  return out;
+}
+
+async function queryFor(p) {
+  const s = p.src;
+  switch (s.type) {
+    case 'works': {
+      const au = await authorIds([...s.authors, ...(s.also || [])]);
+      p.resolved = au.map((x) => `${x.label} = ${x.id} (${x.desc})`);
+      const kind = s.plays ? '?item wdt:P31/wdt:P279* wd:Q25379 .'
+        : 'FILTER NOT EXISTS { ?item wdt:P31 ?bad . VALUES ?bad { wd:Q13442814 wd:Q3331189 wd:Q1980247 wd:Q191067 wd:Q18918145 } }';  // not articles, editions, chapters, essays…
+      return { ...wrapQ(wrap(`VALUES ?a { ${ids(au.map((x) => x.id))} } ?item wdt:P50 ?a . ${kind} ${NOT_EDITION}`)), book: true, minPop: 0 };
+    }
+    case 'chars': {
+      const parts = [];
+      if (s.series) { const r = await find(s.series, DESC.series); p.resolved = [`series ${r.label} = ${r.id} (${r.desc})`]; parts.push(`{ ?w (wdt:P179|wdt:P361)* wd:${r.id} . ?item wdt:P1441 ?w }`); }
+      if (s.author) { const [r] = await authorIds([s.author]); (p.resolved ||= []).push(`author ${r.label} = ${r.id} (${r.desc})`); parts.push(`{ ?w wdt:P50 wd:${r.id} . ?item wdt:P1441 ?w }`); }
+      if (s.universe) { const r = await find(s.universe, DESC.universe); p.resolved.push(`universe ${r.label} = ${r.id} (${r.desc})`); parts.push(`{ ?item wdt:P1080 wd:${r.id} }`); }
+      return { ...wrapQ(wrap(`${parts.join(' UNION ')} ?item wdt:P31/wdt:P279* wd:Q95074 . FILTER NOT EXISTS { ?item wdt:P31 wd:Q5 }`, { needArticle: false })), minPop: 0 };
+    }
+    case 'people':
+      return { ...wrapQ(wrap(`VALUES ?o { ${ids(s.occupations.map((o) => CLASS[o]))} } ?item wdt:P106 ?o ; wdt:P31 wd:Q5 . ${s.minSl ? `?item wikibase:sitelinks ?s0 . FILTER(?s0 >= ${s.minSl})` : ''}`)), minPop: s.minPop, byWorks: s.works || '' };
+    case 'kidsAuth': {
+      // wrote 2+ children's books. Wikidata's "children's writer" label alone isn't trusted: it's on Dickens, Charles III, Colleen Hoover…
+      const kids = `{ VALUES ?g { wd:Q131539 wd:Q8275050 wd:Q21615367 wd:Q254554 wd:Q56451354 } ?w wdt:P136 ?g } UNION { VALUES ?k { wd:Q254554 wd:Q8275050 wd:Q21615367 } ?w wdt:P31 ?k }`;
+      return { ...wrapQ(wrap(`{ SELECT ?item (COUNT(DISTINCT ?w) AS ?c) WHERE { ${kids} ?w wdt:P50 ?item . ?item wdt:P31 wd:Q5 } GROUP BY ?item }
+        FILTER(?c >= 2)`)), minPop: s.minPop, extra: s.include || [], byWorks: kids };
+    }
+    case 'genreAuth': {
+      const g = await subs([s.genre, ...(s.also || [])].map((x) => CLASS[x]));
+      return { ...wrapQ(wrap(`{ SELECT ?item (COUNT(DISTINCT ?w) AS ?c) WHERE { VALUES ?g { ${g} } ?w wdt:P136 ?g ; wdt:P50 ?item . ?item wdt:P31 wd:Q5 } GROUP BY ?item HAVING (?c >= ${s.min}) }`)), minPop: s.minPop, byWorks: `VALUES ?g { ${g} } ?w wdt:P136 ?g .` };
+    }
+    case 'genre': {
+      const g = await subList([s.genre, ...(s.also || [])].map((x) => CLASS[x]));
+      return { search: searches('P136', g, BOOK_S + ' -haswbstatement:P629'), book: true, minPop: s.minPop };
+    }
+    case 'award':
+      return s.people
+        ? { ...wrapQ(wrap(`?item wdt:P166 wd:${CLASS[s.award]} ; wdt:P31 wd:Q5 .`)), minPop: 0 }
+        : { search: [`haswbstatement:P166=${CLASS[s.award]} -haswbstatement:P31=Q5`], book: true, minPop: 0 };
+    case 'adapted': {
+      const film = s.to === 'tv' ? 'VALUES ?ft { wd:Q5398426 wd:Q1259759 } ?f wdt:P31 ?ft .'
+        : s.to === 'animated' ? '{ VALUES ?ft { wd:Q29168811 wd:Q202866 } ?f wdt:P31 ?ft . } UNION { ?f wdt:P136 wd:Q202866 ; wdt:P31 wd:Q11424 . }'
+        : 'VALUES ?ft { wd:Q11424 wd:Q24869 wd:Q29168811 wd:Q506240 } ?f wdt:P31 ?ft .';
+      return { ...wrapQ(wrap(`${film} ?f wdt:P144 ?item . VALUES ?t { ${BOOK_T} } ?item wdt:P31 ?t . ${NOT_EDITION}`, { author: true })), book: true, minPop: s.minPop };
+    }
+    case 'inst': {
+      const cl = await subList(s.classes.map((x) => CLASS[x]));
+      // a kind of book (picture book, fairy tale…) is often recorded as the genre of a "literary work" instead: search both
+      const srch = searches('P31', cl, '-haswbstatement:P31=Q5 -haswbstatement:P629');
+      if (!s.fiction && !s.typeOnly) srch.push(...searches('P136', cl, BOOK_S + ' -haswbstatement:P629'));
+      return { search: srch, needArticle: !s.fiction, book: !s.fiction, minPop: s.minPop || 0 };
+    }
+    case 'places':
+      return { ...wrapQ(wrap(`VALUES ?c { ${await subs(['Q3895768'])} } ?item wdt:P31 ?c ; wdt:P1441 ?w . VALUES ?t { ${BOOK_T} } ?w wdt:P31 ?t .`)), minPop: s.minPop };
+    case 'title': case 'before':
+      return { corpus: true, minPop: s.minPop };
+    case 'fixed':
+      return { fixed: s.titles, book: !!s.book, minPop: 0 };
+  }
+  throw new Error('unknown source ' + s.type);
+}
+
+// well-known books, for the title and "published before" prompts (fetched once per book type)
+let corpusCache = null;
+async function corpus() {
+  if (corpusCache) return corpusCache;
+  const rows = [];
+  for (const t of ['Q8261', 'Q7725634', 'Q571', 'Q277759', 'Q254554', 'Q149537', 'Q47461344']) {
+    rows.push(...await sparql(`SELECT ?item ?itemLabel ?sl (MIN(YEAR(?d)) AS ?year) WHERE {
+      ?item wdt:P31 wd:${t} ; wikibase:sitelinks ?sl . FILTER(?sl >= 5)
+      OPTIONAL { ?item wdt:P577 ?d }
+      ?item rdfs:label ?itemLabel FILTER(LANG(?itemLabel) = "en")
+    } GROUP BY ?item ?itemLabel ?sl`, true));
+  }
+  const seen = new Set();
+  corpusCache = rows.filter((r) => !seen.has(r.item) && seen.add(r.item));
+  return corpusCache;
+}
+
+/* ---------------------------------------------------------------- Open Library bibliographies */
+const SMALL = new Set(['a', 'an', 'the', 'and', 'but', 'or', 'of', 'in', 'on', 'to', 'for', 'with', 'at', 'by', 'from', 'as', 'into', 'nor']);
+const titleCase = (t) => /[A-Z].*\s[a-z]{4,}/.test(t) || t === t.toLowerCase()
+  ? t.split(' ').map((w, i) => (i && SMALL.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1))).join(' ') : t;
+const JUNK = /box(ed)? ?set|\bset\b|collection|bundle|omnibus|books? \d|\d ?books|summary|study guide|sparknotes|cliffs ?notes|coloring|colouring|journal|calendar|cookbook|unauthori[sz]ed|edition\)|\(.*edition|spanish|french|german|italian|\/| & |, and |\btrilogy\b.*\b(set|collection)|complete works|selected|works of|anthology|treasury|sampler|activity|sticker|audio|cd\b|\bvol(ume)?s? \d+ ?- ?\d+/i;
+const LATIN = /^[\u0000-\u024F\u2010-\u201F\s]+$/;
+async function olWorks(authors) {
+  const out = [], want = new Set(authors.map(norm));
+  for (const a of authors) {
+    for (const d of await openLibraryAuthor(a)) {
+      if (!d.title || !want.has(norm(d.authors[0] || '')) || d.readers < 15 || JUNK.test(d.title) || !LATIN.test(d.title) || d.title.length > 70) continue;
+      if (d.lang.length && !d.lang.includes('eng')) continue;
+      out.push({ qid: null, name: titleCase(d.title.replace(/\s*[:(].*$/, '').trim()), article: null, sl: 0, author: a, aliases: [], ol: { found: true, readers: d.readers, editions: d.editions } });
+    }
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------- names & aliases */
+const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/&/g, ' and ').replace(/['\u2019`".]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^(the|a|an) /, '');
+const BAD_LABEL = /^(Q\d+|List of|Bibliography|Category:|Template:|.*\bbibliography\b|.*\b(filmography|discography)\b)/i;
+const clean = (l) => l.replace(/\s*\((novel|book|play|poem|short story|story|novella|character|series|book series|novel series|fairy tale)\)\s*$/i, '').trim();
+const STOP = new Set(['the', 'mr', 'mrs', 'miss', 'ms', 'dr', 'sir', 'lady', 'lord', 'king', 'queen', 'prince', 'princess', 'little', 'big', 'old', 'young', 'great', 'saint', 'captain', 'uncle', 'aunt', 'professor', 'doctor', 'baby', 'father', 'mother', 'brother', 'sister', 'and', 'of', 'van', 'von', 'de', 'la', 'le']);
+
+function aliasesFor(e, kind) {
+  const out = new Set([e.name]);
+  for (const al of e.aliases) if (al.length >= 3 && al.length <= 80 && !/^\d+$/.test(al) && !/[()]/.test(al)) out.add(al);
+  const sub = e.name.split(/:\s| \u2013 | \u2014 | - /)[0]; if (sub.length >= 4) out.add(sub);
+  if (kind === 'person' || kind === 'char') {
+    const toks = e.name.replace(/\s*\(.*\)\s*$/, '').split(/\s+/);
+    if (toks.length >= 2) {
+      const last = toks[toks.length - 1], first = toks[0];
+      if (last.length >= 4 && !STOP.has(last.toLowerCase())) out.add('#' + last);       // '#' = only if unique in the list
+      if (kind === 'char' && first.length >= 4 && !STOP.has(first.toLowerCase())) out.add('#' + first);
+      out.add(e.name.replace(/\b([A-Z])\.\s*/g, '$1'));                                  // J. K. Rowling -> JK Rowling
+    }
+  }
+  return [...out];
+}
+
+/* ---------------------------------------------------------------- popularity -> share */
+// share of players we'd expect to give each answer: popularity^k, normalised, with k chosen so the top answer gets ~top%
+function shares(pops, top) {
+  const lp = pops.map((v) => Math.log(Math.max(v, 1)));
+  const share = (k) => { const m = Math.max(...lp); const w = lp.map((x) => Math.exp(k * (x - m))); const s = w.reduce((a, b) => a + b, 0); return w.map((x) => (100 * x) / s); };
+  let lo = 0.2, hi = 4;
+  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (Math.max(...share(mid)) < top) lo = mid; else hi = mid; }
+  return share((lo + hi) / 2);
+}
+
+/* ---------------------------------------------------------------- authors of book items (for Open Library lookups) */
+async function bookAuthors(qids) {
+  const out = new Map();
+  for (let i = 0; i < qids.length; i += 200) {
+    const rows = await sparql(`SELECT ?item (SAMPLE(?auL) AS ?author) WHERE { VALUES ?item { ${ids(qids.slice(i, i + 200))} } ?item wdt:P50 ?au . ?au rdfs:label ?auL FILTER(LANG(?auL) = "en") } GROUP BY ?item`);
+    for (const r of rows) out.set(r.item.split('/').pop(), r.author);
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------- build one prompt */
+async function build(p) {
+  const t0 = Date.now(), T = (m) => process.env.VERBOSE && console.log(`    ${((Date.now() - t0) / 1000).toFixed(1)}s ${m}`);
+  const plan = await queryFor(p); T('plan');
+  let qids;
+  if (plan.fixed) qids = [];
+  else if (plan.search) { qids = []; for (const x of plan.search) qids.push(...await wbsearch(x)); T(plan.search.length + ' searches'); }
+  else if (plan.corpus) {
+    const all = await corpus(), s = p.src;
+    const hit = s.type === 'title' ? all.filter((r) => new RegExp(s.re, 'i').test(clean(r.itemLabel))) : all.filter((r) => r.year && +r.year < s.year && +r.year > 1000);
+    qids = hit.map((r) => r.item.split('/').pop()); plan.book = true;
+  } else qids = (await sparql(plan.q, ['people', 'genreAuth', 'kidsAuth', 'genre', 'inst', 'places', 'award', 'adapted'].includes(p.src.type))).map((r) => r.item.split('/').pop());
+  if (plan.extra) for (const n of plan.extra) { const r = await find(n, DESC.author); qids.push(r.id); (p.resolved ||= []).push(`added ${r.label} = ${r.id} (${r.desc})`); }
+  qids = [...new Set(qids)].filter((q) => /^Q\d+$/.test(q));
+  T(qids.length + ' ids'); const ent = await entities(qids); T('entities');
+  const needArticle = plan.corpus ? true : plan.needArticle !== false;
+  let es = qids.map((q) => [q, ent.get(q)]).filter(([, v]) => v && v.label && !BAD_LABEL.test(v.label) && (!needArticle || v.enwiki) && !(v.enwiki && BAD_LABEL.test(v.enwiki)))
+    .map(([q, v]) => ({ qid: q, name: clean(v.label), article: v.enwiki, sl: v.sl, author: '', aliases: v.aliases }));
+  if (plan.fixed) es = plan.fixed.map((t) => ({ qid: null, name: clean(t), article: t, sl: 0, author: p.src.author || '', aliases: [] }));
+  if (plan.book && !plan.fixed) {
+    const au = await bookAuthors(es.map((e) => e.qid));
+    for (const e of es) e.author = au.get(e.qid) || '';
+  }
+  if (p.src.type === 'works' && !p.src.plays) es.push(...await olWorks([...p.src.authors, ...(p.src.also || [])]));
+  if (p.src.alsoTitles) es.push(...p.src.alsoTitles.map((t) => ({ qid: null, name: clean(t), article: t, sl: 0, author: '', aliases: [] })));
+  // one entry per name: keep the best-known item when two share a title (Wikidata first, Open Library fills gaps)
+  const byName = new Map();
+  for (const e of es) {
+    const k = norm(e.name); if (!k) continue; const o = byName.get(k);
+    if (!o) { byName.set(k, e); continue; }
+    const keep = (o.qid && !e.qid) ? o : (e.qid && !o.qid) ? e : (e.sl > o.sl ? e : o), other = keep === o ? e : o;
+    if (other.ol && (!keep.ol || other.ol.readers > keep.ol.readers)) keep.ol = other.ol;
+    byName.set(k, keep);
+  }
+  es = [...byName.values()];
+  // answers a person checked and found wrong for this prompt (Wikidata mislabels, internet fiction, thought experiments…)
+  const drop = new Set((p.src.exclude || []).map(norm));
+  if (drop.size) es = es.filter((e) => !drop.has(norm(e.name)));
+
+  T('authors/ol works'); const pvs = await pageviewsBatch(es.filter((e) => e.article).map((e) => e.article));
+  for (const e of es) e.pv = e.article ? pvs.get(e.article) || 0 : 0;
+  // an author is as well known as their books (of this kind), not as famous as they are: Madonna wrote a children's book, Churchill won a Nobel…
+  if (plan.byWorks !== undefined) {
+    es = es.sort((x, y) => y.pv - x.pv).slice(0, 2500);
+    if (p.src.desc) {   // what they're known for, by their Wikidata description: "English comedian and actor" isn't a poet, even with a poetry book
+      const re = new RegExp(p.src.desc, 'i'), keep = new Set();
+      for (let i = 0; i < es.length; i += 150) {
+        const rows = await sparql(`SELECT ?p ?d WHERE { VALUES ?p { ${ids(es.slice(i, i + 150).map((e) => e.qid))} } ?p schema:description ?d FILTER(LANG(?d) = "en") }`);
+        for (const r of rows) if (re.test(r.d)) keep.add(r.p.split('/').pop());
+      }
+      es = es.filter((e) => keep.has(e.qid));
+    }
+    const wpv = new Map(), arts = new Map();
+    for (let i = 0; i < es.length; i += 100) {
+      const rows = await sparql(`SELECT DISTINCT ?p ?a WHERE { VALUES ?p { ${ids(es.slice(i, i + 100).map((e) => e.qid))} } ?w wdt:P50 ?p . ${plan.byWorks}
+        ?a schema:about ?w ; schema:isPartOf <https://en.wikipedia.org/> . }`);
+      for (const r of rows) { const t = decodeURIComponent(r.a.split('/wiki/').pop()).replace(/_/g, ' '); (arts.get(r.p.split('/').pop()) || arts.set(r.p.split('/').pop(), []).get(r.p.split('/').pop())).push(t); }
+    }
+    const wv = await pageviewsBatch([...arts.values()].flat());
+    for (const e of es) { e.works = (arts.get(e.qid) || []).length; e.pv = (arts.get(e.qid) || []).reduce((s, t) => s + (wv.get(t) || 0), 0) + e.pv * 0.05; }
+    es = es.filter((e) => e.works > 0);
+    T('works popularity');
+  }
+  if (plan.book) {
+    const look = es.filter((e) => !e.ol).sort((x, y) => (y.pv + y.sl * 30) - (x.pv + x.sl * 30)).slice(0, p.src.type === 'works' ? 40 : 120);
+    await pool(look, 4, async (e) => { e.ol = await openLibrary(e.name, e.author || (p.src.authors || [])[0] || ''); });
+  }
+  T('pageviews+ol'); for (const e of es) {
+    const readers = e.ol ? e.ol.readers : 0;
+    e.pop = e.pv + readers * 40 + (plan.byWorks !== undefined ? 0 : e.sl * 30) + 1;
+  }
+  const minPop = plan.minPop || 0;
+  es = es.filter((e) => e.pop >= minPop || (e.ol && e.ol.readers >= 300)).sort((x, y) => y.pop - x.pop).slice(0, 1500);
+  if (!es.length) return { p, es, skipped: 'no answers' };
+
+  const kind = p.src.type === 'chars' || p.src.type === 'inst' && p.src.fiction ? 'char' : ['people', 'genreAuth'].includes(p.src.type) || p.src.people ? 'person' : 'book';
+  const top = es.length > 300 ? 22 : es.length > 60 ? 28 : es.length > 15 ? 34 : 40;
+  const pct = shares(es.map((e) => e.pop), top);
+  es.forEach((e, i) => { e.pct = pct[i]; e.keys = aliasesFor(e, kind); });
+  // one book under two names ("1984" next to "Nineteen Eighty-Four"): an answer whose name is another, better-known answer's alias is dropped
+  { const seen = new Map(); for (const e of es) for (const k of e.keys) { const n = norm(k.replace(/^#/, '')); if (!k.startsWith('#') && n && !seen.has(n)) seen.set(n, e); }
+    es = es.filter((e) => { const o = seen.get(norm(e.name)); return !o || o === e || o.pct < e.pct; }); }
+  // an alias that two answers share points to neither (unless it's one answer's own name)
+  const owners = new Map();
+  for (const e of es) for (const k of e.keys) { const n = norm(k.replace(/^#/, '')); if (!n) continue; (owners.get(n) || owners.set(n, new Set()).get(n)).add(e); }
+  // ...except a surname/first name where one owner is far better known ("Snape" -> Severus, not his parents)
+  const winner = (n) => { const o = [...owners.get(n)].sort((x, y) => y.pct - x.pct); return o.length === 1 || o[0].pct >= 4 * o[1].pct ? o[0] : null; };
+  for (const e of es) {
+    const own = norm(e.name);
+    e.keys = [...new Set(e.keys.filter((k) => { const n = norm(k.replace(/^#/, '')); if (!n) return false; if (n === own || owners.get(n).size === 1) return true;
+      return k.startsWith('#') && ![...owners.get(n)].some((o) => norm(o.name) === n) && winner(n) === e; }).map((k) => k.replace(/^#/, '')))]
+      .filter((k, i, arr) => arr.findIndex((x) => norm(x) === norm(k)) === i);
+    e.keys.sort((x, y) => (norm(x) === own ? -1 : norm(y) === own ? 1 : 0));
+  }
+  return { p, es };
+}
+
+const fmt = (v) => (v >= 1 ? v.toFixed(1) : v >= 0.1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toPrecision(2));
+const esc = (s) => s.replace(/[|;:]/g, (m) => ({ '|': '/', ';': ',', ':': ' -' }[m]));
+
+function write(res) {
+  const { p, es } = res;
+  const list = es.map((e) => e.keys.map(esc).join('|') + ':' + fmt(e.pct)).join('; ');
+  fs.writeFileSync(path.join(OUT, p.id + '.js'), `/* ${p.q} — ${es.length} answers. Generated by tools/answers/build.mjs; do not edit by hand. */\n(window.BK_ANSWERS = window.BK_ANSWERS || {})[${JSON.stringify(p.id)}] = ${JSON.stringify(list)};\n`);
+}
+
+/* ---------------------------------------------------------------- main */
+const only = process.argv.slice(2);
+const todo = only.length ? PROMPTS.filter((p) => only.includes(p.id)) : PROMPTS;
+const results = [];
+for (const p of todo) {
+  try {
+    const r = await build(p);
+    if (r.skipped || r.es.length < (p.src.type === 'works' ? 6 : 8)) { console.log(`SKIP ${p.id}: ${r.skipped || r.es.length + ' answers'}`); results.push({ ...r, skipped: r.skipped || 'too few answers' }); continue; }
+    write(r); results.push(r);
+    console.log(`ok   ${p.id.padEnd(26)} ${String(r.es.length).padStart(5)}  top: ${r.es.slice(0, 4).map((e) => e.name).join(' / ')}`);
+  } catch (e) { console.log(`FAIL ${p.id}: ${e.message}`); results.push({ p, es: [], skipped: 'error: ' + e.message }); }
+}
+
+// the prompt pool the game loads: only prompts that built, keeping any built earlier when run for a subset
+const built = new Set(fs.readdirSync(OUT).map((f) => f.replace(/\.js$/, '')));
+const pool_ = PROMPTS.filter((p) => built.has(p.id)).map((p) => ({ id: p.id, q: p.q, level: p.level }));
+fs.writeFileSync(path.join(ROOT, 'js/prompts.js'), `/* Bookillion prompt pool — generated by tools/answers/build.mjs from tools/answers/spec.mjs; do not edit by hand.
+ * Answers live in data/answers/<id>.js. level 1 = daily prompts, level 2 = Unlimited only. */
+window.PROMPTS = ${JSON.stringify(pool_, null, 1)};\n`);
+
+// a report for a human pass over the data
+const rep = ['# Answer lists — review report', '', `Generated ${new Date().toISOString().slice(0, 10)}. ${pool_.length} prompts in the pool.`, ''];
+for (const r of results) {
+  rep.push(`## ${r.p.q}  \`${r.p.id}\` (level ${r.p.level})`);
+  if (r.p.resolved) rep.push('Resolved: ' + r.p.resolved.join('; '));
+  if (r.skipped) { rep.push(`**Skipped:** ${r.skipped}`, ''); continue; }
+  rep.push(`${r.es.length} answers. Most common → rarest (share %):`, '');
+  rep.push(r.es.slice(0, 25).map((e) => `${e.name} ${fmt(e.pct)}`).join(' · '));
+  if (r.es.length > 25) rep.push('', '…rarest: ' + r.es.slice(-8).map((e) => `${e.name} ${fmt(e.pct)}`).join(' · '));
+  rep.push('');
+}
+fs.writeFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'report.md'), rep.join('\n'));
+console.log(`\n${pool_.length} prompts in the pool (${pool_.filter((p) => p.level === 1).length} daily-level).`);

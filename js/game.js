@@ -39,13 +39,28 @@
   const close = (n, k) => n === k || lev(n, k) <= tol(Math.min(n.length, k.length)) ||
     (k.length >= 5 && n.startsWith(k + ' ')) || (n.length >= 8 && n.split(' ').length >= 2 && k.startsWith(n + ' '));
 
-  for (const p of window.PROMPTS) {
-    p.list = p.a.split(';').map((e) => e.trim()).filter(Boolean).map((e) => {
-      const i = e.lastIndexOf(':');
-      const names = e.slice(0, i).split('|');
-      return { name: names[0], pct: parseFloat(e.slice(i + 1)), keys: names.map(norm) };
+  // Answer lists are built offline (tools/answers/build.mjs) and loaded only for the prompts being played.
+  const ANS_V = '1';
+  const loading = {};
+  function loadList(p) {
+    if (p.list) return Promise.resolve();
+    loading[p.id] = loading[p.id] || new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = 'data/answers/' + p.id + '.js?v=' + ANS_V;
+      s.onload = () => {
+        const raw = (window.BK_ANSWERS || {})[p.id] || '';
+        p.list = raw.split(';').map((e) => e.trim()).filter(Boolean).map((e) => {
+          const i = e.lastIndexOf(':'), names = e.slice(0, i).split('|');
+          return { name: names[0], pct: parseFloat(e.slice(i + 1)), keys: names.map(norm) };
+        });
+        ok();
+      };
+      s.onerror = () => { delete loading[p.id]; fail(new Error('could not load answers for ' + p.id)); };
+      document.head.append(s);
     });
+    return loading[p.id];
   }
+  const ensureLists = (ps) => Promise.all(ps.map(loadList));
 
   // a near-miss spelling (not just extra or missing words at the end): offer it, don't take it
   const typo = (n, k) => n !== k && !n.startsWith(k + ' ') && !k.startsWith(n + ' ');
@@ -66,104 +81,17 @@
     return null;
   }
 
-  /* ------------------------------------------------------------ live lookups */
-  async function fetchJSON(url, ms) {
-    const ac = new AbortController();
-    const to = setTimeout(() => ac.abort(), ms || 7000);
-    try {
-      const r = await fetch(url, { signal: ac.signal });
-      if (!r.ok) throw new Error('http ' + r.status);
-      return await r.json();
-    } finally { clearTimeout(to); }
-  }
-  const OL_SCALE = [[30000, 4], [8000, 1.5], [2000, 0.5], [500, 0.15], [100, 0.04], [20, 0.012], [0, 0.005]];
-  const WIKI_SCALE = [[200000, 4], [60000, 1.5], [20000, 0.5], [6000, 0.15], [1500, 0.04], [300, 0.012], [0, 0.005]];
-  const popToPct = (v, sc) => sc.find(([min]) => v >= min)[1];
-
-  async function olLookup(raw, p) {
-    const url = 'https://openlibrary.org/search.json?limit=10&fields=title,author_name,readinglog_count,edition_count,first_publish_year,subject&q=' + encodeURIComponent(raw);
-    const j = await fetchJSON(url);
-    const n = norm(raw).replace(/ by .*$/, '');
-    let best = null, near = null;
-    const docs = j.docs || [], popOf = (d) => d.readinglog_count != null ? d.readinglog_count : (d.edition_count || 1) * 10;
-    for (const d of docs) {
-      const tn = norm(d.title);
-      if (!tn || !(close(n, tn) || (tn.length >= 4 && n.startsWith(tn + ' ')))) continue;
-      if (p.check && !p.check(d)) continue;
-      const pop = popOf(d);
-      if (typo(n, tn)) { if (!near || pop > near.pop) near = { d, pop }; continue; }
-      if (!best || pop > best.pop) best = { d, pop };
-    }
-    if (!best && near) return { suggest: bookName(near.d, raw).split(' \u2014 ')[0] };
-    if (!best) return null;
-    // a famous work's main record is often filed under its original-language title (the Odyssey is "Ὀδύσσεια"),
-    // so count a top-ranked record by the same author as the same book
-    const au = (best.d.author_name || [])[0];
-    for (const d of docs.slice(0, 3)) if (au && !latin(d.title) && (d.author_name || []).includes(au)) best.pop = Math.max(best.pop, popOf(d));
-    return { name: bookName(best.d, raw), pct: popToPct(best.pop, OL_SCALE), pop: best.pop };
-  }
-  const latin = (x) => !!x && !/\uFFFD/.test(x) && /^[\u0000-\u024F\u1E00-\u1EFF\u2000-\u206F\s]+$/.test(x);
-  function bookName(d, raw) {
-    let t = String(d.title || '').replace(/\s*[-\u2013\u2014:]\s*(a novel|book club edition|deluxe edition|special edition)\s*$/i, '').replace(/\s*\((?:[^)]*edition[^)]*)\)\s*$/i, '').trim();
-    if (!latin(t)) t = raw.trim().replace(/\s+/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
-    const a = (d.author_name || []).find(latin);
-    return t + (a ? ' \u2014 ' + a : '');
-  }
-
-  function lastMonth() {
-    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);
-    const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0');
-    const end = new Date(y, d.getMonth() + 1, 0).getDate();
-    return [`${y}${m}01`, `${y}${m}${end}`];
-  }
-  async function pageviews(title) {
-    const [a, b] = lastMonth();
-    const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/${encodeURIComponent(title.replace(/ /g, '_'))}/monthly/${a}/${b}`;
-    const j = await fetchJSON(url);
-    return (j.items || []).reduce((s, i) => s + i.views, 0);
-  }
-  async function wikiLookup(raw, p) {
-    const n = norm(raw);
-    const q = 'https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=6&format=json&origin=*&srsearch=' + encodeURIComponent(raw + ' ' + (p.hint || ''));
-    const s = await fetchJSON(q);
-    let near = null;
-    for (const h of (s.query && s.query.search) || []) {
-      const tn = norm(h.title.replace(/\s*\(.*\)\s*$/, ''));
-      const ok = close(n, tn) || (n.length >= 4 && tn.endsWith(' ' + n)) || (tn.length >= 4 && n.startsWith(tn + ' '));
-      if (!ok) continue;
-      if (typo(n, tn) && !tn.endsWith(' ' + n)) { near = near || h; continue; }
-      const sum = await fetchJSON('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(h.title.replace(/ /g, '_')));
-      const text = (sum.description || '') + ' ' + (sum.extract || '');
-      if (!p.re.test(text)) continue;
-      let views = null;
-      try { views = await pageviews(sum.titles ? sum.titles.canonical : h.title); } catch (e) { /* ignore */ }
-      return { name: sum.title || h.title, pct: views == null ? 0.5 : popToPct(views, WIKI_SCALE), pop: views };
-    }
-    if (near) {
-      const sum = await fetchJSON('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(near.title.replace(/ /g, '_')));
-      if (p.re.test((sum.description || '') + ' ' + (sum.extract || ''))) return { suggest: (sum.title || near.title).replace(/\s*\(.*\)\s*$/, '') };
-    }
-    return null;
-  }
-
   // TESTING ONLY: answers that always count as one in a bookillion. Empty this list before launch.
   const TEST_BOOKILLION = { 'dating plan': 'Dating Plan \u2014 Sara Desai' };
   async function judge(p, raw) {
     const n = norm(raw), key = Object.keys(TEST_BOOKILLION).find((k) => n === k || n.startsWith(k + ' '));
     const test = key && TEST_BOOKILLION[key];
-    if (test) return { ok: true, name: test, pct: 0, src: 'library' };
+    if (test) return { ok: true, name: test, pct: 0, src: 'crowd' };
+    await loadList(p);
     const hit = matchCurated(p, raw);
     if (hit && !hit.suggest) return { ok: true, name: hit.name, pct: hit.pct, src: 'crowd' };
     if (hit) return { ok: false, suggest: hit.name };
-    try {
-      const r = p.kind === 'book' ? await olLookup(raw, p) : await wikiLookup(raw, p);
-      if (r && r.suggest) return { ok: false, suggest: r.suggest };
-      if (r) return { ok: true, name: r.name, pct: r.pct, src: 'library' };
-      return { ok: false };
-    } catch (e) {
-      // the library is closed (offline) — be generous
-      return { ok: true, name: raw.trim(), pct: 0.5, src: 'offline' };
-    }
+    return { ok: false };
   }
 
   /* ------------------------------------------------------------ daily */
@@ -181,11 +109,12 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  function pickPrompts(seed) {
+  function pickPrompts(seed, daily) {
     const r = rng(seed * 9973 + 7);
-    const idx = window.PROMPTS.map((_, i) => i);
+    const pool = daily ? window.PROMPTS.filter((p) => p.level === 1) : window.PROMPTS;
+    const idx = pool.map((_, i) => i);
     for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-    return idx.slice(0, 7).map((i) => window.PROMPTS[i]);
+    return idx.slice(0, 7).map((i) => pool[i]);
   }
   const STORE_KEY = 'bookillion.v1';
   const store = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } })();
@@ -249,7 +178,6 @@
     });
   }
   function pctText(pct, src) {
-    if (src === 'offline') return 'the library is closed \u2014 counted as uncommon';
     if (pct >= 1) return `${pct % 1 ? pct.toFixed(1) : pct}% of readers said this`;
     const one = Math.round(100 / pct);
     return `about 1 in ${fmt(one)} readers said this`;
@@ -268,11 +196,19 @@
     $('#startBtn').innerHTML = done ? '\u25bc SEE TODAY\u2019S FALL \u25bc' : '\u25bc FOLLOW THE WHITE RABBIT \u25bc';
   }
 
-  function begin(mode) {
+  // Unlimited is a paid unlock; until payments are set up, only a stored unlock (or ?unlimited=1 for testing) opens it
+  const hasUnlimited = () => { try { return localStorage.getItem('bookillion.unlimited') === '1' || new URLSearchParams(location.search).get('unlimited') === '1'; } catch (e) { return false; } };
+  let starting = false;
+  async function begin(mode) {
+    if (starting) return;
+    if (mode === 'unlimited' && !hasUnlimited()) { document.getElementById('shopBtn').click(); return; }
     SND.beep(880, 0.1);
-    G.mode = mode;
-    if (mode === 'daily' && store.days[G.day]) return showStoredEnd();
-    G.prompts = mode === 'daily' ? pickPrompts(G.day) : pickPrompts(Math.floor(Math.random() * 1e9));
+    if (mode === 'daily' && store.days[G.day]) { G.mode = mode; return showStoredEnd(); }
+    const prompts = mode === 'daily' ? pickPrompts(G.day, true) : pickPrompts(Math.floor(Math.random() * 1e9), false);
+    starting = true;
+    try { await ensureLists(prompts); } catch (e) { starting = false; alert('Sorry, the prompts could not load. Please check your connection and try again.'); return; }
+    starting = false;
+    G.mode = mode; G.prompts = prompts;
     G.i = 0; G.miles = 0; G.milesShown = 0; G.score = 0; G.scoreShown = 0; G.answers = []; phys.v = 0; phys.phase = 'idle'; G.surpriseShown = false; G.zone = -1;
     show($('#start'), false); show($('#end'), false);
     G.state = 'intro'; G.introT = 0; prevBaseY = null;
@@ -298,7 +234,7 @@
     if (!raw) { if (fromTimeout) return land(null); return; }
     G.checking = true;
     $('#answer').disabled = true; $('#drinkBtn').disabled = true; $('#drinkBtn').textContent = '\u2026';
-    $('#pMsg').textContent = 'consulting the library\u2026';
+    $('#pMsg').textContent = 'checking\u2026';
     SND.beep(440, 0.06);
     const res = await judge(G.prompts[G.i], raw);
     G.checking = false;
@@ -352,7 +288,7 @@
     $('#rAnswer').textContent = e.tier.id === 'timeout' ? 'no answer' : `\u201c${e.name}\u201d`;
     $('#rPts').innerHTML = `<b>+${e.tier.pts} PTS</b> \u00b7 fell ${fmt(e.tier.mi)} mi`;
     $('#rQuote').textContent = e.tier.quote;
-    $('#rPct').textContent = e.pct != null ? pctText(e.pct, e.src) + (e.src === 'library' ? ' \u00b7 found in the library' : '') : '';
+    $('#rPct').textContent = e.pct != null ? pctText(e.pct, e.src) : '';
     $('#nextBtn').innerHTML = G.i + 1 >= G.prompts.length ? 'LAND \u25bc' : 'KEEP FALLING \u25bc';
     show($('#result'), true);
     if (e.tier.id !== 'timeout') SND.arp(TIERS.indexOf(e.tier));
@@ -1005,12 +941,13 @@
   }
 
   // ?shot=play|result|end|surprise&miles=1234 — jump to a state (for screenshots)
-  function debugShot() {
+  async function debugShot() {
     const q = new URLSearchParams(location.search);
     if (q.get('outfit')) window.SPRITES.setOutfit(q.get('outfit'));
     const shot = q.get('shot'); if (!shot) return;
     const miles = parseFloat(q.get('miles') || '0');
-    G.prompts = pickPrompts(G.day); G.mode = 'daily';
+    G.prompts = pickPrompts(G.day, true); G.mode = 'daily';
+    await ensureLists(G.prompts);
     G.miles = G.milesShown = miles; G.i = parseInt(q.get('i') || '2', 10); phys.v = 0; prevBaseY = null;
     G.answers = G.prompts.slice(0, G.i).map((p, k) => ({ q: p.q, name: p.list[k * 3].name, pct: p.list[k * 3].pct, tier: tierFor(p.list[k * 3].pct) }));
     G.score = G.scoreShown = G.answers.reduce((s, a) => s + a.tier.pts, 0);
@@ -1023,7 +960,7 @@
       show($('#hud'), true); showResult(); cam.y = alice.y - 0.26 * Hu;
     }
     if (shot === 'end') { G.i = 7; G.answers = G.prompts.map((p, k) => ({ q: p.q, name: p.list[k * 4].name, pct: p.list[k * 4].pct, tier: tierFor(p.list[k * 4].pct) })); showEnd(); cam.y = alice.y - 0.2 * Hu; }
-    if (shot === 'fall') { startPrompt(); setTimeout(() => land({ ok: true, name: 'Lud-in-the-Mist', pct: parseFloat(q.get('pct') || '0.03'), src: 'library' }, 'x'), parseInt(q.get('at') || '2000', 10)); }
+    if (shot === 'fall') { startPrompt(); setTimeout(() => land({ ok: true, name: 'Lud-in-the-Mist', pct: parseFloat(q.get('pct') || '0.03'), src: 'crowd' }, 'x'), parseInt(q.get('at') || '2000', 10)); }
     if (q.get('dlg')) setTimeout(() => (q.get('dlg') === 'wardrobeDlg' ? $('#wardrobeBtn').click() : $('#' + q.get('dlg')).showModal()), 300);
     if (q.get('toast')) setTimeout(() => toast('\u2014 ' + q.get('toast').toUpperCase() + ' \u2014'), 1200);
     if (shot === 'surprise') { G.state = 'result'; runSurprise({ name: 'Lud-in-the-Mist', tier: TIERS[7] }, () => {}); }

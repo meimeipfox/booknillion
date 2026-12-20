@@ -22,13 +22,21 @@ Open `index.html` in a browser. There is no build step.
 Dormouse → Playing Card → March Hare → Caterpillar → Mad Hatter → Cheshire Cat → Jabberwock → **One in a Bookillion**
 
 ## How answers are scored
-- `js/prompts.js` holds curated answer lists with a share of readers per answer.
-  These shares are hand-estimated for now and should be replaced with real
-  player data once there is a backend.
-- Answers that aren't on the list are looked up live. Book prompts use the Open
-  Library search, where popularity is the reading-log count. Character, author
-  and adaptation prompts use Wikipedia, where popularity is last month's page
-  views. Real but obscure answers score deep. Made-up ones are rejected.
+Answers are checked only against lists built ahead of time (no live lookups in the browser).
+
+- `tools/answers/spec.mjs` defines every prompt and exactly which Wikidata facts make an answer valid
+  (e.g. "author is Roald Dahl", "character appears in the Harry Potter series", "won the Newbery Medal").
+  `level: 1` prompts are used for the daily 7; `level: 2` prompts are Unlimited only.
+- `node tools/answers/build.mjs [prompt-id ...]` builds the lists:
+  - facts from Wikidata (large queries via the QLever mirror), and every answer needs an English Wikipedia article
+    (characters excepted);
+  - author prompts also take that author's books from Open Library (only with real reader counts, no box sets or translations);
+  - popularity = Wikipedia page views + Open Library reading-log counts, turned into an expected share of players per answer;
+  - aliases from Wikidata plus surnames / first names where unique within the list.
+- Output: `data/answers/<id>.js` (one per prompt, loaded on demand), `js/prompts.js` (the pool) and
+  `tools/answers/report.md` (top and rarest answers per prompt, for a quick human check).
+- Requests are cached in `tools/answers/.cache/`, so re-runs are fast. Delete it to refresh the data.
+- Goodreads isn't used: it has no public API and its terms forbid scraping.
 
 ## Art & physics
 - `js/pixel.js` is a small pixel-art engine. It draws shaded shapes with hue-shifted ramps and outlines each part in a darker shade of its own colour.
@@ -37,6 +45,7 @@ Dormouse → Playing Card → March Hare → Caterpillar → Mad Hatter → Ches
 - Falling uses real gravity, then she settles on a spring. While dropping she spins, and rare answers make her tumble. Landings add squash and stretch, screen shake and particle bursts.
 
 ## Debug
+- `?unlimited=1` unlocks Unlimited for testing (it's a paid upgrade; payments aren't wired up yet).
 `index.html?shot=play|result|end|surprise|fall&miles=2400` jumps straight to a state. Add `&sim=6` to run fixed physics steps per frame, for headless screenshots. With `shot=surprise`, add `&st=4` to hold the Cheshire Cat at one moment (in seconds of its act).
 
 ## The surprise

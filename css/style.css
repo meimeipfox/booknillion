@@ -285,3 +285,9 @@ body.playing #tools .extra { display: none; }
 .legal a:hover, .legal a:focus-visible, .menuLinks a:hover, .menuLinks a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 3px; outline: none; }
 .menuLinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; padding: 0 24px 22px; margin-top: -6px; }
 .menuLinks a { text-shadow: none; color: rgba(245, 234, 214, .65); }
+
+/* shop: the Unlimited offer */
+.offer { margin: 4px 24px 22px; padding: 16px 18px; border: 2px solid rgba(241, 195, 74, .7); background: rgba(171, 28, 14, .18); text-align: center; }
+.offer h3 { margin: 0 0 8px; font-family: var(--label); font-weight: 400; font-size: 18px; letter-spacing: .25em; color: var(--gold); }
+.offer p { margin: 0 0 8px; font-size: 20px; line-height: 1.25; color: rgba(245, 234, 214, .85); }
+.offer .soon { margin: 0; font-size: 17px; color: rgba(245, 234, 214, .6); }
