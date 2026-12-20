@@ -16,11 +16,15 @@
   function lev(a, b) {
     if (a === b) return 0;
     if (Math.abs(a.length - b.length) > 3) return 99;
-    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    // edit distance, where swapping two neighbouring letters ("zues" / "zeus") counts as one mistake
+    let pp = null, prev = Array.from({ length: b.length + 1 }, (_, i) => i);
     for (let i = 1; i <= a.length; i++) {
       const cur = [i];
-      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      prev = cur;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], pp[j - 2] + 1);
+      }
+      pp = prev; prev = cur;
     }
     return prev[b.length];
   }
@@ -67,7 +71,27 @@
       }
       if (best) return bd >= 100 ? { ...best, suggest: true } : best;
     }
-    return null;
+    return suggestFor(p, tries[0]);
+  }
+  // A wider net, for suggestions only (the player confirms them): a few more wrong letters ("scroug" → Scrooge), or one
+  // word of a longer name ("ebenizer" → Ebenezer Scrooge). Same first letter, so the guesses stay sensible.
+  const stol = (n) => (n <= 3 ? 0 : n <= 5 ? 1 : n <= 9 ? 2 : n <= 14 ? 3 : 4);
+  const FILLER = new Set(['the', 'and', 'of', 'von', 'van', 'del', 'des', 'mr', 'mrs', 'miss', 'sir', 'lady', 'lord', 'king', 'queen', 'prince', 'princess', 'saint', 'great', 'little', 'big', 'old', 'red', 'man', 'woman']);
+  function suggestFor(p, n) {
+    if (n.length < 3) return null;
+    let best = null, bd = 999;
+    const consider = (a, k, base) => {
+      if (k[0] !== n[0]) return;
+      const d = lev(n, k);
+      if (d > stol(Math.min(n.length, k.length))) return;
+      const score = base + d;
+      if (score < bd || (score === bd && a.pct > best.pct)) { bd = score; best = a; }
+    };
+    for (const a of p.list) for (const k of a.keys) {
+      consider(a, k, 0);
+      if (!n.includes(' ') && k.includes(' ') && !FILLER.has(n)) for (const w of k.split(' ')) if (w.length >= 3 && !FILLER.has(w)) consider(a, w, 10);
+    }
+    return best && { ...best, suggest: true };
   }
 
   // TESTING ONLY: answers that always count as one in a bookillion. Empty this list before launch.
@@ -79,7 +103,7 @@
     await loadList(p);
     const hit = matchCurated(p, raw);
     if (hit && !hit.suggest) return { ok: true, name: hit.name, pct: hit.pct, src: 'crowd' };
-    if (hit) return { ok: false, suggest: hit.name };
+    if (hit) return { ok: false, suggest: hit.name, hit };
     return { ok: false };
   }
 
@@ -357,7 +381,7 @@
 
   function startPrompt() {
     const p = G.prompts[G.i];
-    G.state = 'prompt'; G.timeLeft = 25; G.checking = false; G.lastTick = 25;
+    G.state = 'prompt'; G.timeLeft = 25; G.checking = false; G.lastTick = 25; clearPending();
     $('#pKicker').textContent = `PROMPT ${G.i + 1} OF ${G.prompts.length}`;
     $('#pText').textContent = p.q;
     $('#pMsg').textContent = '';
@@ -369,10 +393,19 @@
     setTimeout(() => inp.focus(), 60);
   }
 
+  // a suggested correction waits in the box until the player submits it again
+  function clearPending() { G.pending = null; $('#answer').classList.remove('suggested'); }
   async function submit(fromTimeout) {
     if (G.state !== 'prompt' || G.checking) return;
     const raw = $('#answer').value.trim();
     if (!raw) { if (fromTimeout) return land(null); return; }
+    const pend = G.pending;
+    if (pend && raw === pend.text) {
+      clearPending(); $('#pMsg').textContent = '';
+      if (fromTimeout) return land(null);                          // never confirmed: time's up
+      return land({ ok: true, name: pend.hit.name, pct: pend.hit.pct, src: 'crowd' }, pend.raw);
+    }
+    clearPending();
     G.checking = true;
     $('#answer').disabled = true; $('#drinkBtn').disabled = true; $('#drinkBtn').textContent = '\u2026';
     $('#pMsg').textContent = 'checking\u2026';
@@ -383,12 +416,11 @@
     if (res.ok) return land(res, raw);
     if (G.timeLeft <= 0 || fromTimeout) return land(null);
     if (res.suggest) {
-      const msg = $('#pMsg'), b = document.createElement('button');
-      b.type = 'button'; b.className = 'sugg'; b.textContent = res.suggest;
-      b.onclick = () => { const i = $('#answer'); i.value = res.suggest; i.focus(); msg.textContent = 'Press DRINK ME to answer.'; };
-      msg.textContent = 'Did you mean '; msg.append(b, '? Tap it, then DRINK ME.');
+      G.pending = { raw, text: res.suggest, hit: res.hit };
+      $('#pMsg').innerHTML = `<span class="fix"><span class="was">\u201c${esc(raw)}\u201d</span> \u2192 <b>\u201c${esc(res.suggest)}\u201d</b></span>`
+        + '<small class="fixHow">press enter again to confirm \u00b7 or edit</small>';
       SND.beep(330, 0.08);
-      const inp = $('#answer'); inp.disabled = false; inp.focus();
+      const inp = $('#answer'); inp.disabled = false; inp.value = res.suggest; inp.classList.add('suggested'); inp.focus();
       $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'DRINK ME';
       return;
     }
@@ -1156,6 +1188,7 @@
     howDlg.addEventListener('click', (e) => { if (e.target === howDlg) howDlg.close(); });
     $('#answerBar').onsubmit = (e) => { e.preventDefault(); submit(false); };
     $('#answer').addEventListener('input', () => {
+      if (G.pending && $('#answer').value.trim() !== G.pending.text) clearPending();   // editing the suggestion
       face.typeT = performance.now() / 1000; hop.v -= 22; SND.tick();
       emit({ x: alice.x + (rnd() - 0.5) * 16, y: alice.y - 10, vy: -30, vx: (rnd() - 0.5) * 30, g: 40, life: 0.6, c: pick(['#6fc7c1', '#f1c34a', '#ffffff']), k: 'spark' });
     });
