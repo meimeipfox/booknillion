@@ -392,7 +392,7 @@ body.playing #tools .extra { display: none; }
 .shop .offer .soon { font-size: 16px; }
 @media (max-width: 440px) { .offerArt { width: 84px; } }
 
-.packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pack { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 6px 10px;
   background: rgba(0,0,0,.25); border: 2px solid rgba(241,195,74,.3); text-align: center; }
 .pack.best { border-color: var(--gold); background: rgba(241,195,74,.08); }
@@ -401,7 +401,8 @@ body.playing #tools .extra { display: none; }
 .bkStack .bk:nth-child(2) { transform: translateY(-4px); }
 .bkStack .bkArt { height: 54px; width: auto; margin-top: -8px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.35)); }
 .pack b { font-weight: 400; font-size: 28px; line-height: 1; color: var(--cream); }
-.pack .pName { font-family: var(--label); font-size: 9px; letter-spacing: .2em; opacity: .75; }
+.pack .pName { font-family: var(--label); font-size: 9px; letter-spacing: .2em; opacity: .75; white-space: nowrap; }
+.pack .pBonus { min-height: 2.4em; font-family: var(--label); font-size: 8px; line-height: 1.2; letter-spacing: .08em; color: var(--gold); opacity: .9; }
 .pack .chip { margin-top: 6px; padding: 7px 10px; font-size: 12px; letter-spacing: .12em; }
 .pack .chip:disabled { opacity: .6; cursor: default; }
 .ribbon { position: absolute; top: -9px; right: -4px; padding: 1px 6px; font-family: var(--label); font-size: 10px; letter-spacing: .08em; color: var(--plum); background: var(--gold); }

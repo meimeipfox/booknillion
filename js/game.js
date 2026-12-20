@@ -196,10 +196,11 @@
     $('#startBtn').innerHTML = done ? '\u25bc SEE TODAY\u2019S FALL \u25bc' : '\u25bc FOLLOW THE WHITE RABBIT \u25bc';
   }
 
-  // The Sequel Pack is a $2 one-day pass, sold through Tebex (see functions/api/sequel/). Paying unlocks today's
+  // The Sequel Pack is a $3 one-day pass, sold through Tebex (see functions/api/sequel/). Paying unlocks today's
   // sequel in this browser. ?sequel=1 unlocks it for testing, but only on this computer (localhost).
   const SEQUEL_FREE = false;
-  const SEQUEL_PRICE = '$2';
+  const SEQUEL_USD = 3;                   // must match the package price in Tebex
+  const SEQUEL_PRICE = '$' + SEQUEL_USD;
   // On sale yet? While false, the shop shows the pack as "coming soon" (anyone who already bought today's pass can still play).
   const SEQUEL_ON_SALE = false;
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -236,7 +237,7 @@
       if (r.status === 401 && window.BK_ACCOUNT) { paintShop(); window.BK_ACCOUNT.needSignIn(SIGN_IN_TO_BUY); return; }
       if (!r.ok || !d.url || !d.ident) throw new Error(d.error || 'checkout');
       try { localStorage.setItem(PENDING, JSON.stringify({ ident: d.ident, day: G.day, at: Date.now() })); } catch (e) { /* private mode */ }
-      if (window.gtag) gtag('event', 'begin_checkout', { currency: 'USD', value: 2, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
+      if (window.gtag) gtag('event', 'begin_checkout', { currency: 'USD', value: SEQUEL_USD, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
       location.href = d.url;
     } catch (e) {
       paintShop('Checkout couldn\u2019t open just now. Please try again in a moment.');
@@ -256,7 +257,7 @@
         const d = await r.json();
         if (d.paid) {
           try { localStorage.setItem('bookillion.sequel', String(G.day)); localStorage.removeItem(PENDING); } catch (e) {}
-          if (window.gtag) gtag('event', 'purchase', { transaction_id: p.ident, currency: 'USD', value: 2, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
+          if (window.gtag) gtag('event', 'purchase', { transaction_id: p.ident, currency: 'USD', value: SEQUEL_USD, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
           paintShop('Thank you! Today\u2019s sequel is unlocked.');
           showShop();
           return;
