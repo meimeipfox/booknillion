@@ -1,0 +1,3800 @@
+[
+ {
+  "id": "disney-princesses",
+  "q": "Name a Disney princess",
+  "cat": "disney",
+  "level": 1,
+  "items": [
+   {
+    "t": "Snow White (Disney character)",
+    "a": [
+     "Snow White"
+    ]
+   },
+   {
+    "t": "Cinderella (Disney character)",
+    "a": [
+     "Cinderella"
+    ]
+   },
+   {
+    "t": "Aurora (Sleeping Beauty)",
+    "a": [
+     "Aurora",
+     "Princess Aurora",
+     "Sleeping Beauty",
+     "Briar Rose"
+    ]
+   },
+   {
+    "t": "Ariel (The Little Mermaid)",
+    "a": [
+     "Ariel",
+     "Little Mermaid",
+     "The Little Mermaid"
+    ]
+   },
+   {
+    "t": "Belle (Disney character)",
+    "a": [
+     "Belle"
+    ]
+   },
+   {
+    "t": "Princess Jasmine",
+    "a": [
+     "Jasmine"
+    ]
+   },
+   {
+    "t": "Pocahontas (Disney character)",
+    "a": [
+     "Pocahontas"
+    ]
+   },
+   {
+    "t": "Fa Mulan",
+    "a": [
+     "Mulan",
+     "Fa Mulan"
+    ]
+   },
+   {
+    "t": "Tiana (Disney character)",
+    "a": [
+     "Tiana",
+     "Princess Tiana"
+    ]
+   },
+   {
+    "t": "Rapunzel (Tangled)",
+    "a": [
+     "Rapunzel"
+    ]
+   },
+   {
+    "t": "Merida (Brave)",
+    "a": [
+     "Merida"
+    ]
+   },
+   {
+    "t": "Moana (character)",
+    "a": [
+     "Moana"
+    ]
+   },
+   {
+    "t": "Raya (Raya and the Last Dragon)",
+    "a": [
+     "Raya"
+    ]
+   },
+   {
+    "t": "Anna (Frozen)",
+    "a": [
+     "Anna",
+     "Princess Anna"
+    ]
+   },
+   {
+    "t": "Elsa (Frozen)",
+    "a": [
+     "Elsa",
+     "Queen Elsa"
+    ]
+   },
+   {
+    "t": "Princess Kida",
+    "a": [
+     "Kida",
+     "Princess Kida",
+     "Kidagakash"
+    ]
+   },
+   {
+    "t": "Vanellope von Schweetz",
+    "a": [
+     "Vanellope"
+    ]
+   },
+   {
+    "t": "Princess Eilonwy",
+    "a": [
+     "Eilonwy"
+    ]
+   },
+   {
+    "t": "Giselle (Enchanted)",
+    "a": [
+     "Giselle"
+    ]
+   },
+   {
+    "t": "Melody (The Little Mermaid)",
+    "a": [
+     "Melody"
+    ]
+   },
+   {
+    "t": "Nala (The Lion King)",
+    "a": [
+     "Nala"
+    ]
+   },
+   {
+    "t": "Kiara (The Lion King)",
+    "a": [
+     "Kiara"
+    ]
+   },
+   {
+    "t": "Princess Atta",
+    "a": [
+     "Atta"
+    ]
+   },
+   {
+    "t": "Asha (Wish)",
+    "a": [
+     "Asha"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disney-villains",
+  "q": "Name a Disney villain",
+  "cat": "disney",
+  "level": 1,
+  "items": [
+   {
+    "t": "Evil Queen (Disney)",
+    "a": [
+     "Evil Queen",
+     "Wicked Queen",
+     "Queen Grimhilde",
+     "Grimhilde"
+    ]
+   },
+   {
+    "t": "Lady Tremaine",
+    "a": [
+     "Wicked Stepmother",
+     "Tremaine"
+    ]
+   },
+   {
+    "t": "Maleficent (Disney character)",
+    "a": [
+     "Maleficent"
+    ]
+   },
+   {
+    "t": "Ursula (The Little Mermaid)",
+    "a": [
+     "Ursula",
+     "Sea Witch"
+    ]
+   },
+   {
+    "t": "Gaston (Beauty and the Beast)",
+    "a": [
+     "Gaston"
+    ]
+   },
+   {
+    "t": "Jafar (Aladdin)",
+    "a": [
+     "Jafar"
+    ]
+   },
+   {
+    "t": "Scar (The Lion King)",
+    "a": [
+     "Scar"
+    ]
+   },
+   {
+    "t": "Governor Ratcliffe (Disney)",
+    "a": [
+     "Governor Ratcliffe",
+     "Ratcliffe"
+    ]
+   },
+   {
+    "t": "Claude Frollo",
+    "a": [
+     "Frollo",
+     "Judge Frollo"
+    ]
+   },
+   {
+    "t": "Hades (Disney)",
+    "a": [
+     "Hades"
+    ]
+   },
+   {
+    "t": "Shan Yu",
+    "a": [
+     "Shan Yu"
+    ]
+   },
+   {
+    "t": "Clayton (Tarzan)",
+    "a": [
+     "Clayton"
+    ]
+   },
+   {
+    "t": "Yzma",
+    "a": [
+     "Yzma"
+    ]
+   },
+   {
+    "t": "Dr. Facilier",
+    "a": [
+     "Facilier",
+     "Doctor Facilier",
+     "Shadow Man"
+    ]
+   },
+   {
+    "t": "Mother Gothel",
+    "a": [
+     "Gothel"
+    ]
+   },
+   {
+    "t": "Hans (Frozen)",
+    "a": [
+     "Hans"
+    ]
+   },
+   {
+    "t": "Captain Hook (Disney)",
+    "a": [
+     "Captain Hook",
+     "Hook"
+    ]
+   },
+   {
+    "t": "Cruella de Vil",
+    "a": [
+     "Cruella",
+     "Cruella De Ville"
+    ]
+   },
+   {
+    "t": "Queen of Hearts (Disney)",
+    "a": [
+     "Queen of Hearts"
+    ]
+   },
+   {
+    "t": "Shere Khan",
+    "a": [
+     "Shere Khan"
+    ]
+   },
+   {
+    "t": "Kaa",
+    "a": [
+     "Kaa"
+    ]
+   },
+   {
+    "t": "Madame Medusa",
+    "a": [
+     "Medusa"
+    ]
+   },
+   {
+    "t": "Madam Mim",
+    "a": [
+     "Mim",
+     "Madame Mim"
+    ]
+   },
+   {
+    "t": "Professor Ratigan",
+    "a": [
+     "Ratigan"
+    ]
+   },
+   {
+    "t": "Horned King (Prydain)",
+    "a": [
+     "Horned King",
+     "The Horned King"
+    ]
+   },
+   {
+    "t": "Prince John (Disney)",
+    "a": [
+     "Prince John"
+    ]
+   },
+   {
+    "t": "Sheriff of Nottingham",
+    "a": [
+     "Sheriff of Nottingham"
+    ]
+   },
+   {
+    "t": "Honest John (Pinocchio)",
+    "a": [
+     "Honest John",
+     "Foulfellow"
+    ]
+   },
+   {
+    "t": "Stromboli (Pinocchio)",
+    "a": [
+     "Stromboli"
+    ]
+   },
+   {
+    "t": "Monstro",
+    "a": [
+     "Monstro"
+    ]
+   },
+   {
+    "t": "Lucifer (Cinderella)",
+    "a": [
+     "Lucifer"
+    ]
+   },
+   {
+    "t": "Chernabog",
+    "a": [
+     "Chernabog"
+    ]
+   },
+   {
+    "t": "Edgar Balthazar",
+    "a": [
+     "Edgar"
+    ]
+   },
+   {
+    "t": "Percival C. McLeach",
+    "a": [
+     "McLeach"
+    ]
+   },
+   {
+    "t": "Tamatoa (Moana)",
+    "a": [
+     "Tamatoa"
+    ]
+   },
+   {
+    "t": "King Magnifico",
+    "a": [
+     "Magnifico"
+    ]
+   },
+   {
+    "t": "Syndrome (The Incredibles)",
+    "a": [
+     "Syndrome"
+    ]
+   },
+   {
+    "t": "Randall Boggs",
+    "a": [
+     "Randall"
+    ]
+   },
+   {
+    "t": "Stinky Pete",
+    "a": [
+     "Prospector",
+     "Stinky Pete the Prospector"
+    ]
+   },
+   {
+    "t": "Lotso",
+    "a": [
+     "Lotso",
+     "Lots-o'-Huggin' Bear"
+    ]
+   },
+   {
+    "t": "Charles Muntz",
+    "a": [
+     "Muntz"
+    ]
+   },
+   {
+    "t": "Zira (The Lion King)",
+    "a": [
+     "Zira"
+    ]
+   },
+   {
+    "t": "Oogie Boogie",
+    "a": [
+     "Oogie Boogie"
+    ]
+   },
+   {
+    "t": "Pete (Disney)",
+    "a": [
+     "Pete",
+     "Black Pete",
+     "Peg-Leg Pete"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disney-sidekicks",
+  "q": "Name a Disney sidekick",
+  "cat": "disney",
+  "level": 1,
+  "items": [
+   {
+    "t": "Jiminy Cricket",
+    "a": [
+     "Jiminy"
+    ]
+   },
+   {
+    "t": "Figaro (Disney)",
+    "a": [
+     "Figaro"
+    ]
+   },
+   {
+    "t": "Thumper (Bambi)",
+    "a": [
+     "Thumper"
+    ]
+   },
+   {
+    "t": "Flower (Bambi)",
+    "a": [
+     "Flower"
+    ]
+   },
+   {
+    "t": "Timothy Q. Mouse",
+    "a": [
+     "Timothy Mouse",
+     "Timothy"
+    ]
+   },
+   {
+    "t": "Jaq and Gus",
+    "a": [
+     "Jaq",
+     "Gus",
+     "Gus Gus"
+    ]
+   },
+   {
+    "t": "Tinker Bell",
+    "a": [
+     "Tink",
+     "Tinkerbell"
+    ]
+   },
+   {
+    "t": "Baloo",
+    "a": [
+     "Baloo"
+    ]
+   },
+   {
+    "t": "Bagheera",
+    "a": [
+     "Bagheera"
+    ]
+   },
+   {
+    "t": "Archimedes (The Sword in the Stone)",
+    "a": [
+     "Archimedes"
+    ]
+   },
+   {
+    "t": "Little John",
+    "a": [
+     "Little John"
+    ]
+   },
+   {
+    "t": "Sebastian (The Little Mermaid)",
+    "a": [
+     "Sebastian"
+    ]
+   },
+   {
+    "t": "Flounder (The Little Mermaid)",
+    "a": [
+     "Flounder"
+    ]
+   },
+   {
+    "t": "Scuttle (The Little Mermaid)",
+    "a": [
+     "Scuttle"
+    ]
+   },
+   {
+    "t": "Lumière (Beauty and the Beast)",
+    "a": [
+     "Lumiere"
+    ]
+   },
+   {
+    "t": "Cogsworth",
+    "a": [
+     "Cogsworth"
+    ]
+   },
+   {
+    "t": "Mrs. Potts",
+    "a": [
+     "Mrs Potts"
+    ]
+   },
+   {
+    "t": "Chip Potts",
+    "a": [
+     "Chip"
+    ]
+   },
+   {
+    "t": "Genie (Aladdin)",
+    "a": [
+     "Genie",
+     "The Genie"
+    ]
+   },
+   {
+    "t": "Abu (Disney)",
+    "a": [
+     "Abu"
+    ]
+   },
+   {
+    "t": "Iago (Aladdin)",
+    "a": [
+     "Iago"
+    ]
+   },
+   {
+    "t": "Rajah (Aladdin)",
+    "a": [
+     "Rajah"
+    ]
+   },
+   {
+    "t": "Magic Carpet (Aladdin)",
+    "a": [
+     "Magic Carpet",
+     "Carpet"
+    ]
+   },
+   {
+    "t": "Timon (The Lion King)",
+    "a": [
+     "Timon",
+     "Pumbaa"
+    ]
+   },
+   {
+    "t": "Zazu (The Lion King)",
+    "a": [
+     "Zazu"
+    ]
+   },
+   {
+    "t": "Rafiki (The Lion King)",
+    "a": [
+     "Rafiki"
+    ]
+   },
+   {
+    "t": "Meeko",
+    "a": [
+     "Meeko"
+    ]
+   },
+   {
+    "t": "Philoctetes (Disney)",
+    "a": [
+     "Phil",
+     "Philoctetes"
+    ]
+   },
+   {
+    "t": "Pegasus (Disney)",
+    "a": [
+     "Pegasus"
+    ]
+   },
+   {
+    "t": "Mushu",
+    "a": [
+     "Mushu"
+    ]
+   },
+   {
+    "t": "Cri-Kee",
+    "a": [
+     "Cri-Kee",
+     "Cricket"
+    ]
+   },
+   {
+    "t": "Tantor",
+    "a": [
+     "Tantor"
+    ]
+   },
+   {
+    "t": "Kronk (The Emperor's New Groove)",
+    "a": [
+     "Kronk"
+    ]
+   },
+   {
+    "t": "Pascal (Tangled)",
+    "a": [
+     "Pascal",
+     "Maximus"
+    ]
+   },
+   {
+    "t": "Olaf (Frozen)",
+    "a": [
+     "Olaf"
+    ]
+   },
+   {
+    "t": "Sven (Frozen)",
+    "a": [
+     "Sven"
+    ]
+   },
+   {
+    "t": "Heihei (Moana)",
+    "a": [
+     "Heihei"
+    ]
+   },
+   {
+    "t": "Tuk Tuk (Raya and the Last Dragon)",
+    "a": [
+     "Tuk Tuk"
+    ]
+   },
+   {
+    "t": "Sisu (Raya and the Last Dragon)",
+    "a": [
+     "Sisu"
+    ]
+   },
+   {
+    "t": "Bruno (Cinderella)",
+    "a": [
+     "Bruno"
+    ]
+   },
+   {
+    "t": "Dopey (Disney)",
+    "a": [
+     "Dopey"
+    ]
+   },
+   {
+    "t": "Mr. Smee",
+    "a": [
+     "Smee"
+    ]
+   },
+   {
+    "t": "Sir Hiss",
+    "a": [
+     "Sir Hiss"
+    ]
+   },
+   {
+    "t": "Pain and Panic",
+    "a": [
+     "Pain",
+     "Panic"
+    ]
+   },
+   {
+    "t": "Flotsam and Jetsam (The Little Mermaid)",
+    "a": [
+     "Flotsam and Jetsam",
+     "Flotsam",
+     "Jetsam"
+    ]
+   },
+   {
+    "t": "LeFou (Disney)",
+    "a": [
+     "LeFou"
+    ]
+   },
+   {
+    "t": "Gurgi",
+    "a": [
+     "Gurgi"
+    ]
+   },
+   {
+    "t": "Dr. David Q. Dawson",
+    "a": [
+     "Dr. Dawson",
+     "Dawson"
+    ]
+   },
+   {
+    "t": "Max (The Little Mermaid)",
+    "a": [
+     "Max"
+    ]
+   },
+   {
+    "t": "Pleakley",
+    "a": [
+     "Pleakley"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disney-heroes",
+  "q": "Name a Disney prince or male hero",
+  "cat": "disney",
+  "level": 1,
+  "items": [
+   {
+    "t": "Prince Charming (Disney)",
+    "a": [
+     "Prince Charming"
+    ]
+   },
+   {
+    "t": "Prince Phillip (Disney)",
+    "a": [
+     "Prince Phillip",
+     "Phillip",
+     "Philip",
+     "Prince Philip"
+    ]
+   },
+   {
+    "t": "Prince Eric",
+    "a": [
+     "Eric"
+    ]
+   },
+   {
+    "t": "Beast (Disney character)",
+    "a": [
+     "Beast",
+     "The Beast",
+     "Prince Adam"
+    ]
+   },
+   {
+    "t": "Aladdin (Disney character)",
+    "a": [
+     "Aladdin"
+    ]
+   },
+   {
+    "t": "Simba",
+    "a": [
+     "Simba"
+    ]
+   },
+   {
+    "t": "John Smith (Disney)",
+    "a": [
+     "John Smith"
+    ]
+   },
+   {
+    "t": "Quasimodo (Disney)",
+    "a": [
+     "Quasimodo"
+    ]
+   },
+   {
+    "t": "Hercules (Disney character)",
+    "a": [
+     "Hercules",
+     "Herc"
+    ]
+   },
+   {
+    "t": "Tarzan",
+    "a": [
+     "Tarzan"
+    ]
+   },
+   {
+    "t": "Kuzco",
+    "a": [
+     "Kuzco",
+     "Emperor Kuzco"
+    ]
+   },
+   {
+    "t": "Milo Thatch",
+    "a": [
+     "Milo"
+    ]
+   },
+   {
+    "t": "Prince Naveen",
+    "a": [
+     "Naveen"
+    ]
+   },
+   {
+    "t": "Flynn Rider",
+    "a": [
+     "Flynn",
+     "Eugene Fitzherbert",
+     "Eugene"
+    ]
+   },
+   {
+    "t": "Kristoff (Frozen)",
+    "a": [
+     "Kristoff"
+    ]
+   },
+   {
+    "t": "Maui (Moana)",
+    "a": [
+     "Maui"
+    ]
+   },
+   {
+    "t": "Pinocchio (character)",
+    "a": [
+     "Pinocchio"
+    ]
+   },
+   {
+    "t": "Bambi (character)",
+    "a": [
+     "Bambi"
+    ]
+   },
+   {
+    "t": "Dumbo (character)",
+    "a": [
+     "Dumbo"
+    ]
+   },
+   {
+    "t": "Peter Pan (Disney character)",
+    "a": [
+     "Peter Pan"
+    ]
+   },
+   {
+    "t": "Mowgli",
+    "a": [
+     "Mowgli"
+    ]
+   },
+   {
+    "t": "Robin Hood (Disney character)",
+    "a": [
+     "Robin Hood"
+    ]
+   },
+   {
+    "t": "Arthur Pendragon (Disney)",
+    "a": [
+     "Arthur Pendragon",
+     "Arthur",
+     "Wart",
+     "King Arthur"
+    ]
+   },
+   {
+    "t": "Taran (character)",
+    "a": [
+     "Taran"
+    ]
+   },
+   {
+    "t": "Basil of Baker Street",
+    "a": [
+     "Basil",
+     "Basil of Baker Street"
+    ]
+   },
+   {
+    "t": "Jim Hawkins (character)",
+    "a": [
+     "Jim Hawkins"
+    ]
+   },
+   {
+    "t": "Captain Phoebus",
+    "a": [
+     "Phoebus"
+    ]
+   },
+   {
+    "t": "Kenai (Brother Bear)",
+    "a": [
+     "Kenai"
+    ]
+   },
+   {
+    "t": "Hiro Hamada",
+    "a": [
+     "Hiro"
+    ]
+   },
+   {
+    "t": "Wreck-It Ralph (character)",
+    "a": [
+     "Ralph",
+     "Wreck-It Ralph"
+    ]
+   },
+   {
+    "t": "Nick Wilde",
+    "a": [
+     "Nick Wilde"
+    ]
+   },
+   {
+    "t": "Tod (The Fox and the Hound)",
+    "a": [
+     "Tod",
+     "Copper"
+    ]
+   },
+   {
+    "t": "Oliver (Oliver & Company)",
+    "a": [
+     "Oliver"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disney-book-films",
+  "q": "Name a Disney animated film based on a book, fairy tale or legend",
+  "cat": "disney",
+  "level": 1,
+  "items": [
+   {
+    "t": "Snow White and the Seven Dwarfs (1937 film)",
+    "a": [
+     "Snow White and the Seven Dwarfs",
+     "Snow White"
+    ]
+   },
+   {
+    "t": "Pinocchio (1940 film)",
+    "a": [
+     "Pinocchio"
+    ]
+   },
+   {
+    "t": "Dumbo",
+    "a": [
+     "Dumbo"
+    ]
+   },
+   {
+    "t": "Bambi",
+    "a": [
+     "Bambi"
+    ]
+   },
+   {
+    "t": "Cinderella (1950 film)",
+    "a": [
+     "Cinderella"
+    ]
+   },
+   {
+    "t": "Alice in Wonderland (1951 film)",
+    "a": [
+     "Alice in Wonderland"
+    ]
+   },
+   {
+    "t": "Peter Pan (1953 film)",
+    "a": [
+     "Peter Pan"
+    ]
+   },
+   {
+    "t": "Lady and the Tramp",
+    "a": [
+     "Lady and the Tramp"
+    ]
+   },
+   {
+    "t": "Sleeping Beauty (1959 film)",
+    "a": [
+     "Sleeping Beauty"
+    ]
+   },
+   {
+    "t": "One Hundred and One Dalmatians",
+    "a": [
+     "101 Dalmatians",
+     "One Hundred and One Dalmatians"
+    ]
+   },
+   {
+    "t": "The Sword in the Stone (1963 film)",
+    "a": [
+     "The Sword in the Stone",
+     "Sword in the Stone"
+    ]
+   },
+   {
+    "t": "The Jungle Book (1967 film)",
+    "a": [
+     "The Jungle Book",
+     "Jungle Book"
+    ]
+   },
+   {
+    "t": "Robin Hood (1973 film)",
+    "a": [
+     "Robin Hood"
+    ]
+   },
+   {
+    "t": "The Many Adventures of Winnie the Pooh",
+    "a": [
+     "Winnie the Pooh",
+     "The Many Adventures of Winnie the Pooh"
+    ]
+   },
+   {
+    "t": "The Rescuers",
+    "a": [
+     "The Rescuers",
+     "Rescuers"
+    ]
+   },
+   {
+    "t": "The Fox and the Hound",
+    "a": [
+     "The Fox and the Hound",
+     "Fox and the Hound"
+    ]
+   },
+   {
+    "t": "The Black Cauldron (film)",
+    "a": [
+     "The Black Cauldron",
+     "Black Cauldron"
+    ]
+   },
+   {
+    "t": "The Great Mouse Detective",
+    "a": [
+     "The Great Mouse Detective",
+     "Great Mouse Detective"
+    ]
+   },
+   {
+    "t": "Oliver & Company",
+    "a": [
+     "Oliver and Company",
+     "Oliver & Company"
+    ]
+   },
+   {
+    "t": "The Little Mermaid (1989 film)",
+    "a": [
+     "The Little Mermaid",
+     "Little Mermaid"
+    ]
+   },
+   {
+    "t": "Beauty and the Beast (1991 film)",
+    "a": [
+     "Beauty and the Beast"
+    ]
+   },
+   {
+    "t": "Aladdin (1992 Disney film)",
+    "a": [
+     "Aladdin"
+    ]
+   },
+   {
+    "t": "Pocahontas (1995 film)",
+    "a": [
+     "Pocahontas"
+    ]
+   },
+   {
+    "t": "The Hunchback of Notre Dame (1996 film)",
+    "a": [
+     "The Hunchback of Notre Dame",
+     "Hunchback of Notre Dame"
+    ]
+   },
+   {
+    "t": "Hercules (1997 film)",
+    "a": [
+     "Hercules"
+    ]
+   },
+   {
+    "t": "Mulan (1998 film)",
+    "a": [
+     "Mulan"
+    ]
+   },
+   {
+    "t": "Tarzan (1999 film)",
+    "a": [
+     "Tarzan"
+    ]
+   },
+   {
+    "t": "Treasure Planet",
+    "a": [
+     "Treasure Planet"
+    ]
+   },
+   {
+    "t": "Meet the Robinsons",
+    "a": [
+     "Meet the Robinsons"
+    ]
+   },
+   {
+    "t": "The Princess and the Frog",
+    "a": [
+     "The Princess and the Frog",
+     "Princess and the Frog"
+    ]
+   },
+   {
+    "t": "Tangled",
+    "a": [
+     "Tangled"
+    ]
+   },
+   {
+    "t": "Frozen (2013 film)",
+    "a": [
+     "Frozen"
+    ]
+   },
+   {
+    "t": "Big Hero 6 (film)",
+    "a": [
+     "Big Hero 6"
+    ]
+   },
+   {
+    "t": "The Rescuers Down Under",
+    "a": [
+     "The Rescuers Down Under",
+     "Rescuers Down Under"
+    ]
+   },
+   {
+    "t": "The Adventures of Ichabod and Mr. Toad",
+    "a": [
+     "Ichabod and Mr. Toad",
+     "The Adventures of Ichabod and Mr. Toad"
+    ]
+   },
+   {
+    "t": "James and the Giant Peach (film)",
+    "a": [
+     "James and the Giant Peach"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disney-songs",
+  "q": "Name a song from a Disney animated film",
+  "cat": "disney",
+  "level": 1,
+  "items": [
+   {
+    "t": "Let It Go",
+    "a": [
+     "Let It Go"
+    ]
+   },
+   {
+    "t": "Hakuna Matata (song)",
+    "a": [
+     "Hakuna Matata"
+    ]
+   },
+   {
+    "t": "Circle of Life",
+    "a": [
+     "Circle of Life"
+    ]
+   },
+   {
+    "t": "A Whole New World",
+    "a": [
+     "A Whole New World"
+    ]
+   },
+   {
+    "t": "Under the Sea",
+    "a": [
+     "Under the Sea"
+    ]
+   },
+   {
+    "t": "Part of Your World",
+    "a": [
+     "Part of Your World"
+    ]
+   },
+   {
+    "t": "Beauty and the Beast (Disney song)",
+    "a": [
+     "Beauty and the Beast",
+     "Tale as Old as Time"
+    ]
+   },
+   {
+    "t": "Be Our Guest",
+    "a": [
+     "Be Our Guest"
+    ]
+   },
+   {
+    "t": "Colors of the Wind",
+    "a": [
+     "Colors of the Wind"
+    ]
+   },
+   {
+    "t": "Reflection (Mulan song)",
+    "a": [
+     "Reflection"
+    ]
+   },
+   {
+    "t": "I'll Make a Man Out of You",
+    "a": [
+     "I'll Make a Man Out of You",
+     "Make a Man Out of You"
+    ]
+   },
+   {
+    "t": "Can You Feel the Love Tonight",
+    "a": [
+     "Can You Feel the Love Tonight"
+    ]
+   },
+   {
+    "t": "I Just Can't Wait to Be King",
+    "a": [
+     "I Just Can't Wait to Be King"
+    ]
+   },
+   {
+    "t": "Be Prepared (Disney song)",
+    "a": [
+     "Be Prepared"
+    ]
+   },
+   {
+    "t": "When You Wish Upon a Star",
+    "a": [
+     "When You Wish Upon a Star"
+    ]
+   },
+   {
+    "t": "Bibbidi-Bobbidi-Boo",
+    "a": [
+     "Bibbidi Bobbidi Boo"
+    ]
+   },
+   {
+    "t": "A Dream Is a Wish Your Heart Makes",
+    "a": [
+     "A Dream Is a Wish Your Heart Makes"
+    ]
+   },
+   {
+    "t": "Whistle While You Work",
+    "a": [
+     "Whistle While You Work"
+    ]
+   },
+   {
+    "t": "Heigh-Ho",
+    "a": [
+     "Heigh-Ho"
+    ]
+   },
+   {
+    "t": "Someday My Prince Will Come",
+    "a": [
+     "Someday My Prince Will Come"
+    ]
+   },
+   {
+    "t": "Once Upon a Dream (Disney song)",
+    "a": [
+     "Once Upon a Dream"
+    ]
+   },
+   {
+    "t": "The Bare Necessities",
+    "a": [
+     "Bare Necessities",
+     "The Bare Necessities"
+    ]
+   },
+   {
+    "t": "I Wan'na Be Like You",
+    "a": [
+     "I Wanna Be Like You"
+    ]
+   },
+   {
+    "t": "You Can Fly! You Can Fly! You Can Fly!",
+    "a": [
+     "You Can Fly"
+    ]
+   },
+   {
+    "t": "A Spoonful of Sugar",
+    "a": [
+     "A Spoonful of Sugar",
+     "Spoonful of Sugar"
+    ]
+   },
+   {
+    "t": "Supercalifragilisticexpialidocious",
+    "a": [
+     "Supercalifragilisticexpialidocious"
+    ]
+   },
+   {
+    "t": "Friend Like Me",
+    "a": [
+     "Friend Like Me"
+    ]
+   },
+   {
+    "t": "Prince Ali (song)",
+    "a": [
+     "Prince Ali"
+    ]
+   },
+   {
+    "t": "Go the Distance",
+    "a": [
+     "Go the Distance"
+    ]
+   },
+   {
+    "t": "Zero to Hero (song)",
+    "a": [
+     "Zero to Hero"
+    ]
+   },
+   {
+    "t": "You've Got a Friend in Me",
+    "a": [
+     "You've Got a Friend in Me"
+    ]
+   },
+   {
+    "t": "Almost There (The Princess and the Frog song)",
+    "a": [
+     "Almost There"
+    ]
+   },
+   {
+    "t": "When Will My Life Begin",
+    "a": [
+     "When Will My Life Begin"
+    ]
+   },
+   {
+    "t": "Do You Want to Build a Snowman?",
+    "a": [
+     "Do You Want to Build a Snowman"
+    ]
+   },
+   {
+    "t": "For the First Time in Forever",
+    "a": [
+     "For the First Time in Forever"
+    ]
+   },
+   {
+    "t": "Love Is an Open Door",
+    "a": [
+     "Love Is an Open Door"
+    ]
+   },
+   {
+    "t": "Into the Unknown (song)",
+    "a": [
+     "Into the Unknown"
+    ]
+   },
+   {
+    "t": "Show Yourself (Frozen song)",
+    "a": [
+     "Show Yourself"
+    ]
+   },
+   {
+    "t": "How Far I'll Go",
+    "a": [
+     "How Far I'll Go"
+    ]
+   },
+   {
+    "t": "You're Welcome (Moana song)",
+    "a": [
+     "You're Welcome"
+    ]
+   },
+   {
+    "t": "We Don't Talk About Bruno",
+    "a": [
+     "We Don't Talk About Bruno"
+    ]
+   },
+   {
+    "t": "Surface Pressure",
+    "a": [
+     "Surface Pressure"
+    ]
+   },
+   {
+    "t": "Remember Me (Coco song)",
+    "a": [
+     "Remember Me"
+    ]
+   },
+   {
+    "t": "Kiss the Girl",
+    "a": [
+     "Kiss the Girl"
+    ]
+   },
+   {
+    "t": "Poor Unfortunate Souls",
+    "a": [
+     "Poor Unfortunate Souls"
+    ]
+   },
+   {
+    "t": "Gaston (song)",
+    "a": [
+     "Gaston"
+    ]
+   },
+   {
+    "t": "Belle (Disney song)",
+    "a": [
+     "Belle"
+    ]
+   },
+   {
+    "t": "Strangers Like Me",
+    "a": [
+     "Strangers Like Me"
+    ]
+   },
+   {
+    "t": "You'll Be in My Heart",
+    "a": [
+     "You'll Be in My Heart"
+    ]
+   },
+   {
+    "t": "Out There (Disney song)",
+    "a": [
+     "Out There"
+    ]
+   },
+   {
+    "t": "God Help the Outcasts",
+    "a": [
+     "God Help the Outcasts"
+    ]
+   },
+   {
+    "t": "I Won't Say (I'm in Love)",
+    "a": [
+     "I Won't Say",
+     "I Won't Say I'm in Love"
+    ]
+   },
+   {
+    "t": "Mother Knows Best (song)",
+    "a": [
+     "Mother Knows Best"
+    ]
+   },
+   {
+    "t": "Cruella de Vil (song)",
+    "a": [
+     "Cruella de Vil"
+    ]
+   },
+   {
+    "t": "Bella Notte",
+    "a": [
+     "Bella Notte"
+    ]
+   },
+   {
+    "t": "Baby Mine (song)",
+    "a": [
+     "Baby Mine"
+    ]
+   },
+   {
+    "t": "This Wish",
+    "a": [
+     "This Wish"
+    ]
+   },
+   {
+    "t": "Trust in Me (The Python's Song)",
+    "a": [
+     "Trust in Me"
+    ]
+   },
+   {
+    "t": "Oo-De-Lally",
+    "a": [
+     "Oo De Lally"
+    ]
+   },
+   {
+    "t": "Following the Leader",
+    "a": [
+     "Following the Leader"
+    ]
+   },
+   {
+    "t": "I'm Still Here (Jim's Theme)",
+    "a": [
+     "I'm Still Here"
+    ]
+   },
+   {
+    "t": "Two Worlds (song)",
+    "a": [
+     "Two Worlds"
+    ]
+   },
+   {
+    "t": "Arabian Nights (song)",
+    "a": [
+     "Arabian Nights"
+    ]
+   },
+   {
+    "t": "Lost in the Woods (song)",
+    "a": [
+     "Lost in the Woods"
+    ]
+   },
+   {
+    "t": "Dos Oruguitas",
+    "a": [
+     "Dos Oruguitas"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alice-characters",
+  "q": "Name a character from Alice in Wonderland",
+  "cat": "chars",
+  "level": 1,
+  "items": [
+   {
+    "t": "Alice (Alice's Adventures in Wonderland)",
+    "a": [
+     "Alice"
+    ]
+   },
+   {
+    "t": "White Rabbit",
+    "a": [
+     "White Rabbit"
+    ]
+   },
+   {
+    "t": "Mad Hatter",
+    "a": [
+     "Hatter",
+     "The Mad Hatter"
+    ]
+   },
+   {
+    "t": "Cheshire Cat",
+    "a": [
+     "Cheshire Cat"
+    ]
+   },
+   {
+    "t": "Queen of Hearts (Alice's Adventures in Wonderland)",
+    "a": [
+     "Queen of Hearts"
+    ]
+   },
+   {
+    "t": "King of Hearts (Alice's Adventures in Wonderland)",
+    "a": [
+     "King of Hearts"
+    ]
+   },
+   {
+    "t": "Knave of Hearts (Alice's Adventures in Wonderland)",
+    "a": [
+     "Knave of Hearts",
+     "Jack of Hearts"
+    ]
+   },
+   {
+    "t": "March Hare",
+    "a": [
+     "March Hare"
+    ]
+   },
+   {
+    "t": "Dormouse (Alice's Adventures in Wonderland)",
+    "a": [
+     "Dormouse"
+    ]
+   },
+   {
+    "t": "Caterpillar (Alice's Adventures in Wonderland)",
+    "a": [
+     "Caterpillar",
+     "Blue Caterpillar",
+     "Absolem"
+    ]
+   },
+   {
+    "t": "Tweedledum and Tweedledee",
+    "a": [
+     "Tweedledum",
+     "Tweedledee"
+    ]
+   },
+   {
+    "t": "Humpty Dumpty",
+    "a": [
+     "Humpty Dumpty"
+    ]
+   },
+   {
+    "t": "Mock Turtle",
+    "a": [
+     "Mock Turtle"
+    ]
+   },
+   {
+    "t": "Gryphon (Alice's Adventures in Wonderland)",
+    "a": [
+     "Gryphon",
+     "Griffin"
+    ]
+   },
+   {
+    "t": "Dodo (Alice's Adventures in Wonderland)",
+    "a": [
+     "Dodo"
+    ]
+   },
+   {
+    "t": "Duchess (Alice's Adventures in Wonderland)",
+    "a": [
+     "Duchess",
+     "The Duchess"
+    ]
+   },
+   {
+    "t": "Bill the Lizard",
+    "a": [
+     "Bill the Lizard",
+     "Bill"
+    ]
+   },
+   {
+    "t": "Jabberwocky",
+    "a": [
+     "Jabberwock",
+     "Jabberwocky"
+    ]
+   },
+   {
+    "t": "Red Queen (Through the Looking-Glass)",
+    "a": [
+     "Red Queen"
+    ]
+   },
+   {
+    "t": "White Queen (Through the Looking-Glass)",
+    "a": [
+     "White Queen"
+    ]
+   },
+   {
+    "t": "White Knight (Through the Looking-Glass)",
+    "a": [
+     "White Knight"
+    ]
+   },
+   {
+    "t": "Red King (Through the Looking-Glass)",
+    "a": [
+     "Red King"
+    ]
+   },
+   {
+    "t": "White King (Through the Looking-Glass)",
+    "a": [
+     "White King"
+    ]
+   },
+   {
+    "t": "The Walrus and the Carpenter",
+    "a": [
+     "Walrus",
+     "Carpenter",
+     "Walrus and the Carpenter"
+    ]
+   },
+   {
+    "t": "Bandersnatch",
+    "a": [
+     "Bandersnatch"
+    ]
+   },
+   {
+    "t": "Lory (Alice's Adventures in Wonderland)",
+    "a": [
+     "Lory"
+    ]
+   },
+   {
+    "t": "Dinah (cat)",
+    "a": [
+     "Dinah"
+    ]
+   },
+   {
+    "t": "Mouse (Alice's Adventures in Wonderland)",
+    "a": [
+     "Mouse"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fairy-tale-titles",
+  "q": "Name a fairy tale",
+  "cat": "fairytale",
+  "level": 1,
+  "items": [
+   {
+    "t": "Cinderella",
+    "a": [
+     "Cinderella"
+    ]
+   },
+   {
+    "t": "Snow White",
+    "a": [
+     "Snow White",
+     "Snow White and the Seven Dwarfs"
+    ]
+   },
+   {
+    "t": "Sleeping Beauty",
+    "a": [
+     "Sleeping Beauty"
+    ]
+   },
+   {
+    "t": "Little Red Riding Hood",
+    "a": [
+     "Little Red Riding Hood",
+     "Red Riding Hood"
+    ]
+   },
+   {
+    "t": "Hansel and Gretel",
+    "a": [
+     "Hansel and Gretel"
+    ]
+   },
+   {
+    "t": "Rapunzel",
+    "a": [
+     "Rapunzel"
+    ]
+   },
+   {
+    "t": "Beauty and the Beast",
+    "a": [
+     "Beauty and the Beast"
+    ]
+   },
+   {
+    "t": "The Little Mermaid",
+    "a": [
+     "Little Mermaid",
+     "The Little Mermaid"
+    ]
+   },
+   {
+    "t": "Goldilocks and the Three Bears",
+    "a": [
+     "Goldilocks",
+     "Goldilocks and the Three Bears",
+     "The Three Bears"
+    ]
+   },
+   {
+    "t": "The Three Little Pigs",
+    "a": [
+     "Three Little Pigs",
+     "The Three Little Pigs"
+    ]
+   },
+   {
+    "t": "Jack and the Beanstalk",
+    "a": [
+     "Jack and the Beanstalk"
+    ]
+   },
+   {
+    "t": "Rumpelstiltskin",
+    "a": [
+     "Rumpelstiltskin"
+    ]
+   },
+   {
+    "t": "The Frog Prince",
+    "a": [
+     "Frog Prince",
+     "The Frog Prince"
+    ]
+   },
+   {
+    "t": "The Princess and the Pea",
+    "a": [
+     "Princess and the Pea",
+     "The Princess and the Pea"
+    ]
+   },
+   {
+    "t": "The Ugly Duckling",
+    "a": [
+     "Ugly Duckling",
+     "The Ugly Duckling"
+    ]
+   },
+   {
+    "t": "Thumbelina",
+    "a": [
+     "Thumbelina"
+    ]
+   },
+   {
+    "t": "The Emperor's New Clothes",
+    "a": [
+     "Emperor's New Clothes",
+     "The Emperor's New Clothes"
+    ]
+   },
+   {
+    "t": "The Snow Queen",
+    "a": [
+     "Snow Queen",
+     "The Snow Queen"
+    ]
+   },
+   {
+    "t": "The Little Match Girl",
+    "a": [
+     "Little Match Girl",
+     "The Little Match Girl"
+    ]
+   },
+   {
+    "t": "Puss in Boots",
+    "a": [
+     "Puss in Boots"
+    ]
+   },
+   {
+    "t": "The Gingerbread Man",
+    "a": [
+     "Gingerbread Man",
+     "The Gingerbread Man"
+    ]
+   },
+   {
+    "t": "The Elves and the Shoemaker",
+    "a": [
+     "Elves and the Shoemaker",
+     "The Shoemaker and the Elves"
+    ]
+   },
+   {
+    "t": "The Pied Piper of Hamelin",
+    "a": [
+     "Pied Piper",
+     "The Pied Piper",
+     "Pied Piper of Hamelin"
+    ]
+   },
+   {
+    "t": "Three Billy Goats Gruff",
+    "a": [
+     "Three Billy Goats Gruff",
+     "Billy Goats Gruff"
+    ]
+   },
+   {
+    "t": "Aladdin",
+    "a": [
+     "Aladdin",
+     "Aladdin and the Magic Lamp"
+    ]
+   },
+   {
+    "t": "Ali Baba and the Forty Thieves",
+    "a": [
+     "Ali Baba",
+     "Ali Baba and the Forty Thieves"
+    ]
+   },
+   {
+    "t": "Bluebeard",
+    "a": [
+     "Bluebeard"
+    ]
+   },
+   {
+    "t": "Tom Thumb",
+    "a": [
+     "Tom Thumb"
+    ]
+   },
+   {
+    "t": "The Twelve Dancing Princesses",
+    "a": [
+     "Twelve Dancing Princesses",
+     "The Twelve Dancing Princesses"
+    ]
+   },
+   {
+    "t": "The Golden Goose",
+    "a": [
+     "Golden Goose",
+     "The Golden Goose"
+    ]
+   },
+   {
+    "t": "The Brave Little Tailor",
+    "a": [
+     "Brave Little Tailor",
+     "The Valiant Little Tailor"
+    ]
+   },
+   {
+    "t": "Snow-White and Rose-Red",
+    "a": [
+     "Snow White and Rose Red"
+    ]
+   },
+   {
+    "t": "The Steadfast Tin Soldier",
+    "a": [
+     "Steadfast Tin Soldier",
+     "The Tin Soldier"
+    ]
+   },
+   {
+    "t": "The Wild Swans",
+    "a": [
+     "Wild Swans",
+     "The Wild Swans"
+    ]
+   },
+   {
+    "t": "The Nightingale (fairy tale)",
+    "a": [
+     "The Nightingale",
+     "Nightingale"
+    ]
+   },
+   {
+    "t": "Little Red Hen",
+    "a": [
+     "The Little Red Hen",
+     "Little Red Hen"
+    ]
+   },
+   {
+    "t": "Chicken Little",
+    "a": [
+     "Chicken Little",
+     "Henny Penny"
+    ]
+   },
+   {
+    "t": "Town Musicians of Bremen",
+    "a": [
+     "Bremen Town Musicians",
+     "The Bremen Town Musicians"
+    ]
+   },
+   {
+    "t": "The Fisherman and His Wife",
+    "a": [
+     "Fisherman and His Wife"
+    ]
+   },
+   {
+    "t": "The Goose Girl",
+    "a": [
+     "Goose Girl",
+     "The Goose Girl"
+    ]
+   },
+   {
+    "t": "The Six Swans",
+    "a": [
+     "Six Swans",
+     "The Six Swans"
+    ]
+   },
+   {
+    "t": "Diamonds and Toads",
+    "a": [
+     "Diamonds and Toads",
+     "The Fairies"
+    ]
+   },
+   {
+    "t": "East of the Sun and West of the Moon",
+    "a": [
+     "East of the Sun and West of the Moon"
+    ]
+   },
+   {
+    "t": "The Red Shoes (fairy tale)",
+    "a": [
+     "The Red Shoes",
+     "Red Shoes"
+    ]
+   },
+   {
+    "t": "Jack the Giant Killer",
+    "a": [
+     "Jack the Giant Killer"
+    ]
+   },
+   {
+    "t": "Dick Whittington and His Cat",
+    "a": [
+     "Dick Whittington"
+    ]
+   },
+   {
+    "t": "Stone Soup",
+    "a": [
+     "Stone Soup"
+    ]
+   },
+   {
+    "t": "Sinbad the Sailor",
+    "a": [
+     "Sinbad",
+     "Sinbad the Sailor"
+    ]
+   },
+   {
+    "t": "Snegurochka",
+    "a": [
+     "Snow Maiden",
+     "Snegurochka"
+    ]
+   },
+   {
+    "t": "Vasilisa the Beautiful",
+    "a": [
+     "Vasilisa the Beautiful"
+    ]
+   },
+   {
+    "t": "The Tinderbox",
+    "a": [
+     "Tinderbox",
+     "The Tinder Box"
+    ]
+   },
+   {
+    "t": "Sweet Porridge",
+    "a": [
+     "Sweet Porridge",
+     "The Magic Porridge Pot"
+    ]
+   },
+   {
+    "t": "Donkeyskin",
+    "a": [
+     "Donkeyskin"
+    ]
+   },
+   {
+    "t": "The Juniper Tree (fairy tale)",
+    "a": [
+     "The Juniper Tree",
+     "Juniper Tree"
+    ]
+   },
+   {
+    "t": "Tsarevitch Ivan, the Fire Bird and the Gray Wolf",
+    "a": [
+     "The Firebird",
+     "Firebird and the Grey Wolf"
+    ]
+   },
+   {
+    "t": "The Wolf and the Seven Young Goats",
+    "a": [
+     "The Wolf and the Seven Little Kids",
+     "The Wolf and the Seven Young Kids"
+    ]
+   },
+   {
+    "t": "Mother Hulda",
+    "a": [
+     "Mother Hulda",
+     "Frau Holle",
+     "Mother Holle"
+    ]
+   },
+   {
+    "t": "Thousandfurs",
+    "a": [
+     "Allerleirauh",
+     "All-Kinds-of-Fur"
+    ]
+   },
+   {
+    "t": "Hop-o'-My-Thumb",
+    "a": [
+     "Little Thumb",
+     "Hop-o'-My-Thumb"
+    ]
+   },
+   {
+    "t": "Kate Crackernuts",
+    "a": [
+     "Kate Crackernuts"
+    ]
+   },
+   {
+    "t": "The Water of Life (German fairy tale)",
+    "a": [
+     "The Water of Life"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nursery-rhymes",
+  "q": "Name a nursery rhyme",
+  "cat": "fairytale",
+  "level": 1,
+  "items": [
+   {
+    "t": "Twinkle, Twinkle, Little Star",
+    "a": [
+     "Twinkle Twinkle Little Star",
+     "Twinkle Twinkle"
+    ]
+   },
+   {
+    "t": "Humpty Dumpty",
+    "a": [
+     "Humpty Dumpty"
+    ]
+   },
+   {
+    "t": "Jack and Jill",
+    "a": [
+     "Jack and Jill"
+    ]
+   },
+   {
+    "t": "Baa, Baa, Black Sheep",
+    "a": [
+     "Baa Baa Black Sheep"
+    ]
+   },
+   {
+    "t": "Mary Had a Little Lamb",
+    "a": [
+     "Mary Had a Little Lamb"
+    ]
+   },
+   {
+    "t": "Hickory Dickory Dock",
+    "a": [
+     "Hickory Dickory Dock"
+    ]
+   },
+   {
+    "t": "Itsy Bitsy Spider",
+    "a": [
+     "Itsy Bitsy Spider",
+     "Incy Wincy Spider",
+     "Eensy Weensy Spider"
+    ]
+   },
+   {
+    "t": "Old MacDonald Had a Farm",
+    "a": [
+     "Old MacDonald",
+     "Old MacDonald Had a Farm"
+    ]
+   },
+   {
+    "t": "Row, Row, Row Your Boat",
+    "a": [
+     "Row Row Row Your Boat",
+     "Row Your Boat"
+    ]
+   },
+   {
+    "t": "London Bridge Is Falling Down",
+    "a": [
+     "London Bridge",
+     "London Bridge Is Falling Down"
+    ]
+   },
+   {
+    "t": "Ring a Ring o' Roses",
+    "a": [
+     "Ring Around the Rosie",
+     "Ring a Ring o Roses",
+     "Ring Around the Rosy"
+    ]
+   },
+   {
+    "t": "Little Miss Muffet",
+    "a": [
+     "Little Miss Muffet",
+     "Miss Muffet"
+    ]
+   },
+   {
+    "t": "Little Bo-Peep",
+    "a": [
+     "Little Bo Peep",
+     "Bo Peep"
+    ]
+   },
+   {
+    "t": "Hey Diddle Diddle",
+    "a": [
+     "Hey Diddle Diddle",
+     "The Cat and the Fiddle"
+    ]
+   },
+   {
+    "t": "Three Blind Mice",
+    "a": [
+     "Three Blind Mice"
+    ]
+   },
+   {
+    "t": "Pat-a-cake, pat-a-cake, baker's man",
+    "a": [
+     "Pat-a-cake",
+     "Patty Cake"
+    ]
+   },
+   {
+    "t": "Rock-a-bye Baby",
+    "a": [
+     "Rock a Bye Baby"
+    ]
+   },
+   {
+    "t": "Little Jack Horner",
+    "a": [
+     "Little Jack Horner",
+     "Jack Horner"
+    ]
+   },
+   {
+    "t": "Old King Cole",
+    "a": [
+     "Old King Cole"
+    ]
+   },
+   {
+    "t": "Old Mother Hubbard",
+    "a": [
+     "Old Mother Hubbard",
+     "Mother Hubbard"
+    ]
+   },
+   {
+    "t": "Little Boy Blue",
+    "a": [
+     "Little Boy Blue"
+    ]
+   },
+   {
+    "t": "Mary, Mary, Quite Contrary",
+    "a": [
+     "Mary Mary Quite Contrary"
+    ]
+   },
+   {
+    "t": "Pop Goes the Weasel",
+    "a": [
+     "Pop Goes the Weasel"
+    ]
+   },
+   {
+    "t": "The Muffin Man",
+    "a": [
+     "Muffin Man",
+     "The Muffin Man",
+     "Do You Know the Muffin Man"
+    ]
+   },
+   {
+    "t": "Georgie Porgie",
+    "a": [
+     "Georgie Porgie"
+    ]
+   },
+   {
+    "t": "Sing a Song of Sixpence",
+    "a": [
+     "Sing a Song of Sixpence"
+    ]
+   },
+   {
+    "t": "This Little Piggy",
+    "a": [
+     "This Little Piggy",
+     "This Little Pig Went to Market"
+    ]
+   },
+   {
+    "t": "Wee Willie Winkie",
+    "a": [
+     "Wee Willie Winkie"
+    ]
+   },
+   {
+    "t": "Peter Peter Pumpkin Eater",
+    "a": [
+     "Peter Peter Pumpkin Eater"
+    ]
+   },
+   {
+    "t": "There Was an Old Woman Who Lived in a Shoe",
+    "a": [
+     "Old Woman Who Lived in a Shoe",
+     "There Was an Old Woman Who Lived in a Shoe"
+    ]
+   },
+   {
+    "t": "Hot Cross Buns (song)",
+    "a": [
+     "Hot Cross Buns"
+    ]
+   },
+   {
+    "t": "Ding Dong Bell",
+    "a": [
+     "Ding Dong Bell"
+    ]
+   },
+   {
+    "t": "Jack Be Nimble",
+    "a": [
+     "Jack Be Nimble"
+    ]
+   },
+   {
+    "t": "Simple Simon (nursery rhyme)",
+    "a": [
+     "Simple Simon"
+    ]
+   },
+   {
+    "t": "Polly Put the Kettle On",
+    "a": [
+     "Polly Put the Kettle On"
+    ]
+   },
+   {
+    "t": "Rain Rain Go Away",
+    "a": [
+     "Rain Rain Go Away"
+    ]
+   },
+   {
+    "t": "One, Two, Buckle My Shoe",
+    "a": [
+     "One Two Buckle My Shoe",
+     "Buckle My Shoe"
+    ]
+   },
+   {
+    "t": "Pease Porridge Hot",
+    "a": [
+     "Pease Porridge Hot",
+     "Peas Porridge Hot"
+    ]
+   },
+   {
+    "t": "The Grand Old Duke of York",
+    "a": [
+     "Grand Old Duke of York",
+     "The Grand Old Duke of York"
+    ]
+   },
+   {
+    "t": "Oranges and Lemons",
+    "a": [
+     "Oranges and Lemons"
+    ]
+   },
+   {
+    "t": "Lavender's Blue",
+    "a": [
+     "Lavenders Blue"
+    ]
+   },
+   {
+    "t": "Ladybird Ladybird",
+    "a": [
+     "Ladybird Ladybird",
+     "Ladybug Ladybug"
+    ]
+   },
+   {
+    "t": "Little Tommy Tucker",
+    "a": [
+     "Little Tommy Tucker"
+    ]
+   },
+   {
+    "t": "Tom, Tom, the Piper's Son",
+    "a": [
+     "Tom Tom the Piper's Son"
+    ]
+   },
+   {
+    "t": "The Queen of Hearts (poem)",
+    "a": [
+     "The Queen of Hearts",
+     "Queen of Hearts"
+    ]
+   },
+   {
+    "t": "Solomon Grundy (nursery rhyme)",
+    "a": [
+     "Solomon Grundy"
+    ]
+   },
+   {
+    "t": "Monday's Child",
+    "a": [
+     "Monday's Child"
+    ]
+   },
+   {
+    "t": "Pussy Cat Pussy Cat",
+    "a": [
+     "Pussycat Pussycat"
+    ]
+   },
+   {
+    "t": "Hush, Little Baby",
+    "a": [
+     "Hush Little Baby"
+    ]
+   },
+   {
+    "t": "Here We Go Round the Mulberry Bush",
+    "a": [
+     "Mulberry Bush",
+     "Here We Go Round the Mulberry Bush"
+    ]
+   },
+   {
+    "t": "I'm a Little Teapot",
+    "a": [
+     "I'm a Little Teapot",
+     "Little Teapot"
+    ]
+   },
+   {
+    "t": "The Wheels on the Bus",
+    "a": [
+     "Wheels on the Bus",
+     "The Wheels on the Bus"
+    ]
+   },
+   {
+    "t": "Five Little Ducks",
+    "a": [
+     "Five Little Ducks"
+    ]
+   },
+   {
+    "t": "Five Little Monkeys",
+    "a": [
+     "Five Little Monkeys"
+    ]
+   },
+   {
+    "t": "Head, Shoulders, Knees and Toes",
+    "a": [
+     "Head Shoulders Knees and Toes"
+    ]
+   },
+   {
+    "t": "If You're Happy and You Know It",
+    "a": [
+     "If You're Happy and You Know It"
+    ]
+   },
+   {
+    "t": "The Farmer in the Dell",
+    "a": [
+     "Farmer in the Dell",
+     "The Farmer in the Dell"
+    ]
+   },
+   {
+    "t": "Three Little Kittens",
+    "a": [
+     "Three Little Kittens"
+    ]
+   },
+   {
+    "t": "Little Robin Redbreast",
+    "a": [
+     "Little Robin Redbreast"
+    ]
+   },
+   {
+    "t": "Diddle, Diddle, Dumpling, My Son John",
+    "a": [
+     "Diddle Diddle Dumpling"
+    ]
+   },
+   {
+    "t": "Goosey Goosey Gander",
+    "a": [
+     "Goosey Goosey Gander"
+    ]
+   },
+   {
+    "t": "Bobby Shafto's Gone to Sea",
+    "a": [
+     "Bobby Shafto"
+    ]
+   },
+   {
+    "t": "There Was an Old Lady Who Swallowed a Fly",
+    "a": [
+     "Old Lady Who Swallowed a Fly",
+     "I Know an Old Lady Who Swallowed a Fly"
+    ]
+   },
+   {
+    "t": "Ten Green Bottles",
+    "a": [
+     "Ten Green Bottles"
+    ]
+   },
+   {
+    "t": "Round and Round the Garden",
+    "a": [
+     "Round and Round the Garden"
+    ]
+   },
+   {
+    "t": "Baby Shark",
+    "a": [
+     "Baby Shark"
+    ]
+   },
+   {
+    "t": "Bingo (folk song)",
+    "a": [
+     "Bingo"
+    ]
+   },
+   {
+    "t": "Frère Jacques",
+    "a": [
+     "Frere Jacques",
+     "Are You Sleeping"
+    ]
+   },
+   {
+    "t": "Jack Sprat",
+    "a": [
+     "Jack Sprat"
+    ]
+   },
+   {
+    "t": "Lucy Locket",
+    "a": [
+     "Lucy Locket"
+    ]
+   },
+   {
+    "t": "See Saw Margery Daw",
+    "a": [
+     "See Saw Margery Daw"
+    ]
+   },
+   {
+    "t": "Doctor Foster (nursery rhyme)",
+    "a": [
+     "Doctor Foster"
+    ]
+   },
+   {
+    "t": "Ride a cock horse to Banbury Cross",
+    "a": [
+     "Ride a Cock Horse",
+     "Banbury Cross"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aesop-fables",
+  "q": "Name one of Aesop's fables",
+  "cat": "fairytale",
+  "level": 1,
+  "items": [
+   {
+    "t": "The Tortoise and the Hare",
+    "a": [
+     "Tortoise and the Hare",
+     "The Hare and the Tortoise"
+    ]
+   },
+   {
+    "t": "The Boy Who Cried Wolf",
+    "a": [
+     "Boy Who Cried Wolf",
+     "The Boy Who Cried Wolf"
+    ]
+   },
+   {
+    "t": "The Fox and the Grapes",
+    "a": [
+     "Fox and the Grapes",
+     "Sour Grapes"
+    ]
+   },
+   {
+    "t": "The Ant and the Grasshopper",
+    "a": [
+     "Ant and the Grasshopper",
+     "The Grasshopper and the Ant"
+    ]
+   },
+   {
+    "t": "The Lion and the Mouse",
+    "a": [
+     "Lion and the Mouse",
+     "The Lion and the Mouse"
+    ]
+   },
+   {
+    "t": "The Goose That Laid the Golden Eggs",
+    "a": [
+     "Goose That Laid the Golden Eggs",
+     "The Golden Goose",
+     "Golden Eggs"
+    ]
+   },
+   {
+    "t": "The Town Mouse and the Country Mouse",
+    "a": [
+     "Town Mouse and the Country Mouse",
+     "City Mouse and Country Mouse"
+    ]
+   },
+   {
+    "t": "The Crow and the Pitcher",
+    "a": [
+     "Crow and the Pitcher"
+    ]
+   },
+   {
+    "t": "The Fox and the Crow (Aesop)",
+    "a": [
+     "The Fox and the Crow",
+     "Fox and the Crow"
+    ]
+   },
+   {
+    "t": "The North Wind and the Sun",
+    "a": [
+     "North Wind and the Sun",
+     "The Wind and the Sun"
+    ]
+   },
+   {
+    "t": "The Dog and Its Reflection",
+    "a": [
+     "The Dog and the Bone",
+     "The Dog and His Reflection",
+     "Dog and Its Reflection"
+    ]
+   },
+   {
+    "t": "The Frogs Who Desired a King",
+    "a": [
+     "Frogs Who Desired a King",
+     "The Frogs Who Wanted a King"
+    ]
+   },
+   {
+    "t": "Belling the Cat",
+    "a": [
+     "Belling the Cat",
+     "Who Will Bell the Cat"
+    ]
+   },
+   {
+    "t": "The Wolf in Sheep's Clothing",
+    "a": [
+     "Wolf in Sheep's Clothing"
+    ]
+   },
+   {
+    "t": "The Fox and the Stork",
+    "a": [
+     "Fox and the Stork",
+     "The Fox and the Crane"
+    ]
+   },
+   {
+    "t": "The Milkmaid and Her Pail",
+    "a": [
+     "Milkmaid and Her Pail",
+     "The Milkmaid"
+    ]
+   },
+   {
+    "t": "Androcles",
+    "a": [
+     "Androcles and the Lion",
+     "Androcles"
+    ]
+   },
+   {
+    "t": "The Ass in the Lion's Skin",
+    "a": [
+     "Donkey in the Lion's Skin",
+     "Ass in the Lion's Skin"
+    ]
+   },
+   {
+    "t": "The Old Man and his Sons",
+    "a": [
+     "Bundle of Sticks",
+     "The Bundle of Sticks"
+    ]
+   },
+   {
+    "t": "The Dog in the Manger",
+    "a": [
+     "Dog in the Manger"
+    ]
+   },
+   {
+    "t": "The Farmer and the Viper",
+    "a": [
+     "Farmer and the Viper",
+     "The Farmer and the Snake"
+    ]
+   },
+   {
+    "t": "The Oak and the Reed",
+    "a": [
+     "Oak and the Reed"
+    ]
+   },
+   {
+    "t": "The Frog and the Ox",
+    "a": [
+     "Frog and the Ox"
+    ]
+   },
+   {
+    "t": "The Lion's Share (fable)",
+    "a": [
+     "The Lion's Share",
+     "Lion's Share"
+    ]
+   },
+   {
+    "t": "The Wolf and the Lamb",
+    "a": [
+     "Wolf and the Lamb"
+    ]
+   },
+   {
+    "t": "The Mountain in Labour",
+    "a": [
+     "Mountain in Labour",
+     "The Mountain in Labor"
+    ]
+   },
+   {
+    "t": "The Bear and the Travelers",
+    "a": [
+     "Bear and the Travelers",
+     "The Two Travellers and the Bear"
+    ]
+   },
+   {
+    "t": "The Wolf and the Crane",
+    "a": [
+     "Wolf and the Crane"
+    ]
+   },
+   {
+    "t": "The Lion in Love (fable)",
+    "a": [
+     "The Lion in Love",
+     "Lion in Love"
+    ]
+   },
+   {
+    "t": "The Tortoise and the Birds",
+    "a": [
+     "Tortoise and the Birds"
+    ]
+   },
+   {
+    "t": "The Cat and the Mice",
+    "a": [
+     "Cat and the Mice"
+    ]
+   },
+   {
+    "t": "The Dove and the Ant",
+    "a": [
+     "Ant and the Dove"
+    ]
+   },
+   {
+    "t": "The Dog and the Wolf",
+    "a": [
+     "Wolf and the Dog"
+    ]
+   },
+   {
+    "t": "The Fisherman and the Little Fish",
+    "a": [
+     "Fisherman and the Little Fish"
+    ]
+   },
+   {
+    "t": "The Hawk and the Nightingale",
+    "a": [
+     "Hawk and the Nightingale"
+    ]
+   },
+   {
+    "t": "The Gnat and the Bull",
+    "a": [
+     "Gnat and the Bull"
+    ]
+   },
+   {
+    "t": "The Two Pots",
+    "a": [
+     "Two Pots"
+    ]
+   },
+   {
+    "t": "The Horse and the Donkey",
+    "a": [
+     "Horse and the Donkey"
+    ]
+   },
+   {
+    "t": "The Satyr and the Traveller",
+    "a": [
+     "Satyr and the Traveller"
+    ]
+   },
+   {
+    "t": "Mercury and the Woodman",
+    "a": [
+     "Mercury and the Woodman",
+     "The Honest Woodcutter"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "christmas-characters",
+  "q": "Name a Christmas story character",
+  "cat": "christmas",
+  "level": 1,
+  "items": [
+   {
+    "t": "Santa Claus",
+    "a": [
+     "Santa",
+     "Santa Claus",
+     "Father Christmas",
+     "St. Nick",
+     "Saint Nick",
+     "Kris Kringle"
+    ]
+   },
+   {
+    "t": "Mrs. Claus",
+    "a": [
+     "Mrs Claus",
+     "Mrs. Santa Claus"
+    ]
+   },
+   {
+    "t": "Rudolph the Red-Nosed Reindeer",
+    "a": [
+     "Rudolph",
+     "Rudolph the Red-Nosed Reindeer"
+    ]
+   },
+   {
+    "t": "Santa Claus's reindeer",
+    "a": [
+     "Dasher",
+     "Dancer",
+     "Prancer",
+     "Vixen",
+     "Comet",
+     "Cupid",
+     "Donner",
+     "Blitzen",
+     "Donder",
+     "Reindeer"
+    ]
+   },
+   {
+    "t": "Frosty the Snowman",
+    "a": [
+     "Frosty",
+     "Frosty the Snowman"
+    ]
+   },
+   {
+    "t": "Grinch",
+    "a": [
+     "The Grinch",
+     "Grinch"
+    ]
+   },
+   {
+    "t": "Cindy Lou Who",
+    "a": [
+     "Cindy Lou Who"
+    ]
+   },
+   {
+    "t": "Ebenezer Scrooge",
+    "a": [
+     "Scrooge",
+     "Ebenezer Scrooge"
+    ]
+   },
+   {
+    "t": "Tiny Tim (A Christmas Carol)",
+    "a": [
+     "Tiny Tim"
+    ]
+   },
+   {
+    "t": "Bob Cratchit",
+    "a": [
+     "Bob Cratchit",
+     "Cratchit"
+    ]
+   },
+   {
+    "t": "Jacob Marley",
+    "a": [
+     "Marley",
+     "Jacob Marley"
+    ]
+   },
+   {
+    "t": "Ghost of Christmas Past",
+    "a": [
+     "Ghost of Christmas Past"
+    ]
+   },
+   {
+    "t": "Ghost of Christmas Present",
+    "a": [
+     "Ghost of Christmas Present"
+    ]
+   },
+   {
+    "t": "Ghost of Christmas Yet to Come",
+    "a": [
+     "Ghost of Christmas Future",
+     "Ghost of Christmas Yet to Come"
+    ]
+   },
+   {
+    "t": "Fred (A Christmas Carol)",
+    "a": [
+     "Fred",
+     "Nephew Fred"
+    ]
+   },
+   {
+    "t": "Fezziwig",
+    "a": [
+     "Fezziwig",
+     "Mr. Fezziwig"
+    ]
+   },
+   {
+    "t": "Jack Frost",
+    "a": [
+     "Jack Frost"
+    ]
+   },
+   {
+    "t": "Krampus",
+    "a": [
+     "Krampus"
+    ]
+   },
+   {
+    "t": "Christmas elf",
+    "a": [
+     "Elf",
+     "Elves",
+     "Santa's elves"
+    ]
+   },
+   {
+    "t": "Jack Skellington",
+    "a": [
+     "Jack Skellington",
+     "Jack"
+    ]
+   },
+   {
+    "t": "Sally (The Nightmare Before Christmas)",
+    "a": [
+     "Sally"
+    ]
+   },
+   {
+    "t": "Oogie Boogie",
+    "a": [
+     "Oogie Boogie"
+    ]
+   },
+   {
+    "t": "Zero (The Nightmare Before Christmas)",
+    "a": [
+     "Zero"
+    ]
+   },
+   {
+    "t": "Hermey",
+    "a": [
+     "Hermey",
+     "Herbie",
+     "Yukon Cornelius",
+     "Clarice"
+    ]
+   },
+   {
+    "t": "Buddy (Elf)",
+    "a": [
+     "Buddy",
+     "Buddy the Elf"
+    ]
+   },
+   {
+    "t": "Ralphie Parker",
+    "a": [
+     "Ralphie"
+    ]
+   },
+   {
+    "t": "Kevin McCallister",
+    "a": [
+     "Kevin McCallister",
+     "Kevin"
+    ]
+   },
+   {
+    "t": "Heat Miser",
+    "a": [
+     "Heat Miser",
+     "Snow Miser"
+    ]
+   },
+   {
+    "t": "Burgermeister Meisterburger",
+    "a": [
+     "Burgermeister"
+    ]
+   },
+   {
+    "t": "Olive, the Other Reindeer",
+    "a": [
+     "Olive",
+     "Olive the Other Reindeer"
+    ]
+   },
+   {
+    "t": "Befana",
+    "a": [
+     "La Befana",
+     "Befana"
+    ]
+   },
+   {
+    "t": "Elf on the Shelf",
+    "a": [
+     "Elf on the Shelf"
+    ]
+   },
+   {
+    "t": "Scott Calvin",
+    "a": [
+     "Scott Calvin"
+    ]
+   },
+   {
+    "t": "Sinterklaas",
+    "a": [
+     "Sinterklaas"
+    ]
+   },
+   {
+    "t": "Christkind",
+    "a": [
+     "Christkind",
+     "Christkindl"
+    ]
+   },
+   {
+    "t": "Belsnickel",
+    "a": [
+     "Belsnickel"
+    ]
+   },
+   {
+    "t": "Ded Moroz",
+    "a": [
+     "Ded Moroz",
+     "Grandfather Frost"
+    ]
+   },
+   {
+    "t": "Yule Lads",
+    "a": [
+     "Yule Lads"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "christmas-stories",
+  "q": "Name a Christmas story, book or film based on one",
+  "cat": "christmas",
+  "level": 2,
+  "items": [
+   {
+    "t": "A Christmas Carol",
+    "a": [
+     "A Christmas Carol",
+     "Christmas Carol"
+    ]
+   },
+   {
+    "t": "How the Grinch Stole Christmas!",
+    "a": [
+     "How the Grinch Stole Christmas",
+     "The Grinch"
+    ]
+   },
+   {
+    "t": "The Polar Express",
+    "a": [
+     "Polar Express",
+     "The Polar Express"
+    ]
+   },
+   {
+    "t": "The Nutcracker and the Mouse King",
+    "a": [
+     "The Nutcracker",
+     "Nutcracker",
+     "The Nutcracker and the Mouse King"
+    ]
+   },
+   {
+    "t": "A Visit from St. Nicholas",
+    "a": [
+     "The Night Before Christmas",
+     "Twas the Night Before Christmas",
+     "A Visit from St. Nicholas"
+    ]
+   },
+   {
+    "t": "The Gift of the Magi",
+    "a": [
+     "Gift of the Magi",
+     "The Gift of the Magi"
+    ]
+   },
+   {
+    "t": "The Little Match Girl",
+    "a": [
+     "Little Match Girl",
+     "The Little Match Girl"
+    ]
+   },
+   {
+    "t": "The Snowman",
+    "a": [
+     "The Snowman",
+     "Snowman"
+    ]
+   },
+   {
+    "t": "Rudolph the Red-Nosed Reindeer (TV special)",
+    "a": [
+     "Rudolph the Red-Nosed Reindeer",
+     "Rudolph"
+    ]
+   },
+   {
+    "t": "Frosty the Snowman (TV special)",
+    "a": [
+     "Frosty the Snowman",
+     "Frosty"
+    ]
+   },
+   {
+    "t": "Miracle on 34th Street",
+    "a": [
+     "Miracle on 34th Street"
+    ]
+   },
+   {
+    "t": "A Christmas Story",
+    "a": [
+     "A Christmas Story"
+    ]
+   },
+   {
+    "t": "The Best Christmas Pageant Ever",
+    "a": [
+     "Best Christmas Pageant Ever"
+    ]
+   },
+   {
+    "t": "Olive, the Other Reindeer",
+    "a": [
+     "Olive the Other Reindeer"
+    ]
+   },
+   {
+    "t": "The Fir-Tree",
+    "a": [
+     "The Fir Tree",
+     "Fir Tree"
+    ]
+   },
+   {
+    "t": "Father Christmas (book)",
+    "a": [
+     "Father Christmas"
+    ]
+   },
+   {
+    "t": "The Elf on the Shelf",
+    "a": [
+     "The Elf on the Shelf",
+     "Elf on the Shelf"
+    ]
+   },
+   {
+    "t": "Christmas with the Kranks",
+    "a": [
+     "Christmas with the Kranks",
+     "Skipping Christmas"
+    ]
+   },
+   {
+    "t": "The Year Without a Santa Claus",
+    "a": [
+     "Year Without a Santa Claus"
+    ]
+   },
+   {
+    "t": "Hogfather",
+    "a": [
+     "Hogfather"
+    ]
+   },
+   {
+    "t": "The Nightmare Before Christmas",
+    "a": [
+     "Nightmare Before Christmas",
+     "The Nightmare Before Christmas"
+    ]
+   },
+   {
+    "t": "A Child's Christmas in Wales",
+    "a": [
+     "A Child's Christmas in Wales"
+    ]
+   },
+   {
+    "t": "Yes, Virginia, there is a Santa Claus",
+    "a": [
+     "Yes Virginia There Is a Santa Claus",
+     "Yes, Virginia"
+    ]
+   },
+   {
+    "t": "Letters from Father Christmas",
+    "a": [
+     "Letters from Father Christmas"
+    ]
+   },
+   {
+    "t": "The Little Drummer Boy (TV special)",
+    "a": [
+     "The Little Drummer Boy",
+     "Little Drummer Boy"
+    ]
+   },
+   {
+    "t": "Santa Claus Is Comin' to Town (TV special)",
+    "a": [
+     "Santa Claus Is Comin' to Town",
+     "Santa Claus Is Coming to Town"
+    ]
+   },
+   {
+    "t": "The Christmas Box",
+    "a": [
+     "The Christmas Box"
+    ]
+   },
+   {
+    "t": "Arthur Christmas",
+    "a": [
+     "Arthur Christmas"
+    ]
+   },
+   {
+    "t": "The Muppet Christmas Carol",
+    "a": [
+     "Muppet Christmas Carol",
+     "The Muppet Christmas Carol"
+    ]
+   },
+   {
+    "t": "Scrooged",
+    "a": [
+     "Scrooged"
+    ]
+   },
+   {
+    "t": "Mickey's Christmas Carol",
+    "a": [
+     "Mickey's Christmas Carol"
+    ]
+   },
+   {
+    "t": "Klaus (film)",
+    "a": [
+     "Klaus"
+    ]
+   },
+   {
+    "t": "Mog's Christmas",
+    "a": [
+     "Mog's Christmas"
+    ]
+   },
+   {
+    "t": "The Jolly Christmas Postman",
+    "a": [
+     "Jolly Christmas Postman"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fictional-fairies",
+  "q": "Name a fairy from a story or film",
+  "cat": "fairytale",
+  "level": 2,
+  "items": [
+   {
+    "t": "Tinker Bell",
+    "a": [
+     "Tinker Bell",
+     "Tink"
+    ]
+   },
+   {
+    "t": "Fairy Godmother (Disney)",
+    "a": [
+     "Fairy Godmother",
+     "Bibbidi Bobbidi Boo"
+    ]
+   },
+   {
+    "t": "Blue Fairy",
+    "a": [
+     "Blue Fairy",
+     "Fairy with Turquoise Hair",
+     "Turquoise Fairy"
+    ]
+   },
+   {
+    "t": "Flora, Fauna, and Merryweather",
+    "a": [
+     "Flora",
+     "Fauna",
+     "Merryweather",
+     "Three Good Fairies"
+    ]
+   },
+   {
+    "t": "Tooth fairy",
+    "a": [
+     "Tooth Fairy"
+    ]
+   },
+   {
+    "t": "Sugar Plum Fairy",
+    "a": [
+     "Sugar Plum Fairy"
+    ]
+   },
+   {
+    "t": "Titania (A Midsummer Night's Dream)",
+    "a": [
+     "Titania",
+     "Queen Titania"
+    ]
+   },
+   {
+    "t": "Oberon",
+    "a": [
+     "Oberon",
+     "King Oberon"
+    ]
+   },
+   {
+    "t": "Puck (A Midsummer Night's Dream)",
+    "a": [
+     "Puck",
+     "Robin Goodfellow"
+    ]
+   },
+   {
+    "t": "Queen Mab",
+    "a": [
+     "Queen Mab",
+     "Mab"
+    ]
+   },
+   {
+    "t": "Morgan le Fay",
+    "a": [
+     "Morgan le Fay",
+     "Morgana"
+    ]
+   },
+   {
+    "t": "Maleficent (Disney character)",
+    "a": [
+     "Maleficent"
+    ]
+   },
+   {
+    "t": "Navi (The Legend of Zelda)",
+    "a": [
+     "Navi"
+    ]
+   },
+   {
+    "t": "Cosmo and Wanda",
+    "a": [
+     "Cosmo",
+     "Wanda"
+    ]
+   },
+   {
+    "t": "Lilac Fairy",
+    "a": [
+     "Lilac Fairy"
+    ]
+   },
+   {
+    "t": "Carabosse",
+    "a": [
+     "Carabosse"
+    ]
+   },
+   {
+    "t": "Glinda",
+    "a": [
+     "Glinda",
+     "Glinda the Good Witch"
+    ]
+   },
+   {
+    "t": "Holly Short",
+    "a": [
+     "Holly Short"
+    ]
+   },
+   {
+    "t": "Bloom (Winx Club)",
+    "a": [
+     "Bloom"
+    ]
+   },
+   {
+    "t": "Peaseblossom",
+    "a": [
+     "Peaseblossom"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disney-live-action-remakes",
+  "q": "Name a Disney live-action remake of an animated classic",
+  "cat": "disney",
+  "level": 2,
+  "items": [
+   {
+    "t": "101 Dalmatians (1996 film)",
+    "a": [
+     "101 Dalmatians"
+    ]
+   },
+   {
+    "t": "102 Dalmatians",
+    "a": [
+     "102 Dalmatians"
+    ]
+   },
+   {
+    "t": "Alice in Wonderland (2010 film)",
+    "a": [
+     "Alice in Wonderland"
+    ]
+   },
+   {
+    "t": "Alice Through the Looking Glass (2016 film)",
+    "a": [
+     "Alice Through the Looking Glass"
+    ]
+   },
+   {
+    "t": "Maleficent (film)",
+    "a": [
+     "Maleficent"
+    ]
+   },
+   {
+    "t": "Maleficent: Mistress of Evil",
+    "a": [
+     "Maleficent Mistress of Evil",
+     "Maleficent 2"
+    ]
+   },
+   {
+    "t": "Cinderella (2015 American film)",
+    "a": [
+     "Cinderella"
+    ]
+   },
+   {
+    "t": "The Jungle Book (2016 film)",
+    "a": [
+     "The Jungle Book",
+     "Jungle Book"
+    ]
+   },
+   {
+    "t": "Pete's Dragon (2016 film)",
+    "a": [
+     "Pete's Dragon"
+    ]
+   },
+   {
+    "t": "Beauty and the Beast (2017 film)",
+    "a": [
+     "Beauty and the Beast"
+    ]
+   },
+   {
+    "t": "Christopher Robin (film)",
+    "a": [
+     "Christopher Robin"
+    ]
+   },
+   {
+    "t": "Dumbo (2019 film)",
+    "a": [
+     "Dumbo"
+    ]
+   },
+   {
+    "t": "Aladdin (2019 film)",
+    "a": [
+     "Aladdin"
+    ]
+   },
+   {
+    "t": "The Lion King (2019 film)",
+    "a": [
+     "The Lion King",
+     "Lion King"
+    ]
+   },
+   {
+    "t": "Lady and the Tramp (2019 film)",
+    "a": [
+     "Lady and the Tramp"
+    ]
+   },
+   {
+    "t": "Mulan (2020 film)",
+    "a": [
+     "Mulan"
+    ]
+   },
+   {
+    "t": "Cruella (film)",
+    "a": [
+     "Cruella"
+    ]
+   },
+   {
+    "t": "Pinocchio (2022 Disney film)",
+    "a": [
+     "Pinocchio"
+    ]
+   },
+   {
+    "t": "Peter Pan & Wendy (film)",
+    "a": [
+     "Peter Pan and Wendy",
+     "Peter Pan & Wendy",
+     "Peter Pan"
+    ]
+   },
+   {
+    "t": "The Little Mermaid (2023 film)",
+    "a": [
+     "The Little Mermaid",
+     "Little Mermaid"
+    ]
+   },
+   {
+    "t": "Mufasa: The Lion King",
+    "a": [
+     "Mufasa",
+     "Mufasa The Lion King"
+    ]
+   },
+   {
+    "t": "Snow White (2025 film)",
+    "a": [
+     "Snow White"
+    ]
+   },
+   {
+    "t": "Lilo & Stitch (2025 film)",
+    "a": [
+     "Lilo and Stitch",
+     "Lilo & Stitch"
+    ]
+   },
+   {
+    "t": "Moana (2026 film)",
+    "a": [
+     "Moana"
+    ]
+   }
+  ]
+ }
+]

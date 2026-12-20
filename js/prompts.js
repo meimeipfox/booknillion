@@ -39,7 +39,9 @@ window.PROMPTS = [
  {
   "id": "shakespeare-plays",
   "q": "Name a Shakespeare play",
-  "level": 1
+  "level": 1,
+  "pool": "sequel",
+  "cat": "books"
  },
  {
   "id": "by-rick-riordan",
@@ -459,17 +461,23 @@ window.PROMPTS = [
  {
   "id": "chars-harry-potter",
   "q": "Name a Harry Potter character",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "potter"
  },
  {
   "id": "chars-tolkien",
   "q": "Name a character from The Hobbit or The Lord of the Rings",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "chars"
  },
  {
   "id": "chars-narnia",
   "q": "Name a character from The Chronicles of Narnia",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "chars"
  },
  {
   "id": "chars-alice",
@@ -479,57 +487,79 @@ window.PROMPTS = [
  {
   "id": "chars-dahl",
   "q": "Name a Roald Dahl character",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "kids"
  },
  {
   "id": "chars-seuss",
   "q": "Name a Dr. Seuss character",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "kids"
  },
  {
   "id": "chars-pooh",
   "q": "Name a Winnie-the-Pooh character",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "kids"
  },
  {
   "id": "chars-peter-pan",
   "q": "Name a character from Peter Pan",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "chars"
  },
  {
   "id": "chars-oz",
   "q": "Name a character from The Wizard of Oz",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "chars"
  },
  {
   "id": "chars-sherlock",
   "q": "Name a Sherlock Holmes character",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "chars"
  },
  {
   "id": "chars-hunger-games",
   "q": "Name a Hunger Games character",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "chars"
  },
  {
   "id": "chars-percy-jackson",
   "q": "Name a Percy Jackson character",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "chars"
  },
  {
   "id": "chars-austen",
   "q": "Name a Jane Austen character",
-  "level": 1
+  "level": 1,
+  "pool": "sequel",
+  "cat": "chars"
  },
  {
   "id": "chars-dickens",
   "q": "Name a Charles Dickens character",
-  "level": 2
+  "level": 2,
+  "pool": "sequel",
+  "cat": "chars"
  },
  {
   "id": "chars-shakespeare",
   "q": "Name a Shakespeare character",
-  "level": 1
+  "level": 1,
+  "pool": "sequel",
+  "cat": "chars"
  },
  {
   "id": "chars-asoiaf",
@@ -544,17 +574,23 @@ window.PROMPTS = [
  {
   "id": "chars-discworld",
   "q": "Name a Discworld character",
-  "level": 2
+  "level": 2,
+  "pool": "sequel",
+  "cat": "chars"
  },
  {
   "id": "chars-christie",
   "q": "Name an Agatha Christie character",
-  "level": 2
+  "level": 2,
+  "pool": "sequel",
+  "cat": "chars"
  },
  {
   "id": "chars-potter-beatrix",
   "q": "Name a Beatrix Potter character",
-  "level": 2
+  "level": 2,
+  "pool": "sequel",
+  "cat": "kids"
  },
  {
   "id": "children-authors",
@@ -604,32 +640,44 @@ window.PROMPTS = [
  {
   "id": "book-to-movie",
   "q": "Name a book that was turned into a movie",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "books"
  },
  {
   "id": "book-to-tv",
   "q": "Name a book that was turned into a TV series",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "books"
  },
  {
   "id": "book-to-animated",
   "q": "Name a book that became an animated film",
-  "level": 1
+  "level": 1,
+  "pool": "daily",
+  "cat": "books"
  },
  {
   "id": "fantasy-books",
   "q": "Name a fantasy book or series",
-  "level": 1
+  "level": 1,
+  "pool": "sequel",
+  "cat": "books"
  },
  {
   "id": "scifi-books",
   "q": "Name a science fiction novel",
-  "level": 1
+  "level": 1,
+  "pool": "sequel",
+  "cat": "books"
  },
  {
   "id": "dystopian-books",
   "q": "Name a dystopian novel",
-  "level": 1
+  "level": 1,
+  "pool": "sequel",
+  "cat": "books"
  },
  {
   "id": "horror-books",
@@ -639,7 +687,9 @@ window.PROMPTS = [
  {
   "id": "mystery-books",
   "q": "Name a mystery or detective novel",
-  "level": 1
+  "level": 1,
+  "pool": "sequel",
+  "cat": "books"
  },
  {
   "id": "romance-books",
@@ -674,7 +724,9 @@ window.PROMPTS = [
  {
   "id": "picture-books",
   "q": "Name a picture book",
-  "level": 1
+  "level": 1,
+  "pool": "sequel",
+  "cat": "kids"
  },
  {
   "id": "graphic-novels",
@@ -700,5 +752,551 @@ window.PROMPTS = [
   "id": "fictional-cats",
   "q": "Name a famous fictional cat",
   "level": 1
+ },
+ {
+  "id": "hogwarts-staff",
+  "q": "Name a Hogwarts teacher or staff member",
+  "pool": "daily",
+  "cat": "potter"
+ },
+ {
+  "id": "hp-creatures",
+  "q": "Name a magical creature from Harry Potter",
+  "pool": "daily",
+  "cat": "potter"
+ },
+ {
+  "id": "hp-places",
+  "q": "Name a place in the world of Harry Potter",
+  "pool": "daily",
+  "cat": "potter"
+ },
+ {
+  "id": "hp-objects",
+  "q": "Name a magical object from Harry Potter",
+  "pool": "daily",
+  "cat": "potter"
+ },
+ {
+  "id": "twilight-chars",
+  "q": "Name a character from Twilight",
+  "pool": "daily",
+  "cat": "screen"
+ },
+ {
+  "id": "got-chars",
+  "q": "Name a character from Game of Thrones",
+  "pool": "daily",
+  "cat": "screen"
+ },
+ {
+  "id": "got-places",
+  "q": "Name a place in Game of Thrones",
+  "pool": "sequel",
+  "cat": "screen"
+ },
+ {
+  "id": "bond-villains",
+  "q": "Name a James Bond villain or henchman",
+  "pool": "daily",
+  "cat": "screen"
+ },
+ {
+  "id": "bond-characters",
+  "q": "Name a Bond girl or a James Bond ally",
+  "pool": "sequel",
+  "cat": "screen"
+ },
+ {
+  "id": "pirates",
+  "q": "Name a pirate from a story, film or cartoon",
+  "pool": "daily",
+  "cat": "chars"
+ },
+ {
+  "id": "wizards-witches",
+  "q": "Name a famous wizard or witch from a story",
+  "pool": "daily",
+  "cat": "spooky"
+ },
+ {
+  "id": "vampires",
+  "q": "Name a famous vampire from a story, film or TV show",
+  "pool": "daily",
+  "cat": "spooky"
+ },
+ {
+  "id": "detectives",
+  "q": "Name a famous fictional detective",
+  "pool": "daily",
+  "cat": "chars"
+ },
+ {
+  "id": "dogs",
+  "q": "Name a famous dog from a book, film or cartoon",
+  "pool": "daily",
+  "cat": "animals"
+ },
+ {
+  "id": "cats",
+  "q": "Name a famous cat from a book, film or cartoon",
+  "pool": "daily",
+  "cat": "animals"
+ },
+ {
+  "id": "dragons",
+  "q": "Name a famous dragon from a story, film or game",
+  "pool": "daily",
+  "cat": "spooky"
+ },
+ {
+  "id": "shrek-chars",
+  "q": "Name a character from Shrek",
+  "pool": "daily",
+  "cat": "screen"
+ },
+ {
+  "id": "king-arthur",
+  "q": "Name a character from the legend of King Arthur",
+  "pool": "daily",
+  "cat": "chars"
+ },
+ {
+  "id": "book-animals",
+  "q": "Name an animal character from a children's book",
+  "pool": "daily",
+  "cat": "animals"
+ },
+ {
+  "id": "monsters",
+  "q": "Name a famous monster from a story, film or legend",
+  "pool": "daily",
+  "cat": "spooky"
+ },
+ {
+  "id": "marvel-heroes",
+  "q": "Name a Marvel superhero",
+  "pool": "daily",
+  "cat": "comics"
+ },
+ {
+  "id": "dc-heroes",
+  "q": "Name a DC superhero",
+  "pool": "daily",
+  "cat": "comics"
+ },
+ {
+  "id": "batman-villains",
+  "q": "Name a Batman villain",
+  "pool": "daily",
+  "cat": "comics"
+ },
+ {
+  "id": "spiderman-villains",
+  "q": "Name a Spider-Man villain",
+  "pool": "daily",
+  "cat": "comics"
+ },
+ {
+  "id": "marvel-villains",
+  "q": "Name a Marvel villain",
+  "pool": "daily",
+  "cat": "comics"
+ },
+ {
+  "id": "superman-villains",
+  "q": "Name a Superman villain",
+  "pool": "sequel",
+  "cat": "comics"
+ },
+ {
+  "id": "xmen-characters",
+  "q": "Name an X-Men character (hero or villain)",
+  "pool": "sequel",
+  "cat": "comics"
+ },
+ {
+  "id": "secret-identities",
+  "q": "Name a superhero's secret identity (real name)",
+  "pool": "sequel",
+  "cat": "heroes"
+ },
+ {
+  "id": "sidekicks",
+  "q": "Name a comic book sidekick",
+  "pool": "sequel",
+  "cat": "heroes"
+ },
+ {
+  "id": "peanuts-characters",
+  "q": "Name a Peanuts character",
+  "pool": "daily",
+  "cat": "comics"
+ },
+ {
+  "id": "comic-strips",
+  "q": "Name a newspaper comic strip",
+  "pool": "sequel",
+  "cat": "comics"
+ },
+ {
+  "id": "manga-series",
+  "q": "Name a manga series",
+  "pool": "daily",
+  "cat": "manga"
+ },
+ {
+  "id": "manga-characters",
+  "q": "Name a manga or anime character from a manga",
+  "pool": "daily",
+  "cat": "manga"
+ },
+ {
+  "id": "superhero-movies",
+  "q": "Name a superhero movie based on a comic book",
+  "pool": "daily",
+  "cat": "heroes"
+ },
+ {
+  "id": "superpowers",
+  "q": "Name a superpower",
+  "pool": "daily",
+  "cat": "heroes"
+ },
+ {
+  "id": "superhero-teams",
+  "q": "Name a superhero team",
+  "pool": "daily",
+  "cat": "heroes"
+ },
+ {
+  "id": "comic-animals",
+  "q": "Name an animal character from comics or comic strips",
+  "pool": "sequel",
+  "cat": "animals"
+ },
+ {
+  "id": "european-comics",
+  "q": "Name a character from European comics (Tintin, Asterix, the Smurfs...)",
+  "pool": "sequel",
+  "cat": "comics"
+ },
+ {
+  "id": "famous-graphic-novels",
+  "q": "Name a graphic novel",
+  "pool": "sequel",
+  "cat": "comics"
+ },
+ {
+  "id": "archie-characters",
+  "q": "Name an Archie Comics or Riverdale character",
+  "pool": "sequel",
+  "cat": "comics"
+ },
+ {
+  "id": "tmnt-characters",
+  "q": "Name a Teenage Mutant Ninja Turtles character",
+  "pool": "daily",
+  "cat": "comics"
+ },
+ {
+  "id": "comic-places",
+  "q": "Name a fictional place from comics",
+  "pool": "daily",
+  "cat": "comics"
+ },
+ {
+  "id": "disney-princesses",
+  "q": "Name a Disney princess",
+  "pool": "daily",
+  "cat": "disney"
+ },
+ {
+  "id": "disney-villains",
+  "q": "Name a Disney villain",
+  "pool": "daily",
+  "cat": "disney"
+ },
+ {
+  "id": "disney-sidekicks",
+  "q": "Name a Disney sidekick",
+  "pool": "daily",
+  "cat": "disney"
+ },
+ {
+  "id": "disney-heroes",
+  "q": "Name a Disney prince or male hero",
+  "pool": "daily",
+  "cat": "disney"
+ },
+ {
+  "id": "disney-book-films",
+  "q": "Name a Disney animated film based on a book, fairy tale or legend",
+  "pool": "daily",
+  "cat": "disney"
+ },
+ {
+  "id": "disney-songs",
+  "q": "Name a song from a Disney animated film",
+  "pool": "daily",
+  "cat": "disney"
+ },
+ {
+  "id": "alice-characters",
+  "q": "Name a character from Alice in Wonderland",
+  "pool": "daily",
+  "cat": "chars"
+ },
+ {
+  "id": "fairy-tale-titles",
+  "q": "Name a fairy tale",
+  "pool": "daily",
+  "cat": "fairytale"
+ },
+ {
+  "id": "nursery-rhymes",
+  "q": "Name a nursery rhyme",
+  "pool": "daily",
+  "cat": "fairytale"
+ },
+ {
+  "id": "aesop-fables",
+  "q": "Name one of Aesop's fables",
+  "pool": "daily",
+  "cat": "fairytale"
+ },
+ {
+  "id": "christmas-characters",
+  "q": "Name a Christmas story character",
+  "pool": "daily",
+  "cat": "christmas"
+ },
+ {
+  "id": "christmas-stories",
+  "q": "Name a Christmas story, book or film based on one",
+  "pool": "sequel",
+  "cat": "christmas"
+ },
+ {
+  "id": "fictional-fairies",
+  "q": "Name a fairy from a story or film",
+  "pool": "sequel",
+  "cat": "fairytale"
+ },
+ {
+  "id": "disney-live-action-remakes",
+  "q": "Name a Disney live-action remake of an animated classic",
+  "pool": "sequel",
+  "cat": "disney"
+ },
+ {
+  "id": "kinds-ghosts",
+  "q": "Name a fictional ghost",
+  "pool": "daily",
+  "cat": "spooky"
+ },
+ {
+  "id": "kinds-robots",
+  "q": "Name a famous fictional robot",
+  "pool": "daily",
+  "cat": "screen"
+ },
+ {
+  "id": "kinds-bears",
+  "q": "Name a fictional bear",
+  "pool": "daily",
+  "cat": "animals"
+ },
+ {
+  "id": "kinds-horses",
+  "q": "Name a fictional horse or pony",
+  "pool": "daily",
+  "cat": "animals"
+ },
+ {
+  "id": "kinds-pigs",
+  "q": "Name a fictional pig",
+  "pool": "daily",
+  "cat": "animals"
+ },
+ {
+  "id": "kinds-rabbits",
+  "q": "Name a fictional rabbit",
+  "pool": "daily",
+  "cat": "animals"
+ },
+ {
+  "id": "kinds-mice",
+  "q": "Name a fictional mouse",
+  "pool": "daily",
+  "cat": "animals"
+ },
+ {
+  "id": "kinds-magic-objects",
+  "q": "Name a magical object from a story or legend",
+  "pool": "daily",
+  "cat": "kinds"
+ },
+ {
+  "id": "kinds-fictional-food",
+  "q": "Name a made-up food or drink from a story",
+  "pool": "sequel",
+  "cat": "kinds"
+ },
+ {
+  "id": "kinds-ships",
+  "q": "Name a famous fictional ship or spaceship",
+  "pool": "sequel",
+  "cat": "screen"
+ },
+ {
+  "id": "kinds-places",
+  "q": "Name a fictional land, kingdom or country",
+  "pool": "sequel",
+  "cat": "kinds"
+ },
+ {
+  "id": "kinds-book-villains",
+  "q": "Name a villain from a book",
+  "pool": "daily",
+  "cat": "kinds"
+ },
+ {
+  "id": "kinds-spies",
+  "q": "Name a fictional spy or secret agent",
+  "pool": "sequel",
+  "cat": "screen"
+ },
+ {
+  "id": "books-classics",
+  "q": "Name a classic novel",
+  "pool": "daily",
+  "cat": "books"
+ },
+ {
+  "id": "books-childrens",
+  "q": "Name a famous children's book",
+  "pool": "daily",
+  "cat": "books"
+ },
+ {
+  "id": "books-scary",
+  "q": "Name a famous scary book or story",
+  "pool": "daily",
+  "cat": "books"
+ },
+ {
+  "id": "books-kids-series",
+  "q": "Name a book series for kids or teens",
+  "pool": "daily",
+  "cat": "books"
+ },
+ {
+  "id": "books-colour-title",
+  "q": "Name a book with a colour in its title",
+  "pool": "sequel",
+  "cat": "books"
+ },
+ {
+  "id": "books-number-title",
+  "q": "Name a book with a number in its title",
+  "pool": "sequel",
+  "cat": "books"
+ },
+ {
+  "id": "books-animal-title",
+  "q": "Name a book with an animal in its title",
+  "pool": "sequel",
+  "cat": "books"
+ },
+ {
+  "id": "greek-gods",
+  "q": "Name a Greek god or goddess",
+  "pool": "daily",
+  "cat": "myth"
+ },
+ {
+  "id": "roman-gods",
+  "q": "Name a Roman god or goddess",
+  "pool": "sequel",
+  "cat": "myth"
+ },
+ {
+  "id": "norse-mythology",
+  "q": "Name a god, giant or creature from Norse mythology",
+  "pool": "daily",
+  "cat": "myth"
+ },
+ {
+  "id": "egyptian-gods",
+  "q": "Name an Egyptian god or goddess",
+  "pool": "daily",
+  "cat": "myth"
+ },
+ {
+  "id": "greek-heroes",
+  "q": "Name a hero or heroine from Greek mythology",
+  "pool": "daily",
+  "cat": "myth"
+ },
+ {
+  "id": "greek-monsters",
+  "q": "Name a monster or creature from Greek mythology",
+  "pool": "daily",
+  "cat": "myth"
+ },
+ {
+  "id": "mythical-creatures",
+  "q": "Name a mythical creature",
+  "pool": "daily",
+  "cat": "myth"
+ },
+ {
+  "id": "cryptids",
+  "q": "Name a cryptid (a mystery creature, like Bigfoot, that some say is real)",
+  "pool": "sequel",
+  "cat": "spooky"
+ },
+ {
+  "id": "arabian-nights",
+  "q": "Name a character, tale or magical thing from the Arabian Nights",
+  "pool": "sequel",
+  "cat": "myth"
+ },
+ {
+  "id": "legendary-heroes",
+  "q": "Name a legendary hero from folklore around the world (not Greek)",
+  "pool": "sequel",
+  "cat": "myth"
+ },
+ {
+  "id": "mythical-places",
+  "q": "Name a legendary or mythical place",
+  "pool": "sequel",
+  "cat": "myth"
+ },
+ {
+  "id": "trojan-war",
+  "q": "Name a character from the story of the Trojan War",
+  "pool": "sequel",
+  "cat": "myth"
+ },
+ {
+  "id": "japanese-folklore",
+  "q": "Name a creature or spirit from Japanese folklore (a yokai)",
+  "pool": "sequel",
+  "cat": "myth"
+ },
+ {
+  "id": "holiday-folklore-figures",
+  "q": "Name a folklore figure like Santa Claus or the Tooth Fairy",
+  "pool": "daily",
+  "cat": "myth"
+ },
+ {
+  "id": "myth-names-in-space",
+  "q": "Name a planet, moon or constellation named after a figure from mythology",
+  "pool": "sequel",
+  "cat": "myth"
  }
 ];

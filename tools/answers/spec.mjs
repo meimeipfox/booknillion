@@ -219,16 +219,16 @@ export const DESC = {
  * Prompts above keep their `level`, which only replays the launch days. The new pool is set by `pool` ('daily' | 'sequel')
  * and `cat` (a theme: no day gets two prompts of the same theme when it can be helped). */
 const KEEP = {
-  'chars-harry-potter': ['daily', 'potter'], 'chars-tolkien': ['daily', 'chars'], 'chars-narnia': ['daily', 'chars'], 'chars-alice': ['daily', 'chars'],
+  'chars-harry-potter': ['daily', 'potter'], 'chars-tolkien': ['daily', 'chars'], 'chars-narnia': ['daily', 'chars'], 
   'chars-dahl': ['daily', 'kids'], 'chars-seuss': ['daily', 'kids'], 'chars-pooh': ['daily', 'kids'], 'chars-peter-pan': ['daily', 'chars'],
   'chars-oz': ['daily', 'chars'], 'chars-sherlock': ['daily', 'chars'], 'chars-hunger-games': ['daily', 'chars'], 'chars-percy-jackson': ['daily', 'chars'],
-  'chars-twilight': ['daily', 'chars'], 'chars-asoiaf': ['daily', 'chars'],
+  // Twilight, Game of Thrones and scary books: replaced by the hand-picked 'twilight-chars', 'got-chars' and 'books-scary'
   'book-to-movie': ['daily', 'books'], 'book-to-tv': ['daily', 'books'], 'book-to-animated': ['daily', 'books'],
-  'fairy-tales': ['daily', 'fairytale'], 'fictional-dogs': ['daily', 'kinds'], 'fictional-cats': ['daily', 'kinds'],
-  'picture-books': ['sequel', 'kids'], 'horror-books': ['sequel', 'books'], 'fantasy-books': ['sequel', 'books'], 'scifi-books': ['sequel', 'books'],
+  // fairy tales and Alice: replaced by the hand-picked 'fairy-tale-titles' and 'alice-characters'; fictional dogs and cats: replaced by the hand-picked 'dogs' and 'cats'
+  'picture-books': ['sequel', 'kids'], 'fantasy-books': ['sequel', 'books'], 'scifi-books': ['sequel', 'books'],
   'mystery-books': ['sequel', 'books'], 'dystopian-books': ['sequel', 'books'], 'shakespeare-plays': ['sequel', 'books'],
   'chars-shakespeare': ['sequel', 'chars'], 'chars-austen': ['sequel', 'chars'], 'chars-dickens': ['sequel', 'chars'], 'chars-christie': ['sequel', 'chars'],
-  'chars-discworld': ['sequel', 'chars'], 'chars-potter-beatrix': ['sequel', 'kids'], 'graphic-novels': ['sequel', 'comics'],
+  'chars-discworld': ['sequel', 'chars'], 'chars-potter-beatrix': ['sequel', 'kids'],   // graphic novels: replaced by the hand-picked 'famous-graphic-novels'
 };
 for (const p of PROMPTS) if (KEEP[p.id]) [p.pool, p.cat] = KEEP[p.id];
 

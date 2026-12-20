@@ -1,0 +1,6167 @@
+[
+ {
+  "id": "hogwarts-staff",
+  "q": "Name a Hogwarts teacher or staff member",
+  "cat": "potter",
+  "level": 1,
+  "items": [
+   {
+    "t": "Albus Dumbledore",
+    "a": [
+     "Dumbledore",
+     "Albus",
+     "Professor Dumbledore"
+    ]
+   },
+   {
+    "t": "Severus Snape",
+    "a": [
+     "Snape",
+     "Severus",
+     "Professor Snape"
+    ]
+   },
+   {
+    "t": "Minerva McGonagall",
+    "a": [
+     "McGonagall",
+     "Minerva",
+     "Professor McGonagall"
+    ]
+   },
+   {
+    "t": "Rubeus Hagrid",
+    "a": [
+     "Hagrid",
+     "Rubeus"
+    ]
+   },
+   {
+    "t": "Remus Lupin",
+    "a": [
+     "Lupin",
+     "Remus",
+     "Professor Lupin"
+    ]
+   },
+   {
+    "t": "Gilderoy Lockhart",
+    "a": [
+     "Lockhart",
+     "Gilderoy"
+    ]
+   },
+   {
+    "t": "Dolores Umbridge",
+    "a": [
+     "Umbridge",
+     "Dolores"
+    ]
+   },
+   {
+    "t": "Quirinus Quirrell",
+    "a": [
+     "Quirrell",
+     "Professor Quirrell"
+    ]
+   },
+   {
+    "t": "Sybill Trelawney",
+    "a": [
+     "Trelawney",
+     "Sybill",
+     "Professor Trelawney"
+    ]
+   },
+   {
+    "t": "Horace Slughorn",
+    "a": [
+     "Slughorn",
+     "Horace"
+    ]
+   },
+   {
+    "t": "Filius Flitwick",
+    "a": [
+     "Flitwick",
+     "Professor Flitwick"
+    ]
+   },
+   {
+    "t": "Pomona Sprout",
+    "a": [
+     "Professor Sprout",
+     "Sprout",
+     "Pomona"
+    ]
+   },
+   {
+    "t": "Argus Filch",
+    "a": [
+     "Filch",
+     "Argus"
+    ]
+   },
+   {
+    "t": "Poppy Pomfrey",
+    "a": [
+     "Madam Pomfrey",
+     "Pomfrey"
+    ]
+   },
+   {
+    "t": "Rolanda Hooch",
+    "a": [
+     "Madam Hooch",
+     "Hooch"
+    ]
+   },
+   {
+    "t": "Alastor Moody",
+    "a": [
+     "Mad-Eye Moody",
+     "Moody",
+     "Mad Eye"
+    ]
+   },
+   {
+    "t": "Cuthbert Binns",
+    "a": [
+     "Professor Binns",
+     "Binns"
+    ]
+   },
+   {
+    "t": "Irma Pince",
+    "a": [
+     "Madam Pince",
+     "Pince"
+    ]
+   },
+   {
+    "t": "Firenze (Harry Potter)",
+    "a": [
+     "Firenze"
+    ]
+   },
+   {
+    "t": "Wilhelmina Grubbly-Plank",
+    "a": [
+     "Grubbly-Plank",
+     "Professor Grubbly-Plank"
+    ]
+   },
+   {
+    "t": "Charity Burbage",
+    "a": [
+     "Burbage"
+    ]
+   },
+   {
+    "t": "Amycus Carrow",
+    "a": [
+     "Amycus"
+    ]
+   },
+   {
+    "t": "Alecto Carrow",
+    "a": [
+     "Alecto"
+    ]
+   },
+   {
+    "t": "Dobby (Harry Potter)",
+    "a": [
+     "Dobby"
+    ]
+   },
+   {
+    "t": "Kreacher",
+    "a": [
+     "Kreacher"
+    ]
+   },
+   {
+    "t": "Winky (Harry Potter)",
+    "a": [
+     "Winky"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hp-creatures",
+  "q": "Name a magical creature from Harry Potter",
+  "cat": "potter",
+  "level": 1,
+  "items": [
+   {
+    "t": "Hippogriff",
+    "a": [
+     "Hippogriff",
+     "Hippogriffs"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Dementor",
+    "a": [
+     "Dementor",
+     "Dementors"
+    ]
+   },
+   {
+    "t": "Thestral",
+    "a": [
+     "Thestral",
+     "Thestrals"
+    ]
+   },
+   {
+    "t": "Niffler",
+    "a": [
+     "Niffler",
+     "Nifflers"
+    ]
+   },
+   {
+    "t": "Bowtruckle",
+    "a": [
+     "Bowtruckle"
+    ]
+   },
+   {
+    "t": "House-elf",
+    "a": [
+     "House-elf",
+     "House elf",
+     "Elf"
+    ]
+   },
+   {
+    "t": "Acromantula",
+    "a": [
+     "Acromantula",
+     "Giant spider"
+    ]
+   },
+   {
+    "t": "Blast-Ended Skrewt",
+    "a": [
+     "Blast-Ended Skrewt",
+     "Skrewt"
+    ]
+   },
+   {
+    "t": "Boggart",
+    "a": [
+     "Boggart"
+    ]
+   },
+   {
+    "t": "Grindylow",
+    "a": [
+     "Grindylow"
+    ]
+   },
+   {
+    "t": "Basilisk",
+    "a": [
+     "Basilisk"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Phoenix (mythology)",
+    "a": [
+     "Phoenix"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Centaur",
+    "a": [
+     "Centaur",
+     "Centaurs"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Unicorn",
+    "a": [
+     "Unicorn"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Werewolf",
+    "a": [
+     "Werewolf"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Troll",
+    "a": [
+     "Troll",
+     "Mountain troll"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Goblin",
+    "a": [
+     "Goblin",
+     "Goblins"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Mandrake",
+    "a": [
+     "Mandrake"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Kneazle",
+    "a": [
+     "Kneazle"
+    ]
+   },
+   {
+    "t": "Erumpent",
+    "a": [
+     "Erumpent"
+    ]
+   },
+   {
+    "t": "Thunderbird (mythology)",
+    "a": [
+     "Thunderbird"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Inferius",
+    "a": [
+     "Inferius",
+     "Inferi"
+    ]
+   },
+   {
+    "t": "Mooncalf",
+    "a": [
+     "Mooncalf"
+    ]
+   },
+   {
+    "t": "Kappa (folklore)",
+    "a": [
+     "Kappa"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Redcap",
+    "a": [
+     "Red Cap",
+     "Redcap"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Merfolk",
+    "a": [
+     "Merpeople",
+     "Mermaid",
+     "Merperson",
+     "Merman"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Pixie",
+    "a": [
+     "Pixie",
+     "Cornish pixie"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Gnome",
+    "a": [
+     "Gnome",
+     "Garden gnome"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Hinkypunk",
+    "a": [
+     "Hinkypunk"
+    ]
+   },
+   {
+    "t": "Sphinx",
+    "a": [
+     "Sphinx"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Manticore",
+    "a": [
+     "Manticore"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Chimera (mythology)",
+    "a": [
+     "Chimaera",
+     "Chimera"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Fwooper",
+    "a": [
+     "Fwooper"
+    ]
+   },
+   {
+    "t": "Hungarian Horntail",
+    "a": [
+     "Hungarian Horntail",
+     "Horntail"
+    ]
+   },
+   {
+    "t": "Fluffy (Harry Potter)",
+    "a": [
+     "Three-headed dog",
+     "Fluffy"
+    ]
+   },
+   {
+    "t": "Dragon",
+    "a": [
+     "Dragon"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Giant",
+    "a": [
+     "Giant"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Kelpie",
+    "a": [
+     "Kelpie"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Ghost",
+    "a": [
+     "Ghost"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Poltergeist",
+    "a": [
+     "Poltergeist"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Vampire",
+    "a": [
+     "Vampire"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Ghoul",
+    "a": [
+     "Ghoul"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Leprechaun",
+    "a": [
+     "Leprechaun"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Augurey",
+    "a": [
+     "Augurey"
+    ]
+   },
+   {
+    "t": "Veela",
+    "a": [
+     "Veela"
+    ],
+    "w": 0.15
+   }
+  ]
+ },
+ {
+  "id": "hp-places",
+  "q": "Name a place in the world of Harry Potter",
+  "cat": "potter",
+  "level": 1,
+  "items": [
+   {
+    "t": "Hogwarts",
+    "a": [
+     "Hogwarts School of Witchcraft and Wizardry"
+    ]
+   },
+   {
+    "t": "Diagon Alley",
+    "a": [
+     "Diagon Alley"
+    ]
+   },
+   {
+    "t": "Hogsmeade",
+    "a": [
+     "Hogsmeade"
+    ]
+   },
+   {
+    "t": "Azkaban",
+    "a": [
+     "Azkaban"
+    ]
+   },
+   {
+    "t": "Gringotts",
+    "a": [
+     "Gringotts",
+     "Gringotts Bank"
+    ]
+   },
+   {
+    "t": "Ministry of Magic",
+    "a": [
+     "Ministry of Magic"
+    ]
+   },
+   {
+    "t": "Privet Drive",
+    "a": [
+     "Privet Drive",
+     "4 Privet Drive",
+     "Number 4 Privet Drive"
+    ]
+   },
+   {
+    "t": "Platform 9¾",
+    "a": [
+     "Platform 9 3/4",
+     "Platform Nine and Three-Quarters",
+     "Platform 9 and 3/4"
+    ]
+   },
+   {
+    "t": "Knockturn Alley",
+    "a": [
+     "Knockturn Alley"
+    ]
+   },
+   {
+    "t": "Godric's Hollow",
+    "a": [
+     "Godric's Hollow"
+    ]
+   },
+   {
+    "t": "Shrieking Shack",
+    "a": [
+     "Shrieking Shack"
+    ]
+   },
+   {
+    "t": "Honeydukes",
+    "a": [
+     "Honeydukes"
+    ]
+   },
+   {
+    "t": "Hog's Head",
+    "a": [
+     "Hog's Head",
+     "Hogs Head Inn"
+    ]
+   },
+   {
+    "t": "Grimmauld Place",
+    "a": [
+     "12 Grimmauld Place",
+     "Number 12 Grimmauld Place"
+    ]
+   },
+   {
+    "t": "Malfoy Manor",
+    "a": [
+     "Malfoy Manor"
+    ]
+   },
+   {
+    "t": "Little Hangleton",
+    "a": [
+     "Little Hangleton",
+     "Riddle House"
+    ]
+   },
+   {
+    "t": "Room of Requirement",
+    "a": [
+     "Room of Requirement"
+    ]
+   },
+   {
+    "t": "Chamber of Secrets",
+    "a": [
+     "Chamber of Secrets"
+    ]
+   },
+   {
+    "t": "Durmstrang",
+    "a": [
+     "Durmstrang"
+    ]
+   },
+   {
+    "t": "Beauxbatons",
+    "a": [
+     "Beauxbatons"
+    ]
+   },
+   {
+    "t": "Ollivanders",
+    "a": [
+     "Ollivanders",
+     "Ollivander's"
+    ]
+   },
+   {
+    "t": "Weasleys' Wizard Wheezes",
+    "a": [
+     "Weasleys' Wizard Wheezes",
+     "Wizard Wheezes"
+    ]
+   },
+   {
+    "t": "Spinner's End",
+    "a": [
+     "Spinner's End"
+    ]
+   },
+   {
+    "t": "Little Whinging",
+    "a": [
+     "Little Whinging"
+    ]
+   },
+   {
+    "t": "Ottery St Catchpole",
+    "a": [
+     "Ottery St Catchpole",
+     "The Burrow",
+     "Burrow"
+    ]
+   },
+   {
+    "t": "St Mungo's Hospital for Magical Maladies and Injuries",
+    "a": [
+     "St Mungo's",
+     "St. Mungo's Hospital"
+    ]
+   },
+   {
+    "t": "Nurmengard",
+    "a": [
+     "Nurmengard"
+    ]
+   },
+   {
+    "t": "Hogwarts Express",
+    "a": [
+     "Hogwarts Express"
+    ]
+   },
+   {
+    "t": "Department of Mysteries",
+    "a": [
+     "Department of Mysteries"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hp-objects",
+  "q": "Name a magical object from Harry Potter",
+  "cat": "potter",
+  "level": 1,
+  "items": [
+   {
+    "t": "Elder Wand",
+    "a": [
+     "Elder Wand",
+     "Deathstick"
+    ]
+   },
+   {
+    "t": "Cloak of invisibility",
+    "a": [
+     "Invisibility Cloak",
+     "Cloak of Invisibility"
+    ]
+   },
+   {
+    "t": "Marauder's Map",
+    "a": [
+     "Marauder's Map",
+     "Marauders Map"
+    ]
+   },
+   {
+    "t": "Philosopher's stone",
+    "a": [
+     "Philosopher's Stone",
+     "Sorcerer's Stone"
+    ]
+   },
+   {
+    "t": "Sorting Hat",
+    "a": [
+     "Sorting Hat"
+    ]
+   },
+   {
+    "t": "Time-Turner",
+    "a": [
+     "Time-Turner",
+     "Time Turner"
+    ]
+   },
+   {
+    "t": "Horcrux",
+    "a": [
+     "Horcrux",
+     "Horcruxes"
+    ]
+   },
+   {
+    "t": "Pensieve",
+    "a": [
+     "Pensieve"
+    ]
+   },
+   {
+    "t": "Golden Snitch",
+    "a": [
+     "Golden Snitch",
+     "Snitch"
+    ]
+   },
+   {
+    "t": "Mirror of Erised",
+    "a": [
+     "Mirror of Erised"
+    ]
+   },
+   {
+    "t": "Resurrection stone",
+    "a": [
+     "Resurrection Stone"
+    ]
+   },
+   {
+    "t": "Deathly Hallows",
+    "a": [
+     "Deathly Hallows"
+    ]
+   },
+   {
+    "t": "Deluminator",
+    "a": [
+     "Deluminator",
+     "Put-Outer"
+    ]
+   },
+   {
+    "t": "Remembrall",
+    "a": [
+     "Remembrall"
+    ]
+   },
+   {
+    "t": "Portkey",
+    "a": [
+     "Portkey"
+    ]
+   },
+   {
+    "t": "Nimbus 2000",
+    "a": [
+     "Nimbus 2000",
+     "Nimbus"
+    ]
+   },
+   {
+    "t": "Sword of Gryffindor",
+    "a": [
+     "Sword of Gryffindor",
+     "Gryffindor's Sword"
+    ]
+   },
+   {
+    "t": "Tom Riddle's diary",
+    "a": [
+     "Tom Riddle's Diary",
+     "Riddle's diary"
+    ]
+   },
+   {
+    "t": "Goblet of Fire",
+    "a": [
+     "Goblet of Fire"
+    ]
+   },
+   {
+    "t": "Felix Felicis",
+    "a": [
+     "Felix Felicis",
+     "Liquid Luck"
+    ]
+   },
+   {
+    "t": "Polyjuice Potion",
+    "a": [
+     "Polyjuice Potion",
+     "Polyjuice"
+    ]
+   },
+   {
+    "t": "Vanishing Cabinet",
+    "a": [
+     "Vanishing Cabinet"
+    ]
+   },
+   {
+    "t": "Floo Powder",
+    "a": [
+     "Floo Powder"
+    ]
+   },
+   {
+    "t": "Quaffle",
+    "a": [
+     "Quaffle"
+    ]
+   },
+   {
+    "t": "Sneakoscope",
+    "a": [
+     "Sneakoscope"
+    ]
+   },
+   {
+    "t": "Hand of Glory",
+    "a": [
+     "Hand of Glory"
+    ]
+   },
+   {
+    "t": "Butterbeer",
+    "a": [
+     "Butterbeer"
+    ]
+   },
+   {
+    "t": "Wand",
+    "a": [
+     "Wand",
+     "Magic wand"
+    ]
+   },
+   {
+    "t": "Amortentia",
+    "a": [
+     "Amortentia",
+     "Love potion"
+    ]
+   },
+   {
+    "t": "Gillyweed",
+    "a": [
+     "Gillyweed"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "twilight-chars",
+  "q": "Name a character from Twilight",
+  "cat": "screen",
+  "level": 1,
+  "items": [
+   {
+    "t": "Bella Swan",
+    "a": [
+     "Bella",
+     "Isabella Swan",
+     "Bella Cullen"
+    ]
+   },
+   {
+    "t": "Edward Cullen",
+    "a": [
+     "Edward"
+    ]
+   },
+   {
+    "t": "Jacob Black",
+    "a": [
+     "Jacob",
+     "Jake"
+    ]
+   },
+   {
+    "t": "Alice Cullen",
+    "a": [
+     "Alice"
+    ]
+   },
+   {
+    "t": "Carlisle Cullen",
+    "a": [
+     "Carlisle"
+    ]
+   },
+   {
+    "t": "Esme Cullen",
+    "a": [
+     "Esme"
+    ]
+   },
+   {
+    "t": "Rosalie Hale",
+    "a": [
+     "Rosalie"
+    ]
+   },
+   {
+    "t": "Emmett Cullen",
+    "a": [
+     "Emmett"
+    ]
+   },
+   {
+    "t": "Jasper Hale",
+    "a": [
+     "Jasper"
+    ]
+   },
+   {
+    "t": "Renesmee Cullen",
+    "a": [
+     "Renesmee",
+     "Nessie"
+    ]
+   },
+   {
+    "t": "Charlie Swan (Twilight)",
+    "a": [
+     "Charlie Swan",
+     "Charlie"
+    ]
+   },
+   {
+    "t": "James (Twilight)",
+    "a": [
+     "James"
+    ]
+   },
+   {
+    "t": "Victoria (Twilight)",
+    "a": [
+     "Victoria"
+    ]
+   },
+   {
+    "t": "Laurent (Twilight)",
+    "a": [
+     "Laurent"
+    ]
+   },
+   {
+    "t": "Aro (Twilight)",
+    "a": [
+     "Aro"
+    ]
+   },
+   {
+    "t": "Jane Volturi",
+    "a": [
+     "Jane"
+    ]
+   },
+   {
+    "t": "Sam Uley",
+    "a": [
+     "Sam"
+    ]
+   },
+   {
+    "t": "Leah Clearwater",
+    "a": [
+     "Leah"
+    ]
+   },
+   {
+    "t": "Seth Clearwater",
+    "a": [
+     "Seth"
+    ]
+   },
+   {
+    "t": "Renée Dwyer",
+    "a": [
+     "Renee",
+     "Renée"
+    ]
+   },
+   {
+    "t": "Mike Newton (Twilight)",
+    "a": [
+     "Mike Newton",
+     "Mike"
+    ]
+   },
+   {
+    "t": "Jessica Stanley",
+    "a": [
+     "Jessica"
+    ]
+   },
+   {
+    "t": "Angela Weber",
+    "a": [
+     "Angela"
+    ]
+   },
+   {
+    "t": "Bree Tanner",
+    "a": [
+     "Bree"
+    ]
+   },
+   {
+    "t": "Riley Biers",
+    "a": [
+     "Riley"
+    ]
+   },
+   {
+    "t": "Embry Call",
+    "a": [
+     "Embry"
+    ]
+   },
+   {
+    "t": "Quil Ateara",
+    "a": [
+     "Quil"
+    ]
+   },
+   {
+    "t": "Harry Clearwater",
+    "a": [
+     "Harry Clearwater"
+    ]
+   },
+   {
+    "t": "Billy Black (character)",
+    "a": [
+     "Billy Black",
+     "Billy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "got-chars",
+  "q": "Name a character from Game of Thrones",
+  "cat": "screen",
+  "level": 1,
+  "items": [
+   {
+    "t": "Jon Snow (character)",
+    "a": [
+     "Jon Snow",
+     "Jon"
+    ]
+   },
+   {
+    "t": "Daenerys Targaryen",
+    "a": [
+     "Daenerys",
+     "Dany",
+     "Khaleesi",
+     "Mother of Dragons"
+    ]
+   },
+   {
+    "t": "Tyrion Lannister",
+    "a": [
+     "Tyrion",
+     "The Imp"
+    ]
+   },
+   {
+    "t": "Arya Stark",
+    "a": [
+     "Arya"
+    ]
+   },
+   {
+    "t": "Sansa Stark",
+    "a": [
+     "Sansa"
+    ]
+   },
+   {
+    "t": "Cersei Lannister",
+    "a": [
+     "Cersei"
+    ]
+   },
+   {
+    "t": "Jaime Lannister",
+    "a": [
+     "Jaime",
+     "Kingslayer"
+    ]
+   },
+   {
+    "t": "Ned Stark",
+    "a": [
+     "Eddard Stark",
+     "Ned",
+     "Eddard"
+    ]
+   },
+   {
+    "t": "Joffrey Baratheon",
+    "a": [
+     "Joffrey",
+     "King Joffrey"
+    ]
+   },
+   {
+    "t": "Bran Stark",
+    "a": [
+     "Bran",
+     "Brandon Stark",
+     "Three-Eyed Raven"
+    ]
+   },
+   {
+    "t": "Robb Stark",
+    "a": [
+     "Robb"
+    ]
+   },
+   {
+    "t": "Catelyn Stark",
+    "a": [
+     "Catelyn",
+     "Cat Stark"
+    ]
+   },
+   {
+    "t": "Theon Greyjoy",
+    "a": [
+     "Theon",
+     "Reek"
+    ]
+   },
+   {
+    "t": "Petyr Baelish",
+    "a": [
+     "Littlefinger",
+     "Petyr"
+    ]
+   },
+   {
+    "t": "Varys",
+    "a": [
+     "Lord Varys",
+     "The Spider"
+    ]
+   },
+   {
+    "t": "Sandor Clegane",
+    "a": [
+     "The Hound",
+     "Sandor"
+    ]
+   },
+   {
+    "t": "Gregor Clegane",
+    "a": [
+     "The Mountain",
+     "Gregor"
+    ]
+   },
+   {
+    "t": "Brienne of Tarth",
+    "a": [
+     "Brienne"
+    ]
+   },
+   {
+    "t": "Samwell Tarly",
+    "a": [
+     "Sam Tarly",
+     "Samwell",
+     "Sam"
+    ]
+   },
+   {
+    "t": "Jorah Mormont",
+    "a": [
+     "Jorah",
+     "Ser Jorah"
+    ]
+   },
+   {
+    "t": "Davos Seaworth",
+    "a": [
+     "Davos",
+     "Onion Knight"
+    ]
+   },
+   {
+    "t": "Stannis Baratheon",
+    "a": [
+     "Stannis"
+    ]
+   },
+   {
+    "t": "Robert Baratheon",
+    "a": [
+     "King Robert",
+     "Robert Baratheon"
+    ]
+   },
+   {
+    "t": "Melisandre",
+    "a": [
+     "Melisandre",
+     "Red Woman"
+    ]
+   },
+   {
+    "t": "Margaery Tyrell",
+    "a": [
+     "Margaery"
+    ]
+   },
+   {
+    "t": "Olenna Tyrell",
+    "a": [
+     "Olenna",
+     "Queen of Thorns"
+    ]
+   },
+   {
+    "t": "Tywin Lannister",
+    "a": [
+     "Tywin"
+    ]
+   },
+   {
+    "t": "Ramsay Bolton",
+    "a": [
+     "Ramsay",
+     "Ramsay Snow"
+    ]
+   },
+   {
+    "t": "Khal Drogo",
+    "a": [
+     "Drogo"
+    ]
+   },
+   {
+    "t": "Hodor",
+    "a": [
+     "Hodor"
+    ]
+   },
+   {
+    "t": "Gendry",
+    "a": [
+     "Gendry"
+    ]
+   },
+   {
+    "t": "Bronn (character)",
+    "a": [
+     "Bronn"
+    ]
+   },
+   {
+    "t": "Tormund Giantsbane",
+    "a": [
+     "Tormund"
+    ]
+   },
+   {
+    "t": "Ygritte",
+    "a": [
+     "Ygritte"
+    ]
+   },
+   {
+    "t": "Oberyn Martell",
+    "a": [
+     "Oberyn",
+     "Red Viper"
+    ]
+   },
+   {
+    "t": "Missandei",
+    "a": [
+     "Missandei"
+    ]
+   },
+   {
+    "t": "Grey Worm",
+    "a": [
+     "Grey Worm"
+    ]
+   },
+   {
+    "t": "Yara Greyjoy",
+    "a": [
+     "Yara",
+     "Asha Greyjoy"
+    ]
+   },
+   {
+    "t": "Euron Greyjoy",
+    "a": [
+     "Euron"
+    ]
+   },
+   {
+    "t": "Night King",
+    "a": [
+     "Night King"
+    ]
+   },
+   {
+    "t": "Podrick Payne",
+    "a": [
+     "Podrick",
+     "Pod"
+    ]
+   },
+   {
+    "t": "Jaqen H'ghar",
+    "a": [
+     "Jaqen"
+    ]
+   },
+   {
+    "t": "Viserys Targaryen",
+    "a": [
+     "Viserys"
+    ]
+   },
+   {
+    "t": "Lyanna Stark",
+    "a": [
+     "Lyanna Stark"
+    ]
+   },
+   {
+    "t": "Rickon Stark",
+    "a": [
+     "Rickon"
+    ]
+   },
+   {
+    "t": "Roose Bolton",
+    "a": [
+     "Roose"
+    ]
+   },
+   {
+    "t": "Walder Frey",
+    "a": [
+     "Walder Frey"
+    ]
+   },
+   {
+    "t": "High Sparrow",
+    "a": [
+     "High Sparrow"
+    ]
+   },
+   {
+    "t": "Ellaria Sand",
+    "a": [
+     "Ellaria"
+    ]
+   },
+   {
+    "t": "Daario Naharis",
+    "a": [
+     "Daario"
+    ]
+   },
+   {
+    "t": "Shae (character)",
+    "a": [
+     "Shae"
+    ]
+   },
+   {
+    "t": "Talisa Maegyr",
+    "a": [
+     "Talisa"
+    ]
+   },
+   {
+    "t": "Beric Dondarrion",
+    "a": [
+     "Beric"
+    ]
+   },
+   {
+    "t": "Thoros of Myr",
+    "a": [
+     "Thoros"
+    ]
+   },
+   {
+    "t": "Qyburn",
+    "a": [
+     "Qyburn"
+    ]
+   },
+   {
+    "t": "Myrcella Baratheon",
+    "a": [
+     "Myrcella"
+    ]
+   },
+   {
+    "t": "Tommen Baratheon",
+    "a": [
+     "Tommen"
+    ]
+   },
+   {
+    "t": "Lysa Arryn",
+    "a": [
+     "Lysa"
+    ]
+   },
+   {
+    "t": "Robin Arryn",
+    "a": [
+     "Robin Arryn",
+     "Robert Arryn"
+    ]
+   },
+   {
+    "t": "Benjen Stark",
+    "a": [
+     "Benjen"
+    ]
+   },
+   {
+    "t": "Maester Aemon",
+    "a": [
+     "Aemon"
+    ]
+   },
+   {
+    "t": "Mance Rayder",
+    "a": [
+     "Mance"
+    ]
+   },
+   {
+    "t": "Rhaegar Targaryen",
+    "a": [
+     "Rhaegar"
+    ]
+   },
+   {
+    "t": "Lyanna Mormont",
+    "a": [
+     "Lyanna Mormont"
+    ]
+   },
+   {
+    "t": "Hot Pie",
+    "a": [
+     "Hot Pie"
+    ]
+   },
+   {
+    "t": "Rhaenyra Targaryen",
+    "a": [
+     "Rhaenyra"
+    ]
+   },
+   {
+    "t": "Daemon Targaryen",
+    "a": [
+     "Daemon"
+    ]
+   },
+   {
+    "t": "Alicent Hightower",
+    "a": [
+     "Alicent"
+    ]
+   },
+   {
+    "t": "Pycelle",
+    "a": [
+     "Grand Maester Pycelle"
+    ]
+   },
+   {
+    "t": "Jojen Reed",
+    "a": [
+     "Jojen"
+    ]
+   },
+   {
+    "t": "Meera Reed",
+    "a": [
+     "Meera"
+    ]
+   },
+   {
+    "t": "Shireen Baratheon",
+    "a": [
+     "Shireen"
+    ]
+   },
+   {
+    "t": "Selyse Baratheon",
+    "a": [
+     "Selyse"
+    ]
+   },
+   {
+    "t": "Loras Tyrell",
+    "a": [
+     "Loras"
+    ]
+   },
+   {
+    "t": "Renly Baratheon",
+    "a": [
+     "Renly"
+    ]
+   },
+   {
+    "t": "Kevan Lannister",
+    "a": [
+     "Kevan"
+    ]
+   },
+   {
+    "t": "Lancel Lannister",
+    "a": [
+     "Lancel"
+    ]
+   },
+   {
+    "t": "Syrio Forel",
+    "a": [
+     "Syrio"
+    ]
+   },
+   {
+    "t": "Ilyn Payne",
+    "a": [
+     "Ilyn Payne"
+    ]
+   },
+   {
+    "t": "Barristan Selmy",
+    "a": [
+     "Barristan",
+     "Ser Barristan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "got-places",
+  "q": "Name a place in Game of Thrones",
+  "cat": "screen",
+  "level": 2,
+  "items": [
+   {
+    "t": "Winterfell",
+    "a": [
+     "Winterfell"
+    ]
+   },
+   {
+    "t": "King's Landing (A Song of Ice and Fire)",
+    "a": [
+     "King's Landing"
+    ]
+   },
+   {
+    "t": "The Wall (A Song of Ice and Fire)",
+    "a": [
+     "The Wall",
+     "Wall"
+    ]
+   },
+   {
+    "t": "Castle Black",
+    "a": [
+     "Castle Black"
+    ]
+   },
+   {
+    "t": "Braavos",
+    "a": [
+     "Braavos"
+    ]
+   },
+   {
+    "t": "Meereen",
+    "a": [
+     "Meereen"
+    ]
+   },
+   {
+    "t": "Casterly Rock",
+    "a": [
+     "Casterly Rock"
+    ]
+   },
+   {
+    "t": "Highgarden",
+    "a": [
+     "Highgarden"
+    ]
+   },
+   {
+    "t": "The Eyrie",
+    "a": [
+     "The Eyrie",
+     "Eyrie"
+    ]
+   },
+   {
+    "t": "Pyke (A Song of Ice and Fire)",
+    "a": [
+     "Pyke"
+    ]
+   },
+   {
+    "t": "Dorne",
+    "a": [
+     "Dorne"
+    ]
+   },
+   {
+    "t": "Sunspear",
+    "a": [
+     "Sunspear"
+    ]
+   },
+   {
+    "t": "Harrenhal",
+    "a": [
+     "Harrenhal"
+    ]
+   },
+   {
+    "t": "Valyria",
+    "a": [
+     "Valyria",
+     "Old Valyria"
+    ]
+   },
+   {
+    "t": "Qarth",
+    "a": [
+     "Qarth"
+    ]
+   },
+   {
+    "t": "Astapor",
+    "a": [
+     "Astapor"
+    ]
+   },
+   {
+    "t": "Yunkai",
+    "a": [
+     "Yunkai"
+    ]
+   },
+   {
+    "t": "Volantis",
+    "a": [
+     "Volantis"
+    ]
+   },
+   {
+    "t": "Pentos",
+    "a": [
+     "Pentos"
+    ]
+   },
+   {
+    "t": "Storm's End",
+    "a": [
+     "Storm's End"
+    ]
+   },
+   {
+    "t": "The Twins (A Song of Ice and Fire)",
+    "a": [
+     "The Twins",
+     "Twins"
+    ]
+   },
+   {
+    "t": "Iron Islands",
+    "a": [
+     "Iron Islands"
+    ]
+   },
+   {
+    "t": "Westeros",
+    "a": [
+     "Westeros"
+    ]
+   },
+   {
+    "t": "Essos",
+    "a": [
+     "Essos"
+    ]
+   },
+   {
+    "t": "Hardhome",
+    "a": [
+     "Hardhome"
+    ]
+   },
+   {
+    "t": "Vaes Dothrak",
+    "a": [
+     "Vaes Dothrak"
+    ]
+   },
+   {
+    "t": "The North (A Song of Ice and Fire)",
+    "a": [
+     "The North"
+    ]
+   },
+   {
+    "t": "The Vale of Arryn",
+    "a": [
+     "The Vale",
+     "Vale of Arryn"
+    ]
+   },
+   {
+    "t": "Dragonstone (A Song of Ice and Fire)",
+    "a": [
+     "Dragonstone"
+    ]
+   },
+   {
+    "t": "Oldtown (A Song of Ice and Fire)",
+    "a": [
+     "Oldtown"
+    ]
+   },
+   {
+    "t": "Riverrun (A Song of Ice and Fire)",
+    "a": [
+     "Riverrun"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bond-villains",
+  "q": "Name a James Bond villain or henchman",
+  "cat": "screen",
+  "level": 1,
+  "items": [
+   {
+    "t": "Auric Goldfinger",
+    "a": [
+     "Goldfinger",
+     "Auric"
+    ]
+   },
+   {
+    "t": "Ernst Stavro Blofeld",
+    "a": [
+     "Blofeld",
+     "Ernst Blofeld"
+    ]
+   },
+   {
+    "t": "Julius No",
+    "a": [
+     "Dr. No",
+     "Doctor No",
+     "Dr No"
+    ]
+   },
+   {
+    "t": "Jaws (James Bond)",
+    "a": [
+     "Jaws"
+    ]
+   },
+   {
+    "t": "Oddjob",
+    "a": [
+     "Oddjob",
+     "Odd Job"
+    ]
+   },
+   {
+    "t": "Francisco Scaramanga",
+    "a": [
+     "Scaramanga",
+     "Man with the Golden Gun"
+    ]
+   },
+   {
+    "t": "Le Chiffre",
+    "a": [
+     "Le Chiffre"
+    ]
+   },
+   {
+    "t": "Rosa Klebb",
+    "a": [
+     "Rosa Klebb",
+     "Klebb"
+    ]
+   },
+   {
+    "t": "Donald Grant",
+    "a": [
+     "Red Grant",
+     "Donovan Grant"
+    ]
+   },
+   {
+    "t": "Hugo Drax",
+    "a": [
+     "Drax",
+     "Sir Hugo Drax"
+    ]
+   },
+   {
+    "t": "Emilio Largo",
+    "a": [
+     "Largo"
+    ]
+   },
+   {
+    "t": "Dr. Kananga",
+    "a": [
+     "Kananga",
+     "Mr. Big"
+    ]
+   },
+   {
+    "t": "Max Zorin",
+    "a": [
+     "Zorin"
+    ]
+   },
+   {
+    "t": "Alec Trevelyan",
+    "a": [
+     "Trevelyan",
+     "Janus",
+     "006"
+    ]
+   },
+   {
+    "t": "Elliot Carver",
+    "a": [
+     "Carver"
+    ]
+   },
+   {
+    "t": "Renard (James Bond)",
+    "a": [
+     "Renard"
+    ]
+   },
+   {
+    "t": "Elektra King",
+    "a": [
+     "Elektra"
+    ]
+   },
+   {
+    "t": "Gustav Graves",
+    "a": [
+     "Graves",
+     "Colonel Moon"
+    ]
+   },
+   {
+    "t": "Dominic Greene",
+    "a": [
+     "Dominic Greene"
+    ]
+   },
+   {
+    "t": "Raoul Silva",
+    "a": [
+     "Silva"
+    ]
+   },
+   {
+    "t": "Lyutsifer Safin",
+    "a": [
+     "Safin"
+    ]
+   },
+   {
+    "t": "Nick Nack",
+    "a": [
+     "Nick Nack"
+    ]
+   },
+   {
+    "t": "Xenia Onatopp",
+    "a": [
+     "Xenia Onatopp",
+     "Onatopp"
+    ]
+   },
+   {
+    "t": "May Day (James Bond)",
+    "a": [
+     "May Day"
+    ]
+   },
+   {
+    "t": "Mr. White (James Bond)",
+    "a": [
+     "Mr. White",
+     "Mr White"
+    ]
+   },
+   {
+    "t": "Franz Sanchez",
+    "a": [
+     "Sanchez"
+    ]
+   },
+   {
+    "t": "Karl Stromberg",
+    "a": [
+     "Stromberg"
+    ]
+   },
+   {
+    "t": "Tee Hee Johnson",
+    "a": [
+     "Tee Hee"
+    ]
+   },
+   {
+    "t": "Baron Samedi (James Bond)",
+    "a": [
+     "Baron Samedi"
+    ]
+   },
+   {
+    "t": "Aristotle Kristatos",
+    "a": [
+     "Kristatos"
+    ]
+   },
+   {
+    "t": "Fiona Volpe",
+    "a": [
+     "Fiona Volpe"
+    ]
+   },
+   {
+    "t": "Mr. Wint and Mr. Kidd",
+    "a": [
+     "Mr. Wint",
+     "Mr. Kidd",
+     "Wint and Kidd"
+    ]
+   },
+   {
+    "t": "Brad Whitaker",
+    "a": [
+     "Whitaker"
+    ]
+   },
+   {
+    "t": "Georgi Koskov",
+    "a": [
+     "Koskov"
+    ]
+   },
+   {
+    "t": "Necros",
+    "a": [
+     "Necros"
+    ]
+   },
+   {
+    "t": "Mr. Hinx",
+    "a": [
+     "Hinx"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bond-characters",
+  "q": "Name a Bond girl or a James Bond ally",
+  "cat": "screen",
+  "level": 2,
+  "items": [
+   {
+    "t": "Honey Ryder",
+    "a": [
+     "Honey Ryder"
+    ]
+   },
+   {
+    "t": "Pussy Galore",
+    "a": [
+     "Pussy Galore"
+    ]
+   },
+   {
+    "t": "Vesper Lynd",
+    "a": [
+     "Vesper"
+    ]
+   },
+   {
+    "t": "Tracy Bond",
+    "a": [
+     "Tracy",
+     "Teresa di Vicenzo",
+     "Contessa Teresa di Vicenzo"
+    ]
+   },
+   {
+    "t": "Solitaire (James Bond)",
+    "a": [
+     "Solitaire"
+    ]
+   },
+   {
+    "t": "Tiffany Case",
+    "a": [
+     "Tiffany Case"
+    ]
+   },
+   {
+    "t": "Holly Goodhead",
+    "a": [
+     "Holly Goodhead"
+    ]
+   },
+   {
+    "t": "Domino Derval",
+    "a": [
+     "Domino",
+     "Domino Petachi",
+     "Domino Vitali"
+    ]
+   },
+   {
+    "t": "Kissy Suzuki",
+    "a": [
+     "Kissy Suzuki"
+    ]
+   },
+   {
+    "t": "Natalya Simonova",
+    "a": [
+     "Natalya"
+    ]
+   },
+   {
+    "t": "Wai Lin",
+    "a": [
+     "Wai Lin"
+    ]
+   },
+   {
+    "t": "Christmas Jones",
+    "a": [
+     "Christmas Jones"
+    ]
+   },
+   {
+    "t": "Jinx (James Bond)",
+    "a": [
+     "Jinx"
+    ]
+   },
+   {
+    "t": "Camille Montes",
+    "a": [
+     "Camille"
+    ]
+   },
+   {
+    "t": "Madeleine Swann",
+    "a": [
+     "Madeleine Swann"
+    ]
+   },
+   {
+    "t": "Strawberry Fields (James Bond)",
+    "a": [
+     "Strawberry Fields"
+    ]
+   },
+   {
+    "t": "Mary Goodnight",
+    "a": [
+     "Mary Goodnight"
+    ]
+   },
+   {
+    "t": "Octopussy (character)",
+    "a": [
+     "Octopussy"
+    ]
+   },
+   {
+    "t": "Stacey Sutton",
+    "a": [
+     "Stacey Sutton"
+    ]
+   },
+   {
+    "t": "Anya Amasova",
+    "a": [
+     "Anya Amasova",
+     "Agent XXX"
+    ]
+   },
+   {
+    "t": "Tatiana Romanova",
+    "a": [
+     "Tatiana Romanova"
+    ]
+   },
+   {
+    "t": "Kara Milovy",
+    "a": [
+     "Kara Milovy"
+    ]
+   },
+   {
+    "t": "Pam Bouvier",
+    "a": [
+     "Pam Bouvier"
+    ]
+   },
+   {
+    "t": "Jill Masterson",
+    "a": [
+     "Jill Masterson"
+    ]
+   },
+   {
+    "t": "Melina Havelock",
+    "a": [
+     "Melina Havelock"
+    ]
+   },
+   {
+    "t": "Andrea Anders",
+    "a": [
+     "Andrea Anders"
+    ]
+   },
+   {
+    "t": "Paris Carver",
+    "a": [
+     "Paris Carver"
+    ]
+   },
+   {
+    "t": "Lucia Sciarra",
+    "a": [
+     "Lucia Sciarra"
+    ]
+   },
+   {
+    "t": "Miss Moneypenny",
+    "a": [
+     "Moneypenny",
+     "Eve Moneypenny"
+    ]
+   },
+   {
+    "t": "M (James Bond)",
+    "a": [
+     "M"
+    ]
+   },
+   {
+    "t": "Q (James Bond)",
+    "a": [
+     "Q"
+    ]
+   },
+   {
+    "t": "Felix Leiter",
+    "a": [
+     "Felix Leiter",
+     "Felix"
+    ]
+   },
+   {
+    "t": "Bill Tanner",
+    "a": [
+     "Bill Tanner",
+     "Tanner"
+    ]
+   },
+   {
+    "t": "Solange Dimitrios",
+    "a": [
+     "Solange"
+    ]
+   },
+   {
+    "t": "Plenty O'Toole",
+    "a": [
+     "Plenty O'Toole"
+    ]
+   },
+   {
+    "t": "Sylvia Trench",
+    "a": [
+     "Sylvia Trench"
+    ]
+   },
+   {
+    "t": "Corinne Dufour",
+    "a": [
+     "Corinne Dufour"
+    ]
+   },
+   {
+    "t": "Lupe Lamora",
+    "a": [
+     "Lupe Lamora"
+    ]
+   },
+   {
+    "t": "Aki (James Bond)",
+    "a": [
+     "Aki"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pirates",
+  "q": "Name a pirate from a story, film or cartoon",
+  "cat": "chars",
+  "level": 1,
+  "items": [
+   {
+    "t": "Long John Silver",
+    "a": [
+     "Long John Silver",
+     "John Silver"
+    ]
+   },
+   {
+    "t": "Captain Flint",
+    "a": [
+     "Captain Flint",
+     "Flint"
+    ]
+   },
+   {
+    "t": "Billy Bones",
+    "a": [
+     "Billy Bones"
+    ]
+   },
+   {
+    "t": "Blind Pew",
+    "a": [
+     "Blind Pew",
+     "Pew"
+    ]
+   },
+   {
+    "t": "Israel Hands",
+    "a": [
+     "Israel Hands"
+    ]
+   },
+   {
+    "t": "Captain Hook",
+    "a": [
+     "Captain Hook",
+     "Hook",
+     "James Hook"
+    ]
+   },
+   {
+    "t": "Mr. Smee",
+    "a": [
+     "Smee",
+     "Mr Smee"
+    ]
+   },
+   {
+    "t": "Jack Sparrow",
+    "a": [
+     "Jack Sparrow",
+     "Captain Jack Sparrow"
+    ]
+   },
+   {
+    "t": "Hector Barbossa",
+    "a": [
+     "Barbossa",
+     "Captain Barbossa"
+    ]
+   },
+   {
+    "t": "Davy Jones (Pirates of the Caribbean)",
+    "a": [
+     "Davy Jones"
+    ]
+   },
+   {
+    "t": "Will Turner",
+    "a": [
+     "Will Turner"
+    ]
+   },
+   {
+    "t": "Elizabeth Swann",
+    "a": [
+     "Elizabeth Swann",
+     "Elizabeth"
+    ]
+   },
+   {
+    "t": "Blackbeard (Pirates of the Caribbean)",
+    "a": [
+     "Blackbeard"
+    ]
+   },
+   {
+    "t": "Dread Pirate Roberts",
+    "a": [
+     "Dread Pirate Roberts"
+    ]
+   },
+   {
+    "t": "Captain Pugwash",
+    "a": [
+     "Captain Pugwash",
+     "Pugwash"
+    ]
+   },
+   {
+    "t": "Sandokan",
+    "a": [
+     "Sandokan"
+    ]
+   },
+   {
+    "t": "Monkey D. Luffy",
+    "a": [
+     "Luffy",
+     "Monkey D Luffy"
+    ]
+   },
+   {
+    "t": "Roronoa Zoro",
+    "a": [
+     "Zoro"
+    ]
+   },
+   {
+    "t": "Nami (One Piece)",
+    "a": [
+     "Nami"
+    ]
+   },
+   {
+    "t": "Sanji (One Piece)",
+    "a": [
+     "Sanji"
+    ]
+   },
+   {
+    "t": "Usopp",
+    "a": [
+     "Usopp"
+    ]
+   },
+   {
+    "t": "Shanks (One Piece)",
+    "a": [
+     "Shanks"
+    ]
+   },
+   {
+    "t": "Gol D. Roger",
+    "a": [
+     "Gol D. Roger",
+     "Gold Roger"
+    ]
+   },
+   {
+    "t": "Nico Robin",
+    "a": [
+     "Nico Robin"
+    ]
+   },
+   {
+    "t": "Tony Tony Chopper",
+    "a": [
+     "Chopper"
+    ]
+   },
+   {
+    "t": "Red Rackham",
+    "a": [
+     "Red Rackham"
+    ]
+   },
+   {
+    "t": "Cutler Beckett",
+    "a": [
+     "Cutler Beckett"
+    ]
+   },
+   {
+    "t": "Joshamee Gibbs",
+    "a": [
+     "Gibbs",
+     "Mr. Gibbs",
+     "Mr Gibbs"
+    ]
+   },
+   {
+    "t": "Tia Dalma",
+    "a": [
+     "Tia Dalma",
+     "Calypso"
+    ]
+   },
+   {
+    "t": "Armando Salazar",
+    "a": [
+     "Salazar",
+     "Captain Salazar"
+    ]
+   },
+   {
+    "t": "Portgas D. Ace",
+    "a": [
+     "Portgas D. Ace",
+     "Ace"
+    ]
+   },
+   {
+    "t": "Trafalgar Law",
+    "a": [
+     "Trafalgar Law"
+    ]
+   },
+   {
+    "t": "Boa Hancock",
+    "a": [
+     "Boa Hancock"
+    ]
+   },
+   {
+    "t": "Franky (One Piece)",
+    "a": [
+     "Franky"
+    ]
+   },
+   {
+    "t": "Brook (One Piece)",
+    "a": [
+     "Brook"
+    ]
+   },
+   {
+    "t": "Jinbē",
+    "a": [
+     "Jinbe",
+     "Jinbei"
+    ]
+   },
+   {
+    "t": "Edward Newgate",
+    "a": [
+     "Whitebeard",
+     "Edward Newgate"
+    ]
+   },
+   {
+    "t": "Ben Gunn (Treasure Island)",
+    "a": [
+     "Ben Gunn"
+    ]
+   },
+   {
+    "t": "Guybrush Threepwood",
+    "a": [
+     "Guybrush"
+    ]
+   },
+   {
+    "t": "LeChuck",
+    "a": []
+   },
+   {
+    "t": "Patchy the Pirate",
+    "a": []
+   },
+   {
+    "t": "Jake and the Never Land Pirates",
+    "a": [
+     "Jake"
+    ]
+   },
+   {
+    "t": "Captain Harlock (character)",
+    "a": [
+     "Captain Harlock",
+     "Harlock"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wizards-witches",
+  "q": "Name a famous wizard or witch from a story",
+  "cat": "spooky",
+  "level": 1,
+  "items": [
+   {
+    "t": "Merlin",
+    "a": [
+     "Merlin"
+    ]
+   },
+   {
+    "t": "Gandalf",
+    "a": [
+     "Gandalf"
+    ]
+   },
+   {
+    "t": "Albus Dumbledore",
+    "a": [
+     "Dumbledore"
+    ]
+   },
+   {
+    "t": "Harry Potter (character)",
+    "a": [
+     "Harry Potter"
+    ]
+   },
+   {
+    "t": "Hermione Granger",
+    "a": [
+     "Hermione",
+     "Hermione Granger"
+    ]
+   },
+   {
+    "t": "Voldemort",
+    "a": [
+     "Voldemort",
+     "Lord Voldemort"
+    ]
+   },
+   {
+    "t": "Saruman",
+    "a": [
+     "Saruman"
+    ]
+   },
+   {
+    "t": "Rincewind",
+    "a": [
+     "Rincewind"
+    ]
+   },
+   {
+    "t": "Glinda",
+    "a": [
+     "Glinda",
+     "Good Witch",
+     "Glinda the Good Witch",
+     "Good Witch of the North"
+    ]
+   },
+   {
+    "t": "Wicked Witch of the West",
+    "a": [
+     "Wicked Witch of the West",
+     "Wicked Witch"
+    ]
+   },
+   {
+    "t": "Elphaba",
+    "a": [
+     "Elphaba"
+    ]
+   },
+   {
+    "t": "Sabrina Spellman",
+    "a": [
+     "Sabrina",
+     "Sabrina the Teenage Witch"
+    ]
+   },
+   {
+    "t": "Doctor Strange",
+    "a": [
+     "Doctor Strange",
+     "Dr Strange"
+    ]
+   },
+   {
+    "t": "Jafar (Aladdin)",
+    "a": [
+     "Jafar"
+    ]
+   },
+   {
+    "t": "Maleficent",
+    "a": [
+     "Maleficent"
+    ]
+   },
+   {
+    "t": "Morgan le Fay",
+    "a": [
+     "Morgan le Fay",
+     "Morgana"
+    ]
+   },
+   {
+    "t": "Baba Yaga",
+    "a": [
+     "Baba Yaga"
+    ]
+   },
+   {
+    "t": "White Witch",
+    "a": [
+     "White Witch",
+     "Jadis"
+    ]
+   },
+   {
+    "t": "Winnie the Witch",
+    "a": [
+     "Winnie the Witch"
+    ]
+   },
+   {
+    "t": "Mildred Hubble",
+    "a": [
+     "Mildred Hubble",
+     "Worst Witch",
+     "The Worst Witch"
+    ]
+   },
+   {
+    "t": "Wizard Howl",
+    "a": [
+     "Howl"
+    ]
+   },
+   {
+    "t": "Prospero",
+    "a": [
+     "Prospero"
+    ]
+   },
+   {
+    "t": "Circe",
+    "a": [
+     "Circe"
+    ]
+   },
+   {
+    "t": "Gargamel",
+    "a": [
+     "Gargamel"
+    ]
+   },
+   {
+    "t": "Raistlin Majere",
+    "a": [
+     "Raistlin"
+    ]
+   },
+   {
+    "t": "Ged (Earthsea)",
+    "a": [
+     "Ged",
+     "Sparrowhawk"
+    ]
+   },
+   {
+    "t": "Zatanna",
+    "a": [
+     "Zatanna"
+    ]
+   },
+   {
+    "t": "Scarlet Witch",
+    "a": [
+     "Scarlet Witch",
+     "Wanda Maximoff",
+     "Wanda"
+    ]
+   },
+   {
+    "t": "Kiki (Kiki's Delivery Service)",
+    "a": [
+     "Kiki"
+    ]
+   },
+   {
+    "t": "Willow Rosenberg",
+    "a": [
+     "Willow",
+     "Willow Rosenberg"
+    ]
+   },
+   {
+    "t": "Sanderson sisters",
+    "a": [
+     "Sanderson Sisters",
+     "Winifred Sanderson",
+     "Winnie Sanderson",
+     "Sarah Sanderson",
+     "Mary Sanderson"
+    ]
+   },
+   {
+    "t": "Madam Mim",
+    "a": [
+     "Madam Mim",
+     "Mim",
+     "Madame Mim"
+    ]
+   },
+   {
+    "t": "Yennefer of Vengerberg",
+    "a": [
+     "Yennefer"
+    ]
+   },
+   {
+    "t": "Witch-king of Angmar",
+    "a": [
+     "Witch-king"
+    ]
+   },
+   {
+    "t": "Radagast",
+    "a": [
+     "Radagast"
+    ]
+   },
+   {
+    "t": "Three Witches",
+    "a": [
+     "Weird Sisters",
+     "Macbeth witches",
+     "Three Witches"
+    ]
+   },
+   {
+    "t": "Ursula (The Little Mermaid)",
+    "a": [
+     "Ursula",
+     "Sea Witch"
+    ]
+   },
+   {
+    "t": "Mother Gothel",
+    "a": [
+     "Mother Gothel",
+     "Gothel"
+    ]
+   },
+   {
+    "t": "Grand High Witch",
+    "a": [
+     "Grand High Witch",
+     "The Grand High Witch"
+    ]
+   },
+   {
+    "t": "Yen Sid",
+    "a": [
+     "Yen Sid"
+    ]
+   },
+   {
+    "t": "Dr. Facilier",
+    "a": [
+     "Dr. Facilier",
+     "Shadow Man"
+    ]
+   },
+   {
+    "t": "Witch of the Waste",
+    "a": [
+     "Witch of the Waste"
+    ]
+   },
+   {
+    "t": "Gellert Grindelwald",
+    "a": [
+     "Grindelwald"
+    ]
+   },
+   {
+    "t": "Bellatrix Lestrange",
+    "a": [
+     "Bellatrix",
+     "Bellatrix Lestrange"
+    ]
+   },
+   {
+    "t": "Ron Weasley",
+    "a": [
+     "Ron Weasley"
+    ]
+   },
+   {
+    "t": "Agatha Harkness",
+    "a": [
+     "Agatha Harkness",
+     "Agatha"
+    ]
+   },
+   {
+    "t": "Nanny Ogg",
+    "a": [
+     "Nanny Ogg"
+    ]
+   },
+   {
+    "t": "Granny Weatherwax",
+    "a": [
+     "Granny Weatherwax"
+    ]
+   },
+   {
+    "t": "Tiffany Aching",
+    "a": [
+     "Tiffany Aching"
+    ]
+   },
+   {
+    "t": "Piper Halliwell",
+    "a": [
+     "Piper Halliwell",
+     "Piper"
+    ]
+   },
+   {
+    "t": "Prue Halliwell",
+    "a": [
+     "Prue Halliwell",
+     "Prue"
+    ]
+   },
+   {
+    "t": "Phoebe Halliwell",
+    "a": [
+     "Phoebe Halliwell",
+     "Phoebe"
+    ]
+   },
+   {
+    "t": "Endora (Bewitched)",
+    "a": [
+     "Endora"
+    ]
+   },
+   {
+    "t": "Samantha Stephens",
+    "a": [
+     "Samantha Stephens",
+     "Samantha"
+    ]
+   },
+   {
+    "t": "Harry Dresden",
+    "a": [
+     "Harry Dresden"
+    ]
+   },
+   {
+    "t": "Jonathan Strange",
+    "a": [
+     "Jonathan Strange"
+    ]
+   },
+   {
+    "t": "Belgarath",
+    "a": [
+     "Belgarath"
+    ]
+   },
+   {
+    "t": "Allanon",
+    "a": [
+     "Allanon"
+    ]
+   },
+   {
+    "t": "Mandrake the Magician",
+    "a": [
+     "Mandrake the Magician"
+    ]
+   },
+   {
+    "t": "Medea",
+    "a": [
+     "Medea"
+    ]
+   },
+   {
+    "t": "Wicked Witch of the East",
+    "a": [
+     "Wicked Witch of the East"
+    ]
+   },
+   {
+    "t": "Minerva McGonagall",
+    "a": [
+     "McGonagall",
+     "Professor McGonagall"
+    ]
+   },
+   {
+    "t": "Molly Weasley",
+    "a": [
+     "Molly Weasley",
+     "Mrs. Weasley"
+    ]
+   },
+   {
+    "t": "Luna Lovegood",
+    "a": [
+     "Luna",
+     "Luna Lovegood"
+    ]
+   },
+   {
+    "t": "Ginny Weasley",
+    "a": [
+     "Ginny",
+     "Ginny Weasley"
+    ]
+   },
+   {
+    "t": "Hilda Spellman",
+    "a": []
+   },
+   {
+    "t": "Zelda Spellman",
+    "a": []
+   },
+   {
+    "t": "Winifred Sanderson",
+    "a": [
+     "Winnie Sanderson"
+    ]
+   },
+   {
+    "t": "Sarah Sanderson",
+    "a": []
+   },
+   {
+    "t": "Mary Sanderson",
+    "a": []
+   },
+   {
+    "t": "Yubaba",
+    "a": [
+     "Yubaba"
+    ]
+   },
+   {
+    "t": "Witch Hazel (Looney Tunes)",
+    "a": [
+     "Witch Hazel"
+    ]
+   },
+   {
+    "t": "Serafina Pekkala",
+    "a": []
+   },
+   {
+    "t": "Melisandre",
+    "a": [
+     "Melisandre"
+    ]
+   },
+   {
+    "t": "Witch of Endor",
+    "a": [
+     "Witch of Endor"
+    ]
+   },
+   {
+    "t": "Meg and Mog",
+    "a": [
+     "Meg",
+     "Meg and Mog"
+    ]
+   },
+   {
+    "t": "Room on the Broom",
+    "a": [
+     "Room on the Broom"
+    ]
+   },
+   {
+    "t": "Hecate",
+    "a": [
+     "Hecate"
+    ]
+   },
+   {
+    "t": "Evil Queen",
+    "a": [
+     "Evil Queen",
+     "Wicked Queen"
+    ]
+   },
+   {
+    "t": "Zelena (Once Upon a Time)",
+    "a": [
+     "Zelena"
+    ]
+   },
+   {
+    "t": "Strega Nona",
+    "a": [
+     "Strega Nona"
+    ]
+   },
+   {
+    "t": "Nessarose",
+    "a": [
+     "Nessarose"
+    ]
+   },
+   {
+    "t": "Lily Potter",
+    "a": [
+     "Lily Potter"
+    ]
+   },
+   {
+    "t": "Dolores Umbridge",
+    "a": [
+     "Umbridge",
+     "Dolores Umbridge"
+    ]
+   },
+   {
+    "t": "Nimue",
+    "a": [
+     "Nimue",
+     "Lady of the Lake"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vampires",
+  "q": "Name a famous vampire from a story, film or TV show",
+  "cat": "spooky",
+  "level": 1,
+  "items": [
+   {
+    "t": "Count Dracula",
+    "a": [
+     "Dracula",
+     "Count Dracula"
+    ]
+   },
+   {
+    "t": "Edward Cullen",
+    "a": [
+     "Edward Cullen",
+     "Edward"
+    ]
+   },
+   {
+    "t": "Lestat de Lioncourt",
+    "a": [
+     "Lestat",
+     "Vampire Lestat"
+    ]
+   },
+   {
+    "t": "Louis de Pointe du Lac",
+    "a": [
+     "Louis de Pointe du Lac",
+     "Louis"
+    ]
+   },
+   {
+    "t": "Armand (The Vampire Chronicles)",
+    "a": [
+     "Armand"
+    ]
+   },
+   {
+    "t": "Claudia (The Vampire Chronicles)",
+    "a": [
+     "Claudia"
+    ]
+   },
+   {
+    "t": "Akasha (The Vampire Chronicles)",
+    "a": [
+     "Akasha"
+    ]
+   },
+   {
+    "t": "Carmilla",
+    "a": [
+     "Carmilla"
+    ]
+   },
+   {
+    "t": "Count Orlok",
+    "a": [
+     "Count Orlok",
+     "Nosferatu",
+     "Orlok"
+    ]
+   },
+   {
+    "t": "Count von Count",
+    "a": [
+     "The Count",
+     "Count von Count",
+     "Count Von Count"
+    ]
+   },
+   {
+    "t": "Count Chocula",
+    "a": [
+     "Count Chocula"
+    ]
+   },
+   {
+    "t": "Blade (character)",
+    "a": [
+     "Blade"
+    ]
+   },
+   {
+    "t": "Spike (Buffy the Vampire Slayer)",
+    "a": [
+     "Spike"
+    ]
+   },
+   {
+    "t": "Angel (Buffy the Vampire Slayer)",
+    "a": [
+     "Angel",
+     "Angelus"
+    ]
+   },
+   {
+    "t": "Drusilla (Buffy the Vampire Slayer)",
+    "a": [
+     "Drusilla"
+    ]
+   },
+   {
+    "t": "Darla (Buffy the Vampire Slayer)",
+    "a": [
+     "Darla"
+    ]
+   },
+   {
+    "t": "Damon Salvatore",
+    "a": [
+     "Damon Salvatore",
+     "Damon"
+    ]
+   },
+   {
+    "t": "Stefan Salvatore",
+    "a": [
+     "Stefan Salvatore",
+     "Stefan"
+    ]
+   },
+   {
+    "t": "Klaus Mikaelson",
+    "a": [
+     "Klaus Mikaelson",
+     "Klaus"
+    ]
+   },
+   {
+    "t": "Elijah Mikaelson",
+    "a": [
+     "Elijah Mikaelson"
+    ]
+   },
+   {
+    "t": "Eric Northman",
+    "a": [
+     "Eric Northman",
+     "Eric"
+    ]
+   },
+   {
+    "t": "Bill Compton",
+    "a": [
+     "Bill Compton"
+    ]
+   },
+   {
+    "t": "Selene (Underworld)",
+    "a": [
+     "Selene"
+    ]
+   },
+   {
+    "t": "Barnabas Collins",
+    "a": [
+     "Barnabas Collins",
+     "Barnabas"
+    ]
+   },
+   {
+    "t": "Morbius, the Living Vampire",
+    "a": [
+     "Morbius"
+    ]
+   },
+   {
+    "t": "Lord Ruthven (vampire)",
+    "a": [
+     "Lord Ruthven",
+     "Ruthven"
+    ]
+   },
+   {
+    "t": "Varney the Vampire",
+    "a": [
+     "Varney"
+    ]
+   },
+   {
+    "t": "Bunnicula",
+    "a": [
+     "Bunnicula"
+    ]
+   },
+   {
+    "t": "Count Duckula",
+    "a": [
+     "Count Duckula"
+    ]
+   },
+   {
+    "t": "Marceline the Vampire Queen",
+    "a": [
+     "Marceline"
+    ]
+   },
+   {
+    "t": "Alucard (Hellsing)",
+    "a": [
+     "Alucard"
+    ]
+   },
+   {
+    "t": "Vampirella",
+    "a": [
+     "Vampirella"
+    ]
+   },
+   {
+    "t": "Jerry Dandrige",
+    "a": [
+     "Jerry Dandrige"
+    ]
+   },
+   {
+    "t": "David (The Lost Boys)",
+    "a": [
+     "David"
+    ]
+   },
+   {
+    "t": "Kurt Barlow",
+    "a": [
+     "Kurt Barlow",
+     "Barlow"
+    ]
+   },
+   {
+    "t": "Alice Cullen",
+    "a": [
+     "Alice Cullen"
+    ]
+   },
+   {
+    "t": "Aro (Twilight)",
+    "a": [
+     "Aro"
+    ]
+   },
+   {
+    "t": "Bella Swan",
+    "a": [
+     "Bella"
+    ]
+   },
+   {
+    "t": "Carlisle Cullen",
+    "a": [
+     "Carlisle"
+    ]
+   },
+   {
+    "t": "Morbius",
+    "a": [
+     "Morbius the Living Vampire"
+    ]
+   },
+   {
+    "t": "Lily Munster",
+    "a": []
+   },
+   {
+    "t": "Mavis Dracula",
+    "a": [
+     "Mavis"
+    ]
+   },
+   {
+    "t": "Grandpa Munster",
+    "a": [
+     "Grandpa"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "detectives",
+  "q": "Name a famous fictional detective",
+  "cat": "chars",
+  "level": 1,
+  "items": [
+   {
+    "t": "Sherlock Holmes",
+    "a": [
+     "Sherlock Holmes",
+     "Sherlock"
+    ]
+   },
+   {
+    "t": "Hercule Poirot",
+    "a": [
+     "Poirot",
+     "Hercule Poirot"
+    ]
+   },
+   {
+    "t": "Miss Marple",
+    "a": [
+     "Miss Marple",
+     "Jane Marple"
+    ]
+   },
+   {
+    "t": "Nancy Drew",
+    "a": [
+     "Nancy Drew"
+    ]
+   },
+   {
+    "t": "The Hardy Boys",
+    "a": [
+     "Hardy Boys"
+    ]
+   },
+   {
+    "t": "Inspector Clouseau",
+    "a": [
+     "Inspector Clouseau",
+     "Clouseau"
+    ]
+   },
+   {
+    "t": "Columbo (character)",
+    "a": [
+     "Columbo",
+     "Lieutenant Columbo"
+    ]
+   },
+   {
+    "t": "Sam Spade",
+    "a": [
+     "Sam Spade"
+    ]
+   },
+   {
+    "t": "Philip Marlowe",
+    "a": [
+     "Philip Marlowe",
+     "Marlowe"
+    ]
+   },
+   {
+    "t": "Father Brown",
+    "a": [
+     "Father Brown"
+    ]
+   },
+   {
+    "t": "Inspector Morse",
+    "a": [
+     "Inspector Morse",
+     "Morse",
+     "Endeavour Morse"
+    ]
+   },
+   {
+    "t": "Encyclopedia Brown",
+    "a": [
+     "Encyclopedia Brown"
+    ]
+   },
+   {
+    "t": "Jessica Fletcher",
+    "a": [
+     "Jessica Fletcher"
+    ]
+   },
+   {
+    "t": "Lisbeth Salander",
+    "a": [
+     "Lisbeth Salander"
+    ]
+   },
+   {
+    "t": "Jack Reacher",
+    "a": [
+     "Jack Reacher",
+     "Reacher"
+    ]
+   },
+   {
+    "t": "Alex Cross",
+    "a": [
+     "Alex Cross"
+    ]
+   },
+   {
+    "t": "Harry Bosch",
+    "a": [
+     "Harry Bosch",
+     "Bosch"
+    ]
+   },
+   {
+    "t": "Kurt Wallander",
+    "a": [
+     "Wallander"
+    ]
+   },
+   {
+    "t": "Dick Tracy",
+    "a": [
+     "Dick Tracy"
+    ]
+   },
+   {
+    "t": "Inspector Gadget",
+    "a": [
+     "Inspector Gadget"
+    ]
+   },
+   {
+    "t": "Jimmy Kudo",
+    "a": [
+     "Detective Conan",
+     "Conan Edogawa",
+     "Shinichi Kudo"
+    ]
+   },
+   {
+    "t": "Velma Dinkley",
+    "a": [
+     "Velma"
+    ]
+   },
+   {
+    "t": "Scooby-Doo (character)",
+    "a": [
+     "Scooby-Doo",
+     "Scooby"
+    ]
+   },
+   {
+    "t": "Precious Ramotswe",
+    "a": [
+     "Mma Ramotswe",
+     "Precious Ramotswe"
+    ]
+   },
+   {
+    "t": "Adrian Monk",
+    "a": [
+     "Monk",
+     "Adrian Monk"
+    ]
+   },
+   {
+    "t": "C. Auguste Dupin",
+    "a": [
+     "Auguste Dupin",
+     "Dupin"
+    ]
+   },
+   {
+    "t": "Nero Wolfe",
+    "a": [
+     "Nero Wolfe"
+    ]
+   },
+   {
+    "t": "Lord Peter Wimsey",
+    "a": [
+     "Lord Peter Wimsey",
+     "Peter Wimsey"
+    ]
+   },
+   {
+    "t": "Ellery Queen",
+    "a": [
+     "Ellery Queen"
+    ]
+   },
+   {
+    "t": "Cormoran Strike",
+    "a": [
+     "Cormoran Strike"
+    ]
+   },
+   {
+    "t": "Jules Maigret",
+    "a": [
+     "Maigret",
+     "Inspector Maigret"
+    ]
+   },
+   {
+    "t": "John Rebus",
+    "a": [
+     "Inspector Rebus",
+     "Rebus"
+    ]
+   },
+   {
+    "t": "Adam Dalgliesh",
+    "a": [
+     "Adam Dalgliesh",
+     "Dalgliesh"
+    ]
+   },
+   {
+    "t": "Tommy and Tuppence",
+    "a": [
+     "Tommy and Tuppence",
+     "Tuppence"
+    ]
+   },
+   {
+    "t": "Cadfael",
+    "a": [
+     "Brother Cadfael",
+     "Cadfael"
+    ]
+   },
+   {
+    "t": "Inspector Lestrade",
+    "a": [
+     "Lestrade"
+    ]
+   },
+   {
+    "t": "Veronica Mars (character)",
+    "a": [
+     "Veronica Mars"
+    ]
+   },
+   {
+    "t": "Kojak",
+    "a": [
+     "Kojak"
+    ]
+   },
+   {
+    "t": "Jim Rockford",
+    "a": [
+     "Jim Rockford",
+     "Rockford"
+    ]
+   },
+   {
+    "t": "Thomas Magnum",
+    "a": [
+     "Magnum",
+     "Magnum PI"
+    ]
+   },
+   {
+    "t": "Richard Castle",
+    "a": [
+     "Castle",
+     "Rick Castle"
+    ]
+   },
+   {
+    "t": "Temperance Brennan",
+    "a": [
+     "Temperance Brennan",
+     "Bones"
+    ]
+   },
+   {
+    "t": "Kay Scarpetta",
+    "a": [
+     "Kay Scarpetta",
+     "Scarpetta"
+    ]
+   },
+   {
+    "t": "Charlie Chan",
+    "a": [
+     "Charlie Chan"
+    ]
+   },
+   {
+    "t": "Tom Barnaby",
+    "a": [
+     "Inspector Barnaby",
+     "Barnaby"
+    ]
+   },
+   {
+    "t": "Benoit Blanc",
+    "a": [
+     "Benoit Blanc"
+    ]
+   },
+   {
+    "t": "Ace Ventura",
+    "a": [
+     "Ace Ventura"
+    ]
+   },
+   {
+    "t": "Basil of Baker Street",
+    "a": [
+     "Basil of Baker Street",
+     "Basil"
+    ]
+   },
+   {
+    "t": "Cam Jansen",
+    "a": [
+     "Cam Jansen"
+    ]
+   },
+   {
+    "t": "Nate the Great",
+    "a": [
+     "Nate the Great"
+    ]
+   },
+   {
+    "t": "Stephanie Plum",
+    "a": [
+     "Stephanie Plum"
+    ]
+   },
+   {
+    "t": "Travis McGee",
+    "a": [
+     "Travis McGee"
+    ]
+   },
+   {
+    "t": "Mr. Moto",
+    "a": [
+     "Mr. Moto"
+    ]
+   },
+   {
+    "t": "Spenser (character)",
+    "a": [
+     "Spenser"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dogs",
+  "q": "Name a famous dog from a book, film or cartoon",
+  "cat": "animals",
+  "level": 1,
+  "items": [
+   {
+    "t": "Lassie",
+    "a": [
+     "Lassie"
+    ]
+   },
+   {
+    "t": "Snoopy",
+    "a": [
+     "Snoopy"
+    ]
+   },
+   {
+    "t": "Scooby-Doo (character)",
+    "a": [
+     "Scooby-Doo",
+     "Scooby"
+    ]
+   },
+   {
+    "t": "Clifford the Big Red Dog",
+    "a": [
+     "Clifford"
+    ]
+   },
+   {
+    "t": "Old Yeller",
+    "a": [
+     "Old Yeller"
+    ]
+   },
+   {
+    "t": "Toto (Oz)",
+    "a": [
+     "Toto"
+    ]
+   },
+   {
+    "t": "White Fang",
+    "a": [
+     "White Fang"
+    ]
+   },
+   {
+    "t": "Pluto (Disney)",
+    "a": [
+     "Pluto"
+    ]
+   },
+   {
+    "t": "Goofy",
+    "a": [
+     "Goofy"
+    ]
+   },
+   {
+    "t": "Odie",
+    "a": [
+     "Odie"
+    ]
+   },
+   {
+    "t": "Gromit",
+    "a": [
+     "Gromit"
+    ]
+   },
+   {
+    "t": "Fluffy (Harry Potter)",
+    "a": [
+     "Fluffy"
+    ]
+   },
+   {
+    "t": "Lady (Lady and the Tramp)",
+    "a": [
+     "Lady",
+     "Tramp"
+    ]
+   },
+   {
+    "t": "Snowy (character)",
+    "a": [
+     "Snowy",
+     "Milou"
+    ]
+   },
+   {
+    "t": "Santa's Little Helper",
+    "a": [
+     "Santa's Little Helper"
+    ]
+   },
+   {
+    "t": "Brian Griffin",
+    "a": [
+     "Brian Griffin",
+     "Brian"
+    ]
+   },
+   {
+    "t": "Blue (Blue's Clues)",
+    "a": [
+     "Blue"
+    ]
+   },
+   {
+    "t": "Bluey (character)",
+    "a": [
+     "Bluey",
+     "Bluey Heeler"
+    ]
+   },
+   {
+    "t": "Courage the Cowardly Dog (character)",
+    "a": [
+     "Courage",
+     "Courage the Cowardly Dog"
+    ]
+   },
+   {
+    "t": "Droopy",
+    "a": [
+     "Droopy"
+    ]
+   },
+   {
+    "t": "Huckleberry Hound",
+    "a": [
+     "Huckleberry Hound"
+    ]
+   },
+   {
+    "t": "Slinky Dog",
+    "a": [
+     "Slinky",
+     "Slinky Dog"
+    ]
+   },
+   {
+    "t": "Gnasher",
+    "a": [
+     "Gnasher"
+    ]
+   },
+   {
+    "t": "Muttley",
+    "a": [
+     "Muttley"
+    ]
+   },
+   {
+    "t": "Astro (The Jetsons)",
+    "a": [
+     "Astro"
+    ]
+   },
+   {
+    "t": "Scrappy-Doo",
+    "a": [
+     "Scrappy-Doo",
+     "Scrappy"
+    ]
+   },
+   {
+    "t": "Krypto",
+    "a": [
+     "Krypto"
+    ]
+   },
+   {
+    "t": "Ace the Bat-Hound",
+    "a": [
+     "Ace the Bat-Hound"
+    ]
+   },
+   {
+    "t": "Benji",
+    "a": [
+     "Benji"
+    ]
+   },
+   {
+    "t": "Dogmatix",
+    "a": [
+     "Dogmatix",
+     "Idefix"
+    ]
+   },
+   {
+    "t": "K9 (Doctor Who)",
+    "a": [
+     "K9",
+     "K-9"
+    ]
+   },
+   {
+    "t": "Spike (Tom and Jerry)",
+    "a": [
+     "Spike"
+    ]
+   },
+   {
+    "t": "Spot (franchise)",
+    "a": [
+     "Spot"
+    ]
+   },
+   {
+    "t": "Mr. Peabody",
+    "a": [
+     "Mr. Peabody",
+     "Mr Peabody"
+    ]
+   },
+   {
+    "t": "Hong Kong Phooey",
+    "a": [
+     "Hong Kong Phooey"
+    ]
+   },
+   {
+    "t": "McGruff the Crime Dog",
+    "a": [
+     "McGruff"
+    ]
+   },
+   {
+    "t": "Rowlf the Dog",
+    "a": [
+     "Rowlf"
+    ]
+   },
+   {
+    "t": "Chase (PAW Patrol)",
+    "a": [
+     "Chase"
+    ]
+   },
+   {
+    "t": "Jake the Dog",
+    "a": [
+     "Jake the Dog"
+    ]
+   },
+   {
+    "t": "Dogbert",
+    "a": [
+     "Dogbert"
+    ]
+   },
+   {
+    "t": "Pongo (101 Dalmatians)",
+    "a": [
+     "Pongo"
+    ]
+   },
+   {
+    "t": "Copper (The Fox and the Hound)",
+    "a": [
+     "Copper"
+    ]
+   },
+   {
+    "t": "Buck (The Call of the Wild)",
+    "a": [
+     "Buck"
+    ]
+   },
+   {
+    "t": "Kipper the Dog",
+    "a": [
+     "Kipper"
+    ]
+   },
+   {
+    "t": "Hairy Maclary",
+    "a": [
+     "Hairy Maclary"
+    ]
+   },
+   {
+    "t": "Beethoven (film series)",
+    "a": [
+     "Beethoven"
+    ],
+    "w": 0.3
+   },
+   {
+    "t": "Marley (dog)",
+    "a": [
+     "Marley"
+    ]
+   },
+   {
+    "t": "Brain (Inspector Gadget)",
+    "a": [
+     "Brain"
+    ]
+   },
+   {
+    "t": "Underdog (TV series)",
+    "a": [
+     "Underdog"
+    ]
+   },
+   {
+    "t": "Nana (Peter Pan)",
+    "a": [
+     "Nana"
+    ]
+   },
+   {
+    "t": "Dodger (Oliver & Company)",
+    "a": [
+     "Dodger"
+    ]
+   },
+   {
+    "t": "Ren Höek",
+    "a": [
+     "Ren"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cats",
+  "q": "Name a famous cat from a book, film or cartoon",
+  "cat": "animals",
+  "level": 1,
+  "items": [
+   {
+    "t": "Garfield (character)",
+    "a": [
+     "Garfield"
+    ]
+   },
+   {
+    "t": "Cheshire Cat",
+    "a": [
+     "Cheshire Cat"
+    ]
+   },
+   {
+    "t": "Puss in Boots",
+    "a": [
+     "Puss in Boots",
+     "Puss"
+    ]
+   },
+   {
+    "t": "Tom Cat",
+    "a": [
+     "Tom",
+     "Tom Cat"
+    ]
+   },
+   {
+    "t": "Sylvester the Cat",
+    "a": [
+     "Sylvester"
+    ]
+   },
+   {
+    "t": "Hello Kitty",
+    "a": [
+     "Hello Kitty"
+    ]
+   },
+   {
+    "t": "Felix the Cat",
+    "a": [
+     "Felix"
+    ]
+   },
+   {
+    "t": "Salem Saberhagen",
+    "a": [
+     "Salem"
+    ]
+   },
+   {
+    "t": "Figaro (Disney)",
+    "a": [
+     "Figaro"
+    ]
+   },
+   {
+    "t": "Lucifer (Cinderella)",
+    "a": [
+     "Lucifer"
+    ]
+   },
+   {
+    "t": "Duchess (The Aristocats)",
+    "a": [
+     "Duchess"
+    ]
+   },
+   {
+    "t": "Marie (The Aristocats)",
+    "a": [
+     "Marie"
+    ]
+   },
+   {
+    "t": "Snowball (The Simpsons)",
+    "a": [
+     "Snowball"
+    ]
+   },
+   {
+    "t": "Heathcliff (comics)",
+    "a": [
+     "Heathcliff"
+    ]
+   },
+   {
+    "t": "Top Cat",
+    "a": [
+     "Top Cat"
+    ]
+   },
+   {
+    "t": "Stimpy",
+    "a": [
+     "Stimpy"
+    ]
+   },
+   {
+    "t": "Mog (cat)",
+    "a": [
+     "Mog"
+    ]
+   },
+   {
+    "t": "Pete the Cat",
+    "a": [
+     "Pete the Cat"
+    ]
+   },
+   {
+    "t": "Skimbleshanks",
+    "a": [
+     "Skimbleshanks"
+    ]
+   },
+   {
+    "t": "Macavity",
+    "a": [
+     "Macavity"
+    ]
+   },
+   {
+    "t": "Grizabella",
+    "a": [
+     "Grizabella"
+    ]
+   },
+   {
+    "t": "Mr. Mistoffelees",
+    "a": [
+     "Mr. Mistoffelees",
+     "Mistoffelees"
+    ]
+   },
+   {
+    "t": "Rum Tum Tugger",
+    "a": [
+     "Rum Tum Tugger"
+    ]
+   },
+   {
+    "t": "Old Deuteronomy",
+    "a": [
+     "Old Deuteronomy"
+    ]
+   },
+   {
+    "t": "Mungojerrie and Rumpleteazer",
+    "a": [
+     "Mungojerrie",
+     "Rumpleteazer"
+    ]
+   },
+   {
+    "t": "Bustopher Jones",
+    "a": [
+     "Bustopher Jones"
+    ]
+   },
+   {
+    "t": "Catbus",
+    "a": [
+     "Catbus",
+     "Cat Bus"
+    ]
+   },
+   {
+    "t": "Luna (Sailor Moon)",
+    "a": [
+     "Luna"
+    ]
+   },
+   {
+    "t": "Meowth",
+    "a": [
+     "Meowth"
+    ]
+   },
+   {
+    "t": "Doraemon (character)",
+    "a": [
+     "Doraemon"
+    ]
+   },
+   {
+    "t": "Bagpuss",
+    "a": [
+     "Bagpuss"
+    ]
+   },
+   {
+    "t": "Hobbes (Calvin and Hobbes)",
+    "a": [
+     "Hobbes"
+    ]
+   },
+   {
+    "t": "Nermal",
+    "a": [
+     "Nermal"
+    ]
+   },
+   {
+    "t": "Mr. Jinks",
+    "a": [
+     "Mr. Jinks"
+    ]
+   },
+   {
+    "t": "Pink Panther (character)",
+    "a": [
+     "Pink Panther"
+    ]
+   },
+   {
+    "t": "Si and Am",
+    "a": [
+     "Si and Am"
+    ]
+   },
+   {
+    "t": "Oliver (Oliver & Company)",
+    "a": [
+     "Oliver"
+    ]
+   },
+   {
+    "t": "Jess the Cat",
+    "a": [
+     "Jess"
+    ]
+   },
+   {
+    "t": "Mr. Bigglesworth",
+    "a": [
+     "Mr. Bigglesworth"
+    ]
+   },
+   {
+    "t": "Orlando (fictional cat)",
+    "a": [
+     "Orlando"
+    ]
+   },
+   {
+    "t": "Slinky Malinki",
+    "a": [
+     "Slinky Malinki"
+    ]
+   },
+   {
+    "t": "Tom Kitten",
+    "a": [
+     "Tom Kitten"
+    ]
+   },
+   {
+    "t": "Splat the Cat",
+    "a": [
+     "Splat"
+    ]
+   },
+   {
+    "t": "Sergeant Tibbs",
+    "a": [
+     "Sergeant Tibbs"
+    ]
+   },
+   {
+    "t": "Mehitable",
+    "a": [
+     "Mehitabel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dragons",
+  "q": "Name a famous dragon from a story, film or game",
+  "cat": "spooky",
+  "level": 1,
+  "items": [
+   {
+    "t": "Smaug",
+    "a": [
+     "Smaug"
+    ]
+   },
+   {
+    "t": "Toothless (How to Train Your Dragon)",
+    "a": [
+     "Toothless",
+     "Night Fury"
+    ]
+   },
+   {
+    "t": "Puff, the Magic Dragon",
+    "a": [
+     "Puff the Magic Dragon",
+     "Puff"
+    ]
+   },
+   {
+    "t": "Falkor",
+    "a": [
+     "Falkor",
+     "Luck dragon",
+     "Falcor"
+    ]
+   },
+   {
+    "t": "Mushu",
+    "a": [
+     "Mushu"
+    ]
+   },
+   {
+    "t": "Norbert (Harry Potter)",
+    "a": [
+     "Norbert",
+     "Norberta"
+    ]
+   },
+   {
+    "t": "Saphira",
+    "a": [
+     "Saphira"
+    ]
+   },
+   {
+    "t": "Spyro (character)",
+    "a": [
+     "Spyro"
+    ]
+   },
+   {
+    "t": "Haku (Spirited Away)",
+    "a": [
+     "Haku"
+    ]
+   },
+   {
+    "t": "Shenron",
+    "a": [
+     "Shenron",
+     "Shenlong"
+    ]
+   },
+   {
+    "t": "Charizard",
+    "a": [
+     "Charizard"
+    ]
+   },
+   {
+    "t": "Fáfnir",
+    "a": [
+     "Fafnir"
+    ]
+   },
+   {
+    "t": "Glaurung",
+    "a": [
+     "Glaurung"
+    ]
+   },
+   {
+    "t": "Vermithrax Pejorative",
+    "a": [
+     "Vermithrax"
+    ]
+   },
+   {
+    "t": "Fin Fang Foom",
+    "a": [
+     "Fin Fang Foom"
+    ]
+   },
+   {
+    "t": "Kilgharrah",
+    "a": [
+     "Kilgharrah",
+     "Great Dragon",
+     "The Great Dragon"
+    ]
+   },
+   {
+    "t": "Sisu (Raya and the Last Dragon)",
+    "a": [
+     "Sisu"
+    ]
+   },
+   {
+    "t": "Jabberwocky",
+    "a": [
+     "Jabberwock",
+     "Jabberwocky"
+    ]
+   },
+   {
+    "t": "Hungarian Horntail",
+    "a": [
+     "Hungarian Horntail",
+     "Horntail"
+    ]
+   },
+   {
+    "t": "Lockheed (character)",
+    "a": [
+     "Lockheed"
+    ]
+   },
+   {
+    "t": "Nidhogg",
+    "a": [
+     "Nidhogg",
+     "Níðhöggr"
+    ]
+   },
+   {
+    "t": "Tiamat (Dungeons & Dragons)",
+    "a": [
+     "Tiamat"
+    ]
+   },
+   {
+    "t": "Stormfly",
+    "a": [
+     "Stormfly"
+    ]
+   },
+   {
+    "t": "Grisù",
+    "a": [
+     "Grisu"
+    ]
+   },
+   {
+    "t": "Meraxes",
+    "a": [
+     "Meraxes"
+    ]
+   },
+   {
+    "t": "Caraxes",
+    "a": [
+     "Caraxes"
+    ]
+   },
+   {
+    "t": "Syrax",
+    "a": [
+     "Syrax"
+    ]
+   },
+   {
+    "t": "Vhagar",
+    "a": [
+     "Vhagar"
+    ]
+   },
+   {
+    "t": "Balerion",
+    "a": [
+     "Balerion",
+     "Balerion the Black Dread"
+    ]
+   },
+   {
+    "t": "Sunfyre",
+    "a": [
+     "Sunfyre"
+    ]
+   },
+   {
+    "t": "Maleficent",
+    "a": [
+     "Maleficent"
+    ]
+   },
+   {
+    "t": "Drogon (A Song of Ice and Fire)",
+    "a": [
+     "Drogon"
+    ]
+   },
+   {
+    "t": "Rhaegal (A Song of Ice and Fire)",
+    "a": [
+     "Rhaegal"
+    ]
+   },
+   {
+    "t": "Viserion (A Song of Ice and Fire)",
+    "a": [
+     "Viserion"
+    ]
+   },
+   {
+    "t": "Pete's Dragon (1977 film)",
+    "a": [
+     "Elliott",
+     "Pete's Dragon"
+    ]
+   },
+   {
+    "t": "Dragon (Shrek)",
+    "a": [
+     "Dragon"
+    ]
+   },
+   {
+    "t": "Ancalagon the Black",
+    "a": [
+     "Ancalagon"
+    ]
+   },
+   {
+    "t": "Fafnir",
+    "a": []
+   },
+   {
+    "t": "Temeraire (series)",
+    "a": [
+     "Temeraire"
+    ]
+   },
+   {
+    "t": "Custard the Dragon",
+    "a": [
+     "Custard"
+    ]
+   },
+   {
+    "t": "Alduin",
+    "a": []
+   },
+   {
+    "t": "Paarthurnax",
+    "a": []
+   },
+   {
+    "t": "Grisu",
+    "a": []
+   },
+   {
+    "t": "Ladon (mythology)",
+    "a": [
+     "Ladon"
+    ]
+   },
+   {
+    "t": "Níðhöggr",
+    "a": [
+     "Nidhogg"
+    ]
+   },
+   {
+    "t": "Drogon",
+    "a": []
+   },
+   {
+    "t": "Elliott (Pete's Dragon)",
+    "a": [
+     "Elliott",
+     "Pete's Dragon"
+    ]
+   },
+   {
+    "t": "Ancalagon",
+    "a": []
+   },
+   {
+    "t": "Viserion",
+    "a": []
+   },
+   {
+    "t": "Rhaegal",
+    "a": []
+   },
+   {
+    "t": "Tiamat",
+    "a": []
+   },
+   {
+    "t": "Yamata no Orochi",
+    "a": [
+     "Orochi"
+    ]
+   },
+   {
+    "t": "Welsh Dragon",
+    "a": [
+     "Y Ddraig Goch",
+     "Red Dragon"
+    ]
+   },
+   {
+    "t": "Zmey Gorynych",
+    "a": [
+     "Zmei Gorynych"
+    ]
+   },
+   {
+    "t": "Lambton Worm",
+    "a": []
+   },
+   {
+    "t": "Wawel Dragon",
+    "a": [
+     "Smok Wawelski"
+    ]
+   },
+   {
+    "t": "Spike (My Little Pony)",
+    "a": [
+     "Spike"
+    ]
+   },
+   {
+    "t": "Temeraire",
+    "a": []
+   },
+   {
+    "t": "Jörmungandr",
+    "a": [
+     "Jormungandr",
+     "Midgard Serpent"
+    ]
+   },
+   {
+    "t": "Apep",
+    "a": [
+     "Apophis"
+    ]
+   },
+   {
+    "t": "Python (mythology)",
+    "a": [
+     "Python"
+    ]
+   },
+   {
+    "t": "Colchian dragon",
+    "a": []
+   },
+   {
+    "t": "Draco (Dragonheart)",
+    "a": [
+     "Draco"
+    ]
+   },
+   {
+    "t": "Eustace Scrubb",
+    "a": [
+     "Eustace"
+    ]
+   },
+   {
+    "t": "Chrysophylax",
+    "a": []
+   },
+   {
+    "t": "Elliot",
+    "a": []
+   },
+   {
+    "t": "Ryujin",
+    "a": []
+   },
+   {
+    "t": "Ryūjin",
+    "a": [
+     "Ryujin"
+    ]
+   },
+   {
+    "t": "Kalessin",
+    "a": []
+   },
+   {
+    "t": "Orm Embar",
+    "a": []
+   },
+   {
+    "t": "Mnementh",
+    "a": []
+   },
+   {
+    "t": "Ramoth",
+    "a": []
+   },
+   {
+    "t": "Glaedr",
+    "a": []
+   },
+   {
+    "t": "Thorn (Inheritance Cycle)",
+    "a": [
+     "Thorn"
+    ]
+   },
+   {
+    "t": "Firnen",
+    "a": []
+   },
+   {
+    "t": "The Reluctant Dragon",
+    "a": []
+   },
+   {
+    "t": "Ddraig",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "shrek-chars",
+  "q": "Name a character from Shrek",
+  "cat": "screen",
+  "level": 1,
+  "items": [
+   {
+    "t": "Shrek (character)",
+    "a": [
+     "Shrek"
+    ]
+   },
+   {
+    "t": "Donkey (Shrek)",
+    "a": [
+     "Donkey"
+    ]
+   },
+   {
+    "t": "Princess Fiona",
+    "a": [
+     "Fiona"
+    ]
+   },
+   {
+    "t": "Lord Farquaad",
+    "a": [
+     "Farquaad"
+    ]
+   },
+   {
+    "t": "Puss in Boots (Shrek)",
+    "a": [
+     "Puss in Boots",
+     "Puss"
+    ]
+   },
+   {
+    "t": "Gingerbread Man (Shrek)",
+    "a": [
+     "Gingy",
+     "Gingerbread Man"
+    ]
+   },
+   {
+    "t": "Fairy Godmother (Shrek)",
+    "a": [
+     "Fairy Godmother"
+    ]
+   },
+   {
+    "t": "Prince Charming (Shrek)",
+    "a": [
+     "Prince Charming"
+    ]
+   },
+   {
+    "t": "Pinocchio (Shrek)",
+    "a": [
+     "Pinocchio"
+    ]
+   },
+   {
+    "t": "Three Blind Mice (Shrek)",
+    "a": [
+     "Three Blind Mice"
+    ]
+   },
+   {
+    "t": "Big Bad Wolf (Shrek)",
+    "a": [
+     "Big Bad Wolf",
+     "Wolf"
+    ]
+   },
+   {
+    "t": "Arthur Pendragon (Shrek)",
+    "a": [
+     "Artie",
+     "Arthur Pendragon",
+     "Arthur"
+    ]
+   },
+   {
+    "t": "Rumpelstiltskin (Shrek)",
+    "a": [
+     "Rumpelstiltskin"
+    ]
+   },
+   {
+    "t": "King Harold (Shrek)",
+    "a": [
+     "King Harold",
+     "Harold"
+    ]
+   },
+   {
+    "t": "Queen Lillian",
+    "a": [
+     "Queen Lillian",
+     "Lillian"
+    ]
+   },
+   {
+    "t": "Mongo (Shrek)",
+    "a": [
+     "Mongo"
+    ]
+   },
+   {
+    "t": "Kitty Softpaws",
+    "a": [
+     "Kitty Softpaws",
+     "Kitty"
+    ]
+   },
+   {
+    "t": "Humpty Dumpty (Shrek)",
+    "a": [
+     "Humpty Dumpty"
+    ]
+   },
+   {
+    "t": "Dragon (Shrek)",
+    "a": [
+     "Dragon"
+    ]
+   },
+   {
+    "t": "Mabel (Shrek)",
+    "a": [
+     "Mabel"
+    ]
+   },
+   {
+    "t": "Merlin (Shrek)",
+    "a": [
+     "Merlin"
+    ]
+   },
+   {
+    "t": "Brogan (Shrek)",
+    "a": [
+     "Brogan"
+    ]
+   },
+   {
+    "t": "Cookie (Shrek)",
+    "a": [
+     "Cookie"
+    ]
+   },
+   {
+    "t": "Thelonious (Shrek)",
+    "a": [
+     "Thelonious"
+    ]
+   },
+   {
+    "t": "Dronkeys",
+    "a": [
+     "Dronkeys"
+    ]
+   },
+   {
+    "t": "Three Little Pigs (Shrek)",
+    "a": [
+     "Three Little Pigs"
+    ]
+   },
+   {
+    "t": "Big Jack Horner",
+    "a": [
+     "Jack Horner"
+    ]
+   },
+   {
+    "t": "Goldilocks (Shrek)",
+    "a": [
+     "Goldilocks"
+    ]
+   },
+   {
+    "t": "Snow White (Shrek)",
+    "a": [
+     "Snow White"
+    ]
+   },
+   {
+    "t": "Cinderella (Shrek)",
+    "a": [
+     "Cinderella"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "king-arthur",
+  "q": "Name a character from the legend of King Arthur",
+  "cat": "chars",
+  "level": 1,
+  "items": [
+   {
+    "t": "King Arthur",
+    "a": [
+     "Arthur",
+     "King Arthur",
+     "Arthur Pendragon"
+    ]
+   },
+   {
+    "t": "Merlin",
+    "a": [
+     "Merlin"
+    ]
+   },
+   {
+    "t": "Guinevere",
+    "a": [
+     "Guinevere",
+     "Gwenhwyfar"
+    ]
+   },
+   {
+    "t": "Lancelot",
+    "a": [
+     "Lancelot",
+     "Sir Lancelot"
+    ]
+   },
+   {
+    "t": "Galahad",
+    "a": [
+     "Galahad",
+     "Sir Galahad"
+    ]
+   },
+   {
+    "t": "Gawain",
+    "a": [
+     "Gawain",
+     "Sir Gawain"
+    ]
+   },
+   {
+    "t": "Perceval",
+    "a": [
+     "Percival",
+     "Perceval",
+     "Parsifal"
+    ]
+   },
+   {
+    "t": "Mordred",
+    "a": [
+     "Mordred",
+     "Modred"
+    ]
+   },
+   {
+    "t": "Morgan le Fay",
+    "a": [
+     "Morgan le Fay",
+     "Morgana",
+     "Morgan"
+    ]
+   },
+   {
+    "t": "Lady of the Lake",
+    "a": [
+     "Lady of the Lake",
+     "Nimue",
+     "Viviane",
+     "Vivien"
+    ]
+   },
+   {
+    "t": "Tristan",
+    "a": [
+     "Tristan",
+     "Tristram",
+     "Sir Tristan"
+    ]
+   },
+   {
+    "t": "Iseult",
+    "a": [
+     "Isolde",
+     "Iseult",
+     "Yseult"
+    ]
+   },
+   {
+    "t": "Kay (Arthurian legend)",
+    "a": [
+     "Sir Kay",
+     "Kay"
+    ]
+   },
+   {
+    "t": "Bedivere",
+    "a": [
+     "Bedivere",
+     "Sir Bedivere"
+    ]
+   },
+   {
+    "t": "Uther Pendragon",
+    "a": [
+     "Uther",
+     "Uther Pendragon"
+    ]
+   },
+   {
+    "t": "Igraine",
+    "a": [
+     "Igraine"
+    ]
+   },
+   {
+    "t": "Elaine of Astolat",
+    "a": [
+     "Elaine of Astolat",
+     "Lady of Shalott"
+    ]
+   },
+   {
+    "t": "Green Knight",
+    "a": [
+     "Green Knight"
+    ]
+   },
+   {
+    "t": "Gareth",
+    "a": [
+     "Gareth",
+     "Sir Gareth"
+    ]
+   },
+   {
+    "t": "Lamorak",
+    "a": [
+     "Lamorak"
+    ]
+   },
+   {
+    "t": "Bors",
+    "a": [
+     "Bors",
+     "Sir Bors"
+    ]
+   },
+   {
+    "t": "Lionel (Arthurian legend)",
+    "a": [
+     "Lionel"
+    ]
+   },
+   {
+    "t": "King Pellinore",
+    "a": [
+     "Pellinore"
+    ]
+   },
+   {
+    "t": "Fisher King",
+    "a": [
+     "Fisher King"
+    ]
+   },
+   {
+    "t": "Agravain",
+    "a": [
+     "Agravain"
+    ]
+   },
+   {
+    "t": "Gaheris",
+    "a": [
+     "Gaheris"
+    ]
+   },
+   {
+    "t": "Morgause",
+    "a": [
+     "Morgause"
+    ]
+   },
+   {
+    "t": "Elaine of Corbenic",
+    "a": [
+     "Elaine of Corbenic"
+    ]
+   },
+   {
+    "t": "Ywain",
+    "a": [
+     "Yvain",
+     "Ywain",
+     "Owain"
+    ]
+   },
+   {
+    "t": "Palamedes (Arthurian legend)",
+    "a": [
+     "Palamedes"
+    ]
+   },
+   {
+    "t": "Dagonet",
+    "a": [
+     "Dagonet"
+    ]
+   },
+   {
+    "t": "Galehaut",
+    "a": [
+     "Galehaut"
+    ]
+   },
+   {
+    "t": "King Lot",
+    "a": [
+     "Lot"
+    ]
+   },
+   {
+    "t": "Mark of Cornwall",
+    "a": [
+     "King Mark"
+    ]
+   },
+   {
+    "t": "Percival",
+    "a": [
+     "Sir Percival",
+     "Perceval",
+     "Parzival"
+    ]
+   },
+   {
+    "t": "Sir Kay",
+    "a": [
+     "Kay"
+    ]
+   },
+   {
+    "t": "Ector",
+    "a": [
+     "Sir Ector"
+    ]
+   },
+   {
+    "t": "Yvain",
+    "a": [
+     "Owain"
+    ]
+   },
+   {
+    "t": "King Mark",
+    "a": [
+     "Mark of Cornwall"
+    ]
+   },
+   {
+    "t": "Pellinore",
+    "a": [
+     "King Pellinore"
+    ]
+   },
+   {
+    "t": "Questing Beast",
+    "a": []
+   },
+   {
+    "t": "Accolon",
+    "a": []
+   },
+   {
+    "t": "Lucan (Arthurian legend)",
+    "a": [
+     "Lucan"
+    ]
+   },
+   {
+    "t": "Balin",
+    "a": [
+     "Balin le Sauvage"
+    ]
+   },
+   {
+    "t": "Pelleas",
+    "a": []
+   },
+   {
+    "t": "Bertilak",
+    "a": [
+     "Bertilak de Hautdesert"
+    ]
+   },
+   {
+    "t": "Ector de Maris",
+    "a": []
+   },
+   {
+    "t": "Lynette",
+    "a": []
+   },
+   {
+    "t": "Enid",
+    "a": []
+   },
+   {
+    "t": "Geraint",
+    "a": []
+   },
+   {
+    "t": "Dindrane",
+    "a": []
+   },
+   {
+    "t": "Lunete",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "book-animals",
+  "q": "Name an animal character from a children's book",
+  "cat": "animals",
+  "level": 1,
+  "items": [
+   {
+    "t": "Peter Rabbit",
+    "a": [
+     "Peter Rabbit"
+    ]
+   },
+   {
+    "t": "Paddington Bear",
+    "a": [
+     "Paddington",
+     "Paddington Bear"
+    ]
+   },
+   {
+    "t": "Mr. Toad",
+    "a": [
+     "Mr. Toad",
+     "Toad of Toad Hall"
+    ]
+   },
+   {
+    "t": "Mole (The Wind in the Willows)",
+    "a": [
+     "Mole"
+    ]
+   },
+   {
+    "t": "Badger (The Wind in the Willows)",
+    "a": [
+     "Badger"
+    ]
+   },
+   {
+    "t": "Charlotte A. Cavatica",
+    "a": [
+     "Charlotte",
+     "Charlotte the spider"
+    ]
+   },
+   {
+    "t": "Wilbur (Charlotte's Web)",
+    "a": [
+     "Wilbur"
+    ]
+   },
+   {
+    "t": "Black Beauty",
+    "a": [
+     "Black Beauty"
+    ]
+   },
+   {
+    "t": "Baloo",
+    "a": [
+     "Baloo"
+    ]
+   },
+   {
+    "t": "Bagheera",
+    "a": [
+     "Bagheera"
+    ]
+   },
+   {
+    "t": "Shere Khan",
+    "a": [
+     "Shere Khan"
+    ]
+   },
+   {
+    "t": "Kaa",
+    "a": [
+     "Kaa"
+    ]
+   },
+   {
+    "t": "Akela (The Jungle Book)",
+    "a": [
+     "Akela"
+    ]
+   },
+   {
+    "t": "Rikki-Tikki-Tavi",
+    "a": [
+     "Rikki-Tikki-Tavi",
+     "Rikki Tikki Tavi"
+    ]
+   },
+   {
+    "t": "Babar the Elephant",
+    "a": [
+     "Babar"
+    ]
+   },
+   {
+    "t": "Curious George",
+    "a": [
+     "Curious George"
+    ]
+   },
+   {
+    "t": "The Very Hungry Caterpillar",
+    "a": [
+     "Very Hungry Caterpillar",
+     "Hungry Caterpillar"
+    ]
+   },
+   {
+    "t": "The Gruffalo",
+    "a": [
+     "Gruffalo"
+    ]
+   },
+   {
+    "t": "Stuart Little",
+    "a": [
+     "Stuart Little"
+    ]
+   },
+   {
+    "t": "Jemima Puddle-Duck",
+    "a": [
+     "Jemima Puddle-Duck"
+    ]
+   },
+   {
+    "t": "Squirrel Nutkin",
+    "a": [
+     "Squirrel Nutkin"
+    ]
+   },
+   {
+    "t": "Benjamin Bunny",
+    "a": [
+     "Benjamin Bunny"
+    ]
+   },
+   {
+    "t": "Mrs. Tiggy-Winkle",
+    "a": [
+     "Mrs. Tiggy-Winkle"
+    ]
+   },
+   {
+    "t": "Jeremy Fisher",
+    "a": [
+     "Jeremy Fisher",
+     "Mr. Jeremy Fisher"
+    ]
+   },
+   {
+    "t": "Tom Kitten",
+    "a": [
+     "Tom Kitten"
+    ]
+   },
+   {
+    "t": "Pigling Bland",
+    "a": [
+     "Pigling Bland"
+    ]
+   },
+   {
+    "t": "Mr. Tod",
+    "a": [
+     "Mr. Tod"
+    ]
+   },
+   {
+    "t": "Corduroy (book)",
+    "a": [
+     "Corduroy"
+    ]
+   },
+   {
+    "t": "Frog and Toad",
+    "a": [
+     "Frog and Toad"
+    ]
+   },
+   {
+    "t": "Arthur Read",
+    "a": [
+     "Arthur",
+     "Arthur the aardvark"
+    ]
+   },
+   {
+    "t": "Elmer the Patchwork Elephant",
+    "a": [
+     "Elmer"
+    ]
+   },
+   {
+    "t": "Miffy",
+    "a": [
+     "Miffy"
+    ]
+   },
+   {
+    "t": "Hazel (Watership Down)",
+    "a": [
+     "Hazel"
+    ]
+   },
+   {
+    "t": "Fiver (Watership Down)",
+    "a": [
+     "Fiver"
+    ]
+   },
+   {
+    "t": "Bigwig (Watership Down)",
+    "a": [
+     "Bigwig"
+    ]
+   },
+   {
+    "t": "General Woundwort",
+    "a": [
+     "General Woundwort"
+    ]
+   },
+   {
+    "t": "Br'er Rabbit",
+    "a": [
+     "Brer Rabbit",
+     "Br'er Rabbit"
+    ]
+   },
+   {
+    "t": "Brer Fox",
+    "a": [
+     "Brer Fox",
+     "Br'er Fox"
+    ]
+   },
+   {
+    "t": "The Velveteen Rabbit",
+    "a": [
+     "Velveteen Rabbit"
+    ]
+   },
+   {
+    "t": "Kipper the Dog",
+    "a": [
+     "Kipper"
+    ]
+   },
+   {
+    "t": "Angelina Ballerina",
+    "a": [
+     "Angelina Ballerina"
+    ]
+   },
+   {
+    "t": "Little Bear (book series)",
+    "a": [
+     "Little Bear"
+    ]
+   },
+   {
+    "t": "Rupert Bear",
+    "a": [
+     "Rupert Bear",
+     "Rupert"
+    ]
+   },
+   {
+    "t": "The Sheep-Pig",
+    "a": [
+     "Babe"
+    ]
+   },
+   {
+    "t": "Orlando (fictional cat)",
+    "a": [
+     "Orlando"
+    ]
+   },
+   {
+    "t": "Despereaux",
+    "a": [
+     "Despereaux"
+    ]
+   },
+   {
+    "t": "Ferdinand the Bull",
+    "a": [
+     "Ferdinand"
+    ]
+   },
+   {
+    "t": "Mrs. Frisby",
+    "a": [
+     "Mrs. Frisby"
+    ]
+   },
+   {
+    "t": "Martin the Warrior",
+    "a": [
+     "Martin the Warrior"
+    ]
+   },
+   {
+    "t": "Clifford the Big Red Dog",
+    "a": [
+     "Clifford"
+    ]
+   },
+   {
+    "t": "Henny Penny",
+    "a": [
+     "Chicken Little",
+     "Henny Penny"
+    ]
+   },
+   {
+    "t": "The Little Red Hen",
+    "a": [
+     "Little Red Hen"
+    ]
+   },
+   {
+    "t": "The Ugly Duckling",
+    "a": [
+     "Ugly Duckling"
+    ]
+   },
+   {
+    "t": "Big Bad Wolf",
+    "a": [
+     "Big Bad Wolf"
+    ]
+   },
+   {
+    "t": "Puss in Boots",
+    "a": [
+     "Puss in Boots"
+    ]
+   },
+   {
+    "t": "Chester Cricket",
+    "a": [
+     "Chester Cricket"
+    ]
+   },
+   {
+    "t": "Pete the Cat",
+    "a": [
+     "Pete the Cat"
+    ]
+   },
+   {
+    "t": "Elephant and Piggie",
+    "a": [
+     "Elephant and Piggie",
+     "Gerald and Piggie"
+    ]
+   },
+   {
+    "t": "Hairy Maclary",
+    "a": [
+     "Hairy Maclary"
+    ]
+   },
+   {
+    "t": "Iorek Byrnison",
+    "a": [
+     "Iorek Byrnison",
+     "Iorek"
+    ]
+   },
+   {
+    "t": "Ralph S. Mouse",
+    "a": [
+     "Ralph S. Mouse"
+    ]
+   },
+   {
+    "t": "Moomintroll",
+    "a": [
+     "Moomin",
+     "Moomintroll"
+    ]
+   },
+   {
+    "t": "The Rainbow Fish",
+    "a": [
+     "Rainbow Fish"
+    ]
+   },
+   {
+    "t": "Spot (franchise)",
+    "a": [
+     "Spot"
+    ]
+   },
+   {
+    "t": "Mrs. Wishy-Washy",
+    "a": [
+     "Mrs. Wishy-Washy"
+    ]
+   },
+   {
+    "t": "Lyle, Lyle, Crocodile",
+    "a": [
+     "Lyle",
+     "Lyle the Crocodile"
+    ]
+   },
+   {
+    "t": "Pantalaimon",
+    "a": [
+     "Pantalaimon"
+    ]
+   },
+   {
+    "t": "Hedwig (Harry Potter)",
+    "a": [
+     "Hedwig"
+    ]
+   },
+   {
+    "t": "White Fang",
+    "a": [
+     "White Fang"
+    ]
+   },
+   {
+    "t": "Buck (The Call of the Wild)",
+    "a": [
+     "Buck"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "monsters",
+  "q": "Name a famous monster from a story, film or legend",
+  "cat": "spooky",
+  "level": 1,
+  "items": [
+   {
+    "t": "Frankenstein's monster",
+    "a": [
+     "Frankenstein",
+     "Frankenstein's monster"
+    ]
+   },
+   {
+    "t": "Godzilla",
+    "a": [
+     "Godzilla"
+    ]
+   },
+   {
+    "t": "King Kong",
+    "a": [
+     "King Kong",
+     "Kong"
+    ]
+   },
+   {
+    "t": "Gill-man",
+    "a": [
+     "Creature from the Black Lagoon",
+     "Gill-man"
+    ]
+   },
+   {
+    "t": "Cookie Monster",
+    "a": [
+     "Cookie Monster"
+    ]
+   },
+   {
+    "t": "James P. Sullivan",
+    "a": [
+     "Sulley",
+     "Sully"
+    ]
+   },
+   {
+    "t": "Mike Wazowski",
+    "a": [
+     "Mike Wazowski",
+     "Mike"
+    ]
+   },
+   {
+    "t": "Pennywise",
+    "a": [
+     "Pennywise",
+     "It"
+    ]
+   },
+   {
+    "t": "Freddy Krueger",
+    "a": [
+     "Freddy Krueger",
+     "Freddy"
+    ]
+   },
+   {
+    "t": "Jason Voorhees",
+    "a": [
+     "Jason Voorhees",
+     "Jason"
+    ]
+   },
+   {
+    "t": "Xenomorph",
+    "a": [
+     "Xenomorph",
+     "Alien"
+    ]
+   },
+   {
+    "t": "Predator (fictional species)",
+    "a": [
+     "Predator"
+    ]
+   },
+   {
+    "t": "Kraken",
+    "a": [
+     "Kraken"
+    ]
+   },
+   {
+    "t": "Medusa",
+    "a": [
+     "Medusa"
+    ]
+   },
+   {
+    "t": "Minotaur",
+    "a": [
+     "Minotaur"
+    ]
+   },
+   {
+    "t": "Polyphemus",
+    "a": [
+     "Cyclops",
+     "Polyphemus"
+    ]
+   },
+   {
+    "t": "Loch Ness Monster",
+    "a": [
+     "Loch Ness Monster",
+     "Nessie"
+    ]
+   },
+   {
+    "t": "Bigfoot",
+    "a": [
+     "Bigfoot",
+     "Sasquatch"
+    ]
+   },
+   {
+    "t": "Yeti",
+    "a": [
+     "Yeti",
+     "Abominable Snowman"
+    ]
+   },
+   {
+    "t": "Grendel",
+    "a": [
+     "Grendel"
+    ]
+   },
+   {
+    "t": "Mothra",
+    "a": [
+     "Mothra"
+    ]
+   },
+   {
+    "t": "The Blob",
+    "a": [
+     "The Blob",
+     "Blob"
+    ]
+   },
+   {
+    "t": "Demogorgon (Stranger Things)",
+    "a": [
+     "Demogorgon"
+    ]
+   },
+   {
+    "t": "The Babadook",
+    "a": [
+     "Babadook"
+    ]
+   },
+   {
+    "t": "Slender Man",
+    "a": [
+     "Slender Man",
+     "Slenderman"
+    ]
+   },
+   {
+    "t": "Cthulhu",
+    "a": [
+     "Cthulhu"
+    ]
+   },
+   {
+    "t": "Mr. Hyde",
+    "a": [
+     "Mr. Hyde",
+     "Mr Hyde",
+     "Jekyll and Hyde"
+    ]
+   },
+   {
+    "t": "Bride of Frankenstein",
+    "a": [
+     "Bride of Frankenstein"
+    ]
+   },
+   {
+    "t": "Gremlins",
+    "a": [
+     "Gremlin",
+     "Gremlins"
+    ]
+   },
+   {
+    "t": "Lernaean Hydra",
+    "a": [
+     "Hydra"
+    ]
+   },
+   {
+    "t": "Cerberus",
+    "a": [
+     "Cerberus"
+    ]
+   },
+   {
+    "t": "Scylla",
+    "a": [
+     "Scylla"
+    ]
+   },
+   {
+    "t": "Charybdis",
+    "a": [
+     "Charybdis"
+    ]
+   },
+   {
+    "t": "Leviathan",
+    "a": [
+     "Leviathan"
+    ]
+   },
+   {
+    "t": "Jabberwocky",
+    "a": [
+     "Jabberwocky",
+     "Jabberwock"
+    ]
+   },
+   {
+    "t": "Bogeyman",
+    "a": [
+     "Bogeyman",
+     "Boogeyman"
+    ]
+   },
+   {
+    "t": "Headless Horseman",
+    "a": [
+     "Headless Horseman"
+    ]
+   },
+   {
+    "t": "Chupacabra",
+    "a": [
+     "Chupacabra"
+    ]
+   },
+   {
+    "t": "Wendigo",
+    "a": [
+     "Wendigo"
+    ]
+   },
+   {
+    "t": "Mothman",
+    "a": [
+     "Mothman"
+    ]
+   },
+   {
+    "t": "Shelob",
+    "a": [
+     "Shelob"
+    ]
+   },
+   {
+    "t": "Balrog",
+    "a": [
+     "Balrog"
+    ]
+   },
+   {
+    "t": "The Gruffalo",
+    "a": [
+     "Gruffalo"
+    ]
+   },
+   {
+    "t": "Krampus",
+    "a": [
+     "Krampus"
+    ]
+   },
+   {
+    "t": "Golem",
+    "a": [
+     "Golem"
+    ]
+   },
+   {
+    "t": "King Ghidorah",
+    "a": [
+     "King Ghidorah",
+     "Ghidorah"
+    ]
+   },
+   {
+    "t": "Rodan",
+    "a": [
+     "Rodan"
+    ]
+   },
+   {
+    "t": "Venom (character)",
+    "a": [
+     "Venom"
+    ]
+   },
+   {
+    "t": "Count Dracula",
+    "a": [
+     "Dracula",
+     "Count Dracula"
+    ]
+   },
+   {
+    "t": "Werewolf",
+    "a": [
+     "Werewolf",
+     "Wolfman"
+    ]
+   },
+   {
+    "t": "Mummy (undead)",
+    "a": [
+     "Mummy",
+     "The Mummy"
+    ]
+   },
+   {
+    "t": "Basilisk",
+    "a": [
+     "Basilisk"
+    ]
+   },
+   {
+    "t": "Kappa (folklore)",
+    "a": [
+     "Kappa"
+    ]
+   },
+   {
+    "t": "Banshee",
+    "a": [
+     "Banshee"
+    ]
+   }
+  ]
+ }
+]

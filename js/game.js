@@ -194,7 +194,8 @@
   function refreshStart() {
     const done = store.days[G.day];
     $('#fallNo').textContent = `FALL #${G.day} \u00b7 STREAK ${store.streak || 0}`;
-    $('#startBtn').innerHTML = done ? '\u25bc SEE TODAY\u2019S FALL \u25bc' : '\u25bc FOLLOW THE WHITE RABBIT \u25bc';
+    const label = done ? 'SEE TODAY\u2019S FALL' : readPaused('daily') ? 'CONTINUE YOUR FALL' : 'FOLLOW THE WHITE RABBIT', sp = '<i class="spade" aria-hidden="true"></i>';
+    $('#startBtn').innerHTML = `${sp} ${label} ${sp}`;
   }
 
   // The Sequel Pack is a $3 one-day pass, sold through Tebex (see functions/api/sequel/). Paying unlocks today's
@@ -270,6 +271,32 @@
     if (back === 'paid') { paintShop('We couldn\u2019t confirm your payment yet. Reload in a minute, or email owner@bookillion.com.'); showShop(); }
   }
   const results = (mode) => (mode === 'sequel' ? store.seq : store.days);
+
+  // Going back to the main menu mid-fall parks the fall here (this browser, today only); starting again picks it up.
+  const PAUSED = 'bookillion.paused.';
+  const readPaused = (mode) => { try { const p = JSON.parse(localStorage.getItem(PAUSED + mode)); return p && p.day === G.day ? p : null; } catch (e) { return null; } };
+  const clearPaused = () => { try { localStorage.removeItem(PAUSED + G.mode); } catch (e) { /* private mode */ } };
+  function pauseFall() {
+    if (G.state === 'start' || G.state === 'end' || (G.state === 'intro' && !G.answers.length)) return;
+    const p = { day: G.day, mode: G.mode, i: G.i, miles: G.miles, score: G.score, hints: G.hints, surpriseShown: G.surpriseShown,
+      timeLeft: G.state === 'prompt' ? Math.max(1, G.timeLeft) : 25,
+      answers: G.answers.map((a) => ({ ...a, tier: a.tier.id })) };
+    try { localStorage.setItem(PAUSED + G.mode, JSON.stringify(p)); } catch (e) { /* private mode */ }
+  }
+  function resumeFall(p) {
+    G.i = p.i; G.miles = G.milesShown = p.miles; G.score = G.scoreShown = p.score;
+    G.answers = p.answers.map((a) => ({ ...a, tier: TIERS.find((t) => t.id === a.tier) || TIMEOUT }));
+    G.hints = p.hints || []; G.surpriseShown = !!p.surpriseShown;
+    phys.v = 0; phys.phase = 'idle'; G.fall = null; prevBaseY = null;
+    show($('#start'), false); show($('#end'), false);
+    W_.SCENE_TOP.room = G.mode === 'sequel'; W_.ROOM.ripple = 0; fly.a = 0;
+    alice.a = 1; alice.x = 0; alice.y = W_.yOf(G.miles);
+    if (G.answers.length > G.i) { showResult(); cam.y = alice.y - 0.26 * Hu; }       // left while falling or on the result card
+    else if (G.i >= G.prompts.length) { finish(); cam.y = alice.y - 0.2 * Hu; }
+    else { startPrompt(); G.timeLeft = p.timeLeft; cam.y = alice.y - 0.6 * Hu; }       // the watch keeps the time that was left
+    G.zone = W_.zoneAtY(cam.y + Hu * 0.5);
+    toast('\u2014 PICKING UP WHERE YOU LEFT OFF \u2014');
+  }
   let starting = false;
   async function begin(mode) {
     if (starting) return;
@@ -281,6 +308,8 @@
     try { await ensureLists(prompts); } catch (e) { starting = false; alert('Sorry, the prompts could not load. Please check your connection and try again.'); return; }
     starting = false;
     G.mode = mode; G.prompts = prompts;
+    const paused = readPaused(mode);
+    if (paused) return resumeFall(paused);
     G.i = 0; G.miles = 0; G.milesShown = 0; G.score = 0; G.scoreShown = 0; G.answers = []; G.hints = []; phys.v = 0; phys.phase = 'idle'; G.surpriseShown = false; G.zone = -1;
     show($('#start'), false); show($('#end'), false);
     G.state = 'intro'; G.introT = 0; prevBaseY = null;
@@ -347,6 +376,7 @@
     SND.beep(440, 0.06);
     const res = await judge(G.prompts[G.i], raw);
     G.checking = false;
+    if (G.state !== 'prompt') return;                             // left for the main menu meanwhile
     if (res.ok) return land(res, raw);
     if (G.timeLeft <= 0 || fromTimeout) return land(null);
     if (res.suggest) {
@@ -399,7 +429,7 @@
     $('#rPts').innerHTML = `<b>+${e.tier.pts} PTS</b> \u00b7 fell ${fmt(e.tier.mi)} mi${e.hint ? ' \u00b7 \ud83d\udca1 hint' : ''}`;
     $('#rQuote').textContent = e.tier.quote;
     $('#rPct').textContent = e.pct != null ? pctText(e.pct, e.src) : '';
-    $('#nextBtn').innerHTML = G.i + 1 >= G.prompts.length ? 'LAND \u25bc' : 'KEEP FALLING \u25bc';
+    $('#nextBtn').innerHTML = G.i + 1 >= G.prompts.length ? 'LAND <i class="spade" aria-hidden="true"></i>' : 'KEEP FALLING <i class="spade" aria-hidden="true"></i>';
     show($('#result'), true);
     if (e.tier.id !== 'timeout') SND.arp(TIERS.indexOf(e.tier));
     setHUD();
@@ -414,6 +444,7 @@
   }
 
   function finish() {
+    clearPaused();
     const zi = W_.zoneIndexForMiles(G.miles);
     if (zi === W_.ZONES.length - 1 && !G.surpriseShown) {
       return runSurprise({ name: 'the centre of the earth', tier: TIERS[7], centre: true }, finish);
@@ -1175,16 +1206,11 @@
     };
     G.repaintOutfits = () => { if ($('#wardrobeDlg').open) paintOutfits(); };
     const openDlg = (id) => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#' + id).showModal(); };
-    // Menu → back to the main menu (the meadow). Mid-fall it asks twice: an unfinished fall isn't saved.
-    const home = $('#homeBtn'), homeLabel = home.lastElementChild;
-    const resetHome = () => { home.classList.remove('warn'); homeLabel.textContent = 'BACK TO MAIN MENU'; };
-    home.onclick = () => {
-      const midFall = G.state !== 'start' && G.state !== 'end';
-      if (midFall && !home.classList.contains('warn')) { home.classList.add('warn'); homeLabel.textContent = 'TAP AGAIN TO LEAVE \u2014 THIS FALL WON\u2019T BE SAVED'; return; }
-      $('#menuDlg').close(); resetHome();
-      if (G.state !== 'start') toMeadow();
+    // Menu → back to the main menu (the meadow). Mid-fall the fall is parked, and the start button picks it up again.
+    $('#homeBtn').onclick = () => {
+      $('#menuDlg').close();
+      if (G.state !== 'start') { pauseFall(); toMeadow(); }
     };
-    $('#menuDlg').addEventListener('close', resetHome);
     $('#menuBtn').onclick = () => openDlg('menuDlg');
     $('#shopBtn').onclick = () => { paintShop(); openDlg('shopDlg'); };
     paintShop(); confirmSequel();
@@ -1211,7 +1237,7 @@
       return;
     }
     const miles = parseFloat(q.get('miles') || '0');
-    G.prompts = pickPrompts(G.day, true); G.mode = 'daily';
+    G.prompts = promptsFor('daily', G.day); G.mode = 'daily';
     await ensureLists(G.prompts);
     G.miles = G.milesShown = miles; G.i = parseInt(q.get('i') || '2', 10); phys.v = 0; prevBaseY = null;
     G.answers = G.prompts.slice(0, G.i).map((p, k) => ({ q: p.q, name: p.list[k * 3].name, pct: p.list[k * 3].pct, tier: tierFor(p.list[k * 3].pct) }));

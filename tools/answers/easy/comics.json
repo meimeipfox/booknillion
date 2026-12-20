@@ -1,0 +1,6385 @@
+[
+ {
+  "id": "marvel-heroes",
+  "q": "Name a Marvel superhero",
+  "cat": "comics",
+  "level": 1,
+  "items": [
+   {
+    "t": "Spider-Man",
+    "a": [
+     "Spiderman",
+     "Spider Man"
+    ]
+   },
+   {
+    "t": "Iron Man",
+    "a": [
+     "Ironman"
+    ]
+   },
+   {
+    "t": "Captain America",
+    "a": [
+     "Cap"
+    ]
+   },
+   {
+    "t": "Thor (Marvel Comics)",
+    "a": [
+     "Thor"
+    ]
+   },
+   {
+    "t": "Hulk",
+    "a": [
+     "The Hulk",
+     "Incredible Hulk"
+    ]
+   },
+   {
+    "t": "Black Widow (Natasha Romanova)",
+    "a": [
+     "Black Widow",
+     "Natasha Romanoff"
+    ]
+   },
+   {
+    "t": "Hawkeye (Clint Barton)",
+    "a": [
+     "Hawkeye",
+     "Clint Barton"
+    ]
+   },
+   {
+    "t": "Black Panther (character)",
+    "a": [
+     "Black Panther",
+     "T'Challa"
+    ]
+   },
+   {
+    "t": "Doctor Strange",
+    "a": [
+     "Dr Strange",
+     "Dr. Strange"
+    ]
+   },
+   {
+    "t": "Carol Danvers",
+    "a": [
+     "Captain Marvel"
+    ]
+   },
+   {
+    "t": "Wolverine (character)",
+    "a": [
+     "Wolverine",
+     "Logan"
+    ]
+   },
+   {
+    "t": "Deadpool",
+    "a": []
+   },
+   {
+    "t": "Ant-Man (Scott Lang)",
+    "a": [
+     "Ant-Man",
+     "Antman",
+     "Ant Man"
+    ]
+   },
+   {
+    "t": "Wasp (character)",
+    "a": [
+     "Wasp",
+     "The Wasp",
+     "Janet van Dyne"
+    ]
+   },
+   {
+    "t": "Scarlet Witch",
+    "a": [
+     "Wanda Maximoff"
+    ]
+   },
+   {
+    "t": "Vision (Marvel Comics)",
+    "a": [
+     "Vision",
+     "The Vision"
+    ]
+   },
+   {
+    "t": "Falcon (comics)",
+    "a": [
+     "Falcon",
+     "The Falcon",
+     "Sam Wilson"
+    ]
+   },
+   {
+    "t": "Bucky Barnes",
+    "a": [
+     "Winter Soldier",
+     "Bucky"
+    ]
+   },
+   {
+    "t": "Star-Lord",
+    "a": [
+     "Starlord",
+     "Star Lord",
+     "Peter Quill"
+    ]
+   },
+   {
+    "t": "Gamora",
+    "a": []
+   },
+   {
+    "t": "Groot",
+    "a": [
+     "I am Groot"
+    ]
+   },
+   {
+    "t": "Rocket Raccoon",
+    "a": [
+     "Rocket"
+    ]
+   },
+   {
+    "t": "Drax the Destroyer",
+    "a": [
+     "Drax"
+    ]
+   },
+   {
+    "t": "Mantis (Marvel Comics)",
+    "a": [
+     "Mantis"
+    ]
+   },
+   {
+    "t": "Daredevil (Marvel Comics character)",
+    "a": [
+     "Daredevil",
+     "Matt Murdock"
+    ]
+   },
+   {
+    "t": "Luke Cage",
+    "a": [
+     "Power Man"
+    ]
+   },
+   {
+    "t": "Jessica Jones",
+    "a": []
+   },
+   {
+    "t": "Iron Fist (character)",
+    "a": [
+     "Iron Fist",
+     "Danny Rand"
+    ]
+   },
+   {
+    "t": "Punisher",
+    "a": [
+     "The Punisher",
+     "Frank Castle"
+    ]
+   },
+   {
+    "t": "Silver Surfer",
+    "a": []
+   },
+   {
+    "t": "Mister Fantastic",
+    "a": [
+     "Mr Fantastic",
+     "Mr. Fantastic",
+     "Reed Richards"
+    ]
+   },
+   {
+    "t": "Invisible Woman",
+    "a": [
+     "Invisible Girl",
+     "Sue Storm"
+    ]
+   },
+   {
+    "t": "Human Torch",
+    "a": [
+     "Johnny Storm"
+    ]
+   },
+   {
+    "t": "Thing (comics)",
+    "a": [
+     "Thing",
+     "The Thing",
+     "Ben Grimm"
+    ]
+   },
+   {
+    "t": "Storm (Marvel Comics)",
+    "a": [
+     "Storm",
+     "Ororo Munroe"
+    ]
+   },
+   {
+    "t": "Cyclops (Marvel Comics)",
+    "a": [
+     "Cyclops",
+     "Scott Summers"
+    ]
+   },
+   {
+    "t": "Jean Grey",
+    "a": [
+     "Phoenix",
+     "Marvel Girl"
+    ]
+   },
+   {
+    "t": "Professor X",
+    "a": [
+     "Professor Xavier",
+     "Charles Xavier"
+    ]
+   },
+   {
+    "t": "Beast (Marvel Comics)",
+    "a": [
+     "Beast",
+     "Hank McCoy"
+    ]
+   },
+   {
+    "t": "Rogue (Marvel Comics)",
+    "a": [
+     "Rogue"
+    ]
+   },
+   {
+    "t": "Gambit (Marvel Comics)",
+    "a": [
+     "Gambit"
+    ]
+   },
+   {
+    "t": "Nightcrawler (character)",
+    "a": [
+     "Nightcrawler"
+    ]
+   },
+   {
+    "t": "Colossus (character)",
+    "a": [
+     "Colossus"
+    ]
+   },
+   {
+    "t": "Iceman (Marvel Comics)",
+    "a": [
+     "Iceman",
+     "Bobby Drake"
+    ]
+   },
+   {
+    "t": "Kitty Pryde",
+    "a": [
+     "Shadowcat"
+    ]
+   },
+   {
+    "t": "Shang-Chi",
+    "a": [
+     "Shang Chi"
+    ]
+   },
+   {
+    "t": "Moon Knight",
+    "a": []
+   },
+   {
+    "t": "Kamala Khan",
+    "a": [
+     "Ms. Marvel",
+     "Ms Marvel"
+    ]
+   },
+   {
+    "t": "She-Hulk",
+    "a": [
+     "She Hulk",
+     "Jennifer Walters"
+    ]
+   },
+   {
+    "t": "Ghost Rider",
+    "a": []
+   },
+   {
+    "t": "Blade (character)",
+    "a": [
+     "Blade"
+    ]
+   },
+   {
+    "t": "Squirrel Girl",
+    "a": []
+   },
+   {
+    "t": "Miles Morales",
+    "a": []
+   },
+   {
+    "t": "Jessica Drew",
+    "a": [
+     "Spider-Woman",
+     "Spider Woman"
+    ]
+   },
+   {
+    "t": "War Machine",
+    "a": [
+     "James Rhodes",
+     "Rhodey"
+    ]
+   },
+   {
+    "t": "Quicksilver (Marvel Comics)",
+    "a": [
+     "Quicksilver"
+    ]
+   },
+   {
+    "t": "Elektra (character)",
+    "a": [
+     "Elektra"
+    ]
+   },
+   {
+    "t": "Namor",
+    "a": [
+     "Namor the Sub-Mariner",
+     "Sub-Mariner"
+    ]
+   },
+   {
+    "t": "Adam Warlock",
+    "a": []
+   },
+   {
+    "t": "Captain Britain",
+    "a": []
+   },
+   {
+    "t": "Black Bolt",
+    "a": []
+   },
+   {
+    "t": "Shuri (character)",
+    "a": [
+     "Shuri"
+    ]
+   },
+   {
+    "t": "America Chavez",
+    "a": []
+   },
+   {
+    "t": "Kate Bishop",
+    "a": []
+   },
+   {
+    "t": "Monica Rambeau",
+    "a": [
+     "Spectrum",
+     "Photon"
+    ]
+   },
+   {
+    "t": "Psylocke",
+    "a": []
+   },
+   {
+    "t": "Jubilee (character)",
+    "a": [
+     "Jubilee"
+    ]
+   },
+   {
+    "t": "Nova (Richard Rider)",
+    "a": [
+     "Nova"
+    ]
+   },
+   {
+    "t": "Cable (character)",
+    "a": [
+     "Cable"
+    ]
+   },
+   {
+    "t": "Domino (character)",
+    "a": [
+     "Domino"
+    ]
+   },
+   {
+    "t": "Hercules (Marvel Comics)",
+    "a": [
+     "Hercules"
+    ]
+   },
+   {
+    "t": "Spider-Gwen",
+    "a": [
+     "Ghost-Spider",
+     "Spider-Woman (Gwen Stacy)"
+    ]
+   },
+   {
+    "t": "Wonder Man",
+    "a": []
+   },
+   {
+    "t": "Patsy Walker",
+    "a": [
+     "Hellcat"
+    ]
+   },
+   {
+    "t": "Lunella Lafayette",
+    "a": []
+   },
+   {
+    "t": "X-23",
+    "a": [
+     "Laura Kinney"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dc-heroes",
+  "q": "Name a DC superhero",
+  "cat": "comics",
+  "level": 1,
+  "items": [
+   {
+    "t": "Superman",
+    "a": [
+     "Clark Kent"
+    ]
+   },
+   {
+    "t": "Batman",
+    "a": [
+     "Bruce Wayne"
+    ]
+   },
+   {
+    "t": "Wonder Woman",
+    "a": [
+     "Diana Prince"
+    ]
+   },
+   {
+    "t": "Flash (Barry Allen)",
+    "a": [
+     "The Flash",
+     "Flash",
+     "Barry Allen"
+    ]
+   },
+   {
+    "t": "Wally West",
+    "a": []
+   },
+   {
+    "t": "Aquaman",
+    "a": [
+     "Arthur Curry"
+    ]
+   },
+   {
+    "t": "Hal Jordan",
+    "a": [
+     "Green Lantern"
+    ]
+   },
+   {
+    "t": "John Stewart (character)",
+    "a": [
+     "John Stewart"
+    ]
+   },
+   {
+    "t": "Guy Gardner (character)",
+    "a": [
+     "Guy Gardner"
+    ]
+   },
+   {
+    "t": "Kyle Rayner",
+    "a": []
+   },
+   {
+    "t": "Jessica Cruz",
+    "a": []
+   },
+   {
+    "t": "Alan Scott",
+    "a": []
+   },
+   {
+    "t": "Martian Manhunter",
+    "a": [
+     "J'onn J'onzz"
+    ]
+   },
+   {
+    "t": "Cyborg (DC Comics)",
+    "a": [
+     "Cyborg",
+     "Victor Stone"
+    ]
+   },
+   {
+    "t": "Green Arrow",
+    "a": [
+     "Oliver Queen"
+    ]
+   },
+   {
+    "t": "Black Canary",
+    "a": [
+     "Dinah Lance"
+    ]
+   },
+   {
+    "t": "Shazam (DC Comics)",
+    "a": [
+     "Shazam",
+     "Captain Marvel",
+     "Billy Batson"
+    ]
+   },
+   {
+    "t": "Supergirl",
+    "a": [
+     "Kara Zor-El",
+     "Kara Danvers"
+    ]
+   },
+   {
+    "t": "Batgirl",
+    "a": [
+     "Barbara Gordon"
+    ]
+   },
+   {
+    "t": "Batwoman",
+    "a": [
+     "Kate Kane"
+    ]
+   },
+   {
+    "t": "Nightwing",
+    "a": [
+     "Dick Grayson"
+    ]
+   },
+   {
+    "t": "Robin (character)",
+    "a": [
+     "Robin"
+    ]
+   },
+   {
+    "t": "Hawkman",
+    "a": []
+   },
+   {
+    "t": "Hawkgirl",
+    "a": []
+   },
+   {
+    "t": "Zatanna",
+    "a": []
+   },
+   {
+    "t": "John Constantine",
+    "a": [
+     "Constantine"
+    ]
+   },
+   {
+    "t": "Swamp Thing",
+    "a": []
+   },
+   {
+    "t": "Jaime Reyes",
+    "a": [
+     "Blue Beetle"
+    ]
+   },
+   {
+    "t": "Booster Gold",
+    "a": []
+   },
+   {
+    "t": "Firestorm (character)",
+    "a": [
+     "Firestorm"
+    ]
+   },
+   {
+    "t": "Atom (Ray Palmer)",
+    "a": [
+     "The Atom",
+     "Atom",
+     "Ray Palmer"
+    ]
+   },
+   {
+    "t": "Plastic Man",
+    "a": []
+   },
+   {
+    "t": "Starfire (Koriand'r)",
+    "a": [
+     "Starfire"
+    ]
+   },
+   {
+    "t": "Raven (DC Comics)",
+    "a": [
+     "Raven"
+    ]
+   },
+   {
+    "t": "Beast Boy",
+    "a": [
+     "Changeling"
+    ]
+   },
+   {
+    "t": "Static (DC Comics)",
+    "a": [
+     "Static",
+     "Static Shock"
+    ]
+   },
+   {
+    "t": "Captain Atom",
+    "a": []
+   },
+   {
+    "t": "Doctor Fate",
+    "a": [
+     "Dr Fate"
+    ]
+   },
+   {
+    "t": "Black Lightning",
+    "a": []
+   },
+   {
+    "t": "Huntress (Helena Bertinelli)",
+    "a": [
+     "Huntress",
+     "The Huntress"
+    ]
+   },
+   {
+    "t": "Power Girl",
+    "a": []
+   },
+   {
+    "t": "Conner Kent",
+    "a": [
+     "Superboy",
+     "Kon-El"
+    ]
+   },
+   {
+    "t": "Stargirl (comics)",
+    "a": [
+     "Stargirl"
+    ]
+   },
+   {
+    "t": "Vixen (character)",
+    "a": [
+     "Vixen"
+    ]
+   },
+   {
+    "t": "Mister Miracle",
+    "a": [
+     "Mr Miracle"
+    ]
+   },
+   {
+    "t": "Big Barda",
+    "a": []
+   },
+   {
+    "t": "Spectre (DC Comics character)",
+    "a": [
+     "The Spectre",
+     "Spectre"
+    ]
+   },
+   {
+    "t": "Jay Garrick",
+    "a": []
+   },
+   {
+    "t": "Steel (John Henry Irons)",
+    "a": [
+     "Steel",
+     "John Henry Irons"
+    ]
+   },
+   {
+    "t": "Animal Man",
+    "a": []
+   },
+   {
+    "t": "Elongated Man",
+    "a": []
+   },
+   {
+    "t": "Mera (character)",
+    "a": [
+     "Mera"
+    ]
+   },
+   {
+    "t": "Question (character)",
+    "a": [
+     "Question",
+     "The Question"
+    ]
+   },
+   {
+    "t": "Metamorpho",
+    "a": []
+   },
+   {
+    "t": "Jason Todd",
+    "a": [
+     "Red Hood"
+    ]
+   },
+   {
+    "t": "Aqualad",
+    "a": []
+   },
+   {
+    "t": "Wonder Girl",
+    "a": [
+     "Donna Troy"
+    ]
+   },
+   {
+    "t": "Batman Beyond",
+    "a": [
+     "Terry McGinnis"
+    ]
+   },
+   {
+    "t": "Orion (comics)",
+    "a": [
+     "Orion"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "batman-villains",
+  "q": "Name a Batman villain",
+  "cat": "comics",
+  "level": 1,
+  "items": [
+   {
+    "t": "Joker (character)",
+    "a": [
+     "Joker",
+     "The Joker"
+    ]
+   },
+   {
+    "t": "Harley Quinn",
+    "a": [
+     "Harleen Quinzel"
+    ]
+   },
+   {
+    "t": "Catwoman",
+    "a": [
+     "Selina Kyle"
+    ]
+   },
+   {
+    "t": "Penguin (character)",
+    "a": [
+     "Penguin",
+     "The Penguin",
+     "Oswald Cobblepot"
+    ]
+   },
+   {
+    "t": "Riddler",
+    "a": [
+     "The Riddler",
+     "Edward Nygma"
+    ]
+   },
+   {
+    "t": "Two-Face",
+    "a": [
+     "Two Face",
+     "Harvey Dent"
+    ]
+   },
+   {
+    "t": "Poison Ivy (character)",
+    "a": [
+     "Poison Ivy",
+     "Pamela Isley"
+    ]
+   },
+   {
+    "t": "Scarecrow (DC Comics)",
+    "a": [
+     "Scarecrow",
+     "The Scarecrow",
+     "Jonathan Crane"
+    ]
+   },
+   {
+    "t": "Mr. Freeze",
+    "a": [
+     "Mister Freeze",
+     "Mr Freeze",
+     "Victor Fries"
+    ]
+   },
+   {
+    "t": "Bane (DC Comics)",
+    "a": [
+     "Bane"
+    ]
+   },
+   {
+    "t": "Ra's al Ghul",
+    "a": [
+     "Ras al Ghul"
+    ]
+   },
+   {
+    "t": "Talia al Ghul",
+    "a": []
+   },
+   {
+    "t": "Killer Croc",
+    "a": []
+   },
+   {
+    "t": "Mad Hatter (DC Comics)",
+    "a": [
+     "Mad Hatter",
+     "Jervis Tetch"
+    ]
+   },
+   {
+    "t": "Clayface",
+    "a": []
+   },
+   {
+    "t": "Hugo Strange",
+    "a": []
+   },
+   {
+    "t": "Hush (character)",
+    "a": [
+     "Hush",
+     "Tommy Elliot"
+    ]
+   },
+   {
+    "t": "Black Mask (character)",
+    "a": [
+     "Black Mask",
+     "Roman Sionis"
+    ]
+   },
+   {
+    "t": "Deathstroke",
+    "a": [
+     "Slade Wilson"
+    ]
+   },
+   {
+    "t": "Deadshot",
+    "a": []
+   },
+   {
+    "t": "Man-Bat",
+    "a": [
+     "Man Bat"
+    ]
+   },
+   {
+    "t": "Ventriloquist (character)",
+    "a": [
+     "Ventriloquist",
+     "Scarface"
+    ]
+   },
+   {
+    "t": "Firefly (DC Comics)",
+    "a": [
+     "Firefly"
+    ]
+   },
+   {
+    "t": "Victor Zsasz",
+    "a": [
+     "Zsasz",
+     "Mr. Zsasz"
+    ]
+   },
+   {
+    "t": "Killer Moth",
+    "a": []
+   },
+   {
+    "t": "Calendar Man",
+    "a": []
+   },
+   {
+    "t": "Court of Owls",
+    "a": []
+   },
+   {
+    "t": "Professor Pyg",
+    "a": []
+   },
+   {
+    "t": "Anarky",
+    "a": []
+   },
+   {
+    "t": "Clock King",
+    "a": []
+   },
+   {
+    "t": "Ratcatcher (comics)",
+    "a": [
+     "Ratcatcher"
+    ]
+   },
+   {
+    "t": "Tweedledum and Tweedledee",
+    "a": [
+     "Tweedledum",
+     "Tweedledee"
+    ]
+   },
+   {
+    "t": "Carmine Falcone",
+    "a": [
+     "Falcone"
+    ]
+   },
+   {
+    "t": "Kite Man",
+    "a": []
+   },
+   {
+    "t": "Cluemaster",
+    "a": []
+   },
+   {
+    "t": "KGBeast",
+    "a": []
+   },
+   {
+    "t": "Lady Shiva",
+    "a": []
+   },
+   {
+    "t": "Mutant Leader",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "spiderman-villains",
+  "q": "Name a Spider-Man villain",
+  "cat": "comics",
+  "level": 1,
+  "items": [
+   {
+    "t": "Green Goblin",
+    "a": [
+     "Norman Osborn"
+    ]
+   },
+   {
+    "t": "Doctor Octopus",
+    "a": [
+     "Doc Ock",
+     "Dr Octopus",
+     "Otto Octavius"
+    ]
+   },
+   {
+    "t": "Venom (character)",
+    "a": [
+     "Venom",
+     "Eddie Brock"
+    ]
+   },
+   {
+    "t": "Carnage (character)",
+    "a": [
+     "Carnage",
+     "Cletus Kasady"
+    ]
+   },
+   {
+    "t": "Sandman (Marvel Comics)",
+    "a": [
+     "Sandman",
+     "Flint Marko"
+    ]
+   },
+   {
+    "t": "Vulture (Marvel Comics)",
+    "a": [
+     "Vulture",
+     "The Vulture",
+     "Adrian Toomes"
+    ]
+   },
+   {
+    "t": "Electro (Marvel Comics)",
+    "a": [
+     "Electro"
+    ]
+   },
+   {
+    "t": "Mysterio",
+    "a": [
+     "Quentin Beck"
+    ]
+   },
+   {
+    "t": "Kraven the Hunter",
+    "a": [
+     "Kraven"
+    ]
+   },
+   {
+    "t": "Lizard (character)",
+    "a": [
+     "Lizard",
+     "The Lizard",
+     "Curt Connors"
+    ]
+   },
+   {
+    "t": "Rhino (Marvel Comics)",
+    "a": [
+     "Rhino",
+     "The Rhino"
+    ]
+   },
+   {
+    "t": "Scorpion (Marvel Comics)",
+    "a": [
+     "Scorpion",
+     "Mac Gargan"
+    ]
+   },
+   {
+    "t": "Shocker (character)",
+    "a": [
+     "Shocker",
+     "The Shocker"
+    ]
+   },
+   {
+    "t": "Kingpin (character)",
+    "a": [
+     "Kingpin",
+     "The Kingpin",
+     "Wilson Fisk"
+    ]
+   },
+   {
+    "t": "Hobgoblin",
+    "a": []
+   },
+   {
+    "t": "Morbius, the Living Vampire",
+    "a": [
+     "Morbius"
+    ]
+   },
+   {
+    "t": "Chameleon (character)",
+    "a": [
+     "Chameleon",
+     "The Chameleon"
+    ]
+   },
+   {
+    "t": "Mister Negative",
+    "a": [
+     "Mr Negative",
+     "Mr. Negative"
+    ]
+   },
+   {
+    "t": "Hammerhead (character)",
+    "a": [
+     "Hammerhead"
+    ]
+   },
+   {
+    "t": "Tombstone (character)",
+    "a": [
+     "Tombstone"
+    ]
+   },
+   {
+    "t": "Jackal (Marvel Comics)",
+    "a": [
+     "Jackal",
+     "The Jackal"
+    ]
+   },
+   {
+    "t": "Black Cat (Marvel Comics)",
+    "a": [
+     "Black Cat",
+     "Felicia Hardy"
+    ]
+   },
+   {
+    "t": "Prowler (Marvel Comics)",
+    "a": [
+     "Prowler",
+     "The Prowler"
+    ]
+   },
+   {
+    "t": "Hydro-Man",
+    "a": [
+     "Hydro Man"
+    ]
+   },
+   {
+    "t": "Man-Wolf",
+    "a": []
+   },
+   {
+    "t": "Spot (Marvel Comics)",
+    "a": [
+     "The Spot",
+     "Spot"
+    ]
+   },
+   {
+    "t": "Molten Man",
+    "a": []
+   },
+   {
+    "t": "Harry Osborn",
+    "a": []
+   },
+   {
+    "t": "Morlun",
+    "a": []
+   },
+   {
+    "t": "Beetle (comics)",
+    "a": [
+     "Beetle",
+     "The Beetle"
+    ]
+   },
+   {
+    "t": "Boomerang (character)",
+    "a": [
+     "Boomerang"
+    ]
+   },
+   {
+    "t": "Puma (comics)",
+    "a": [
+     "Puma"
+    ]
+   },
+   {
+    "t": "Sinister Six",
+    "a": []
+   },
+   {
+    "t": "Silvermane",
+    "a": []
+   },
+   {
+    "t": "Swarm (Marvel Comics)",
+    "a": [
+     "Swarm"
+    ]
+   },
+   {
+    "t": "Kaine Parker",
+    "a": [
+     "Kaine"
+    ]
+   },
+   {
+    "t": "Toxin (character)",
+    "a": [
+     "Toxin"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "marvel-villains",
+  "q": "Name a Marvel villain",
+  "cat": "comics",
+  "level": 1,
+  "items": [
+   {
+    "t": "Thanos",
+    "a": []
+   },
+   {
+    "t": "Loki (Marvel Comics)",
+    "a": [
+     "Loki"
+    ]
+   },
+   {
+    "t": "Magneto (Marvel Comics)",
+    "a": [
+     "Magneto"
+    ]
+   },
+   {
+    "t": "Doctor Doom",
+    "a": [
+     "Dr Doom",
+     "Dr. Doom",
+     "Victor von Doom"
+    ]
+   },
+   {
+    "t": "Red Skull",
+    "a": []
+   },
+   {
+    "t": "Ultron",
+    "a": []
+   },
+   {
+    "t": "Galactus",
+    "a": []
+   },
+   {
+    "t": "Kang the Conqueror",
+    "a": [
+     "Kang"
+    ]
+   },
+   {
+    "t": "Dormammu",
+    "a": []
+   },
+   {
+    "t": "Hela (character)",
+    "a": [
+     "Hela"
+    ]
+   },
+   {
+    "t": "Mystique (Marvel Comics)",
+    "a": [
+     "Mystique"
+    ]
+   },
+   {
+    "t": "Sabretooth (character)",
+    "a": [
+     "Sabretooth"
+    ]
+   },
+   {
+    "t": "Apocalypse (character)",
+    "a": [
+     "Apocalypse"
+    ]
+   },
+   {
+    "t": "Juggernaut (character)",
+    "a": [
+     "Juggernaut",
+     "The Juggernaut"
+    ]
+   },
+   {
+    "t": "Mister Sinister",
+    "a": [
+     "Mr Sinister"
+    ]
+   },
+   {
+    "t": "Abomination (character)",
+    "a": [
+     "Abomination",
+     "The Abomination"
+    ]
+   },
+   {
+    "t": "Leader (character)",
+    "a": [
+     "Leader",
+     "The Leader"
+    ]
+   },
+   {
+    "t": "MODOK",
+    "a": []
+   },
+   {
+    "t": "Baron Zemo",
+    "a": [
+     "Zemo",
+     "Helmut Zemo"
+    ]
+   },
+   {
+    "t": "Taskmaster (character)",
+    "a": [
+     "Taskmaster"
+    ]
+   },
+   {
+    "t": "Arnim Zola",
+    "a": []
+   },
+   {
+    "t": "Ego the Living Planet",
+    "a": [
+     "Ego"
+    ]
+   },
+   {
+    "t": "Ronan the Accuser",
+    "a": [
+     "Ronan"
+    ]
+   },
+   {
+    "t": "Nebula (character)",
+    "a": [
+     "Nebula"
+    ]
+   },
+   {
+    "t": "Erik Killmonger",
+    "a": [
+     "Killmonger"
+    ]
+   },
+   {
+    "t": "Bullseye (comics)",
+    "a": [
+     "Bullseye"
+    ]
+   },
+   {
+    "t": "Purple Man",
+    "a": [
+     "Kilgrave"
+    ]
+   },
+   {
+    "t": "Annihilus",
+    "a": []
+   },
+   {
+    "t": "Super-Skrull",
+    "a": [
+     "Super Skrull"
+    ]
+   },
+   {
+    "t": "Mole Man",
+    "a": []
+   },
+   {
+    "t": "High Evolutionary",
+    "a": []
+   },
+   {
+    "t": "Knull",
+    "a": []
+   },
+   {
+    "t": "Gorr the God Butcher",
+    "a": [
+     "Gorr"
+    ]
+   },
+   {
+    "t": "Malekith the Accursed",
+    "a": [
+     "Malekith"
+    ]
+   },
+   {
+    "t": "Absorbing Man",
+    "a": []
+   },
+   {
+    "t": "Obadiah Stane",
+    "a": [
+     "Iron Monger"
+    ]
+   },
+   {
+    "t": "Mandarin (character)",
+    "a": [
+     "Mandarin",
+     "The Mandarin"
+    ]
+   },
+   {
+    "t": "Justin Hammer",
+    "a": []
+   },
+   {
+    "t": "Green Goblin",
+    "a": [
+     "Norman Osborn"
+    ]
+   },
+   {
+    "t": "Doctor Octopus",
+    "a": [
+     "Doc Ock",
+     "Dr Octopus"
+    ]
+   },
+   {
+    "t": "Venom (character)",
+    "a": [
+     "Venom"
+    ]
+   },
+   {
+    "t": "Carnage (character)",
+    "a": [
+     "Carnage"
+    ]
+   },
+   {
+    "t": "Kingpin (character)",
+    "a": [
+     "Kingpin",
+     "Wilson Fisk"
+    ]
+   },
+   {
+    "t": "Mysterio",
+    "a": []
+   },
+   {
+    "t": "Kraven the Hunter",
+    "a": [
+     "Kraven"
+    ]
+   },
+   {
+    "t": "Enchantress (Marvel Comics)",
+    "a": [
+     "Enchantress",
+     "Amora"
+    ]
+   },
+   {
+    "t": "Grandmaster (Marvel Comics)",
+    "a": [
+     "Grandmaster"
+    ]
+   },
+   {
+    "t": "Collector (character)",
+    "a": [
+     "The Collector",
+     "Collector"
+    ]
+   },
+   {
+    "t": "Dracula (Marvel Comics)",
+    "a": [
+     "Dracula"
+    ]
+   },
+   {
+    "t": "Blackheart",
+    "a": []
+   },
+   {
+    "t": "Graviton (character)",
+    "a": [
+     "Graviton"
+    ]
+   },
+   {
+    "t": "Emma Frost",
+    "a": [
+     "White Queen"
+    ]
+   },
+   {
+    "t": "Klaw (character)",
+    "a": [
+     "Klaw",
+     "Ulysses Klaue"
+    ]
+   },
+   {
+    "t": "Crossbones (character)",
+    "a": [
+     "Crossbones"
+    ]
+   },
+   {
+    "t": "Whiplash (Marvel Comics)",
+    "a": [
+     "Whiplash"
+    ]
+   },
+   {
+    "t": "Count Nefaria",
+    "a": []
+   },
+   {
+    "t": "Thunderbolt Ross",
+    "a": [
+     "Red Hulk"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "superman-villains",
+  "q": "Name a Superman villain",
+  "cat": "comics",
+  "level": 2,
+  "items": [
+   {
+    "t": "Lex Luthor",
+    "a": [
+     "Luthor"
+    ]
+   },
+   {
+    "t": "General Zod",
+    "a": [
+     "Zod"
+    ]
+   },
+   {
+    "t": "Brainiac (character)",
+    "a": [
+     "Brainiac"
+    ]
+   },
+   {
+    "t": "Darkseid",
+    "a": []
+   },
+   {
+    "t": "Doomsday (DC Comics)",
+    "a": [
+     "Doomsday"
+    ]
+   },
+   {
+    "t": "Bizarro",
+    "a": []
+   },
+   {
+    "t": "Metallo",
+    "a": []
+   },
+   {
+    "t": "Parasite (DC Comics)",
+    "a": [
+     "Parasite"
+    ]
+   },
+   {
+    "t": "Mister Mxyzptlk",
+    "a": [
+     "Mxyzptlk",
+     "Mr Mxyzptlk",
+     "Mr. Mxyzptlk"
+    ]
+   },
+   {
+    "t": "Toyman",
+    "a": []
+   },
+   {
+    "t": "Livewire (DC Comics)",
+    "a": [
+     "Livewire"
+    ]
+   },
+   {
+    "t": "Silver Banshee",
+    "a": []
+   },
+   {
+    "t": "Cyborg Superman",
+    "a": []
+   },
+   {
+    "t": "Mongul",
+    "a": []
+   },
+   {
+    "t": "Ursa (DC Comics)",
+    "a": [
+     "Ursa"
+    ]
+   },
+   {
+    "t": "Lobo (DC Comics)",
+    "a": [
+     "Lobo"
+    ]
+   },
+   {
+    "t": "Prankster (comics)",
+    "a": [
+     "Prankster"
+    ]
+   },
+   {
+    "t": "Faora",
+    "a": []
+   },
+   {
+    "t": "Ultra-Humanite",
+    "a": []
+   },
+   {
+    "t": "Bloodsport (character)",
+    "a": [
+     "Bloodsport"
+    ]
+   },
+   {
+    "t": "Manchester Black",
+    "a": []
+   },
+   {
+    "t": "Superboy-Prime",
+    "a": []
+   },
+   {
+    "t": "Mercy Graves",
+    "a": []
+   },
+   {
+    "t": "Atomic Skull",
+    "a": []
+   },
+   {
+    "t": "Solomon Grundy (character)",
+    "a": [
+     "Solomon Grundy"
+    ]
+   },
+   {
+    "t": "Kryptonite Man",
+    "a": []
+   },
+   {
+    "t": "Non (DC Comics)",
+    "a": [
+     "Non"
+    ]
+   },
+   {
+    "t": "Titano",
+    "a": []
+   },
+   {
+    "t": "Terra-Man",
+    "a": []
+   },
+   {
+    "t": "Rampage (DC Comics)",
+    "a": [
+     "Rampage"
+    ]
+   },
+   {
+    "t": "Gog (DC Comics)",
+    "a": [
+     "Gog"
+    ]
+   },
+   {
+    "t": "Imperiex",
+    "a": []
+   },
+   {
+    "t": "Kalibak",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "xmen-characters",
+  "q": "Name an X-Men character (hero or villain)",
+  "cat": "comics",
+  "level": 2,
+  "items": [
+   {
+    "t": "Wolverine (character)",
+    "a": [
+     "Wolverine",
+     "Logan"
+    ]
+   },
+   {
+    "t": "Professor X",
+    "a": [
+     "Professor Xavier",
+     "Charles Xavier"
+    ]
+   },
+   {
+    "t": "Cyclops (Marvel Comics)",
+    "a": [
+     "Cyclops",
+     "Scott Summers"
+    ]
+   },
+   {
+    "t": "Jean Grey",
+    "a": [
+     "Phoenix",
+     "Marvel Girl"
+    ]
+   },
+   {
+    "t": "Storm (Marvel Comics)",
+    "a": [
+     "Storm",
+     "Ororo Munroe"
+    ]
+   },
+   {
+    "t": "Rogue (Marvel Comics)",
+    "a": [
+     "Rogue"
+    ]
+   },
+   {
+    "t": "Beast (Marvel Comics)",
+    "a": [
+     "Beast",
+     "Hank McCoy"
+    ]
+   },
+   {
+    "t": "Gambit (Marvel Comics)",
+    "a": [
+     "Gambit"
+    ]
+   },
+   {
+    "t": "Nightcrawler (character)",
+    "a": [
+     "Nightcrawler"
+    ]
+   },
+   {
+    "t": "Colossus (character)",
+    "a": [
+     "Colossus"
+    ]
+   },
+   {
+    "t": "Iceman (Marvel Comics)",
+    "a": [
+     "Iceman"
+    ]
+   },
+   {
+    "t": "Kitty Pryde",
+    "a": [
+     "Shadowcat"
+    ]
+   },
+   {
+    "t": "Jubilee (character)",
+    "a": [
+     "Jubilee"
+    ]
+   },
+   {
+    "t": "Psylocke",
+    "a": []
+   },
+   {
+    "t": "Angel (Warren Worthington III)",
+    "a": [
+     "Angel",
+     "Archangel",
+     "Warren Worthington"
+    ]
+   },
+   {
+    "t": "Magneto (Marvel Comics)",
+    "a": [
+     "Magneto"
+    ]
+   },
+   {
+    "t": "Mystique (Marvel Comics)",
+    "a": [
+     "Mystique"
+    ]
+   },
+   {
+    "t": "Sabretooth (character)",
+    "a": [
+     "Sabretooth"
+    ]
+   },
+   {
+    "t": "Juggernaut (character)",
+    "a": [
+     "Juggernaut"
+    ]
+   },
+   {
+    "t": "Apocalypse (character)",
+    "a": [
+     "Apocalypse"
+    ]
+   },
+   {
+    "t": "Mister Sinister",
+    "a": [
+     "Mr Sinister"
+    ]
+   },
+   {
+    "t": "Emma Frost",
+    "a": [
+     "White Queen"
+    ]
+   },
+   {
+    "t": "Quicksilver (Marvel Comics)",
+    "a": [
+     "Quicksilver"
+    ]
+   },
+   {
+    "t": "Scarlet Witch",
+    "a": []
+   },
+   {
+    "t": "Toad (Marvel Comics)",
+    "a": [
+     "Toad"
+    ]
+   },
+   {
+    "t": "Pyro (Marvel Comics)",
+    "a": [
+     "Pyro"
+    ]
+   },
+   {
+    "t": "Havok (character)",
+    "a": [
+     "Havok"
+    ]
+   },
+   {
+    "t": "Polaris (Marvel Comics)",
+    "a": [
+     "Polaris"
+    ]
+   },
+   {
+    "t": "Cable (character)",
+    "a": [
+     "Cable"
+    ]
+   },
+   {
+    "t": "Bishop (Marvel Comics)",
+    "a": [
+     "Bishop"
+    ]
+   },
+   {
+    "t": "Forge (Marvel Comics)",
+    "a": [
+     "Forge"
+    ]
+   },
+   {
+    "t": "Banshee (Sean Cassidy)",
+    "a": [
+     "Banshee"
+    ]
+   },
+   {
+    "t": "Domino (character)",
+    "a": [
+     "Domino"
+    ]
+   },
+   {
+    "t": "Dazzler (Marvel Comics)",
+    "a": [
+     "Dazzler"
+    ]
+   },
+   {
+    "t": "X-23",
+    "a": [
+     "Laura Kinney"
+    ]
+   },
+   {
+    "t": "Moira MacTaggert",
+    "a": []
+   },
+   {
+    "t": "Multiple Man",
+    "a": [
+     "Jamie Madrox"
+    ]
+   },
+   {
+    "t": "Magik (Illyana Rasputina)",
+    "a": [
+     "Magik"
+    ]
+   },
+   {
+    "t": "Legion (Marvel Comics)",
+    "a": [
+     "Legion"
+    ]
+   },
+   {
+    "t": "Omega Red",
+    "a": []
+   },
+   {
+    "t": "Lady Deathstrike",
+    "a": []
+   },
+   {
+    "t": "Sentinel (comics)",
+    "a": [
+     "Sentinels",
+     "Sentinel"
+    ]
+   },
+   {
+    "t": "Blob (comics)",
+    "a": [
+     "Blob",
+     "The Blob"
+    ]
+   },
+   {
+    "t": "Northstar (character)",
+    "a": [
+     "Northstar"
+    ]
+   },
+   {
+    "t": "Sunfire (comics)",
+    "a": [
+     "Sunfire"
+    ]
+   },
+   {
+    "t": "Cannonball (Marvel Comics)",
+    "a": [
+     "Cannonball"
+    ]
+   },
+   {
+    "t": "Wolfsbane (character)",
+    "a": [
+     "Wolfsbane"
+    ]
+   },
+   {
+    "t": "Avalanche (character)",
+    "a": [
+     "Avalanche"
+    ]
+   },
+   {
+    "t": "Exodus (character)",
+    "a": [
+     "Exodus"
+    ]
+   },
+   {
+    "t": "Mojo (comics)",
+    "a": [
+     "Mojo"
+    ]
+   },
+   {
+    "t": "Blink (character)",
+    "a": [
+     "Blink"
+    ]
+   },
+   {
+    "t": "Rachel Summers",
+    "a": []
+   },
+   {
+    "t": "Deadpool",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "secret-identities",
+  "q": "Name a superhero's secret identity (real name)",
+  "cat": "heroes",
+  "level": 2,
+  "items": [
+   {
+    "t": "Peter Parker",
+    "a": []
+   },
+   {
+    "t": "Bruce Wayne",
+    "a": []
+   },
+   {
+    "t": "Clark Kent",
+    "a": [
+     "Kal-El"
+    ]
+   },
+   {
+    "t": "Diana Prince",
+    "a": []
+   },
+   {
+    "t": "Tony Stark",
+    "a": [
+     "Anthony Stark"
+    ]
+   },
+   {
+    "t": "Steve Rogers",
+    "a": [
+     "Steven Rogers"
+    ]
+   },
+   {
+    "t": "Bruce Banner",
+    "a": [
+     "Robert Bruce Banner"
+    ]
+   },
+   {
+    "t": "Natasha Romanoff",
+    "a": [
+     "Natasha Romanova"
+    ]
+   },
+   {
+    "t": "Clint Barton",
+    "a": []
+   },
+   {
+    "t": "Barry Allen",
+    "a": []
+   },
+   {
+    "t": "Hal Jordan",
+    "a": []
+   },
+   {
+    "t": "Arthur Curry",
+    "a": []
+   },
+   {
+    "t": "Oliver Queen",
+    "a": []
+   },
+   {
+    "t": "Dick Grayson",
+    "a": [
+     "Richard Grayson"
+    ]
+   },
+   {
+    "t": "Selina Kyle",
+    "a": []
+   },
+   {
+    "t": "Wade Wilson",
+    "a": []
+   },
+   {
+    "t": "T'Challa",
+    "a": []
+   },
+   {
+    "t": "Stephen Strange",
+    "a": []
+   },
+   {
+    "t": "Carol Danvers",
+    "a": []
+   },
+   {
+    "t": "Scott Lang",
+    "a": []
+   },
+   {
+    "t": "Miles Morales",
+    "a": []
+   },
+   {
+    "t": "Wally West",
+    "a": []
+   },
+   {
+    "t": "Kara Zor-El",
+    "a": [
+     "Kara Danvers"
+    ]
+   },
+   {
+    "t": "Barbara Gordon",
+    "a": []
+   },
+   {
+    "t": "Matt Murdock",
+    "a": [
+     "Matthew Murdock"
+    ]
+   },
+   {
+    "t": "Frank Castle",
+    "a": []
+   },
+   {
+    "t": "Reed Richards",
+    "a": []
+   },
+   {
+    "t": "Sue Storm",
+    "a": [
+     "Susan Storm"
+    ]
+   },
+   {
+    "t": "Johnny Storm",
+    "a": []
+   },
+   {
+    "t": "Ben Grimm",
+    "a": []
+   },
+   {
+    "t": "Charles Xavier",
+    "a": []
+   },
+   {
+    "t": "Scott Summers",
+    "a": []
+   },
+   {
+    "t": "Ororo Munroe",
+    "a": []
+   },
+   {
+    "t": "Hank McCoy",
+    "a": [
+     "Henry McCoy"
+    ]
+   },
+   {
+    "t": "Wanda Maximoff",
+    "a": []
+   },
+   {
+    "t": "Pietro Maximoff",
+    "a": []
+   },
+   {
+    "t": "Falcon (comics)",
+    "a": [
+     "Falcon",
+     "Sam Wilson"
+    ]
+   },
+   {
+    "t": "Bucky Barnes",
+    "a": [
+     "James Buchanan Barnes"
+    ]
+   },
+   {
+    "t": "Peter Quill",
+    "a": []
+   },
+   {
+    "t": "Jennifer Walters",
+    "a": []
+   },
+   {
+    "t": "Kamala Khan",
+    "a": []
+   },
+   {
+    "t": "Marc Spector",
+    "a": []
+   },
+   {
+    "t": "Danny Rand",
+    "a": []
+   },
+   {
+    "t": "Victor Stone",
+    "a": []
+   },
+   {
+    "t": "J'onn J'onzz",
+    "a": []
+   },
+   {
+    "t": "Billy Batson",
+    "a": []
+   },
+   {
+    "t": "Jason Todd",
+    "a": []
+   },
+   {
+    "t": "Tim Drake",
+    "a": []
+   },
+   {
+    "t": "Damian Wayne",
+    "a": []
+   },
+   {
+    "t": "Kate Kane",
+    "a": []
+   },
+   {
+    "t": "Ted Kord",
+    "a": []
+   },
+   {
+    "t": "Dinah Lance",
+    "a": []
+   },
+   {
+    "t": "Kyle Rayner",
+    "a": []
+   },
+   {
+    "t": "Jay Garrick",
+    "a": []
+   },
+   {
+    "t": "Gwen Stacy",
+    "a": []
+   },
+   {
+    "t": "Jessica Drew",
+    "a": []
+   },
+   {
+    "t": "Janet van Dyne",
+    "a": []
+   },
+   {
+    "t": "Hope van Dyne",
+    "a": []
+   },
+   {
+    "t": "Shang-Chi",
+    "a": []
+   },
+   {
+    "t": "Johnny Blaze",
+    "a": []
+   },
+   {
+    "t": "Robbie Reyes",
+    "a": []
+   },
+   {
+    "t": "Remy LeBeau",
+    "a": []
+   },
+   {
+    "t": "Hank Pym",
+    "a": [
+     "Henry Pym"
+    ]
+   },
+   {
+    "t": "Kitty Pryde",
+    "a": [
+     "Katherine Pryde"
+    ]
+   },
+   {
+    "t": "Iceman (Marvel Comics)",
+    "a": [
+     "Iceman",
+     "Bobby Drake"
+    ]
+   },
+   {
+    "t": "Blade (character)",
+    "a": [
+     "Blade",
+     "Eric Brooks"
+    ]
+   },
+   {
+    "t": "War Machine",
+    "a": [
+     "James Rhodes",
+     "Rhodey"
+    ]
+   },
+   {
+    "t": "Nightcrawler (character)",
+    "a": [
+     "Nightcrawler",
+     "Kurt Wagner"
+    ]
+   },
+   {
+    "t": "Atom (Ray Palmer)",
+    "a": [
+     "Atom",
+     "Ray Palmer"
+    ]
+   },
+   {
+    "t": "Wolverine (character)",
+    "a": [
+     "Wolverine",
+     "Logan",
+     "James Howlett"
+    ]
+   },
+   {
+    "t": "Laura Kinney",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "sidekicks",
+  "q": "Name a comic book sidekick",
+  "cat": "heroes",
+  "level": 2,
+  "items": [
+   {
+    "t": "Robin (character)",
+    "a": [
+     "Robin"
+    ]
+   },
+   {
+    "t": "Dick Grayson",
+    "a": []
+   },
+   {
+    "t": "Jason Todd",
+    "a": []
+   },
+   {
+    "t": "Tim Drake",
+    "a": []
+   },
+   {
+    "t": "Damian Wayne",
+    "a": []
+   },
+   {
+    "t": "Carrie Kelley",
+    "a": []
+   },
+   {
+    "t": "Stephanie Brown (character)",
+    "a": [
+     "Stephanie Brown",
+     "Spoiler"
+    ]
+   },
+   {
+    "t": "Barbara Gordon",
+    "a": [
+     "Batgirl"
+    ]
+   },
+   {
+    "t": "Bucky Barnes",
+    "a": [
+     "Bucky"
+    ]
+   },
+   {
+    "t": "Kid Flash",
+    "a": [
+     "Wally West"
+    ]
+   },
+   {
+    "t": "Speedy (DC Comics)",
+    "a": [
+     "Speedy",
+     "Roy Harper"
+    ]
+   },
+   {
+    "t": "Aqualad",
+    "a": []
+   },
+   {
+    "t": "Wonder Girl",
+    "a": [
+     "Donna Troy"
+    ]
+   },
+   {
+    "t": "Superboy",
+    "a": []
+   },
+   {
+    "t": "Jimmy Olsen",
+    "a": []
+   },
+   {
+    "t": "Toro (character)",
+    "a": [
+     "Toro"
+    ]
+   },
+   {
+    "t": "Rick Jones (character)",
+    "a": [
+     "Rick Jones"
+    ]
+   },
+   {
+    "t": "Snowy (character)",
+    "a": [
+     "Snowy",
+     "Milou"
+    ]
+   },
+   {
+    "t": "Captain Haddock",
+    "a": [
+     "Haddock"
+    ]
+   },
+   {
+    "t": "Obelix",
+    "a": []
+   },
+   {
+    "t": "Dogmatix",
+    "a": [
+     "Idefix"
+    ]
+   },
+   {
+    "t": "Krypto",
+    "a": [
+     "Krypto the Superdog"
+    ]
+   },
+   {
+    "t": "Ace the Bat-Hound",
+    "a": [
+     "Ace"
+    ]
+   },
+   {
+    "t": "Alfred Pennyworth",
+    "a": [
+     "Alfred"
+    ]
+   },
+   {
+    "t": "Sandy the Golden Boy",
+    "a": [
+     "Sandy"
+    ]
+   },
+   {
+    "t": "Stripesy",
+    "a": []
+   },
+   {
+    "t": "Jolly Jumper",
+    "a": []
+   },
+   {
+    "t": "Impulse (Bart Allen)",
+    "a": [
+     "Impulse",
+     "Bart Allen"
+    ]
+   },
+   {
+    "t": "Woodstock (Peanuts)",
+    "a": [
+     "Woodstock"
+    ]
+   },
+   {
+    "t": "Bat-Mite",
+    "a": [
+     "Bat Mite"
+    ]
+   },
+   {
+    "t": "Gnasher",
+    "a": []
+   },
+   {
+    "t": "Mary Marvel",
+    "a": []
+   },
+   {
+    "t": "Jubilee (character)",
+    "a": [
+     "Jubilee"
+    ]
+   },
+   {
+    "t": "Squirrel Girl",
+    "a": []
+   },
+   {
+    "t": "Kato (The Green Hornet)",
+    "a": [
+     "Kato"
+    ]
+   },
+   {
+    "t": "Tippy-Toe",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "peanuts-characters",
+  "q": "Name a Peanuts character",
+  "cat": "comics",
+  "level": 1,
+  "items": [
+   {
+    "t": "Charlie Brown",
+    "a": []
+   },
+   {
+    "t": "Snoopy",
+    "a": []
+   },
+   {
+    "t": "Lucy van Pelt",
+    "a": [
+     "Lucy"
+    ]
+   },
+   {
+    "t": "Linus van Pelt",
+    "a": [
+     "Linus"
+    ]
+   },
+   {
+    "t": "Sally Brown",
+    "a": [
+     "Sally"
+    ]
+   },
+   {
+    "t": "Peppermint Patty",
+    "a": []
+   },
+   {
+    "t": "Marcie (Peanuts)",
+    "a": [
+     "Marcie"
+    ]
+   },
+   {
+    "t": "Schroeder (Peanuts)",
+    "a": [
+     "Schroeder"
+    ]
+   },
+   {
+    "t": "Woodstock (Peanuts)",
+    "a": [
+     "Woodstock"
+    ]
+   },
+   {
+    "t": "Pig-Pen",
+    "a": [
+     "Pigpen",
+     "Pig Pen"
+    ]
+   },
+   {
+    "t": "Franklin (Peanuts)",
+    "a": [
+     "Franklin"
+    ]
+   },
+   {
+    "t": "Rerun van Pelt",
+    "a": [
+     "Rerun"
+    ]
+   },
+   {
+    "t": "Spike (Peanuts)",
+    "a": [
+     "Spike"
+    ]
+   },
+   {
+    "t": "Frieda (Peanuts)",
+    "a": [
+     "Frieda"
+    ]
+   },
+   {
+    "t": "Violet Gray",
+    "a": [
+     "Violet"
+    ]
+   },
+   {
+    "t": "Patty (Peanuts)",
+    "a": [
+     "Patty"
+    ]
+   },
+   {
+    "t": "Shermy",
+    "a": []
+   },
+   {
+    "t": "Little Red-Haired Girl",
+    "a": [
+     "The Little Red-Haired Girl",
+     "Little Red Haired Girl"
+    ]
+   },
+   {
+    "t": "Eudora (Peanuts)",
+    "a": [
+     "Eudora"
+    ]
+   },
+   {
+    "t": "Peggy Jean",
+    "a": []
+   },
+   {
+    "t": "Olaf (Peanuts)",
+    "a": [
+     "Olaf"
+    ]
+   },
+   {
+    "t": "Andy (Peanuts)",
+    "a": [
+     "Andy"
+    ]
+   },
+   {
+    "t": "Belle (Peanuts)",
+    "a": [
+     "Belle"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "comic-strips",
+  "q": "Name a newspaper comic strip",
+  "cat": "comics",
+  "level": 2,
+  "items": [
+   {
+    "t": "Peanuts",
+    "a": []
+   },
+   {
+    "t": "Garfield",
+    "a": []
+   },
+   {
+    "t": "Calvin and Hobbes",
+    "a": [
+     "Calvin & Hobbes"
+    ]
+   },
+   {
+    "t": "Dilbert",
+    "a": []
+   },
+   {
+    "t": "The Far Side",
+    "a": [
+     "Far Side"
+    ]
+   },
+   {
+    "t": "Blondie (comic strip)",
+    "a": [
+     "Blondie"
+    ]
+   },
+   {
+    "t": "Beetle Bailey",
+    "a": []
+   },
+   {
+    "t": "Hägar the Horrible",
+    "a": [
+     "Hagar the Horrible",
+     "Hagar"
+    ]
+   },
+   {
+    "t": "The Family Circus",
+    "a": [
+     "Family Circus"
+    ]
+   },
+   {
+    "t": "Doonesbury",
+    "a": []
+   },
+   {
+    "t": "Bloom County",
+    "a": []
+   },
+   {
+    "t": "Zits (comics)",
+    "a": [
+     "Zits"
+    ]
+   },
+   {
+    "t": "Pearls Before Swine (comics)",
+    "a": [
+     "Pearls Before Swine"
+    ]
+   },
+   {
+    "t": "Baby Blues (comic strip)",
+    "a": [
+     "Baby Blues"
+    ]
+   },
+   {
+    "t": "Cathy (comic strip)",
+    "a": [
+     "Cathy"
+    ]
+   },
+   {
+    "t": "Ziggy (comic strip)",
+    "a": [
+     "Ziggy"
+    ]
+   },
+   {
+    "t": "Marmaduke",
+    "a": []
+   },
+   {
+    "t": "Dennis the Menace (U.S. comics)",
+    "a": [
+     "Dennis the Menace"
+    ]
+   },
+   {
+    "t": "Thimble Theatre",
+    "a": [
+     "Popeye"
+    ]
+   },
+   {
+    "t": "Dick Tracy",
+    "a": []
+   },
+   {
+    "t": "Little Orphan Annie",
+    "a": [
+     "Annie"
+    ]
+   },
+   {
+    "t": "Prince Valiant",
+    "a": []
+   },
+   {
+    "t": "Krazy Kat",
+    "a": []
+   },
+   {
+    "t": "Pogo (comic strip)",
+    "a": [
+     "Pogo"
+    ]
+   },
+   {
+    "t": "Li'l Abner",
+    "a": [
+     "Lil Abner"
+    ]
+   },
+   {
+    "t": "Mutt and Jeff",
+    "a": []
+   },
+   {
+    "t": "Andy Capp",
+    "a": []
+   },
+   {
+    "t": "Heathcliff (comics)",
+    "a": [
+     "Heathcliff"
+    ]
+   },
+   {
+    "t": "Hi and Lois",
+    "a": []
+   },
+   {
+    "t": "For Better or For Worse",
+    "a": []
+   },
+   {
+    "t": "Mother Goose and Grimm",
+    "a": []
+   },
+   {
+    "t": "FoxTrot",
+    "a": [
+     "Fox Trot"
+    ]
+   },
+   {
+    "t": "Get Fuzzy",
+    "a": []
+   },
+   {
+    "t": "Non Sequitur (comic strip)",
+    "a": [
+     "Non Sequitur"
+    ]
+   },
+   {
+    "t": "Rhymes with Orange",
+    "a": []
+   },
+   {
+    "t": "Mary Worth",
+    "a": []
+   },
+   {
+    "t": "The Phantom",
+    "a": [
+     "Phantom"
+    ]
+   },
+   {
+    "t": "Flash Gordon",
+    "a": []
+   },
+   {
+    "t": "The Wizard of Id",
+    "a": [
+     "Wizard of Id"
+    ]
+   },
+   {
+    "t": "B.C. (comic strip)",
+    "a": [
+     "B.C.",
+     "BC"
+    ]
+   },
+   {
+    "t": "Frank and Ernest (comic strip)",
+    "a": [
+     "Frank and Ernest"
+    ]
+   },
+   {
+    "t": "Shoe (comic strip)",
+    "a": [
+     "Shoe"
+    ]
+   },
+   {
+    "t": "Funky Winkerbean",
+    "a": []
+   },
+   {
+    "t": "Mafalda",
+    "a": []
+   },
+   {
+    "t": "Little Nemo",
+    "a": [
+     "Little Nemo in Slumberland"
+    ]
+   },
+   {
+    "t": "Buck Rogers",
+    "a": []
+   },
+   {
+    "t": "Gasoline Alley (comic strip)",
+    "a": [
+     "Gasoline Alley"
+    ]
+   },
+   {
+    "t": "Mandrake the Magician",
+    "a": []
+   },
+   {
+    "t": "Brenda Starr, Reporter",
+    "a": [
+     "Brenda Starr"
+    ]
+   },
+   {
+    "t": "Nancy (comic strip)",
+    "a": [
+     "Nancy"
+    ]
+   },
+   {
+    "t": "The Katzenjammer Kids",
+    "a": [
+     "Katzenjammer Kids"
+    ]
+   },
+   {
+    "t": "Bringing Up Father",
+    "a": []
+   },
+   {
+    "t": "Over the Hedge (comic strip)",
+    "a": [
+     "Over the Hedge"
+    ]
+   },
+   {
+    "t": "Big Nate",
+    "a": []
+   },
+   {
+    "t": "Lio (comic strip)",
+    "a": [
+     "Lio"
+    ]
+   },
+   {
+    "t": "Rose Is Rose",
+    "a": []
+   },
+   {
+    "t": "Mutts (comic strip)",
+    "a": [
+     "Mutts"
+    ]
+   },
+   {
+    "t": "Sherman's Lagoon",
+    "a": []
+   },
+   {
+    "t": "Arlo and Janis",
+    "a": []
+   },
+   {
+    "t": "The Boondocks (comic strip)",
+    "a": [
+     "The Boondocks",
+     "Boondocks"
+    ]
+   },
+   {
+    "t": "Curtis (comic strip)",
+    "a": [
+     "Curtis"
+    ]
+   },
+   {
+    "t": "Bizarro (comic strip)",
+    "a": [
+     "Bizarro"
+    ]
+   },
+   {
+    "t": "Barney Google and Snuffy Smith",
+    "a": [
+     "Snuffy Smith",
+     "Barney Google"
+    ]
+   },
+   {
+    "t": "Fred Basset",
+    "a": []
+   },
+   {
+    "t": "Pickles (comic strip)",
+    "a": [
+     "Pickles"
+    ]
+   },
+   {
+    "t": "Opus (comic strip)",
+    "a": [
+     "Opus"
+    ]
+   },
+   {
+    "t": "Terry and the Pirates",
+    "a": []
+   },
+   {
+    "t": "Moomin",
+    "a": [
+     "Moomins"
+    ]
+   },
+   {
+    "t": "The Perishers",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "manga-series",
+  "q": "Name a manga series",
+  "cat": "manga",
+  "level": 1,
+  "items": [
+   {
+    "t": "Naruto",
+    "a": []
+   },
+   {
+    "t": "One Piece",
+    "a": []
+   },
+   {
+    "t": "Dragon Ball",
+    "a": [
+     "Dragonball",
+     "Dragon Ball Z"
+    ]
+   },
+   {
+    "t": "Sailor Moon",
+    "a": []
+   },
+   {
+    "t": "Death Note",
+    "a": []
+   },
+   {
+    "t": "Attack on Titan",
+    "a": [
+     "Shingeki no Kyojin"
+    ]
+   },
+   {
+    "t": "Demon Slayer: Kimetsu no Yaiba",
+    "a": [
+     "Demon Slayer",
+     "Kimetsu no Yaiba"
+    ]
+   },
+   {
+    "t": "My Hero Academia",
+    "a": [
+     "Boku no Hero Academia",
+     "MHA"
+    ]
+   },
+   {
+    "t": "Bleach (manga)",
+    "a": [
+     "Bleach"
+    ]
+   },
+   {
+    "t": "Jujutsu Kaisen",
+    "a": [
+     "JJK"
+    ]
+   },
+   {
+    "t": "Fullmetal Alchemist",
+    "a": [
+     "Full Metal Alchemist"
+    ]
+   },
+   {
+    "t": "Chainsaw Man",
+    "a": []
+   },
+   {
+    "t": "Spy × Family",
+    "a": [
+     "Spy x Family",
+     "Spy Family"
+    ]
+   },
+   {
+    "t": "Hunter × Hunter",
+    "a": [
+     "Hunter x Hunter"
+    ]
+   },
+   {
+    "t": "Tokyo Ghoul",
+    "a": []
+   },
+   {
+    "t": "Fruits Basket",
+    "a": []
+   },
+   {
+    "t": "Akira (manga)",
+    "a": [
+     "Akira"
+    ]
+   },
+   {
+    "t": "Astro Boy",
+    "a": []
+   },
+   {
+    "t": "Doraemon",
+    "a": []
+   },
+   {
+    "t": "Berserk (manga)",
+    "a": [
+     "Berserk"
+    ]
+   },
+   {
+    "t": "JoJo's Bizarre Adventure",
+    "a": [
+     "JoJo",
+     "Jojos Bizarre Adventure"
+    ]
+   },
+   {
+    "t": "Haikyu!!",
+    "a": [
+     "Haikyu",
+     "Haikyuu"
+    ]
+   },
+   {
+    "t": "Slam Dunk (manga)",
+    "a": [
+     "Slam Dunk"
+    ]
+   },
+   {
+    "t": "One-Punch Man",
+    "a": [
+     "One Punch Man"
+    ]
+   },
+   {
+    "t": "Ranma ½",
+    "a": [
+     "Ranma 1/2",
+     "Ranma"
+    ]
+   },
+   {
+    "t": "Inuyasha",
+    "a": [
+     "Inu Yasha"
+    ]
+   },
+   {
+    "t": "Yu-Gi-Oh!",
+    "a": [
+     "Yugioh"
+    ]
+   },
+   {
+    "t": "Cardcaptor Sakura",
+    "a": []
+   },
+   {
+    "t": "Case Closed",
+    "a": [
+     "Detective Conan"
+    ]
+   },
+   {
+    "t": "Black Clover",
+    "a": []
+   },
+   {
+    "t": "Fairy Tail",
+    "a": []
+   },
+   {
+    "t": "Nana (manga)",
+    "a": [
+     "Nana"
+    ]
+   },
+   {
+    "t": "Ouran High School Host Club",
+    "a": [
+     "Ouran"
+    ]
+   },
+   {
+    "t": "Vinland Saga (manga)",
+    "a": [
+     "Vinland Saga"
+    ]
+   },
+   {
+    "t": "Dr. Stone",
+    "a": [
+     "Dr Stone"
+    ]
+   },
+   {
+    "t": "The Promised Neverland",
+    "a": [
+     "Promised Neverland"
+    ]
+   },
+   {
+    "t": "Mob Psycho 100",
+    "a": []
+   },
+   {
+    "t": "Frieren",
+    "a": [
+     "Frieren: Beyond Journey's End"
+    ]
+   },
+   {
+    "t": "Oshi no Ko",
+    "a": []
+   },
+   {
+    "t": "Kaguya-sama: Love Is War",
+    "a": [
+     "Kaguya-sama"
+    ]
+   },
+   {
+    "t": "Tokyo Revengers",
+    "a": []
+   },
+   {
+    "t": "Rurouni Kenshin",
+    "a": []
+   },
+   {
+    "t": "Yu Yu Hakusho",
+    "a": []
+   },
+   {
+    "t": "Captain Tsubasa",
+    "a": []
+   },
+   {
+    "t": "Crayon Shin-chan",
+    "a": [
+     "Shin-chan",
+     "Shin chan"
+    ]
+   },
+   {
+    "t": "Chibi Maruko-chan",
+    "a": []
+   },
+   {
+    "t": "Sazae-san",
+    "a": []
+   },
+   {
+    "t": "Dandadan",
+    "a": []
+   },
+   {
+    "t": "Kaiju No. 8",
+    "a": [
+     "Kaiju No 8"
+    ]
+   },
+   {
+    "t": "Assassination Classroom",
+    "a": []
+   },
+   {
+    "t": "Fist of the North Star",
+    "a": []
+   },
+   {
+    "t": "City Hunter",
+    "a": []
+   },
+   {
+    "t": "Golgo 13",
+    "a": []
+   },
+   {
+    "t": "Hellsing",
+    "a": []
+   },
+   {
+    "t": "Soul Eater (manga)",
+    "a": [
+     "Soul Eater"
+    ]
+   },
+   {
+    "t": "D.Gray-man",
+    "a": [
+     "D Gray man"
+    ]
+   },
+   {
+    "t": "Gintama",
+    "a": []
+   },
+   {
+    "t": "Monster (manga)",
+    "a": [
+     "Monster"
+    ]
+   },
+   {
+    "t": "20th Century Boys",
+    "a": []
+   },
+   {
+    "t": "Uzumaki",
+    "a": []
+   },
+   {
+    "t": "Kingdom (manga)",
+    "a": [
+     "Kingdom"
+    ]
+   },
+   {
+    "t": "Blue Lock",
+    "a": []
+   },
+   {
+    "t": "Ghost in the Shell (manga)",
+    "a": [
+     "Ghost in the Shell"
+    ]
+   },
+   {
+    "t": "Lone Wolf and Cub",
+    "a": []
+   },
+   {
+    "t": "Pokémon Adventures",
+    "a": [
+     "Pokemon Adventures",
+     "Pokémon Special"
+    ]
+   },
+   {
+    "t": "Kimi ni Todoke",
+    "a": []
+   },
+   {
+    "t": "Vagabond (manga)",
+    "a": [
+     "Vagabond"
+    ]
+   },
+   {
+    "t": "Bakuman",
+    "a": []
+   },
+   {
+    "t": "Toriko",
+    "a": []
+   },
+   {
+    "t": "Boruto: Naruto Next Generations",
+    "a": [
+     "Boruto"
+    ]
+   },
+   {
+    "t": "Blue Exorcist",
+    "a": []
+   },
+   {
+    "t": "Food Wars!: Shokugeki no Soma",
+    "a": [
+     "Food Wars",
+     "Shokugeki no Soma"
+    ]
+   },
+   {
+    "t": "The Seven Deadly Sins (manga)",
+    "a": [
+     "The Seven Deadly Sins",
+     "Seven Deadly Sins"
+    ]
+   },
+   {
+    "t": "Fire Force",
+    "a": []
+   },
+   {
+    "t": "Dorohedoro",
+    "a": []
+   },
+   {
+    "t": "Yotsuba&!",
+    "a": [
+     "Yotsuba"
+    ]
+   },
+   {
+    "t": "Sakamoto Days",
+    "a": []
+   },
+   {
+    "t": "Neon Genesis Evangelion (manga)",
+    "a": [
+     "Evangelion",
+     "Neon Genesis Evangelion"
+    ]
+   },
+   {
+    "t": "Nausicaä of the Valley of the Wind (manga)",
+    "a": [
+     "Nausicaä of the Valley of the Wind",
+     "Nausicaa"
+    ]
+   },
+   {
+    "t": "Dragon Ball Super",
+    "a": []
+   },
+   {
+    "t": "Bocchi the Rock!",
+    "a": [
+     "Bocchi the Rock"
+    ]
+   },
+   {
+    "t": "Komi Can't Communicate",
+    "a": []
+   },
+   {
+    "t": "Sword Art Online",
+    "a": [
+     "SAO"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "manga-characters",
+  "q": "Name a manga or anime character from a manga",
+  "cat": "manga",
+  "level": 1,
+  "items": [
+   {
+    "t": "Naruto Uzumaki",
+    "a": [
+     "Naruto"
+    ]
+   },
+   {
+    "t": "Sasuke Uchiha",
+    "a": [
+     "Sasuke"
+    ]
+   },
+   {
+    "t": "Kakashi Hatake",
+    "a": [
+     "Kakashi"
+    ]
+   },
+   {
+    "t": "Sakura Haruno",
+    "a": [
+     "Sakura"
+    ]
+   },
+   {
+    "t": "Hinata Hyuga",
+    "a": [
+     "Hinata"
+    ]
+   },
+   {
+    "t": "Itachi Uchiha",
+    "a": [
+     "Itachi"
+    ]
+   },
+   {
+    "t": "Gaara",
+    "a": []
+   },
+   {
+    "t": "Jiraiya (Naruto)",
+    "a": [
+     "Jiraiya"
+    ]
+   },
+   {
+    "t": "Orochimaru (Naruto)",
+    "a": [
+     "Orochimaru"
+    ]
+   },
+   {
+    "t": "Monkey D. Luffy",
+    "a": [
+     "Luffy"
+    ]
+   },
+   {
+    "t": "Roronoa Zoro",
+    "a": [
+     "Zoro"
+    ]
+   },
+   {
+    "t": "Nami (One Piece)",
+    "a": [
+     "Nami"
+    ]
+   },
+   {
+    "t": "Sanji (One Piece)",
+    "a": [
+     "Sanji"
+    ]
+   },
+   {
+    "t": "Usopp",
+    "a": []
+   },
+   {
+    "t": "Tony Tony Chopper",
+    "a": [
+     "Chopper"
+    ]
+   },
+   {
+    "t": "Nico Robin",
+    "a": []
+   },
+   {
+    "t": "Shanks (One Piece)",
+    "a": [
+     "Shanks"
+    ]
+   },
+   {
+    "t": "Portgas D. Ace",
+    "a": [
+     "Ace"
+    ]
+   },
+   {
+    "t": "Goku",
+    "a": [
+     "Son Goku",
+     "Kakarot"
+    ]
+   },
+   {
+    "t": "Vegeta",
+    "a": []
+   },
+   {
+    "t": "Piccolo (Dragon Ball)",
+    "a": [
+     "Piccolo"
+    ]
+   },
+   {
+    "t": "Gohan",
+    "a": [
+     "Son Gohan"
+    ]
+   },
+   {
+    "t": "Krillin",
+    "a": []
+   },
+   {
+    "t": "Frieza",
+    "a": [
+     "Freeza"
+    ]
+   },
+   {
+    "t": "Cell (Dragon Ball)",
+    "a": [
+     "Cell"
+    ]
+   },
+   {
+    "t": "Bulma",
+    "a": []
+   },
+   {
+    "t": "Trunks (Dragon Ball)",
+    "a": [
+     "Trunks"
+    ]
+   },
+   {
+    "t": "Majin Buu",
+    "a": [
+     "Buu"
+    ]
+   },
+   {
+    "t": "Light Yagami",
+    "a": [
+     "Light",
+     "Kira"
+    ]
+   },
+   {
+    "t": "L (Death Note)",
+    "a": [
+     "L"
+    ]
+   },
+   {
+    "t": "Ryuk (Death Note)",
+    "a": [
+     "Ryuk"
+    ]
+   },
+   {
+    "t": "Misa Amane",
+    "a": [
+     "Misa"
+    ]
+   },
+   {
+    "t": "Eren Yeager",
+    "a": [
+     "Eren Jaeger",
+     "Eren"
+    ]
+   },
+   {
+    "t": "Mikasa Ackerman",
+    "a": [
+     "Mikasa"
+    ]
+   },
+   {
+    "t": "Levi Ackerman",
+    "a": [
+     "Levi"
+    ]
+   },
+   {
+    "t": "Armin Arlert",
+    "a": [
+     "Armin"
+    ]
+   },
+   {
+    "t": "Tanjiro Kamado",
+    "a": [
+     "Tanjiro"
+    ]
+   },
+   {
+    "t": "Nezuko Kamado",
+    "a": [
+     "Nezuko"
+    ]
+   },
+   {
+    "t": "Zenitsu Agatsuma",
+    "a": [
+     "Zenitsu"
+    ]
+   },
+   {
+    "t": "Inosuke Hashibira",
+    "a": [
+     "Inosuke"
+    ]
+   },
+   {
+    "t": "Izuku Midoriya",
+    "a": [
+     "Deku"
+    ]
+   },
+   {
+    "t": "All Might",
+    "a": []
+   },
+   {
+    "t": "Katsuki Bakugo",
+    "a": [
+     "Bakugo"
+    ]
+   },
+   {
+    "t": "Shoto Todoroki",
+    "a": [
+     "Todoroki"
+    ]
+   },
+   {
+    "t": "Ichigo Kurosaki",
+    "a": [
+     "Ichigo"
+    ]
+   },
+   {
+    "t": "Yuji Itadori",
+    "a": [
+     "Itadori"
+    ]
+   },
+   {
+    "t": "Satoru Gojo",
+    "a": [
+     "Gojo"
+    ]
+   },
+   {
+    "t": "Megumi Fushiguro",
+    "a": [
+     "Megumi"
+    ]
+   },
+   {
+    "t": "Ryomen Sukuna",
+    "a": [
+     "Sukuna"
+    ]
+   },
+   {
+    "t": "Edward Elric",
+    "a": [
+     "Ed Elric"
+    ]
+   },
+   {
+    "t": "Alphonse Elric",
+    "a": [
+     "Al Elric"
+    ]
+   },
+   {
+    "t": "Usagi Tsukino",
+    "a": [
+     "Sailor Moon",
+     "Usagi",
+     "Serena"
+    ]
+   },
+   {
+    "t": "Gon Freecss",
+    "a": [
+     "Gon"
+    ]
+   },
+   {
+    "t": "Killua Zoldyck",
+    "a": [
+     "Killua"
+    ]
+   },
+   {
+    "t": "Saitama (One-Punch Man)",
+    "a": [
+     "Saitama"
+    ]
+   },
+   {
+    "t": "Denji (Chainsaw Man)",
+    "a": [
+     "Denji"
+    ]
+   },
+   {
+    "t": "Power (Chainsaw Man)",
+    "a": [
+     "Power"
+    ]
+   },
+   {
+    "t": "Makima",
+    "a": []
+   },
+   {
+    "t": "Anya Forger",
+    "a": [
+     "Anya"
+    ]
+   },
+   {
+    "t": "Loid Forger",
+    "a": [
+     "Loid",
+     "Twilight"
+    ]
+   },
+   {
+    "t": "Yor Forger",
+    "a": [
+     "Yor"
+    ]
+   },
+   {
+    "t": "Astro Boy (character)",
+    "a": [
+     "Astro Boy",
+     "Atom"
+    ]
+   },
+   {
+    "t": "Doraemon (character)",
+    "a": [
+     "Doraemon"
+    ]
+   },
+   {
+    "t": "Nobita Nobi",
+    "a": [
+     "Nobita"
+    ]
+   },
+   {
+    "t": "Conan Edogawa",
+    "a": [
+     "Conan",
+     "Shinichi Kudo"
+    ]
+   },
+   {
+    "t": "Inuyasha (character)",
+    "a": [
+     "Inuyasha"
+    ]
+   },
+   {
+    "t": "Kagome Higurashi",
+    "a": [
+     "Kagome"
+    ]
+   },
+   {
+    "t": "Kenshin Himura",
+    "a": [
+     "Kenshin"
+    ]
+   },
+   {
+    "t": "Yugi Mutou",
+    "a": [
+     "Yugi",
+     "Yugi Muto"
+    ]
+   },
+   {
+    "t": "Seto Kaiba",
+    "a": [
+     "Kaiba"
+    ]
+   },
+   {
+    "t": "Guts (Berserk)",
+    "a": [
+     "Guts"
+    ]
+   },
+   {
+    "t": "Jotaro Kujo",
+    "a": [
+     "Jotaro"
+    ]
+   },
+   {
+    "t": "Ken Kaneki",
+    "a": [
+     "Kaneki"
+    ]
+   },
+   {
+    "t": "Tohru Honda",
+    "a": [
+     "Tohru"
+    ]
+   },
+   {
+    "t": "Natsu Dragneel",
+    "a": [
+     "Natsu"
+    ]
+   },
+   {
+    "t": "Asta (Black Clover)",
+    "a": [
+     "Asta"
+    ]
+   },
+   {
+    "t": "Frieren (character)",
+    "a": [
+     "Frieren"
+    ]
+   },
+   {
+    "t": "Shinji Ikari",
+    "a": [
+     "Shinji"
+    ]
+   },
+   {
+    "t": "Ash Ketchum",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "superhero-movies",
+  "q": "Name a superhero movie based on a comic book",
+  "cat": "heroes",
+  "level": 1,
+  "items": [
+   {
+    "t": "Iron Man (2008 film)",
+    "a": [
+     "Iron Man"
+    ]
+   },
+   {
+    "t": "Iron Man 2",
+    "a": []
+   },
+   {
+    "t": "Iron Man 3",
+    "a": []
+   },
+   {
+    "t": "The Incredible Hulk (film)",
+    "a": [
+     "The Incredible Hulk",
+     "Incredible Hulk"
+    ]
+   },
+   {
+    "t": "Hulk (film)",
+    "a": [
+     "Hulk"
+    ]
+   },
+   {
+    "t": "Thor (film)",
+    "a": [
+     "Thor"
+    ]
+   },
+   {
+    "t": "Thor: The Dark World",
+    "a": []
+   },
+   {
+    "t": "Thor: Ragnarok",
+    "a": [
+     "Ragnarok"
+    ]
+   },
+   {
+    "t": "Thor: Love and Thunder",
+    "a": []
+   },
+   {
+    "t": "Captain America: The First Avenger",
+    "a": [
+     "The First Avenger"
+    ]
+   },
+   {
+    "t": "Captain America: The Winter Soldier",
+    "a": [
+     "The Winter Soldier"
+    ]
+   },
+   {
+    "t": "Captain America: Civil War",
+    "a": [
+     "Civil War"
+    ]
+   },
+   {
+    "t": "Captain America: Brave New World",
+    "a": []
+   },
+   {
+    "t": "The Avengers (2012 film)",
+    "a": [
+     "The Avengers",
+     "Avengers"
+    ]
+   },
+   {
+    "t": "Avengers: Age of Ultron",
+    "a": [
+     "Age of Ultron"
+    ]
+   },
+   {
+    "t": "Avengers: Infinity War",
+    "a": [
+     "Infinity War"
+    ]
+   },
+   {
+    "t": "Avengers: Endgame",
+    "a": [
+     "Endgame"
+    ]
+   },
+   {
+    "t": "Guardians of the Galaxy (film)",
+    "a": [
+     "Guardians of the Galaxy"
+    ]
+   },
+   {
+    "t": "Guardians of the Galaxy Vol. 2",
+    "a": []
+   },
+   {
+    "t": "Guardians of the Galaxy Vol. 3",
+    "a": []
+   },
+   {
+    "t": "Ant-Man (film)",
+    "a": [
+     "Ant-Man",
+     "Antman"
+    ]
+   },
+   {
+    "t": "Ant-Man and the Wasp",
+    "a": []
+   },
+   {
+    "t": "Doctor Strange (2016 film)",
+    "a": [
+     "Doctor Strange"
+    ]
+   },
+   {
+    "t": "Doctor Strange in the Multiverse of Madness",
+    "a": []
+   },
+   {
+    "t": "Spider-Man: Homecoming",
+    "a": [
+     "Homecoming"
+    ]
+   },
+   {
+    "t": "Spider-Man: Far From Home",
+    "a": [
+     "Far From Home"
+    ]
+   },
+   {
+    "t": "Spider-Man: No Way Home",
+    "a": [
+     "No Way Home"
+    ]
+   },
+   {
+    "t": "Black Panther (film)",
+    "a": [
+     "Black Panther"
+    ]
+   },
+   {
+    "t": "Black Panther: Wakanda Forever",
+    "a": [
+     "Wakanda Forever"
+    ]
+   },
+   {
+    "t": "Captain Marvel (film)",
+    "a": [
+     "Captain Marvel"
+    ]
+   },
+   {
+    "t": "The Marvels",
+    "a": []
+   },
+   {
+    "t": "Black Widow (2021 film)",
+    "a": [
+     "Black Widow"
+    ]
+   },
+   {
+    "t": "Shang-Chi and the Legend of the Ten Rings",
+    "a": [
+     "Shang-Chi"
+    ]
+   },
+   {
+    "t": "Eternals (film)",
+    "a": [
+     "Eternals"
+    ]
+   },
+   {
+    "t": "Thunderbolts*",
+    "a": [
+     "Thunderbolts"
+    ]
+   },
+   {
+    "t": "The Fantastic Four: First Steps",
+    "a": [
+     "Fantastic Four First Steps"
+    ]
+   },
+   {
+    "t": "Fantastic Four (2005 film)",
+    "a": [
+     "Fantastic Four"
+    ]
+   },
+   {
+    "t": "Deadpool (film)",
+    "a": [
+     "Deadpool"
+    ]
+   },
+   {
+    "t": "Deadpool 2",
+    "a": []
+   },
+   {
+    "t": "Deadpool & Wolverine",
+    "a": [
+     "Deadpool and Wolverine"
+    ]
+   },
+   {
+    "t": "Logan (film)",
+    "a": [
+     "Logan"
+    ]
+   },
+   {
+    "t": "X-Men (film)",
+    "a": [
+     "X-Men"
+    ]
+   },
+   {
+    "t": "X2 (film)",
+    "a": [
+     "X2",
+     "X-Men 2"
+    ]
+   },
+   {
+    "t": "X-Men: First Class",
+    "a": [
+     "First Class"
+    ]
+   },
+   {
+    "t": "X-Men: Days of Future Past",
+    "a": [
+     "Days of Future Past"
+    ]
+   },
+   {
+    "t": "The Wolverine (film)",
+    "a": [
+     "The Wolverine"
+    ]
+   },
+   {
+    "t": "Spider-Man (2002 film)",
+    "a": [
+     "Spider-Man",
+     "Spiderman"
+    ]
+   },
+   {
+    "t": "Spider-Man 2",
+    "a": []
+   },
+   {
+    "t": "Spider-Man 3",
+    "a": []
+   },
+   {
+    "t": "The Amazing Spider-Man (film)",
+    "a": [
+     "The Amazing Spider-Man",
+     "Amazing Spider-Man"
+    ]
+   },
+   {
+    "t": "Spider-Man: Into the Spider-Verse",
+    "a": [
+     "Into the Spider-Verse",
+     "Spider-Verse"
+    ]
+   },
+   {
+    "t": "Spider-Man: Across the Spider-Verse",
+    "a": [
+     "Across the Spider-Verse"
+    ]
+   },
+   {
+    "t": "Venom (2018 film)",
+    "a": [
+     "Venom"
+    ]
+   },
+   {
+    "t": "Venom: Let There Be Carnage",
+    "a": []
+   },
+   {
+    "t": "Morbius (film)",
+    "a": [
+     "Morbius"
+    ]
+   },
+   {
+    "t": "Madame Web (film)",
+    "a": [
+     "Madame Web"
+    ]
+   },
+   {
+    "t": "Kraven the Hunter (film)",
+    "a": [
+     "Kraven the Hunter"
+    ]
+   },
+   {
+    "t": "Blade (1998 film)",
+    "a": [
+     "Blade"
+    ]
+   },
+   {
+    "t": "Hellboy (2004 film)",
+    "a": [
+     "Hellboy"
+    ]
+   },
+   {
+    "t": "Ghost Rider (2007 film)",
+    "a": [
+     "Ghost Rider"
+    ]
+   },
+   {
+    "t": "Daredevil (2003 film)",
+    "a": [
+     "Daredevil"
+    ]
+   },
+   {
+    "t": "Superman (1978 film)",
+    "a": [
+     "Superman"
+    ]
+   },
+   {
+    "t": "Man of Steel (film)",
+    "a": [
+     "Man of Steel"
+    ]
+   },
+   {
+    "t": "Batman (1989 film)",
+    "a": [
+     "Batman"
+    ]
+   },
+   {
+    "t": "Batman Returns",
+    "a": []
+   },
+   {
+    "t": "Batman Forever",
+    "a": []
+   },
+   {
+    "t": "Batman & Robin (film)",
+    "a": [
+     "Batman & Robin",
+     "Batman and Robin"
+    ]
+   },
+   {
+    "t": "Batman Begins",
+    "a": []
+   },
+   {
+    "t": "The Dark Knight",
+    "a": [
+     "Dark Knight"
+    ]
+   },
+   {
+    "t": "The Dark Knight Rises",
+    "a": [
+     "Dark Knight Rises"
+    ]
+   },
+   {
+    "t": "The Batman (film)",
+    "a": [
+     "The Batman"
+    ]
+   },
+   {
+    "t": "Batman v Superman: Dawn of Justice",
+    "a": [
+     "Batman v Superman",
+     "Batman vs Superman"
+    ]
+   },
+   {
+    "t": "Wonder Woman (2017 film)",
+    "a": [
+     "Wonder Woman"
+    ]
+   },
+   {
+    "t": "Wonder Woman 1984",
+    "a": []
+   },
+   {
+    "t": "Justice League (film)",
+    "a": [
+     "Justice League"
+    ]
+   },
+   {
+    "t": "Zack Snyder's Justice League",
+    "a": [
+     "Snyder Cut"
+    ]
+   },
+   {
+    "t": "Aquaman (film)",
+    "a": [
+     "Aquaman"
+    ]
+   },
+   {
+    "t": "Shazam! (film)",
+    "a": [
+     "Shazam!",
+     "Shazam"
+    ]
+   },
+   {
+    "t": "Joker (2019 film)",
+    "a": [
+     "Joker"
+    ]
+   },
+   {
+    "t": "Suicide Squad (2016 film)",
+    "a": [
+     "Suicide Squad"
+    ]
+   },
+   {
+    "t": "The Suicide Squad (film)",
+    "a": [
+     "The Suicide Squad"
+    ]
+   },
+   {
+    "t": "Birds of Prey (2020 film)",
+    "a": [
+     "Birds of Prey"
+    ]
+   },
+   {
+    "t": "The Flash (film)",
+    "a": [
+     "The Flash"
+    ]
+   },
+   {
+    "t": "Black Adam (film)",
+    "a": [
+     "Black Adam"
+    ]
+   },
+   {
+    "t": "Blue Beetle (film)",
+    "a": [
+     "Blue Beetle"
+    ]
+   },
+   {
+    "t": "Green Lantern (film)",
+    "a": [
+     "Green Lantern"
+    ]
+   },
+   {
+    "t": "Catwoman (film)",
+    "a": [
+     "Catwoman"
+    ]
+   },
+   {
+    "t": "The Lego Batman Movie",
+    "a": [
+     "Lego Batman"
+    ]
+   },
+   {
+    "t": "Watchmen (2009 film)",
+    "a": [
+     "Watchmen"
+    ]
+   },
+   {
+    "t": "V for Vendetta (film)",
+    "a": [
+     "V for Vendetta"
+    ]
+   },
+   {
+    "t": "Kick-Ass (film)",
+    "a": [
+     "Kick-Ass",
+     "Kick Ass"
+    ]
+   },
+   {
+    "t": "Spawn (1997 film)",
+    "a": [
+     "Spawn"
+    ]
+   },
+   {
+    "t": "The Crow (1994 film)",
+    "a": [
+     "The Crow"
+    ]
+   },
+   {
+    "t": "Dredd",
+    "a": [
+     "Judge Dredd"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "superpowers",
+  "q": "Name a superpower",
+  "cat": "heroes",
+  "level": 1,
+  "items": [
+   {
+    "t": "Flight",
+    "a": [
+     "Flying"
+    ]
+   },
+   {
+    "t": "Superhuman strength",
+    "a": [
+     "Super strength",
+     "Strength"
+    ]
+   },
+   {
+    "t": "Invisibility",
+    "a": [
+     "Being invisible"
+    ]
+   },
+   {
+    "t": "Telepathy",
+    "a": [
+     "Mind reading"
+    ]
+   },
+   {
+    "t": "Teleportation",
+    "a": [
+     "Teleporting"
+    ]
+   },
+   {
+    "t": "Psychokinesis",
+    "a": [
+     "Telekinesis"
+    ]
+   },
+   {
+    "t": "Shapeshifting",
+    "a": [
+     "Shape shifting",
+     "Shapeshifter"
+    ]
+   },
+   {
+    "t": "X-ray vision",
+    "a": [
+     "X ray vision"
+    ]
+   },
+   {
+    "t": "Superhuman speed",
+    "a": [
+     "Super speed",
+     "Speed"
+    ]
+   },
+   {
+    "t": "Immortality",
+    "a": [
+     "Living forever"
+    ]
+   },
+   {
+    "t": "Precognition",
+    "a": [
+     "Seeing the future"
+    ]
+   },
+   {
+    "t": "Healing factor",
+    "a": [
+     "Healing",
+     "Self-healing"
+    ]
+   },
+   {
+    "t": "Pyrokinesis",
+    "a": [
+     "Fire powers",
+     "Fire control"
+    ]
+   },
+   {
+    "t": "Intangibility",
+    "a": [
+     "Walking through walls",
+     "Phasing"
+    ]
+   },
+   {
+    "t": "Force field (technology)",
+    "a": [
+     "Force field"
+    ]
+   },
+   {
+    "t": "Time travel",
+    "a": []
+   },
+   {
+    "t": "Levitation (paranormal)",
+    "a": [
+     "Levitation"
+    ]
+   },
+   {
+    "t": "Clairvoyance",
+    "a": []
+   },
+   {
+    "t": "Astral projection",
+    "a": []
+   },
+   {
+    "t": "Hydrokinesis",
+    "a": [
+     "Water control"
+    ]
+   },
+   {
+    "t": "Night vision",
+    "a": []
+   },
+   {
+    "t": "Size change in fiction",
+    "a": [
+     "Shrinking",
+     "Growing"
+    ]
+   },
+   {
+    "t": "Animal communication",
+    "a": [
+     "Talking to animals"
+    ]
+   },
+   {
+    "t": "Mimicry",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "superhero-teams",
+  "q": "Name a superhero team",
+  "cat": "heroes",
+  "level": 1,
+  "items": [
+   {
+    "t": "Avengers (comics)",
+    "a": [
+     "Avengers",
+     "The Avengers"
+    ]
+   },
+   {
+    "t": "Justice League",
+    "a": [
+     "JLA"
+    ]
+   },
+   {
+    "t": "X-Men",
+    "a": []
+   },
+   {
+    "t": "Fantastic Four",
+    "a": []
+   },
+   {
+    "t": "Teen Titans",
+    "a": []
+   },
+   {
+    "t": "Suicide Squad",
+    "a": [
+     "Task Force X"
+    ]
+   },
+   {
+    "t": "Justice Society of America",
+    "a": [
+     "Justice Society",
+     "JSA"
+    ]
+   },
+   {
+    "t": "Defenders (comics)",
+    "a": [
+     "Defenders",
+     "The Defenders"
+    ]
+   },
+   {
+    "t": "Inhumans",
+    "a": []
+   },
+   {
+    "t": "Thunderbolts (comics)",
+    "a": [
+     "Thunderbolts"
+    ]
+   },
+   {
+    "t": "Doom Patrol",
+    "a": []
+   },
+   {
+    "t": "Legion of Super-Heroes",
+    "a": [
+     "Legion of Superheroes"
+    ]
+   },
+   {
+    "t": "New Mutants",
+    "a": []
+   },
+   {
+    "t": "X-Force",
+    "a": []
+   },
+   {
+    "t": "Alpha Flight",
+    "a": []
+   },
+   {
+    "t": "Young Avengers",
+    "a": []
+   },
+   {
+    "t": "The Boys (comics)",
+    "a": [
+     "The Boys"
+    ]
+   },
+   {
+    "t": "The Umbrella Academy",
+    "a": [
+     "Umbrella Academy"
+    ]
+   },
+   {
+    "t": "Teenage Mutant Ninja Turtles",
+    "a": [
+     "Ninja Turtles",
+     "TMNT"
+    ]
+   },
+   {
+    "t": "Power Pack",
+    "a": []
+   },
+   {
+    "t": "Runaways (comics)",
+    "a": [
+     "Runaways"
+    ]
+   },
+   {
+    "t": "Eternals (comics)",
+    "a": [
+     "Eternals"
+    ]
+   },
+   {
+    "t": "Outsiders (comics)",
+    "a": [
+     "Outsiders"
+    ]
+   },
+   {
+    "t": "Birds of Prey (team)",
+    "a": [
+     "Birds of Prey"
+    ]
+   },
+   {
+    "t": "Justice League Dark",
+    "a": []
+   },
+   {
+    "t": "Invaders (comics)",
+    "a": [
+     "Invaders",
+     "The Invaders"
+    ]
+   },
+   {
+    "t": "Excalibur (comics)",
+    "a": [
+     "Excalibur"
+    ]
+   },
+   {
+    "t": "Generation X (comics)",
+    "a": [
+     "Generation X"
+    ]
+   },
+   {
+    "t": "West Coast Avengers",
+    "a": []
+   },
+   {
+    "t": "Great Lakes Avengers",
+    "a": []
+   },
+   {
+    "t": "The Authority (comics)",
+    "a": [
+     "The Authority",
+     "Authority"
+    ]
+   },
+   {
+    "t": "Green Lantern Corps",
+    "a": []
+   },
+   {
+    "t": "Marvel Family",
+    "a": [
+     "Shazam Family"
+    ]
+   },
+   {
+    "t": "Young Justice",
+    "a": []
+   },
+   {
+    "t": "Heroes for Hire",
+    "a": []
+   },
+   {
+    "t": "Champions (comics)",
+    "a": [
+     "Champions"
+    ]
+   },
+   {
+    "t": "Midnight Sons",
+    "a": []
+   },
+   {
+    "t": "Secret Avengers",
+    "a": []
+   },
+   {
+    "t": "New Warriors",
+    "a": []
+   },
+   {
+    "t": "Watchmen",
+    "a": [
+     "Minutemen"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "comic-animals",
+  "q": "Name an animal character from comics or comic strips",
+  "cat": "animals",
+  "level": 2,
+  "items": [
+   {
+    "t": "Garfield (character)",
+    "a": [
+     "Garfield"
+    ]
+   },
+   {
+    "t": "Odie",
+    "a": []
+   },
+   {
+    "t": "Snoopy",
+    "a": []
+   },
+   {
+    "t": "Woodstock (Peanuts)",
+    "a": [
+     "Woodstock"
+    ]
+   },
+   {
+    "t": "Hobbes (Calvin and Hobbes)",
+    "a": [
+     "Hobbes"
+    ]
+   },
+   {
+    "t": "Snowy (character)",
+    "a": [
+     "Snowy",
+     "Milou"
+    ]
+   },
+   {
+    "t": "Rocket Raccoon",
+    "a": [
+     "Rocket"
+    ]
+   },
+   {
+    "t": "Howard the Duck",
+    "a": []
+   },
+   {
+    "t": "Krypto",
+    "a": [
+     "Krypto the Superdog"
+    ]
+   },
+   {
+    "t": "Ace the Bat-Hound",
+    "a": [
+     "Ace"
+    ]
+   },
+   {
+    "t": "Lockjaw (comics)",
+    "a": [
+     "Lockjaw"
+    ]
+   },
+   {
+    "t": "Cosmo the Spacedog",
+    "a": [
+     "Cosmo"
+    ]
+   },
+   {
+    "t": "Opus the Penguin",
+    "a": [
+     "Opus"
+    ]
+   },
+   {
+    "t": "Bill the Cat",
+    "a": []
+   },
+   {
+    "t": "Marmaduke",
+    "a": []
+   },
+   {
+    "t": "Heathcliff (comics)",
+    "a": [
+     "Heathcliff"
+    ]
+   },
+   {
+    "t": "Krazy Kat",
+    "a": []
+   },
+   {
+    "t": "Ignatz Mouse",
+    "a": [
+     "Ignatz"
+    ]
+   },
+   {
+    "t": "Pogo (comic strip)",
+    "a": [
+     "Pogo"
+    ]
+   },
+   {
+    "t": "Fritz the Cat (comics)",
+    "a": [
+     "Fritz the Cat"
+    ]
+   },
+   {
+    "t": "Scrooge McDuck",
+    "a": [
+     "Uncle Scrooge"
+    ]
+   },
+   {
+    "t": "Dogmatix",
+    "a": [
+     "Idefix"
+    ]
+   },
+   {
+    "t": "Jolly Jumper",
+    "a": []
+   },
+   {
+    "t": "Rantanplan",
+    "a": []
+   },
+   {
+    "t": "Usagi Yojimbo",
+    "a": [
+     "Miyamoto Usagi"
+    ]
+   },
+   {
+    "t": "Dog Man (character)",
+    "a": [
+     "Dog Man"
+    ]
+   },
+   {
+    "t": "Fred Basset",
+    "a": []
+   },
+   {
+    "t": "Gnasher",
+    "a": []
+   },
+   {
+    "t": "Streaky the Supercat",
+    "a": [
+     "Streaky"
+    ]
+   },
+   {
+    "t": "Beppo the Super-Monkey",
+    "a": [
+     "Beppo"
+    ]
+   },
+   {
+    "t": "Spider-Ham",
+    "a": [
+     "Peter Porker"
+    ]
+   },
+   {
+    "t": "Nermal",
+    "a": []
+   },
+   {
+    "t": "Arlene (Garfield)",
+    "a": [
+     "Arlene"
+    ]
+   },
+   {
+    "t": "Satchel Pooch",
+    "a": [
+     "Satchel"
+    ]
+   },
+   {
+    "t": "Rat (Pearls Before Swine)",
+    "a": [
+     "Rat"
+    ]
+   },
+   {
+    "t": "Throg",
+    "a": [
+     "Frog Thor"
+    ]
+   },
+   {
+    "t": "Hot Dog (Archie Comics)",
+    "a": [
+     "Hot Dog"
+    ]
+   },
+   {
+    "t": "Marsupilami",
+    "a": []
+   },
+   {
+    "t": "Rupert Bear",
+    "a": [
+     "Rupert"
+    ]
+   },
+   {
+    "t": "Hello Kitty",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "european-comics",
+  "q": "Name a character from European comics (Tintin, Asterix, the Smurfs...)",
+  "cat": "comics",
+  "level": 2,
+  "items": [
+   {
+    "t": "Tintin (character)",
+    "a": [
+     "Tintin"
+    ]
+   },
+   {
+    "t": "Snowy (character)",
+    "a": [
+     "Snowy",
+     "Milou"
+    ]
+   },
+   {
+    "t": "Captain Haddock",
+    "a": [
+     "Haddock"
+    ]
+   },
+   {
+    "t": "Professor Calculus",
+    "a": [
+     "Cuthbert Calculus",
+     "Calculus"
+    ]
+   },
+   {
+    "t": "Thomson and Thompson",
+    "a": [
+     "Thomson",
+     "Thompson",
+     "Dupond et Dupont"
+    ]
+   },
+   {
+    "t": "Bianca Castafiore",
+    "a": [
+     "Castafiore"
+    ]
+   },
+   {
+    "t": "Asterix (character)",
+    "a": [
+     "Asterix"
+    ]
+   },
+   {
+    "t": "Obelix",
+    "a": []
+   },
+   {
+    "t": "Getafix",
+    "a": [
+     "Panoramix"
+    ]
+   },
+   {
+    "t": "Dogmatix",
+    "a": [
+     "Idefix"
+    ]
+   },
+   {
+    "t": "Vitalstatistix",
+    "a": [
+     "Chief Vitalstatistix"
+    ]
+   },
+   {
+    "t": "Cacofonix",
+    "a": [
+     "Assurancetourix"
+    ]
+   },
+   {
+    "t": "Papa Smurf",
+    "a": []
+   },
+   {
+    "t": "Smurfette",
+    "a": []
+   },
+   {
+    "t": "Gargamel",
+    "a": []
+   },
+   {
+    "t": "Brainy Smurf",
+    "a": []
+   },
+   {
+    "t": "Lucky Luke",
+    "a": []
+   },
+   {
+    "t": "Jolly Jumper",
+    "a": []
+   },
+   {
+    "t": "Rantanplan",
+    "a": []
+   },
+   {
+    "t": "The Daltons (Lucky Luke)",
+    "a": [
+     "The Daltons",
+     "Daltons",
+     "Dalton Brothers"
+    ]
+   },
+   {
+    "t": "Marsupilami",
+    "a": []
+   },
+   {
+    "t": "Gaston Lagaffe",
+    "a": [
+     "Gaston"
+    ]
+   },
+   {
+    "t": "Iznogoud",
+    "a": []
+   },
+   {
+    "t": "Corto Maltese",
+    "a": []
+   },
+   {
+    "t": "Largo Winch",
+    "a": []
+   },
+   {
+    "t": "Spirou & Fantasio",
+    "a": [
+     "Spirou",
+     "Fantasio"
+    ]
+   },
+   {
+    "t": "Thorgal",
+    "a": []
+   },
+   {
+    "t": "Titeuf",
+    "a": []
+   },
+   {
+    "t": "Blueberry (comics)",
+    "a": [
+     "Blueberry",
+     "Lieutenant Blueberry"
+    ]
+   },
+   {
+    "t": "Dennis the Menace and Gnasher",
+    "a": [
+     "Dennis the Menace",
+     "Dennis",
+     "Gnasher"
+    ]
+   },
+   {
+    "t": "Desperate Dan",
+    "a": []
+   },
+   {
+    "t": "The Bash Street Kids",
+    "a": [
+     "Bash Street Kids"
+    ]
+   },
+   {
+    "t": "Judge Dredd",
+    "a": [
+     "Dredd"
+    ]
+   },
+   {
+    "t": "Dan Dare",
+    "a": []
+   },
+   {
+    "t": "Roy of the Rovers",
+    "a": [
+     "Roy Race"
+    ]
+   },
+   {
+    "t": "Minnie the Minx",
+    "a": []
+   },
+   {
+    "t": "Rupert Bear",
+    "a": [
+     "Rupert"
+    ]
+   },
+   {
+    "t": "Andy Capp",
+    "a": []
+   },
+   {
+    "t": "Moomin",
+    "a": [
+     "Moomins",
+     "Moomintroll"
+    ]
+   },
+   {
+    "t": "Valérian and Laureline",
+    "a": [
+     "Valerian",
+     "Laureline"
+    ]
+   },
+   {
+    "t": "Mafalda",
+    "a": []
+   },
+   {
+    "t": "Blake and Mortimer",
+    "a": [
+     "Blake",
+     "Mortimer"
+    ]
+   },
+   {
+    "t": "Boule et Bill",
+    "a": [
+     "Billy and Buddy"
+    ]
+   },
+   {
+    "t": "Little Nicholas",
+    "a": [
+     "Le Petit Nicolas"
+    ]
+   },
+   {
+    "t": "Cubitus",
+    "a": [
+     "Wowser"
+    ]
+   },
+   {
+    "t": "Diabolik",
+    "a": []
+   },
+   {
+    "t": "Tex Willer",
+    "a": []
+   },
+   {
+    "t": "Dylan Dog",
+    "a": []
+   },
+   {
+    "t": "Paperinik",
+    "a": [
+     "Duck Avenger"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "famous-graphic-novels",
+  "q": "Name a graphic novel",
+  "cat": "comics",
+  "level": 2,
+  "items": [
+   {
+    "t": "Maus",
+    "a": []
+   },
+   {
+    "t": "Watchmen",
+    "a": []
+   },
+   {
+    "t": "Persepolis (comics)",
+    "a": [
+     "Persepolis"
+    ]
+   },
+   {
+    "t": "The Dark Knight Returns",
+    "a": [
+     "Dark Knight Returns"
+    ]
+   },
+   {
+    "t": "V for Vendetta",
+    "a": []
+   },
+   {
+    "t": "Sin City",
+    "a": []
+   },
+   {
+    "t": "Bone (comics)",
+    "a": [
+     "Bone"
+    ]
+   },
+   {
+    "t": "Smile (graphic novel)",
+    "a": [
+     "Smile"
+    ]
+   },
+   {
+    "t": "Dog Man (book series)",
+    "a": [
+     "Dog Man"
+    ]
+   },
+   {
+    "t": "Ghost World (comics)",
+    "a": [
+     "Ghost World"
+    ]
+   },
+   {
+    "t": "Fun Home",
+    "a": []
+   },
+   {
+    "t": "Blankets (comics)",
+    "a": [
+     "Blankets"
+    ]
+   },
+   {
+    "t": "The Sandman (comic book)",
+    "a": [
+     "The Sandman",
+     "Sandman"
+    ]
+   },
+   {
+    "t": "Batman: Year One",
+    "a": [
+     "Year One"
+    ]
+   },
+   {
+    "t": "Batman: The Killing Joke",
+    "a": [
+     "The Killing Joke",
+     "Killing Joke"
+    ]
+   },
+   {
+    "t": "From Hell",
+    "a": []
+   },
+   {
+    "t": "Scott Pilgrim",
+    "a": [
+     "Scott Pilgrim vs the World"
+    ]
+   },
+   {
+    "t": "Saga (comic book)",
+    "a": [
+     "Saga"
+    ]
+   },
+   {
+    "t": "The Walking Dead (comic book)",
+    "a": [
+     "The Walking Dead",
+     "Walking Dead"
+    ]
+   },
+   {
+    "t": "300 (comics)",
+    "a": [
+     "300"
+    ]
+   },
+   {
+    "t": "Road to Perdition",
+    "a": []
+   },
+   {
+    "t": "American Born Chinese (graphic novel)",
+    "a": [
+     "American Born Chinese"
+    ]
+   },
+   {
+    "t": "El Deafo",
+    "a": []
+   },
+   {
+    "t": "March (comics)",
+    "a": [
+     "March"
+    ]
+   },
+   {
+    "t": "Kingdom Come (comics)",
+    "a": [
+     "Kingdom Come"
+    ]
+   },
+   {
+    "t": "Marvels",
+    "a": []
+   },
+   {
+    "t": "Blacksad",
+    "a": []
+   },
+   {
+    "t": "Amulet (comics)",
+    "a": [
+     "Amulet"
+    ]
+   },
+   {
+    "t": "The Arrival (graphic novel)",
+    "a": [
+     "The Arrival"
+    ]
+   },
+   {
+    "t": "Nimona",
+    "a": []
+   },
+   {
+    "t": "Heartstopper (graphic novel)",
+    "a": [
+     "Heartstopper"
+    ]
+   },
+   {
+    "t": "Lumberjanes",
+    "a": []
+   },
+   {
+    "t": "Y: The Last Man",
+    "a": [
+     "Y the Last Man"
+    ]
+   },
+   {
+    "t": "Preacher (comics)",
+    "a": [
+     "Preacher"
+    ]
+   },
+   {
+    "t": "Batman: The Long Halloween",
+    "a": [
+     "The Long Halloween",
+     "Long Halloween"
+    ]
+   },
+   {
+    "t": "Civil War (comics)",
+    "a": [
+     "Civil War"
+    ]
+   },
+   {
+    "t": "The Infinity Gauntlet",
+    "a": [
+     "Infinity Gauntlet"
+    ]
+   },
+   {
+    "t": "Kick-Ass (comic book)",
+    "a": [
+     "Kick-Ass"
+    ]
+   },
+   {
+    "t": "Superman: Red Son",
+    "a": [
+     "Red Son"
+    ]
+   },
+   {
+    "t": "All-Star Superman",
+    "a": [
+     "All Star Superman"
+    ]
+   },
+   {
+    "t": "Drama (graphic novel)",
+    "a": [
+     "Drama"
+    ]
+   },
+   {
+    "t": "Sisters (graphic novel)",
+    "a": [
+     "Sisters"
+    ]
+   },
+   {
+    "t": "Cat Kid Comic Club",
+    "a": []
+   },
+   {
+    "t": "Hildafolk",
+    "a": [
+     "Hilda"
+    ]
+   },
+   {
+    "t": "Black Hole (comics)",
+    "a": [
+     "Black Hole"
+    ]
+   },
+   {
+    "t": "Asterios Polyp",
+    "a": []
+   },
+   {
+    "t": "Jimmy Corrigan, the Smartest Kid on Earth",
+    "a": [
+     "Jimmy Corrigan"
+    ]
+   },
+   {
+    "t": "They Called Us Enemy",
+    "a": []
+   },
+   {
+    "t": "A Contract with God",
+    "a": []
+   },
+   {
+    "t": "Batman: Hush",
+    "a": [
+     "Hush"
+    ]
+   },
+   {
+    "t": "Logicomix",
+    "a": []
+   },
+   {
+    "t": "Akira (manga)",
+    "a": [
+     "Akira"
+    ]
+   },
+   {
+    "t": "The Adventures of Tintin",
+    "a": [
+     "Tintin"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "archie-characters",
+  "q": "Name an Archie Comics or Riverdale character",
+  "cat": "comics",
+  "level": 2,
+  "items": [
+   {
+    "t": "Archie Andrews",
+    "a": [
+     "Archie"
+    ]
+   },
+   {
+    "t": "Jughead Jones",
+    "a": [
+     "Jughead"
+    ]
+   },
+   {
+    "t": "Betty Cooper",
+    "a": [
+     "Betty"
+    ]
+   },
+   {
+    "t": "Veronica Lodge",
+    "a": [
+     "Veronica"
+    ]
+   },
+   {
+    "t": "Reggie Mantle",
+    "a": [
+     "Reggie"
+    ]
+   },
+   {
+    "t": "Moose Mason",
+    "a": [
+     "Moose"
+    ]
+   },
+   {
+    "t": "Midge Klump",
+    "a": [
+     "Midge"
+    ]
+   },
+   {
+    "t": "Dilton Doiley",
+    "a": [
+     "Dilton"
+    ]
+   },
+   {
+    "t": "Mr. Weatherbee",
+    "a": [
+     "Waldo Weatherbee",
+     "Weatherbee"
+    ]
+   },
+   {
+    "t": "Miss Grundy",
+    "a": [
+     "Geraldine Grundy",
+     "Ms Grundy"
+    ]
+   },
+   {
+    "t": "Sabrina Spellman",
+    "a": [
+     "Sabrina",
+     "Sabrina the Teenage Witch"
+    ]
+   },
+   {
+    "t": "Josie McCoy",
+    "a": [
+     "Josie"
+    ]
+   },
+   {
+    "t": "Cheryl Blossom",
+    "a": [
+     "Cheryl"
+    ]
+   },
+   {
+    "t": "Ethel Muggs",
+    "a": [
+     "Big Ethel",
+     "Ethel"
+    ]
+   },
+   {
+    "t": "Hot Dog (Archie Comics)",
+    "a": [
+     "Hot Dog"
+    ]
+   },
+   {
+    "t": "Chuck Clayton",
+    "a": []
+   },
+   {
+    "t": "Hiram Lodge",
+    "a": []
+   },
+   {
+    "t": "Jason Blossom",
+    "a": []
+   },
+   {
+    "t": "Hilda Spellman",
+    "a": [
+     "Aunt Hilda"
+    ]
+   },
+   {
+    "t": "Zelda Spellman",
+    "a": [
+     "Aunt Zelda"
+    ]
+   },
+   {
+    "t": "Salem Saberhagen",
+    "a": [
+     "Salem"
+    ]
+   },
+   {
+    "t": "Harvey Kinkle",
+    "a": []
+   },
+   {
+    "t": "Toni Topaz",
+    "a": []
+   },
+   {
+    "t": "Polly Cooper",
+    "a": []
+   },
+   {
+    "t": "Hermione Lodge",
+    "a": []
+   },
+   {
+    "t": "Jellybean Jones",
+    "a": [
+     "Jellybean"
+    ]
+   },
+   {
+    "t": "Melody Valentine",
+    "a": []
+   },
+   {
+    "t": "Valerie Brown",
+    "a": []
+   },
+   {
+    "t": "Alexandra Cabot",
+    "a": []
+   },
+   {
+    "t": "Katy Keene",
+    "a": []
+   },
+   {
+    "t": "Nancy Woods",
+    "a": []
+   },
+   {
+    "t": "Ambrose Spellman",
+    "a": []
+   },
+   {
+    "t": "Smithers (Archie Comics)",
+    "a": [
+     "Smithers"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tmnt-characters",
+  "q": "Name a Teenage Mutant Ninja Turtles character",
+  "cat": "comics",
+  "level": 1,
+  "items": [
+   {
+    "t": "Leonardo (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Leonardo",
+     "Leo"
+    ]
+   },
+   {
+    "t": "Donatello (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Donatello",
+     "Donnie"
+    ]
+   },
+   {
+    "t": "Raphael (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Raphael",
+     "Raph"
+    ]
+   },
+   {
+    "t": "Michelangelo (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Michelangelo",
+     "Mikey"
+    ]
+   },
+   {
+    "t": "Splinter (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Splinter",
+     "Master Splinter"
+    ]
+   },
+   {
+    "t": "Shredder (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Shredder",
+     "The Shredder",
+     "Oroku Saki"
+    ]
+   },
+   {
+    "t": "April O'Neil",
+    "a": [
+     "April"
+    ]
+   },
+   {
+    "t": "Casey Jones (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Casey Jones"
+    ]
+   },
+   {
+    "t": "Krang",
+    "a": []
+   },
+   {
+    "t": "Bebop and Rocksteady",
+    "a": [
+     "Bebop",
+     "Rocksteady"
+    ]
+   },
+   {
+    "t": "Baxter Stockman",
+    "a": []
+   },
+   {
+    "t": "Karai (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Karai"
+    ]
+   },
+   {
+    "t": "Foot Clan",
+    "a": [
+     "The Foot",
+     "Foot Soldiers"
+    ]
+   },
+   {
+    "t": "Leatherhead (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Leatherhead"
+    ]
+   },
+   {
+    "t": "Mondo Gecko",
+    "a": []
+   },
+   {
+    "t": "Slash (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Slash"
+    ]
+   },
+   {
+    "t": "Hun (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Hun"
+    ]
+   },
+   {
+    "t": "Irma Langinstein",
+    "a": [
+     "Irma"
+    ]
+   },
+   {
+    "t": "Vernon Fenwick",
+    "a": [
+     "Vernon"
+    ]
+   },
+   {
+    "t": "Utroms",
+    "a": [
+     "Utrom"
+    ]
+   },
+   {
+    "t": "Rat King (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Rat King"
+    ]
+   },
+   {
+    "t": "Tokka and Rahzar",
+    "a": [
+     "Tokka",
+     "Rahzar"
+    ]
+   },
+   {
+    "t": "Renet Tilley",
+    "a": [
+     "Renet"
+    ]
+   },
+   {
+    "t": "Fugitoid",
+    "a": []
+   },
+   {
+    "t": "Purple Dragons",
+    "a": []
+   },
+   {
+    "t": "Usagi Yojimbo",
+    "a": [
+     "Usagi"
+    ]
+   },
+   {
+    "t": "Wingnut and Screwloose",
+    "a": [
+     "Wingnut"
+    ]
+   },
+   {
+    "t": "Chrome Dome (Teenage Mutant Ninja Turtles)",
+    "a": [
+     "Chrome Dome"
+    ]
+   },
+   {
+    "t": "Kraang",
+    "a": []
+   },
+   {
+    "t": "Mutagen Man",
+    "a": []
+   },
+   {
+    "t": "Ray Fillet",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "comic-places",
+  "q": "Name a fictional place from comics",
+  "cat": "comics",
+  "level": 1,
+  "items": [
+   {
+    "t": "Gotham City",
+    "a": [
+     "Gotham"
+    ]
+   },
+   {
+    "t": "Metropolis (comics)",
+    "a": [
+     "Metropolis"
+    ]
+   },
+   {
+    "t": "Wakanda",
+    "a": []
+   },
+   {
+    "t": "Asgard (comics)",
+    "a": [
+     "Asgard"
+    ]
+   },
+   {
+    "t": "Krypton (comics)",
+    "a": [
+     "Krypton"
+    ]
+   },
+   {
+    "t": "Themyscira (DC Comics)",
+    "a": [
+     "Themyscira",
+     "Paradise Island"
+    ]
+   },
+   {
+    "t": "Atlantis (DC Comics)",
+    "a": [
+     "Atlantis"
+    ]
+   },
+   {
+    "t": "Batcave",
+    "a": [
+     "Bat Cave"
+    ]
+   },
+   {
+    "t": "Fortress of Solitude",
+    "a": []
+   },
+   {
+    "t": "X-Mansion",
+    "a": [
+     "X Mansion",
+     "Xavier's School",
+     "Xavier Institute"
+    ]
+   },
+   {
+    "t": "Baxter Building",
+    "a": []
+   },
+   {
+    "t": "Avengers Mansion",
+    "a": []
+   },
+   {
+    "t": "Arkham Asylum",
+    "a": [
+     "Arkham"
+    ]
+   },
+   {
+    "t": "Smallville (comics)",
+    "a": [
+     "Smallville"
+    ]
+   },
+   {
+    "t": "Central City (DC Comics)",
+    "a": [
+     "Central City"
+    ]
+   },
+   {
+    "t": "Star City (comics)",
+    "a": [
+     "Star City"
+    ]
+   },
+   {
+    "t": "Latveria",
+    "a": []
+   },
+   {
+    "t": "Genosha",
+    "a": []
+   },
+   {
+    "t": "Sokovia",
+    "a": []
+   },
+   {
+    "t": "Knowhere",
+    "a": []
+   },
+   {
+    "t": "Daily Planet",
+    "a": []
+   },
+   {
+    "t": "Daily Bugle",
+    "a": []
+   },
+   {
+    "t": "Hall of Justice (comics)",
+    "a": [
+     "Hall of Justice"
+    ]
+   },
+   {
+    "t": "Watchtower (comics)",
+    "a": [
+     "Watchtower"
+    ]
+   },
+   {
+    "t": "Avengers Tower",
+    "a": [
+     "Stark Tower"
+    ]
+   },
+   {
+    "t": "Oa (comics)",
+    "a": [
+     "Oa"
+    ]
+   },
+   {
+    "t": "Apokolips",
+    "a": []
+   },
+   {
+    "t": "Blüdhaven",
+    "a": [
+     "Bludhaven"
+    ]
+   },
+   {
+    "t": "Coast City",
+    "a": []
+   },
+   {
+    "t": "Keystone City",
+    "a": []
+   },
+   {
+    "t": "Riverdale (Archie Comics)",
+    "a": [
+     "Riverdale"
+    ]
+   },
+   {
+    "t": "Mega-City One",
+    "a": [
+     "Mega City One"
+    ]
+   },
+   {
+    "t": "Duckburg",
+    "a": []
+   },
+   {
+    "t": "Kamar-Taj",
+    "a": [
+     "Kamar Taj"
+    ]
+   },
+   {
+    "t": "Danger Room",
+    "a": []
+   },
+   {
+    "t": "Savage Land",
+    "a": []
+   },
+   {
+    "t": "Negative Zone",
+    "a": []
+   },
+   {
+    "t": "Phantom Zone",
+    "a": []
+   },
+   {
+    "t": "Wayne Manor",
+    "a": []
+   },
+   {
+    "t": "Kandor (comics)",
+    "a": [
+     "Kandor",
+     "Bottle City of Kandor"
+    ]
+   },
+   {
+    "t": "Attilan",
+    "a": []
+   },
+   {
+    "t": "Madripoor",
+    "a": []
+   },
+   {
+    "t": "Xandar",
+    "a": []
+   },
+   {
+    "t": "Sakaar",
+    "a": []
+   },
+   {
+    "t": "S.T.A.R. Labs",
+    "a": [
+     "STAR Labs"
+    ]
+   },
+   {
+    "t": "Iceberg Lounge",
+    "a": []
+   },
+   {
+    "t": "Ace Chemicals",
+    "a": []
+   },
+   {
+    "t": "Blackgate Penitentiary",
+    "a": [
+     "Blackgate"
+    ]
+   },
+   {
+    "t": "Marlinspike Hall",
+    "a": [
+     "Moulinsart"
+    ]
+   },
+   {
+    "t": "Ravencroft",
+    "a": []
+   },
+   {
+    "t": "New Genesis",
+    "a": []
+   },
+   {
+    "t": "Vormir",
+    "a": []
+   }
+  ]
+ }
+]

@@ -219,9 +219,12 @@ async function build(p) {
       const r = rt.get(it.t);
       if (!r || r.missing) { (p.dropped ||= []).push(it.t); continue; }
       const name = it.t.replace(/\s*\([^)]*\)\s*$/, '').trim();
-      // a redirect to a section of a bigger page ("Ursula" -> "The Little Mermaid#Characters") counts its own views, not the whole page's
-      es.push({ qid: null, name, article: r.fragment ? it.t : r.to, redirectViews: !!r.fragment, sl: 0, author: '', aliases: (it.a || []).filter((x) => typeof x === 'string') });
+      // a redirect counts its own views, not its target's: "Ursula" -> "The Little Mermaid#Characters", "Copper" -> the film
+      es.push({ qid: null, name, title: it.t, target: r.to, fragment: r.fragment, article: r.to !== it.t ? it.t : r.to, redirectViews: r.to !== it.t, w: +it.w || 1, sl: 0, author: '', aliases: (it.a || []).filter((x) => typeof x === 'string') });
     }
+    // two names for one thing ("Count Dracula" next to a plain redirect to it): the redirect becomes an alias of the item that is that page
+    { const main = new Map(es.filter((e) => e.title === e.target).map((e) => [e.target, e]));
+      es = es.filter((e) => { const m = main.get(e.target); if (!m || m === e || e.fragment) return true; m.aliases.push(e.name, ...e.aliases); return false; }); }
   }
   if (plan.book && !plan.fixed) {
     const au = await bookAuthors(es.map((e) => e.qid));
@@ -244,7 +247,10 @@ async function build(p) {
   if (drop.size) es = es.filter((e) => !drop.has(norm(e.name)));
 
   T('authors/ol works'); const pvs = await pageviewsBatch(es.filter((e) => e.article).map((e) => e.article));
-  for (const e of es) e.pv = (e.article ? pvs.get(e.article) || 0 : 0) * (e.redirectViews ? 4 : 1);
+  for (const e of es) e.pv = (e.article ? pvs.get(e.article) || 0 : 0) * (e.redirectViews ? 4 : 1) * (e.w || 1);   // w: a hand-set weight (a general page like "Vampire" in a Harry Potter list)
+  // hand-picked lists are written best-known first, and one month of views is noisy ("Ancalagon" spiked past Smaug):
+  // the i-th item gets the i-th highest view count, blended 3:1 with its own views
+  if (plan.items) { const s = es.map((e) => e.pv).sort((x, y) => y - x); es.forEach((e, i) => { e.pv = Math.pow(s[i] + 1, 0.75) * Math.pow(e.pv + 1, 0.25); }); }
   // an author is as well known as their books (of this kind), not as famous as they are: Madonna wrote a children's book, Churchill won a Nobel…
   if (plan.byWorks !== undefined) {
     es = es.sort((x, y) => y.pv - x.pv).slice(0, 2500);

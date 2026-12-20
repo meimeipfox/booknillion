@@ -28,3 +28,8 @@ footer a { color: var(--muted); text-decoration: none; margin: 0 8px; }
 footer a:hover, footer a[aria-current] { color: #fff; }
 footer small { display: block; margin-top: 10px; color: rgba(245, 234, 214, .45); letter-spacing: .08em; font-family: 'VT323', monospace; font-size: 17px; }
 @media (max-width: 600px) { body { font-size: 19px; } .card { padding: 20px 18px 24px; } h1 { font-size: 20px; } }
+
+/* the arrow: an upside-down spade, coloured by the text around it */
+.spade { display: inline-block; width: .8em; height: .8em; vertical-align: -.06em; background: currentColor; transform: rotate(180deg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 16C230 62 170 128 110 170C60 205 36 240 36 282C36 342 86 392 150 392C185 392 214 378 232 362C228 410 206 450 168 470C158 476 162 492 174 492L338 492C350 492 354 476 344 470C306 450 284 410 280 362C298 378 327 392 362 392C426 392 476 342 476 282C476 240 452 205 402 170C342 128 282 62 256 16Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 16C230 62 170 128 110 170C60 205 36 240 36 282C36 342 86 392 150 392C185 392 214 378 232 362C228 410 206 450 168 470C158 476 162 492 174 492L338 492C350 492 354 476 344 470C306 450 284 410 280 362C298 378 327 392 362 392C426 392 476 342 476 282C476 240 452 205 402 170C342 128 282 62 256 16Z'/%3E%3C/svg%3E") center / contain no-repeat; }

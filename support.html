@@ -33,14 +33,14 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bookillion Help &amp; Support | Scoring, Streaks and Answers</title>
-  <meta name="description" content="Help with Bookillion, the daily book game: how scoring works, why an answer wasn’t accepted, where your streak went, when new prompts arrive and how to reach us.">
+  <meta name="description" content="Help with Bookillion, the daily book game: how answer lists are made, how rarity is decided, spelling, hints, Books, streaks and how to reach us.">
   <link rel="canonical" href="https://bookillion.com/support">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bookillion">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Bookillion Help &amp; Support | Scoring, Streaks and Answers">
-  <meta property="og:description" content="Help with Bookillion, the daily book game: how scoring works, why an answer wasn’t accepted, where your streak went, when new prompts arrive and how to reach us.">
+  <meta property="og:description" content="Help with Bookillion, the daily book game: how answer lists are made, how rarity is decided, spelling, hints, Books, streaks and how to reach us.">
   <meta property="og:url" content="https://bookillion.com/support">
   <meta property="og:image" content="https://bookillion.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
   <meta property="og:image:alt" content="Bookillion title over a pixel-art meadow, with Alice and the White Rabbit beside the rabbit hole">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bookillion Help &amp; Support | Scoring, Streaks and Answers">
-  <meta name="twitter:description" content="Help with Bookillion, the daily book game: how scoring works, why an answer wasn’t accepted, where your streak went, when new prompts arrive and how to reach us.">
+  <meta name="twitter:description" content="Help with Bookillion, the daily book game: how answer lists are made, how rarity is decided, spelling, hints, Books, streaks and how to reach us.">
   <meta name="twitter:image" content="https://bookillion.com/assets/og-image.png">
   <meta name="twitter:image:alt" content="Bookillion title over a pixel-art meadow, with Alice and the White Rabbit beside the rabbit hole">
   <script type="application/ld+json">
@@ -66,10 +66,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does scoring work in Bookillion?",
+            "name": "How are Bookillion's answer lists made?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Each answer is compared with how often other people give it. Common answers score a little; rare ones score a lot and make Alice fall further. The very rarest answers are one in a Bookillion."
+              "text": "Before a prompt ever reaches you, a script we wrote builds its list of accepted answers from public sources. Wikidata (an open database of facts) tells us who wrote which book and which characters belong to which story. Wikipedia and Open Library fill in the rest. The script then merges duplicates (so 1984 and Nineteen Eighty-Four are one answer, not two) and drops things that aren't really answers, like particular editions or chapters. Some prompts, such as Greek gods, famous dogs or comic strips, don't fit neatly into a database query. For those we wrote the list by hand, with each answer tied to its Wikipedia article and its other names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Bookillion decide how rare an answer is?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Honest answer: we don't count what other players type. Not yet, anyway. Instead, each answer gets a fame score from how often people read its Wikipedia page, how many readers have logged it on Open Library, and how many languages Wikipedia covers it in. The fame scores are then turned into an estimate of how many people would name each answer. The best-known answer is set to somewhere between 22% and 40% of players, depending on how long the list is, and everything else follows from there. So when the result card says “about 1 in 2,000 readers said this,” that's our estimate, not a head count. Now and then we adjust a score by hand. A broad page like “Vampire” gets far more Wikipedia readers than any single character, so it would otherwise look far too common."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the rarity tiers mean in Bookillion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each answer lands in a tier based on the share of players we expect to give it: Dormouse 15% or more · Playing Card 6% · March Hare 2% · Caterpillar 0.7% · Mad Hatter 0.2% · Cheshire Cat 0.05% · Jabberwock 0.01% · One in a Bookillion rarer than that. Rarer tiers score more points and send Alice further down the hole, from 60 miles for a Dormouse to 1,400 for One in a Bookillion. If the timer runs out, Alice only drifts 20 miles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did an obscure answer score low, or a famous answer score high?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because Wikipedia traffic and Open Library logs are good guesses about what people know, but they aren't perfect. A book can be beloved and still have a quiet Wikipedia page, or be obscure and briefly spike because of a film or a news story. When that happens, the estimate is off. If you see a rating that's clearly wrong, email us the prompt and the answer. Those reports are how we tune the lists."
             }
           },
           {
@@ -77,7 +101,55 @@
             "name": "Why wasn't my answer accepted?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Answers must be real and must fit the prompt. Each prompt's answer list is built from public records (Wikidata, Wikipedia and Open Library), so an answer counts only if those records back it up. If you misspell something, the game may suggest a correction. If you think we missed an answer, email owner@bookillion.com with the prompt and your answer."
+              "text": "Usually because it isn't in our list, for one of three reasons: 1. The records are missing or wrong. If Wikidata doesn't list a book under its author, our script never sees it. 2. We filtered it out. For some prompts an answer needs its own Wikipedia article, which keeps out made-up and near-impossible answers but also catches a few real ones. 3. We missed it. Our hand-made lists are only as complete as we made them. Answers also have to fit the prompt. A book has to be by that author, and a character has to be from that story. If you think we missed a fair answer, email us the prompt and your answer and we'll add it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Bookillion handle spelling mistakes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your answer is checked against each answer's name and its other names (“Puff” for “Puff, the Magic Dragon”, for example). Short names have to be exact: four letters or fewer, no mistakes. Longer names allow a little slack: one wrong letter for names up to 8 letters, two up to 14, and three beyond that. A near-miss is never counted for you. The game asks “Did you mean…?” and you tap the suggestion if it's right, or keep typing if it isn't. Extra words on the end are fine (“Matilda by Roald Dahl” counts as Matilda). One catch: if two answers share a short name, that name counts for neither, unless one is far better known. Typing “Snape” gets you Severus, not his parents. Otherwise, type the full name."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do hints work in Bookillion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A hint shows the prompt's most common answer with most of its letters hidden, like T__ J_____ B___. Because it gives a lot away, any answer you give after using a hint counts as a Dormouse, however rare it is. You get one free hint a day as a guest, or three when signed in. After that, each hint costs 15 Books."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Books in Bookillion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Books are the game's currency, and you earn them by playing. Every answer earns some (1 for a Dormouse, up to 40 for One in a Bookillion), finishing the daily fall adds 10, and your streak adds 2 more per day, up to 20. You can spend them on extra hints and on Alice's outfits. Books can't be bought with real money, and you need to be signed in to collect them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does everyone get the same Bookillion prompts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Everyone gets the same seven prompts each day, and a new day starts at midnight where you are. Prompts are dealt like a deck of cards: every prompt is played once before any comes back, and each day's seven come from different themes whenever possible."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Bookillion leaderboard fair?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We try. When you're signed in, our server doesn't just trust the score your browser sends. It re-checks your answers against the same seven prompts and the same answer lists before your fall is ranked. Falls that look tampered with can be removed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I go back to the main menu in the middle of a fall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your fall is saved in this browser. Press Continue Your Fall on the main menu to pick up where you left off, with the same prompt, the same depth and the time you had left on the watch. Saved falls only last until midnight."
             }
           },
           {
@@ -90,34 +162,50 @@
           },
           {
             "@type": "Question",
-            "name": "How do I turn the sound off?",
+            "name": "What is the Sequel Pack?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Tap the music note button in the top corner, or open Menu, then Settings."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When do new prompts appear?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A new set of seven prompts arrives every day, the same for everyone. The Sequel Pack, a $3 one-day pass, sends Alice through the looking-glass for 7 more prompts that day, with its own results. It doesn't affect your daily streak. You need to sign in to buy it."
+              "text": "A $3 one-day pass that sends Alice through the looking-glass for 7 more prompts that day, from a separate pool, with their own results to share. It doesn't affect your daily streak. It isn't on sale quite yet: the shop says Coming Soon until it is. When it opens, you'll need to sign in to buy it, and it will unlock on every device where you're signed in."
             }
           },
           {
             "@type": "Question",
             "name": "I paid but the Sequel Pack isn't unlocked. What should I do?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "After checkout, Tebex sends you back to Bookillion and the game checks your payment, which can take a few seconds. If it still shows the price, reload the page while signed in to the same account. Still stuck? Email owner@bookillion.com with the email address you used at checkout."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What if the game looks wrong or won't load?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refresh the page and make sure your browser is up to date. Bookillion works best in a recent version of Chrome, Safari, Firefox or Edge."
+              "text": "After checkout, Tebex sends you back to Bookillion and the game checks your payment, which can take a few seconds. If it still shows the price, reload the page while signed in to the same account. Still stuck? Email us with the email address you used at checkout and we'll sort it out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Bookillion have ads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not right now. We do use Google Analytics to count visits and see how the game is played, and you can turn that off with Cookie settings at the bottom of any page. If we ever add ads, the cookie banner already covers them, and the game will play the same either way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who makes Bookillion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Just the two of us. We're a couple: one of us is a computer science senior who builds the game, and the other studies media and shapes how it looks, sounds and feels. There's no studio and no team behind us. That's also why replies can take a few days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I turn the sound off?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tap the music note button in the top corner, or open Menu → Settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the game looks wrong or won't load?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Try refreshing the page, then make sure your browser is up to date. Bookillion works best in a recent version of Chrome, Safari, Firefox or Edge."
             }
           }
         ]
@@ -132,33 +220,63 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/pages.css?v=1">
+  <link rel="stylesheet" href="css/pages.css?v=2">
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html" aria-label="Bookillion home"><img src="assets/title.svg" alt="Bookillion"></a>
-    <a class="play" href="index.html">▼ PLAY</a>
+    <a class="play" href="index.html"><i class="spade" aria-hidden="true"></i> PLAY</a>
   </header>
   <main>
     <article class="card">
-      <h1>SUPPORT</h1>
+      <h1>SUPPORT &amp; FAQ</h1>
       <p class="lede">Questions, bugs, or an answer we got wrong? We're here to help.</p>
       <h2>CONTACT US</h2>
       <p>Email us at <span class="mail"><a href="mailto:owner@bookillion.com">owner@bookillion.com</a></span></p>
       <p>We're a team of two, so it may take us a few days to reply. If you're reporting a bug, it helps to tell us your device, your browser, and what happened just before the problem.</p>
       <div class="qa">
-      <h2>HOW DOES SCORING WORK?</h2>
-      <p>Each answer is compared with how often other people give it. Common answers score a little; rare ones score a lot and make Alice fall further. The very rarest answers are <b>one in a Bookillion</b>.</p>
+      <h2>HOW ARE THE ANSWER LISTS MADE?</h2>
+      <p>Before a prompt ever reaches you, a script we wrote builds its list of accepted answers from public sources. <b>Wikidata</b> (an open database of facts) tells us who wrote which book and which characters belong to which story. <b>Wikipedia</b> and <b>Open Library</b> fill in the rest. The script then merges duplicates (so <i>1984</i> and <i>Nineteen Eighty-Four</i> are one answer, not two) and drops things that aren't really answers, like particular editions or chapters.</p>
+      <p>Some prompts, such as Greek gods, famous dogs or comic strips, don't fit neatly into a database query. For those we wrote the list by hand, with each answer tied to its Wikipedia article and its other names.</p>
+      <h2>HOW IS RARITY DECIDED?</h2>
+      <p>Honest answer: we don't count what other players type. Not yet, anyway. Instead, each answer gets a <b>fame score</b> from how often people read its Wikipedia page, how many readers have logged it on Open Library, and how many languages Wikipedia covers it in. The fame scores are then turned into an estimate of how many people would name each answer. The best-known answer is set to somewhere between 22% and 40% of players, depending on how long the list is, and everything else follows from there.</p>
+      <p>So when the result card says “about 1 in 2,000 readers said this,” that's our estimate, not a head count. Now and then we adjust a score by hand. A broad page like “Vampire” gets far more Wikipedia readers than any single character, so it would otherwise look far too common.</p>
+      <h2>WHAT DO THE TIERS MEAN?</h2>
+      <p>Each answer lands in a tier based on the share of players we expect to give it:</p>
+      <p><b>Dormouse</b> 15% or more · <b>Playing Card</b> 6% · <b>March Hare</b> 2% · <b>Caterpillar</b> 0.7% · <b>Mad Hatter</b> 0.2% · <b>Cheshire Cat</b> 0.05% · <b>Jabberwock</b> 0.01% · <b>One in a Bookillion</b> rarer than that.</p>
+      <p>Rarer tiers score more points and send Alice further down the hole, from 60 miles for a Dormouse to 1,400 for One in a Bookillion. If the timer runs out, Alice only drifts 20 miles.</p>
+      <h2>WHY DID MY OBSCURE PICK SCORE LOW (OR A FAMOUS ONE SCORE HIGH)?</h2>
+      <p>Because Wikipedia traffic and Open Library logs are good guesses about what people know, but they aren't perfect. A book can be beloved and still have a quiet Wikipedia page, or be obscure and briefly spike because of a film or a news story. When that happens, the estimate is off. If you see a rating that's clearly wrong, email us the prompt and the answer. Those reports are how we tune the lists.</p>
       <h2>WHY WASN'T MY ANSWER ACCEPTED?</h2>
-      <p>Answers must be real and must fit the prompt. Each prompt's answer list is built from public records (Wikidata, Wikipedia and Open Library), so an answer counts only if those records back it up. For example, a book has to be listed under that author. If you misspell something, the game may suggest a correction. Press it to use it, or keep typing. Sometimes a perfectly good answer is missing from the records. If you think we missed one, email us the prompt and your answer and we'll add it.</p>
+      <p>Usually because it isn't in our list, for one of three reasons:</p>
+      <p><b>1. The records are missing or wrong.</b> If Wikidata doesn't list a book under its author, our script never sees it. <b>2. We filtered it out.</b> For some prompts an answer needs its own Wikipedia article, which keeps out made-up and near-impossible answers but also catches a few real ones. <b>3. We missed it.</b> Our hand-made lists are only as complete as we made them.</p>
+      <p>Answers also have to fit the prompt. A book has to be by that author, and a character has to be from that story. If you think we missed a fair answer, email us the prompt and your answer and we'll add it.</p>
+      <h2>HOW FORGIVING IS THE SPELLING CHECK?</h2>
+      <p>Your answer is checked against each answer's name and its other names (“Puff” for “Puff, the Magic Dragon”, for example). Short names have to be exact: four letters or fewer, no mistakes. Longer names allow a little slack: one wrong letter for names up to 8 letters, two up to 14, and three beyond that.</p>
+      <p>A near-miss is never counted for you. The game asks <b>“Did you mean…?”</b> and you tap the suggestion if it's right, or keep typing if it isn't. Extra words on the end are fine (“Matilda by Roald Dahl” counts as <i>Matilda</i>).</p>
+      <p>One catch: if two answers share a short name, that name counts for neither, unless one is far better known. Typing “Snape” gets you Severus, not his parents. Otherwise, type the full name.</p>
+      <h2>HOW DO HINTS WORK?</h2>
+      <p>A hint shows the prompt's most common answer with most of its letters hidden, like <b>T__ J_____ B___</b>. Because it gives a lot away, any answer you give after using a hint counts as a <b>Dormouse</b>, however rare it is. You get one free hint a day as a guest, or three when signed in. After that, each hint costs 15 Books.</p>
+      <h2>WHAT ARE BOOKS?</h2>
+      <p>Books are the game's currency, and you earn them by playing. Every answer earns some (1 for a Dormouse, up to 40 for One in a Bookillion), finishing the daily fall adds 10, and your streak adds 2 more per day, up to 20. You can spend them on extra hints and on Alice's outfits. Books can't be bought with real money, and you need to be signed in to collect them.</p>
+      <h2>DOES EVERYONE GET THE SAME PROMPTS?</h2>
+      <p>Yes. Everyone gets the same seven prompts each day, and a new day starts at midnight where you are. Prompts are dealt like a deck of cards: every prompt is played once before any comes back, and each day's seven come from different themes whenever possible.</p>
+      <h2>IS THE LEADERBOARD FAIR?</h2>
+      <p>We try. When you're signed in, our server doesn't just trust the score your browser sends. It re-checks your answers against the same seven prompts and the same answer lists before your fall is ranked. Falls that look tampered with can be removed.</p>
+      <h2>WHAT HAPPENS IF I LEAVE MID-FALL?</h2>
+      <p>Your fall is saved in this browser. Press <b>Continue Your Fall</b> on the main menu to pick up where you left off, with the same prompt, the same depth and the time you had left on the watch. Saved falls only last until midnight.</p>
       <h2>WHERE DID MY STREAK GO?</h2>
       <p>Your streak and results are saved only in your browser on this device. They reset if you clear your browsing data, use a private window, or switch to another device or browser. If you sign in with Google (<b>Menu → Account</b>), your falls are also saved to your account, so you can see your streak and best on any device.</p>
+      <h2>WHAT IS THE SEQUEL PACK?</h2>
+      <p>A $3 one-day pass that sends Alice through the looking-glass for 7 more prompts that day, from a separate pool, with their own results to share. It doesn't affect your daily streak. It isn't on sale quite yet: the shop says <b>Coming Soon</b> until it is. When it opens, you'll need to sign in to buy it, and it will unlock on every device where you're signed in.</p>
+      <h2>I PAID BUT THE SEQUEL PACK ISN'T UNLOCKED</h2>
+      <p>After checkout, Tebex sends you back to Bookillion and the game checks your payment, which can take a few seconds. If it still shows the price, reload the page while signed in to the same account. Still stuck? Email us with the email address you used at checkout and we'll sort it out.</p>
+      <h2>ARE THERE ADS?</h2>
+      <p>Not right now. We do use Google Analytics to count visits and see how the game is played, and you can turn that off with <b>Cookie settings</b> at the bottom of any page. If we ever add ads, the cookie banner already covers them, and the game will play the same either way.</p>
+      <h2>WHO MAKES BOOKILLION?</h2>
+      <p>Just the two of us. We're a couple: one of us is a computer science senior who builds the game, and the other studies media and shapes how it looks, sounds and feels. There's no studio and no team behind us. That's also why replies can take a few days.</p>
       <h2>HOW DO I TURN THE SOUND OFF?</h2>
       <p>Tap the music note button in the top corner, or open <b>Menu → Settings</b>.</p>
-      <h2>WHEN DO NEW PROMPTS APPEAR?</h2>
-      <p>A new set of seven prompts arrives every day, the same for everyone. Want to keep playing? The <b>Sequel Pack</b> ($3, a one-day pass) sends Alice through the looking-glass for 7 more prompts that day: a second fall with its own results. It doesn't affect your daily streak. To buy it, sign in first under <b>Menu → Account</b>.</p>
-      <h2>I PAID BUT THE SEQUEL PACK ISN'T UNLOCKED</h2>
-      <p>After checkout, Tebex sends you back to Bookillion and the game checks your payment, which can take a few seconds. If it still shows the price, reload the page while signed in to the same account. Still stuck? Email us with the email address you used at checkout and we'll sort it out. The pass is saved to your account, so it unlocks that day's sequel on any device where you're signed in.</p>
       <h2>THE GAME LOOKS WRONG OR WON'T LOAD</h2>
       <p>Try refreshing the page, then make sure your browser is up to date. Bookillion works best in a recent version of Chrome, Safari, Firefox or Edge.</p>
       </div>

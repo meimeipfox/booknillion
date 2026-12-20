@@ -583,9 +583,40 @@
     foliage(L - Wh * 0.02, cTop + 26 + 26 * g, Wh * 0.07, 24 * g, 1, -0.3, 12, t);
     foliage(Rr - Wh * 0.05, cTop + 22, Wh * 0.18, 38 * g, -1, 0.6, 13, t);
     foliage(Rr + Wh * 0.02, cTop + 22 + 28 * g, Wh * 0.07, 22 * g, -1, -0.3, 14, t);
-    // the rabbit hole
-    R('#3a2010', -15, -2, 30, 2); R('#0e0604', -12, -1, 24, 1);
+    rabbitHole(t);
   }
+
+  // The rabbit hole: a lumpy mound of turned earth around a dark pit, with a few weeds, pebbles and loose clods.
+  // It sits on the meadow (y <= 0); the pit's mouth meets the tunnel below at x = -9..9.
+  function rabbitHole(t) {
+    const O = '#3e2312', D1 = '#5e341b', D2 = '#8a5230', D3 = '#a5673b', D4 = '#c3864f', PIT = '#140904';
+    const oval = (cx, cy, rx, ry, c) => { for (let y = -ry; y < ry; y++) { const w = rx * Math.sqrt(Math.max(0, 1 - ((y + 0.5) / ry) ** 2)); if (w > 0.3) R(c, Math.round(cx - w), cy + y, Math.round(2 * w) || 1, 1); } };
+    // loose clods scattered on the grass
+    for (const [x, y, rx] of [[-27, -1, 2], [25, -1, 2], [28, -6, 1], [-3, -11, 1]]) { oval(x, y, rx + 1, 1, O); R(D2, x - rx, y - 1, rx * 2, 1); }
+    // a low mound: an outline, then clumps around the rim, each lit from above
+    const clumps = [[-11, -6, 6, 2], [0, -7, 6, 2], [11, -6, 6, 2], [-18, -3, 4, 2], [18, -3, 4, 2]];
+    oval(0, -4, 22, 4, O); oval(0, -4, 21, 3, D1);
+    for (const [x, y, rx, ry] of clumps) {           // back to front, each with its own dark edge
+      oval(x, y + 1, rx + 1, ry + 1, O); oval(x, y, rx, ry, D2);
+      R(D3, x - rx + 2, y - ry, rx * 2 - 4, 1); R(D4, x - 2, y - ry, 3, 1);
+    }
+    // the pit: a back wall of earth streaked with roots, falling into the dark
+    oval(0, -3, 11, 3, O);
+    R(D2, -10, -6, 20, 3); R(D3, -9, -6, 18, 1);
+    for (let x = -9; x < 9; x += 3) R(D1, x + (hash(x, 1, 97) * 2 | 0), -5, 1, 2 + (hash(x, 3, 97) * 2 | 0));
+    oval(0, -1, 9, 2, PIT); R(PIT, -9, -2, 18, 2);
+    R(D3, -16, -1, 7, 1); R(D3, 9, -1, 7, 1);       // the front lip, either side of the mouth
+    // pebbles
+    for (const [x, y] of [[-9, -8], [9, -8]]) { R('#5d5550', x, y, 2, 2); R('#a89a90', x, y, 1, 1); }
+    // weeds, swaying a little
+    for (const [x, y, k] of [[-15, -6, 0], [16, -5, 1], [-22, -2, 3]]) {
+      const sw = Math.round(Math.sin(t * 1.4 + k) * 0.6);
+      R('#2f6a26', x, y - 1, 1, 2);
+      R('#4f9a3a', x - 2 + sw, y - 2, 2, 1); R('#4f9a3a', x + 1 + sw, y - 2, 2, 1);
+      R('#6fbf4a', x - 1 + sw, y - 3, 1, 1); R('#6fbf4a', x + 1 + sw, y - 3, 1, 1); R('#8fd860', x + sw, y - 4, 1, 2);
+    }
+  }
+
 
   /* ---------------------------------------------------------- the drawing room (the Sequel Pack: through the looking-glass) */
   // An original Victorian drawing room: teal walls, gilded panels, a marble fireplace and the looking-glass above it.
@@ -709,10 +740,10 @@
     }
     if (!SCENE_TOP.room) for (let y = 0; y < 40; y += 1) { // the hole itself, fading into the dark below
       const a = Math.max(0, 0.92 - y / 40);
-      R(`rgba(18,8,4,${a.toFixed(2)})`, -12, y, 24, 1); R(`rgba(58,32,16,${a.toFixed(2)})`, -13, y, 1, 1); R(`rgba(58,32,16,${a.toFixed(2)})`, 12, y, 1, 1);
+      R(`rgba(18,8,4,${a.toFixed(2)})`, -9, y, 18, 1); R(`rgba(58,32,16,${a.toFixed(2)})`, -10, y, 1, 1); R(`rgba(58,32,16,${a.toFixed(2)})`, 9, y, 1, 1);
     }
     if (!SCENE_TOP.room) for (let i = 0; i < 9; i++) {
-      const x = -11 + hash(i, 1, 81) * 22, len = 6 + hash(i, 2, 81) * 18;
+      const x = -8 + hash(i, 1, 81) * 16, len = 6 + hash(i, 2, 81) * 18;
       for (let k = 0; k < len; k += 2) R('#4a2616', x + Math.sin(t + i + k * 0.2) * 1, k, 1, 2);
     }
   }

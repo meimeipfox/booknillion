@@ -1,0 +1,4257 @@
+[
+ {
+  "id": "greek-gods",
+  "q": "Name a Greek god or goddess",
+  "cat": "myth",
+  "level": 1,
+  "items": [
+   {
+    "t": "Zeus",
+    "a": []
+   },
+   {
+    "t": "Hera",
+    "a": []
+   },
+   {
+    "t": "Poseidon",
+    "a": []
+   },
+   {
+    "t": "Hades",
+    "a": []
+   },
+   {
+    "t": "Athena",
+    "a": [
+     "Athene",
+     "Pallas Athena"
+    ]
+   },
+   {
+    "t": "Apollo",
+    "a": []
+   },
+   {
+    "t": "Artemis",
+    "a": []
+   },
+   {
+    "t": "Ares",
+    "a": []
+   },
+   {
+    "t": "Aphrodite",
+    "a": []
+   },
+   {
+    "t": "Hermes",
+    "a": []
+   },
+   {
+    "t": "Hephaestus",
+    "a": [
+     "Hephaistos"
+    ]
+   },
+   {
+    "t": "Demeter",
+    "a": []
+   },
+   {
+    "t": "Dionysus",
+    "a": [
+     "Dionysos"
+    ]
+   },
+   {
+    "t": "Hestia",
+    "a": []
+   },
+   {
+    "t": "Persephone",
+    "a": [
+     "Kore"
+    ]
+   },
+   {
+    "t": "Eros",
+    "a": []
+   },
+   {
+    "t": "Nike (mythology)",
+    "a": [
+     "Nike"
+    ]
+   },
+   {
+    "t": "Hecate",
+    "a": [
+     "Hekate"
+    ]
+   },
+   {
+    "t": "Pan (god)",
+    "a": [
+     "Pan"
+    ]
+   },
+   {
+    "t": "Gaia",
+    "a": [
+     "Gaea",
+     "Ge"
+    ]
+   },
+   {
+    "t": "Uranus (mythology)",
+    "a": [
+     "Uranus",
+     "Ouranos"
+    ]
+   },
+   {
+    "t": "Cronus",
+    "a": [
+     "Kronos",
+     "Cronos"
+    ]
+   },
+   {
+    "t": "Rhea (mythology)",
+    "a": [
+     "Rhea"
+    ]
+   },
+   {
+    "t": "Helios",
+    "a": []
+   },
+   {
+    "t": "Selene",
+    "a": []
+   },
+   {
+    "t": "Eos",
+    "a": []
+   },
+   {
+    "t": "Iris (mythology)",
+    "a": [
+     "Iris"
+    ]
+   },
+   {
+    "t": "Nemesis (mythology)",
+    "a": [
+     "Nemesis"
+    ]
+   },
+   {
+    "t": "Hypnos",
+    "a": []
+   },
+   {
+    "t": "Thanatos",
+    "a": []
+   },
+   {
+    "t": "Nyx",
+    "a": []
+   },
+   {
+    "t": "Tyche",
+    "a": []
+   },
+   {
+    "t": "Morpheus",
+    "a": []
+   },
+   {
+    "t": "Asclepius",
+    "a": [
+     "Asklepios"
+    ]
+   },
+   {
+    "t": "Hebe (mythology)",
+    "a": [
+     "Hebe"
+    ]
+   },
+   {
+    "t": "Eris (mythology)",
+    "a": [
+     "Eris"
+    ]
+   },
+   {
+    "t": "Leto",
+    "a": []
+   },
+   {
+    "t": "Themis",
+    "a": []
+   },
+   {
+    "t": "Triton (mythology)",
+    "a": [
+     "Triton"
+    ]
+   },
+   {
+    "t": "Atlas (mythology)",
+    "a": [
+     "Atlas"
+    ]
+   },
+   {
+    "t": "Prometheus",
+    "a": []
+   },
+   {
+    "t": "Oceanus",
+    "a": [
+     "Okeanos"
+    ]
+   },
+   {
+    "t": "Hyperion (Titan)",
+    "a": [
+     "Hyperion"
+    ]
+   },
+   {
+    "t": "Mnemosyne",
+    "a": []
+   },
+   {
+    "t": "Aeolus (son of Hippotes)",
+    "a": [
+     "Aeolus"
+    ]
+   },
+   {
+    "t": "Boreas (god)",
+    "a": [
+     "Boreas"
+    ]
+   },
+   {
+    "t": "Harmonia",
+    "a": []
+   },
+   {
+    "t": "Phobos (mythology)",
+    "a": [
+     "Phobos"
+    ]
+   },
+   {
+    "t": "Deimos (deity)",
+    "a": [
+     "Deimos"
+    ]
+   },
+   {
+    "t": "Nereus",
+    "a": []
+   },
+   {
+    "t": "Proteus",
+    "a": []
+   },
+   {
+    "t": "Tethys (mythology)",
+    "a": [
+     "Tethys"
+    ]
+   },
+   {
+    "t": "Metis (mythology)",
+    "a": [
+     "Metis"
+    ]
+   },
+   {
+    "t": "Chaos (cosmogony)",
+    "a": [
+     "Chaos"
+    ]
+   },
+   {
+    "t": "Erebus",
+    "a": []
+   },
+   {
+    "t": "Ananke",
+    "a": []
+   },
+   {
+    "t": "Priapus",
+    "a": []
+   },
+   {
+    "t": "Zephyrus",
+    "a": [
+     "Zephyr"
+    ]
+   },
+   {
+    "t": "Amphitrite",
+    "a": []
+   },
+   {
+    "t": "Psyche (mythology)",
+    "a": [
+     "Psyche"
+    ]
+   },
+   {
+    "t": "Pontus (mythology)",
+    "a": [
+     "Pontus"
+    ]
+   },
+   {
+    "t": "Hemera",
+    "a": []
+   },
+   {
+    "t": "Aether (mythology)",
+    "a": [
+     "Aether"
+    ]
+   },
+   {
+    "t": "Eileithyia",
+    "a": []
+   },
+   {
+    "t": "Peitho",
+    "a": []
+   },
+   {
+    "t": "Plutus",
+    "a": []
+   },
+   {
+    "t": "Enyo",
+    "a": []
+   },
+   {
+    "t": "Kratos (mythology)",
+    "a": [
+     "Kratos"
+    ]
+   },
+   {
+    "t": "Epimetheus",
+    "a": []
+   },
+   {
+    "t": "Iapetus",
+    "a": []
+   },
+   {
+    "t": "Calliope",
+    "a": []
+   },
+   {
+    "t": "Clio",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "roman-gods",
+  "q": "Name a Roman god or goddess",
+  "cat": "myth",
+  "level": 2,
+  "items": [
+   {
+    "t": "Jupiter (god)",
+    "a": [
+     "Jupiter",
+     "Jove"
+    ]
+   },
+   {
+    "t": "Juno (mythology)",
+    "a": [
+     "Juno"
+    ]
+   },
+   {
+    "t": "Neptune (mythology)",
+    "a": [
+     "Neptune"
+    ]
+   },
+   {
+    "t": "Pluto (mythology)",
+    "a": [
+     "Pluto"
+    ]
+   },
+   {
+    "t": "Minerva",
+    "a": []
+   },
+   {
+    "t": "Apollo",
+    "a": []
+   },
+   {
+    "t": "Diana (mythology)",
+    "a": [
+     "Diana"
+    ]
+   },
+   {
+    "t": "Mars (mythology)",
+    "a": [
+     "Mars"
+    ]
+   },
+   {
+    "t": "Venus (mythology)",
+    "a": [
+     "Venus"
+    ]
+   },
+   {
+    "t": "Mercury (mythology)",
+    "a": [
+     "Mercury"
+    ]
+   },
+   {
+    "t": "Vulcan (mythology)",
+    "a": [
+     "Vulcan"
+    ]
+   },
+   {
+    "t": "Ceres (mythology)",
+    "a": [
+     "Ceres"
+    ]
+   },
+   {
+    "t": "Bacchus",
+    "a": []
+   },
+   {
+    "t": "Vesta (mythology)",
+    "a": [
+     "Vesta"
+    ]
+   },
+   {
+    "t": "Proserpina",
+    "a": [
+     "Proserpine"
+    ]
+   },
+   {
+    "t": "Cupid",
+    "a": [
+     "Amor"
+    ]
+   },
+   {
+    "t": "Janus",
+    "a": []
+   },
+   {
+    "t": "Saturn (mythology)",
+    "a": [
+     "Saturn"
+    ]
+   },
+   {
+    "t": "Aurora (mythology)",
+    "a": [
+     "Aurora"
+    ]
+   },
+   {
+    "t": "Fortuna",
+    "a": [
+     "Lady Luck"
+    ]
+   },
+   {
+    "t": "Faunus",
+    "a": []
+   },
+   {
+    "t": "Terra (mythology)",
+    "a": [
+     "Terra",
+     "Tellus"
+    ]
+   },
+   {
+    "t": "Sol (Roman mythology)",
+    "a": [
+     "Sol"
+    ]
+   },
+   {
+    "t": "Luna (goddess)",
+    "a": [
+     "Luna"
+    ]
+   },
+   {
+    "t": "Victoria (mythology)",
+    "a": [
+     "Victoria"
+    ]
+   },
+   {
+    "t": "Bellona (goddess)",
+    "a": [
+     "Bellona"
+    ]
+   },
+   {
+    "t": "Ops",
+    "a": []
+   },
+   {
+    "t": "Flora (deity)",
+    "a": [
+     "Flora"
+    ]
+   },
+   {
+    "t": "Pomona (mythology)",
+    "a": [
+     "Pomona"
+    ]
+   },
+   {
+    "t": "Quirinus",
+    "a": []
+   },
+   {
+    "t": "Somnus",
+    "a": []
+   },
+   {
+    "t": "Mors (mythology)",
+    "a": [
+     "Mors"
+    ]
+   },
+   {
+    "t": "Orcus",
+    "a": []
+   },
+   {
+    "t": "Libertas",
+    "a": []
+   },
+   {
+    "t": "Concordia (mythology)",
+    "a": [
+     "Concordia"
+    ]
+   },
+   {
+    "t": "Pax (goddess)",
+    "a": [
+     "Pax"
+    ]
+   },
+   {
+    "t": "Spes",
+    "a": []
+   },
+   {
+    "t": "Fides (deity)",
+    "a": [
+     "Fides"
+    ]
+   },
+   {
+    "t": "Terminus (god)",
+    "a": [
+     "Terminus"
+    ]
+   },
+   {
+    "t": "Vertumnus",
+    "a": []
+   },
+   {
+    "t": "Liber",
+    "a": []
+   },
+   {
+    "t": "Caelus",
+    "a": []
+   },
+   {
+    "t": "Juventas",
+    "a": []
+   },
+   {
+    "t": "Salacia",
+    "a": []
+   },
+   {
+    "t": "Bona Dea",
+    "a": []
+   },
+   {
+    "t": "Lucina (goddess)",
+    "a": [
+     "Lucina"
+    ]
+   },
+   {
+    "t": "Portunus (mythology)",
+    "a": [
+     "Portunus"
+    ]
+   },
+   {
+    "t": "Discordia",
+    "a": []
+   },
+   {
+    "t": "Invidia",
+    "a": []
+   },
+   {
+    "t": "Trivia (mythology)",
+    "a": [
+     "Trivia"
+    ]
+   },
+   {
+    "t": "Nox (mythology)",
+    "a": [
+     "Nox"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "norse-mythology",
+  "q": "Name a god, giant or creature from Norse mythology",
+  "cat": "myth",
+  "level": 1,
+  "items": [
+   {
+    "t": "Odin",
+    "a": [
+     "Woden",
+     "Wotan"
+    ]
+   },
+   {
+    "t": "Thor",
+    "a": []
+   },
+   {
+    "t": "Loki",
+    "a": []
+   },
+   {
+    "t": "Freyja",
+    "a": [
+     "Freya"
+    ]
+   },
+   {
+    "t": "Frigg",
+    "a": [
+     "Frigga"
+    ]
+   },
+   {
+    "t": "Baldr",
+    "a": [
+     "Balder",
+     "Baldur"
+    ]
+   },
+   {
+    "t": "Týr",
+    "a": [
+     "Tyr"
+    ]
+   },
+   {
+    "t": "Heimdall",
+    "a": [
+     "Heimdallr"
+    ]
+   },
+   {
+    "t": "Freyr",
+    "a": [
+     "Frey"
+    ]
+   },
+   {
+    "t": "Hel (mythology)",
+    "a": [
+     "Hel",
+     "Hela"
+    ]
+   },
+   {
+    "t": "Fenrir",
+    "a": [
+     "Fenris",
+     "Fenris Wolf"
+    ]
+   },
+   {
+    "t": "Jörmungandr",
+    "a": [
+     "Jormungandr",
+     "Midgard Serpent",
+     "World Serpent"
+    ]
+   },
+   {
+    "t": "Sleipnir",
+    "a": []
+   },
+   {
+    "t": "Njörðr",
+    "a": [
+     "Njord"
+    ]
+   },
+   {
+    "t": "Bragi",
+    "a": []
+   },
+   {
+    "t": "Iðunn",
+    "a": [
+     "Idun",
+     "Idunn",
+     "Iduna"
+    ]
+   },
+   {
+    "t": "Sif",
+    "a": [
+     "Lady Sif"
+    ]
+   },
+   {
+    "t": "Ymir",
+    "a": []
+   },
+   {
+    "t": "Surtr",
+    "a": [
+     "Surt"
+    ]
+   },
+   {
+    "t": "Höðr",
+    "a": [
+     "Hodr",
+     "Hod"
+    ]
+   },
+   {
+    "t": "Víðarr",
+    "a": [
+     "Vidar"
+    ]
+   },
+   {
+    "t": "Váli",
+    "a": [
+     "Vali"
+    ]
+   },
+   {
+    "t": "Ullr",
+    "a": [
+     "Ull"
+    ]
+   },
+   {
+    "t": "Forseti",
+    "a": []
+   },
+   {
+    "t": "Skaði",
+    "a": [
+     "Skadi"
+    ]
+   },
+   {
+    "t": "Mímir",
+    "a": [
+     "Mimir"
+    ]
+   },
+   {
+    "t": "Huginn and Muninn",
+    "a": [
+     "Huginn",
+     "Muninn",
+     "Hugin",
+     "Munin"
+    ]
+   },
+   {
+    "t": "Ratatoskr",
+    "a": []
+   },
+   {
+    "t": "Níðhöggr",
+    "a": [
+     "Nidhogg"
+    ]
+   },
+   {
+    "t": "Valkyrie",
+    "a": [
+     "Valkyries"
+    ]
+   },
+   {
+    "t": "Norns",
+    "a": [
+     "Norn"
+    ]
+   },
+   {
+    "t": "Ægir",
+    "a": [
+     "Aegir"
+    ]
+   },
+   {
+    "t": "Rán",
+    "a": [
+     "Ran"
+    ]
+   },
+   {
+    "t": "Angrboða",
+    "a": [
+     "Angrboda"
+    ]
+   },
+   {
+    "t": "Sigyn",
+    "a": []
+   },
+   {
+    "t": "Þrymr",
+    "a": [
+     "Thrym"
+    ]
+   },
+   {
+    "t": "Vili and Vé",
+    "a": [
+     "Vili",
+     "Ve"
+    ]
+   },
+   {
+    "t": "Gerðr",
+    "a": [
+     "Gerd"
+    ]
+   },
+   {
+    "t": "Nanna (Norse deity)",
+    "a": [
+     "Nanna"
+    ]
+   },
+   {
+    "t": "Magni",
+    "a": []
+   },
+   {
+    "t": "Þjazi",
+    "a": [
+     "Thiazi",
+     "Thjazi"
+    ]
+   },
+   {
+    "t": "Auðumbla",
+    "a": [
+     "Audhumla"
+    ]
+   },
+   {
+    "t": "Hrungnir",
+    "a": []
+   },
+   {
+    "t": "Útgarða-Loki",
+    "a": [
+     "Utgard-Loki",
+     "Utgarda-Loki"
+    ]
+   },
+   {
+    "t": "Andvari",
+    "a": []
+   },
+   {
+    "t": "Fáfnir",
+    "a": [
+     "Fafnir"
+    ]
+   },
+   {
+    "t": "Sigurd",
+    "a": [
+     "Siegfried"
+    ]
+   },
+   {
+    "t": "Brynhildr",
+    "a": [
+     "Brunhilde",
+     "Brynhild",
+     "Brunhild"
+    ]
+   },
+   {
+    "t": "Sól (Germanic mythology)",
+    "a": [
+     "Sol",
+     "Sunna"
+    ]
+   },
+   {
+    "t": "Máni",
+    "a": [
+     "Mani"
+    ]
+   },
+   {
+    "t": "Sköll",
+    "a": [
+     "Skoll"
+    ]
+   },
+   {
+    "t": "Hati Hróðvitnisson",
+    "a": [
+     "Hati"
+    ]
+   },
+   {
+    "t": "Gullinbursti",
+    "a": []
+   },
+   {
+    "t": "Tanngrisnir and Tanngnjóstr",
+    "a": [
+     "Tanngrisnir",
+     "Tanngnjostr"
+    ]
+   },
+   {
+    "t": "Hœnir",
+    "a": [
+     "Hoenir"
+    ]
+   },
+   {
+    "t": "Kvasir",
+    "a": []
+   },
+   {
+    "t": "Garmr",
+    "a": [
+     "Garm"
+    ]
+   },
+   {
+    "t": "Hymir",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "egyptian-gods",
+  "q": "Name an Egyptian god or goddess",
+  "cat": "myth",
+  "level": 1,
+  "items": [
+   {
+    "t": "Ra",
+    "a": [
+     "Re",
+     "Amun-Ra"
+    ]
+   },
+   {
+    "t": "Osiris",
+    "a": []
+   },
+   {
+    "t": "Isis",
+    "a": []
+   },
+   {
+    "t": "Horus",
+    "a": []
+   },
+   {
+    "t": "Set (deity)",
+    "a": [
+     "Set",
+     "Seth"
+    ]
+   },
+   {
+    "t": "Anubis",
+    "a": []
+   },
+   {
+    "t": "Thoth",
+    "a": []
+   },
+   {
+    "t": "Bastet",
+    "a": [
+     "Bast"
+    ]
+   },
+   {
+    "t": "Hathor",
+    "a": []
+   },
+   {
+    "t": "Sekhmet",
+    "a": []
+   },
+   {
+    "t": "Ptah",
+    "a": []
+   },
+   {
+    "t": "Amun",
+    "a": [
+     "Amon",
+     "Amen"
+    ]
+   },
+   {
+    "t": "Nut (goddess)",
+    "a": [
+     "Nut"
+    ]
+   },
+   {
+    "t": "Geb",
+    "a": []
+   },
+   {
+    "t": "Shu (Egyptian god)",
+    "a": [
+     "Shu"
+    ]
+   },
+   {
+    "t": "Tefnut",
+    "a": []
+   },
+   {
+    "t": "Nephthys",
+    "a": []
+   },
+   {
+    "t": "Sobek",
+    "a": []
+   },
+   {
+    "t": "Khonsu",
+    "a": []
+   },
+   {
+    "t": "Khnum",
+    "a": []
+   },
+   {
+    "t": "Maat",
+    "a": [
+     "Ma'at"
+    ]
+   },
+   {
+    "t": "Atum",
+    "a": []
+   },
+   {
+    "t": "Aten",
+    "a": [
+     "Aton"
+    ]
+   },
+   {
+    "t": "Bes",
+    "a": []
+   },
+   {
+    "t": "Taweret",
+    "a": []
+   },
+   {
+    "t": "Apep",
+    "a": [
+     "Apophis"
+    ]
+   },
+   {
+    "t": "Khepri",
+    "a": []
+   },
+   {
+    "t": "Mut",
+    "a": []
+   },
+   {
+    "t": "Neith",
+    "a": []
+   },
+   {
+    "t": "Hapi (Nile god)",
+    "a": [
+     "Hapi"
+    ]
+   },
+   {
+    "t": "Nekhbet",
+    "a": []
+   },
+   {
+    "t": "Wadjet",
+    "a": []
+   },
+   {
+    "t": "Serket",
+    "a": [
+     "Selket",
+     "Serqet"
+    ]
+   },
+   {
+    "t": "Montu",
+    "a": []
+   },
+   {
+    "t": "Min (god)",
+    "a": [
+     "Min"
+    ]
+   },
+   {
+    "t": "Heqet",
+    "a": []
+   },
+   {
+    "t": "Ammit",
+    "a": [
+     "Ammut"
+    ]
+   },
+   {
+    "t": "Wepwawet",
+    "a": []
+   },
+   {
+    "t": "Meretseger",
+    "a": []
+   },
+   {
+    "t": "Seshat",
+    "a": []
+   },
+   {
+    "t": "Nu (mythology)",
+    "a": [
+     "Nun",
+     "Nu"
+    ]
+   },
+   {
+    "t": "Renenutet",
+    "a": []
+   },
+   {
+    "t": "Sopdet",
+    "a": []
+   },
+   {
+    "t": "Satet",
+    "a": []
+   },
+   {
+    "t": "Anuket",
+    "a": []
+   },
+   {
+    "t": "Apis (deity)",
+    "a": [
+     "Apis"
+    ]
+   },
+   {
+    "t": "Mafdet",
+    "a": []
+   },
+   {
+    "t": "Pakhet",
+    "a": []
+   },
+   {
+    "t": "Hu (mythology)",
+    "a": [
+     "Hu"
+    ]
+   },
+   {
+    "t": "Heka (god)",
+    "a": [
+     "Heka"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "greek-heroes",
+  "q": "Name a hero or heroine from Greek mythology",
+  "cat": "myth",
+  "level": 1,
+  "items": [
+   {
+    "t": "Heracles",
+    "a": [
+     "Hercules",
+     "Herakles"
+    ]
+   },
+   {
+    "t": "Perseus",
+    "a": []
+   },
+   {
+    "t": "Theseus",
+    "a": []
+   },
+   {
+    "t": "Jason",
+    "a": []
+   },
+   {
+    "t": "Achilles",
+    "a": []
+   },
+   {
+    "t": "Odysseus",
+    "a": [
+     "Ulysses"
+    ]
+   },
+   {
+    "t": "Bellerophon",
+    "a": []
+   },
+   {
+    "t": "Atalanta",
+    "a": []
+   },
+   {
+    "t": "Orpheus",
+    "a": []
+   },
+   {
+    "t": "Ajax the Great",
+    "a": [
+     "Ajax",
+     "Telamonian Ajax"
+    ]
+   },
+   {
+    "t": "Hector",
+    "a": []
+   },
+   {
+    "t": "Aeneas",
+    "a": []
+   },
+   {
+    "t": "Cadmus",
+    "a": []
+   },
+   {
+    "t": "Meleager",
+    "a": []
+   },
+   {
+    "t": "Castor and Pollux",
+    "a": [
+     "Castor",
+     "Pollux",
+     "Polydeuces",
+     "Dioscuri"
+    ]
+   },
+   {
+    "t": "Diomedes",
+    "a": []
+   },
+   {
+    "t": "Patroclus",
+    "a": []
+   },
+   {
+    "t": "Peleus",
+    "a": []
+   },
+   {
+    "t": "Telemachus",
+    "a": []
+   },
+   {
+    "t": "Oedipus",
+    "a": []
+   },
+   {
+    "t": "Philoctetes",
+    "a": []
+   },
+   {
+    "t": "Penthesilea",
+    "a": []
+   },
+   {
+    "t": "Hippolyta",
+    "a": []
+   },
+   {
+    "t": "Iolaus",
+    "a": []
+   },
+   {
+    "t": "Neoptolemus",
+    "a": [
+     "Pyrrhus"
+    ]
+   },
+   {
+    "t": "Teucer",
+    "a": []
+   },
+   {
+    "t": "Ajax the Lesser",
+    "a": [
+     "Locrian Ajax"
+    ]
+   },
+   {
+    "t": "Pirithous",
+    "a": [
+     "Peirithous"
+    ]
+   },
+   {
+    "t": "Orion (mythology)",
+    "a": [
+     "Orion"
+    ]
+   },
+   {
+    "t": "Penelope",
+    "a": []
+   },
+   {
+    "t": "Ariadne",
+    "a": []
+   },
+   {
+    "t": "Antigone",
+    "a": []
+   },
+   {
+    "t": "Medea",
+    "a": []
+   },
+   {
+    "t": "Andromache",
+    "a": []
+   },
+   {
+    "t": "Nestor (mythology)",
+    "a": [
+     "Nestor"
+    ]
+   },
+   {
+    "t": "Idomeneus",
+    "a": []
+   },
+   {
+    "t": "Protesilaus",
+    "a": []
+   },
+   {
+    "t": "Hyllus",
+    "a": []
+   },
+   {
+    "t": "Admetus",
+    "a": []
+   },
+   {
+    "t": "Alcestis",
+    "a": []
+   },
+   {
+    "t": "Laertes",
+    "a": []
+   },
+   {
+    "t": "Menelaus",
+    "a": []
+   },
+   {
+    "t": "Agamemnon",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "greek-monsters",
+  "q": "Name a monster or creature from Greek mythology",
+  "cat": "myth",
+  "level": 1,
+  "items": [
+   {
+    "t": "Medusa",
+    "a": []
+   },
+   {
+    "t": "Minotaur",
+    "a": []
+   },
+   {
+    "t": "Cerberus",
+    "a": [
+     "Kerberos"
+    ]
+   },
+   {
+    "t": "Lernaean Hydra",
+    "a": [
+     "Hydra"
+    ]
+   },
+   {
+    "t": "Cyclopes",
+    "a": [
+     "Cyclops"
+    ]
+   },
+   {
+    "t": "Polyphemus",
+    "a": []
+   },
+   {
+    "t": "Pegasus",
+    "a": []
+   },
+   {
+    "t": "Chimera (mythology)",
+    "a": [
+     "Chimera",
+     "Chimaera"
+    ]
+   },
+   {
+    "t": "Sphinx",
+    "a": []
+   },
+   {
+    "t": "Centaur",
+    "a": [
+     "Centaurs"
+    ]
+   },
+   {
+    "t": "Siren (mythology)",
+    "a": [
+     "Siren",
+     "Sirens"
+    ]
+   },
+   {
+    "t": "Harpy",
+    "a": [
+     "Harpies"
+    ]
+   },
+   {
+    "t": "Gorgon",
+    "a": [
+     "Gorgons"
+    ]
+   },
+   {
+    "t": "Scylla",
+    "a": []
+   },
+   {
+    "t": "Charybdis",
+    "a": []
+   },
+   {
+    "t": "Typhon",
+    "a": []
+   },
+   {
+    "t": "Echidna (mythology)",
+    "a": [
+     "Echidna"
+    ]
+   },
+   {
+    "t": "Nemean lion",
+    "a": []
+   },
+   {
+    "t": "Griffin",
+    "a": [
+     "Gryphon",
+     "Griffon"
+    ]
+   },
+   {
+    "t": "Satyr",
+    "a": [
+     "Satyrs"
+    ]
+   },
+   {
+    "t": "Stheno",
+    "a": []
+   },
+   {
+    "t": "Euryale (Gorgon)",
+    "a": [
+     "Euryale"
+    ]
+   },
+   {
+    "t": "Ladon (mythology)",
+    "a": [
+     "Ladon"
+    ]
+   },
+   {
+    "t": "Orthrus",
+    "a": [
+     "Orthos"
+    ]
+   },
+   {
+    "t": "Calydonian boar",
+    "a": []
+   },
+   {
+    "t": "Erymanthian boar",
+    "a": []
+   },
+   {
+    "t": "Stymphalian birds",
+    "a": []
+   },
+   {
+    "t": "Cretan Bull",
+    "a": []
+   },
+   {
+    "t": "Ceryneian Hind",
+    "a": []
+   },
+   {
+    "t": "Mares of Diomedes",
+    "a": []
+   },
+   {
+    "t": "Talos",
+    "a": []
+   },
+   {
+    "t": "Lamia",
+    "a": []
+   },
+   {
+    "t": "Empusa",
+    "a": []
+   },
+   {
+    "t": "Python (mythology)",
+    "a": [
+     "Python"
+    ]
+   },
+   {
+    "t": "Cetus (mythology)",
+    "a": [
+     "Cetus",
+     "Ketos"
+    ]
+   },
+   {
+    "t": "Graeae",
+    "a": [
+     "Graiai",
+     "Grey Sisters"
+    ]
+   },
+   {
+    "t": "Erinyes",
+    "a": [
+     "Furies",
+     "Erinys"
+    ]
+   },
+   {
+    "t": "Argus Panoptes",
+    "a": [
+     "Argus"
+    ]
+   },
+   {
+    "t": "Geryon",
+    "a": []
+   },
+   {
+    "t": "Hecatoncheires",
+    "a": [
+     "Hundred-Handed Ones"
+    ]
+   },
+   {
+    "t": "Hippocampus (mythology)",
+    "a": [
+     "Hippocampus"
+    ]
+   },
+   {
+    "t": "Khalkotauroi",
+    "a": []
+   },
+   {
+    "t": "Teumessian fox",
+    "a": []
+   },
+   {
+    "t": "Caucasian eagle",
+    "a": []
+   },
+   {
+    "t": "Colchian dragon",
+    "a": []
+   },
+   {
+    "t": "Phoenix (mythology)",
+    "a": [
+     "Phoenix"
+    ]
+   },
+   {
+    "t": "Arion (mythology)",
+    "a": [
+     "Arion"
+    ]
+   },
+   {
+    "t": "Antaeus",
+    "a": []
+   },
+   {
+    "t": "Empusa",
+    "a": []
+   },
+   {
+    "t": "Keres",
+    "a": []
+   },
+   {
+    "t": "Manticore",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "mythical-creatures",
+  "q": "Name a mythical creature",
+  "cat": "myth",
+  "level": 1,
+  "items": [
+   {
+    "t": "Dragon",
+    "a": [
+     "Dragons",
+     "Dragon"
+    ]
+   },
+   {
+    "t": "Unicorn",
+    "a": [
+     "Unicorn",
+     "Unicorns"
+    ]
+   },
+   {
+    "t": "Mermaid",
+    "a": [
+     "Mermaids",
+     "Mermaid",
+     "Merman"
+    ]
+   },
+   {
+    "t": "Merman",
+    "a": [
+     "Mermen"
+    ]
+   },
+   {
+    "t": "Phoenix (mythology)",
+    "a": [
+     "Phoenix"
+    ]
+   },
+   {
+    "t": "Griffin",
+    "a": [
+     "Gryphon",
+     "Griffon",
+     "Griffin"
+    ]
+   },
+   {
+    "t": "Pegasus",
+    "a": [
+     "Pegasus",
+     "Winged horse"
+    ]
+   },
+   {
+    "t": "Centaur",
+    "a": [
+     "Centaur",
+     "Centaurs"
+    ]
+   },
+   {
+    "t": "Fairy",
+    "a": [
+     "Faerie",
+     "Fairies",
+     "Fae",
+     "Fairy"
+    ]
+   },
+   {
+    "t": "Elf",
+    "a": [
+     "Elves",
+     "Elf"
+    ]
+   },
+   {
+    "t": "Dwarf (folklore)",
+    "a": [
+     "Dwarf",
+     "Dwarves",
+     "Dwarfs"
+    ]
+   },
+   {
+    "t": "Goblin",
+    "a": [
+     "Goblin",
+     "Goblins"
+    ]
+   },
+   {
+    "t": "Troll",
+    "a": [
+     "Troll",
+     "Trolls"
+    ]
+   },
+   {
+    "t": "Ogre",
+    "a": [
+     "Ogre",
+     "Ogres"
+    ]
+   },
+   {
+    "t": "Giant",
+    "a": [
+     "Giants",
+     "Giant"
+    ]
+   },
+   {
+    "t": "Gnome",
+    "a": [
+     "Gnome",
+     "Gnomes"
+    ]
+   },
+   {
+    "t": "Leprechaun",
+    "a": [
+     "Leprechaun",
+     "Leprechauns"
+    ]
+   },
+   {
+    "t": "Vampire",
+    "a": [
+     "Vampire",
+     "Vampires"
+    ]
+   },
+   {
+    "t": "Werewolf",
+    "a": [
+     "Lycanthrope",
+     "Werewolf",
+     "Werewolves"
+    ]
+   },
+   {
+    "t": "Zombie",
+    "a": []
+   },
+   {
+    "t": "Ghost",
+    "a": [
+     "Ghost",
+     "Ghosts",
+     "Spirit"
+    ]
+   },
+   {
+    "t": "Banshee",
+    "a": [
+     "Banshee"
+    ]
+   },
+   {
+    "t": "Sphinx",
+    "a": [
+     "Sphinx"
+    ]
+   },
+   {
+    "t": "Minotaur",
+    "a": []
+   },
+   {
+    "t": "Kraken",
+    "a": [
+     "Kraken"
+    ]
+   },
+   {
+    "t": "Basilisk",
+    "a": [
+     "Basilisk"
+    ]
+   },
+   {
+    "t": "Lernaean Hydra",
+    "a": [
+     "Hydra"
+    ]
+   },
+   {
+    "t": "Cyclopes",
+    "a": [
+     "Cyclops"
+    ]
+   },
+   {
+    "t": "Siren (mythology)",
+    "a": [
+     "Siren",
+     "Sirens"
+    ]
+   },
+   {
+    "t": "Harpy",
+    "a": []
+   },
+   {
+    "t": "Yeti",
+    "a": [
+     "Abominable Snowman"
+    ]
+   },
+   {
+    "t": "Manticore",
+    "a": []
+   },
+   {
+    "t": "Chimera (mythology)",
+    "a": [
+     "Chimera"
+    ]
+   },
+   {
+    "t": "Wyvern",
+    "a": [
+     "Wyvern"
+    ]
+   },
+   {
+    "t": "Cockatrice",
+    "a": []
+   },
+   {
+    "t": "Hippogriff",
+    "a": [
+     "Hippogriff",
+     "Hippogryph"
+    ]
+   },
+   {
+    "t": "Kelpie",
+    "a": [
+     "Kelpie"
+    ]
+   },
+   {
+    "t": "Selkie",
+    "a": [
+     "Selkie",
+     "Selkies"
+    ]
+   },
+   {
+    "t": "Pixie",
+    "a": [
+     "Pixies",
+     "Pixie",
+     "Pixy"
+    ]
+   },
+   {
+    "t": "Sprite (folklore)",
+    "a": [
+     "Sprite",
+     "Sprites"
+    ]
+   },
+   {
+    "t": "Nymph",
+    "a": []
+   },
+   {
+    "t": "Dryad",
+    "a": [
+     "Dryad",
+     "Tree nymph"
+    ]
+   },
+   {
+    "t": "Naiad",
+    "a": []
+   },
+   {
+    "t": "Satyr",
+    "a": []
+   },
+   {
+    "t": "Faun",
+    "a": []
+   },
+   {
+    "t": "Jinn",
+    "a": [
+     "Genie",
+     "Djinn",
+     "Djinni",
+     "Jinn"
+    ]
+   },
+   {
+    "t": "Golem",
+    "a": [
+     "Golem"
+    ]
+   },
+   {
+    "t": "Thunderbird (mythology)",
+    "a": [
+     "Thunderbird"
+    ]
+   },
+   {
+    "t": "Wendigo",
+    "a": []
+   },
+   {
+    "t": "Kitsune",
+    "a": []
+   },
+   {
+    "t": "Bunyip",
+    "a": []
+   },
+   {
+    "t": "Roc (mythology)",
+    "a": [
+     "Roc"
+    ]
+   },
+   {
+    "t": "Leviathan",
+    "a": []
+   },
+   {
+    "t": "Hellhound",
+    "a": []
+   },
+   {
+    "t": "Imp",
+    "a": [
+     "Imp",
+     "Imps"
+    ]
+   },
+   {
+    "t": "Brownie (folklore)",
+    "a": [
+     "Brownie",
+     "Brownies"
+    ]
+   },
+   {
+    "t": "Hobgoblin",
+    "a": [
+     "Hobgoblin"
+    ]
+   },
+   {
+    "t": "Ghoul",
+    "a": []
+   },
+   {
+    "t": "Lindworm",
+    "a": []
+   },
+   {
+    "t": "Sea serpent",
+    "a": [
+     "Sea serpent",
+     "Sea monster"
+    ]
+   },
+   {
+    "t": "Salamander (legendary creature)",
+    "a": [
+     "Salamander"
+    ]
+   },
+   {
+    "t": "Jackalope",
+    "a": []
+   },
+   {
+    "t": "Qilin",
+    "a": [
+     "Kirin"
+    ]
+   },
+   {
+    "t": "Chinese dragon",
+    "a": []
+   },
+   {
+    "t": "Kappa (folklore)",
+    "a": [
+     "Kappa"
+    ]
+   },
+   {
+    "t": "Tengu",
+    "a": []
+   },
+   {
+    "t": "Oni",
+    "a": []
+   },
+   {
+    "t": "Gorgon",
+    "a": []
+   },
+   {
+    "t": "Medusa",
+    "a": []
+   },
+   {
+    "t": "Cerberus",
+    "a": []
+   },
+   {
+    "t": "Hippocampus (mythology)",
+    "a": [
+     "Hippocampus"
+    ]
+   },
+   {
+    "t": "Will-o'-the-wisp",
+    "a": [
+     "Will o' the wisp"
+    ]
+   },
+   {
+    "t": "Changeling",
+    "a": [
+     "Changeling"
+    ]
+   },
+   {
+    "t": "Succubus",
+    "a": []
+   },
+   {
+    "t": "Gargoyle",
+    "a": []
+   },
+   {
+    "t": "Mummy (undead)",
+    "a": [
+     "Mummy"
+    ]
+   },
+   {
+    "t": "Bogeyman",
+    "a": [
+     "Boogeyman",
+     "Bogeyman",
+     "Boogie man"
+    ]
+   },
+   {
+    "t": "Nymph",
+    "a": [
+     "Nymph",
+     "Nymphs"
+    ]
+   },
+   {
+    "t": "Baba Yaga",
+    "a": [
+     "Baba Yaga"
+    ]
+   },
+   {
+    "t": "Kobold",
+    "a": [
+     "Kobold"
+    ]
+   },
+   {
+    "t": "Firebird (Slavic folklore)",
+    "a": [
+     "Firebird"
+    ]
+   },
+   {
+    "t": "Wizard (fantasy)",
+    "a": [
+     "Wizard",
+     "Wizards",
+     "Sorcerer"
+    ]
+   },
+   {
+    "t": "Tooth fairy",
+    "a": [
+     "Tooth Fairy"
+    ]
+   },
+   {
+    "t": "Puck (folklore)",
+    "a": [
+     "Puck"
+    ]
+   },
+   {
+    "t": "Hag",
+    "a": [
+     "Hag",
+     "Crone"
+    ]
+   },
+   {
+    "t": "Fairy godmother",
+    "a": [
+     "Fairy Godmother"
+    ]
+   },
+   {
+    "t": "Cyclops",
+    "a": [
+     "Cyclops"
+    ]
+   },
+   {
+    "t": "Nixie (folklore)",
+    "a": [
+     "Nixie",
+     "Nix",
+     "Nixies"
+    ]
+   },
+   {
+    "t": "Bugbear",
+    "a": [
+     "Bugbear"
+    ]
+   },
+   {
+    "t": "Gremlin",
+    "a": [
+     "Gremlin",
+     "Gremlins"
+    ]
+   },
+   {
+    "t": "Sandman",
+    "a": [
+     "Sandman",
+     "The Sandman"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cryptids",
+  "q": "Name a cryptid (a mystery creature, like Bigfoot, that some say is real)",
+  "cat": "spooky",
+  "level": 2,
+  "items": [
+   {
+    "t": "Bigfoot",
+    "a": [
+     "Sasquatch"
+    ]
+   },
+   {
+    "t": "Loch Ness Monster",
+    "a": [
+     "Nessie"
+    ]
+   },
+   {
+    "t": "Yeti",
+    "a": [
+     "Abominable Snowman"
+    ]
+   },
+   {
+    "t": "Chupacabra",
+    "a": []
+   },
+   {
+    "t": "Mothman",
+    "a": []
+   },
+   {
+    "t": "Jersey Devil",
+    "a": []
+   },
+   {
+    "t": "Yowie",
+    "a": []
+   },
+   {
+    "t": "Ogopogo",
+    "a": []
+   },
+   {
+    "t": "Champ (folklore)",
+    "a": [
+     "Champ",
+     "Champy"
+    ]
+   },
+   {
+    "t": "Mokele-mbembe",
+    "a": []
+   },
+   {
+    "t": "Skunk ape",
+    "a": []
+   },
+   {
+    "t": "Bunyip",
+    "a": []
+   },
+   {
+    "t": "Beast of Bodmin Moor",
+    "a": [
+     "Beast of Bodmin"
+    ]
+   },
+   {
+    "t": "Flatwoods monster",
+    "a": [
+     "Braxton County Monster"
+    ]
+   },
+   {
+    "t": "Dover Demon",
+    "a": []
+   },
+   {
+    "t": "Lizard Man of Scape Ore Swamp",
+    "a": [
+     "Lizard Man"
+    ]
+   },
+   {
+    "t": "Almas (cryptozoology)",
+    "a": [
+     "Almas",
+     "Almasty"
+    ]
+   },
+   {
+    "t": "Orang pendek",
+    "a": []
+   },
+   {
+    "t": "Mongolian death worm",
+    "a": []
+   },
+   {
+    "t": "Goatman (urban legend)",
+    "a": [
+     "Goatman"
+    ]
+   },
+   {
+    "t": "Bear Lake monster",
+    "a": []
+   },
+   {
+    "t": "Owlman",
+    "a": []
+   },
+   {
+    "t": "Ningen",
+    "a": []
+   },
+   {
+    "t": "Hodag",
+    "a": []
+   },
+   {
+    "t": "Michigan Dogman",
+    "a": [
+     "Dogman"
+    ]
+   },
+   {
+    "t": "Beast of Bray Road",
+    "a": []
+   },
+   {
+    "t": "Fouke Monster",
+    "a": [
+     "Boggy Creek Monster"
+    ]
+   },
+   {
+    "t": "Pope Lick Monster",
+    "a": []
+   },
+   {
+    "t": "Lusca",
+    "a": []
+   },
+   {
+    "t": "Kongamato",
+    "a": []
+   },
+   {
+    "t": "Yeren",
+    "a": []
+   },
+   {
+    "t": "Thunderbird (cryptozoology)",
+    "a": [
+     "Thunderbird"
+    ]
+   },
+   {
+    "t": "Mapinguari",
+    "a": []
+   },
+   {
+    "t": "Tsuchinoko",
+    "a": []
+   },
+   {
+    "t": "Kraken",
+    "a": []
+   },
+   {
+    "t": "Wendigo",
+    "a": []
+   },
+   {
+    "t": "Jackalope",
+    "a": []
+   },
+   {
+    "t": "Beast of Gévaudan",
+    "a": [
+     "Beast of Gevaudan"
+    ]
+   },
+   {
+    "t": "Sea serpent",
+    "a": []
+   },
+   {
+    "t": "Megalodon",
+    "a": []
+   },
+   {
+    "t": "Bloop",
+    "a": []
+   },
+   {
+    "t": "Morag (loch monster)",
+    "a": [
+     "Morag"
+    ]
+   },
+   {
+    "t": "Ahool",
+    "a": []
+   },
+   {
+    "t": "Grootslang",
+    "a": []
+   },
+   {
+    "t": "Ropen",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "arabian-nights",
+  "q": "Name a character, tale or magical thing from the Arabian Nights",
+  "cat": "myth",
+  "level": 2,
+  "items": [
+   {
+    "t": "Aladdin",
+    "a": []
+   },
+   {
+    "t": "Ali Baba",
+    "a": []
+   },
+   {
+    "t": "Sinbad the Sailor",
+    "a": [
+     "Sinbad",
+     "Sindbad"
+    ]
+   },
+   {
+    "t": "Scheherazade",
+    "a": [
+     "Shahrazad",
+     "Sheherazade"
+    ]
+   },
+   {
+    "t": "Shahryar",
+    "a": [
+     "Shahriyar",
+     "King Shahryar"
+    ]
+   },
+   {
+    "t": "Dunyazad",
+    "a": [
+     "Dinarzade"
+    ]
+   },
+   {
+    "t": "Morgiana",
+    "a": []
+   },
+   {
+    "t": "Harun al-Rashid",
+    "a": [
+     "Haroun al-Rashid"
+    ]
+   },
+   {
+    "t": "Badroulbadour",
+    "a": [
+     "Princess Badroulbadour"
+    ]
+   },
+   {
+    "t": "Roc (mythology)",
+    "a": [
+     "Roc"
+    ]
+   },
+   {
+    "t": "Jinn",
+    "a": [
+     "Genie",
+     "Djinn"
+    ]
+   },
+   {
+    "t": "Flying carpet",
+    "a": [
+     "Magic carpet"
+    ]
+   },
+   {
+    "t": "Open sesame",
+    "a": []
+   },
+   {
+    "t": "The Fisherman and the Jinni",
+    "a": [
+     "The Fisherman and the Genie"
+    ]
+   },
+   {
+    "t": "The Ebony Horse",
+    "a": []
+   },
+   {
+    "t": "The City of Brass",
+    "a": []
+   },
+   {
+    "t": "Prince Ahmed and the Fairy Paribanou",
+    "a": [
+     "Prince Ahmed"
+    ]
+   },
+   {
+    "t": "The Three Apples",
+    "a": []
+   },
+   {
+    "t": "The Hunchback's Tale",
+    "a": []
+   },
+   {
+    "t": "Qamar al-Zaman and Budur",
+    "a": []
+   },
+   {
+    "t": "The Sleeper and the Waker",
+    "a": [
+     "Abu Hasan"
+    ]
+   },
+   {
+    "t": "Tale of the Envious and the Envied",
+    "a": []
+   },
+   {
+    "t": "The Story of the Three Calenders, Sons of Kings, and of Five Ladies of Baghdad",
+    "a": [
+     "Three Calenders"
+    ]
+   },
+   {
+    "t": "The Merchant and the Jinni",
+    "a": []
+   },
+   {
+    "t": "The Tale of the Porter and the Three Ladies of Baghdad",
+    "a": [
+     "The Porter and the Three Ladies"
+    ]
+   },
+   {
+    "t": "Ali Baba and the Forty Thieves",
+    "a": [
+     "Forty Thieves"
+    ]
+   },
+   {
+    "t": "The Barber's Tale",
+    "a": [
+     "The Barber"
+    ]
+   },
+   {
+    "t": "Masrur",
+    "a": []
+   },
+   {
+    "t": "Ja'far ibn Yahya",
+    "a": [
+     "Jafar",
+     "Ja'far"
+    ]
+   },
+   {
+    "t": "Cassim",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "legendary-heroes",
+  "q": "Name a legendary hero from folklore around the world (not Greek)",
+  "cat": "myth",
+  "level": 2,
+  "items": [
+   {
+    "t": "Robin Hood",
+    "a": []
+   },
+   {
+    "t": "Beowulf",
+    "a": []
+   },
+   {
+    "t": "William Tell",
+    "a": []
+   },
+   {
+    "t": "Paul Bunyan",
+    "a": []
+   },
+   {
+    "t": "Sun Wukong",
+    "a": [
+     "Monkey King",
+     "Wukong"
+    ]
+   },
+   {
+    "t": "Hua Mulan",
+    "a": [
+     "Mulan"
+    ]
+   },
+   {
+    "t": "Cú Chulainn",
+    "a": [
+     "Cuchulainn",
+     "Cuchulain",
+     "Cu Chulainn"
+    ]
+   },
+   {
+    "t": "Gilgamesh",
+    "a": []
+   },
+   {
+    "t": "Sigurd",
+    "a": [
+     "Siegfried"
+    ]
+   },
+   {
+    "t": "Pecos Bill",
+    "a": []
+   },
+   {
+    "t": "John Henry (folklore)",
+    "a": [
+     "John Henry"
+    ]
+   },
+   {
+    "t": "Fionn mac Cumhaill",
+    "a": [
+     "Finn McCool",
+     "Finn MacCool",
+     "Fionn"
+    ]
+   },
+   {
+    "t": "Roland",
+    "a": []
+   },
+   {
+    "t": "Ilya Muromets",
+    "a": []
+   },
+   {
+    "t": "Momotarō",
+    "a": [
+     "Momotaro",
+     "Peach Boy"
+    ]
+   },
+   {
+    "t": "Rama",
+    "a": []
+   },
+   {
+    "t": "Hanuman",
+    "a": []
+   },
+   {
+    "t": "Arjuna",
+    "a": []
+   },
+   {
+    "t": "Māui (Māori mythology)",
+    "a": [
+     "Maui"
+    ]
+   },
+   {
+    "t": "Väinämöinen",
+    "a": [
+     "Vainamoinen"
+    ]
+   },
+   {
+    "t": "Rostam",
+    "a": [
+     "Rustam"
+    ]
+   },
+   {
+    "t": "King Gesar",
+    "a": [
+     "Gesar"
+    ]
+   },
+   {
+    "t": "Kintarō",
+    "a": [
+     "Kintaro"
+    ]
+   },
+   {
+    "t": "Issun-bōshi",
+    "a": [
+     "Issun-boshi",
+     "Inch-High Samurai"
+    ]
+   },
+   {
+    "t": "King Arthur",
+    "a": [
+     "Arthur"
+    ]
+   },
+   {
+    "t": "Ragnar Lodbrok",
+    "a": [
+     "Ragnar"
+    ]
+   },
+   {
+    "t": "Ivan Tsarevich",
+    "a": []
+   },
+   {
+    "t": "Mwindo",
+    "a": []
+   },
+   {
+    "t": "Bhima",
+    "a": []
+   },
+   {
+    "t": "Hou Yi",
+    "a": [
+     "Houyi"
+    ]
+   },
+   {
+    "t": "Nezha",
+    "a": []
+   },
+   {
+    "t": "Dietrich von Bern",
+    "a": []
+   },
+   {
+    "t": "Jack the Giant Killer",
+    "a": []
+   },
+   {
+    "t": "Lemminkäinen",
+    "a": [
+     "Lemminkainen"
+    ]
+   },
+   {
+    "t": "Kullervo",
+    "a": []
+   },
+   {
+    "t": "Kalevipoeg",
+    "a": []
+   },
+   {
+    "t": "Bran the Blessed",
+    "a": []
+   },
+   {
+    "t": "Lancelot",
+    "a": [
+     "Sir Lancelot"
+    ]
+   },
+   {
+    "t": "Sir Gawain",
+    "a": [
+     "Gawain"
+    ]
+   },
+   {
+    "t": "Tristan",
+    "a": []
+   },
+   {
+    "t": "Dobrynya Nikitich",
+    "a": []
+   },
+   {
+    "t": "Alyosha Popovich",
+    "a": []
+   },
+   {
+    "t": "Yamato Takeru",
+    "a": []
+   },
+   {
+    "t": "Momotarō",
+    "a": []
+   },
+   {
+    "t": "Hiawatha",
+    "a": []
+   },
+   {
+    "t": "Stormalong",
+    "a": [
+     "Alfred Bulltop Stormalong"
+    ]
+   },
+   {
+    "t": "Br'er Rabbit",
+    "a": [
+     "Brer Rabbit"
+    ]
+   },
+   {
+    "t": "Anansi",
+    "a": []
+   },
+   {
+    "t": "Juan Bobo",
+    "a": []
+   },
+   {
+    "t": "Mike Fink",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "mythical-places",
+  "q": "Name a legendary or mythical place",
+  "cat": "myth",
+  "level": 2,
+  "items": [
+   {
+    "t": "Atlantis",
+    "a": []
+   },
+   {
+    "t": "El Dorado",
+    "a": []
+   },
+   {
+    "t": "Camelot",
+    "a": []
+   },
+   {
+    "t": "Avalon",
+    "a": []
+   },
+   {
+    "t": "Mount Olympus",
+    "a": [
+     "Olympus"
+    ]
+   },
+   {
+    "t": "Valhalla",
+    "a": []
+   },
+   {
+    "t": "Asgard",
+    "a": []
+   },
+   {
+    "t": "Shangri-La",
+    "a": []
+   },
+   {
+    "t": "Midgard",
+    "a": []
+   },
+   {
+    "t": "Elysium",
+    "a": [
+     "Elysian Fields"
+    ]
+   },
+   {
+    "t": "Tartarus",
+    "a": []
+   },
+   {
+    "t": "Greek underworld",
+    "a": [
+     "Underworld",
+     "Hades"
+    ]
+   },
+   {
+    "t": "Jötunheimr",
+    "a": [
+     "Jotunheim"
+    ]
+   },
+   {
+    "t": "Niflheim",
+    "a": []
+   },
+   {
+    "t": "Muspelheim",
+    "a": []
+   },
+   {
+    "t": "Álfheimr",
+    "a": [
+     "Alfheim"
+    ]
+   },
+   {
+    "t": "Hel (location)",
+    "a": [
+     "Helheim"
+    ]
+   },
+   {
+    "t": "Yggdrasil",
+    "a": [
+     "World Tree"
+    ]
+   },
+   {
+    "t": "Bifröst",
+    "a": [
+     "Bifrost",
+     "Rainbow Bridge"
+    ]
+   },
+   {
+    "t": "Lemuria",
+    "a": []
+   },
+   {
+    "t": "Mu (mythical lost continent)",
+    "a": [
+     "Mu"
+    ]
+   },
+   {
+    "t": "Hyperborea",
+    "a": []
+   },
+   {
+    "t": "Shambhala",
+    "a": [
+     "Shambala"
+    ]
+   },
+   {
+    "t": "Agartha",
+    "a": []
+   },
+   {
+    "t": "Lyonesse",
+    "a": []
+   },
+   {
+    "t": "Ys",
+    "a": []
+   },
+   {
+    "t": "Tír na nÓg",
+    "a": [
+     "Tir na nOg"
+    ]
+   },
+   {
+    "t": "Hy-Brasil",
+    "a": []
+   },
+   {
+    "t": "Kitezh",
+    "a": []
+   },
+   {
+    "t": "Fountain of Youth",
+    "a": []
+   },
+   {
+    "t": "Cockaigne",
+    "a": [
+     "Land of Cockaigne"
+    ]
+   },
+   {
+    "t": "Thule",
+    "a": []
+   },
+   {
+    "t": "Arcadia (utopia)",
+    "a": [
+     "Arcadia"
+    ]
+   },
+   {
+    "t": "Duat",
+    "a": []
+   },
+   {
+    "t": "Aaru",
+    "a": [
+     "Field of Reeds"
+    ]
+   },
+   {
+    "t": "Mag Mell",
+    "a": []
+   },
+   {
+    "t": "Annwn",
+    "a": []
+   },
+   {
+    "t": "Penglai",
+    "a": []
+   },
+   {
+    "t": "Asphodel Meadows",
+    "a": []
+   },
+   {
+    "t": "Styx",
+    "a": [
+     "River Styx"
+    ]
+   },
+   {
+    "t": "Lethe",
+    "a": []
+   },
+   {
+    "t": "Labyrinth",
+    "a": [
+     "Labyrinth of Crete"
+    ]
+   },
+   {
+    "t": "Garden of the Hesperides",
+    "a": []
+   },
+   {
+    "t": "Seven Cities of Gold",
+    "a": [
+     "Cibola",
+     "Cíbola"
+    ]
+   },
+   {
+    "t": "Iram of the Pillars",
+    "a": [
+     "Ubar"
+    ]
+   },
+   {
+    "t": "Ogygia",
+    "a": []
+   },
+   {
+    "t": "Aeaea",
+    "a": []
+   },
+   {
+    "t": "Vanaheimr",
+    "a": [
+     "Vanaheim"
+    ]
+   },
+   {
+    "t": "Svartalfheim",
+    "a": []
+   },
+   {
+    "t": "Xibalba",
+    "a": []
+   },
+   {
+    "t": "Mictlan",
+    "a": []
+   },
+   {
+    "t": "Diyu",
+    "a": []
+   },
+   {
+    "t": "Kunlun Mountain (mythology)",
+    "a": [
+     "Mount Kunlun"
+    ]
+   },
+   {
+    "t": "Takamagahara",
+    "a": []
+   },
+   {
+    "t": "Yomi",
+    "a": []
+   },
+   {
+    "t": "Brigadoon",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "trojan-war",
+  "q": "Name a character from the story of the Trojan War",
+  "cat": "myth",
+  "level": 2,
+  "items": [
+   {
+    "t": "Achilles",
+    "a": []
+   },
+   {
+    "t": "Hector",
+    "a": []
+   },
+   {
+    "t": "Helen of Troy",
+    "a": [
+     "Helen"
+    ]
+   },
+   {
+    "t": "Paris (mythology)",
+    "a": [
+     "Paris"
+    ]
+   },
+   {
+    "t": "Agamemnon",
+    "a": []
+   },
+   {
+    "t": "Odysseus",
+    "a": [
+     "Ulysses"
+    ]
+   },
+   {
+    "t": "Priam",
+    "a": []
+   },
+   {
+    "t": "Ajax the Great",
+    "a": [
+     "Ajax"
+    ]
+   },
+   {
+    "t": "Patroclus",
+    "a": []
+   },
+   {
+    "t": "Menelaus",
+    "a": []
+   },
+   {
+    "t": "Cassandra",
+    "a": []
+   },
+   {
+    "t": "Andromache",
+    "a": []
+   },
+   {
+    "t": "Aeneas",
+    "a": []
+   },
+   {
+    "t": "Hecuba",
+    "a": []
+   },
+   {
+    "t": "Nestor (mythology)",
+    "a": [
+     "Nestor"
+    ]
+   },
+   {
+    "t": "Diomedes",
+    "a": []
+   },
+   {
+    "t": "Briseis",
+    "a": []
+   },
+   {
+    "t": "Penthesilea",
+    "a": []
+   },
+   {
+    "t": "Memnon (mythology)",
+    "a": [
+     "Memnon"
+    ]
+   },
+   {
+    "t": "Sarpedon",
+    "a": []
+   },
+   {
+    "t": "Troilus",
+    "a": []
+   },
+   {
+    "t": "Laocoön",
+    "a": [
+     "Laocoon"
+    ]
+   },
+   {
+    "t": "Sinon",
+    "a": []
+   },
+   {
+    "t": "Philoctetes",
+    "a": []
+   },
+   {
+    "t": "Neoptolemus",
+    "a": [
+     "Pyrrhus"
+    ]
+   },
+   {
+    "t": "Iphigenia",
+    "a": []
+   },
+   {
+    "t": "Clytemnestra",
+    "a": []
+   },
+   {
+    "t": "Calchas",
+    "a": []
+   },
+   {
+    "t": "Chryseis",
+    "a": []
+   },
+   {
+    "t": "Astyanax",
+    "a": []
+   },
+   {
+    "t": "Pandarus",
+    "a": []
+   },
+   {
+    "t": "Deiphobus",
+    "a": []
+   },
+   {
+    "t": "Helenus",
+    "a": []
+   },
+   {
+    "t": "Antenor (mythology)",
+    "a": [
+     "Antenor"
+    ]
+   },
+   {
+    "t": "Teucer",
+    "a": []
+   },
+   {
+    "t": "Idomeneus",
+    "a": []
+   },
+   {
+    "t": "Thersites",
+    "a": []
+   },
+   {
+    "t": "Palamedes (mythology)",
+    "a": [
+     "Palamedes"
+    ]
+   },
+   {
+    "t": "Polyxena",
+    "a": []
+   },
+   {
+    "t": "Ajax the Lesser",
+    "a": [
+     "Locrian Ajax"
+    ]
+   },
+   {
+    "t": "Epeius",
+    "a": []
+   },
+   {
+    "t": "Polydamas",
+    "a": []
+   },
+   {
+    "t": "Thetis",
+    "a": []
+   },
+   {
+    "t": "Glaucus (son of Hippolochus)",
+    "a": [
+     "Glaucus"
+    ]
+   },
+   {
+    "t": "Aeneas",
+    "a": []
+   },
+   {
+    "t": "Rhesus of Thrace",
+    "a": [
+     "Rhesus"
+    ]
+   },
+   {
+    "t": "Dolon (mythology)",
+    "a": [
+     "Dolon"
+    ]
+   },
+   {
+    "t": "Antilochus",
+    "a": []
+   },
+   {
+    "t": "Machaon",
+    "a": []
+   },
+   {
+    "t": "Chryses",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "japanese-folklore",
+  "q": "Name a creature or spirit from Japanese folklore (a yokai)",
+  "cat": "myth",
+  "level": 2,
+  "items": [
+   {
+    "t": "Kitsune",
+    "a": []
+   },
+   {
+    "t": "Bake-danuki",
+    "a": [
+     "Tanuki"
+    ]
+   },
+   {
+    "t": "Kappa (folklore)",
+    "a": [
+     "Kappa"
+    ]
+   },
+   {
+    "t": "Oni",
+    "a": []
+   },
+   {
+    "t": "Tengu",
+    "a": []
+   },
+   {
+    "t": "Yuki-onna",
+    "a": [
+     "Snow Woman"
+    ]
+   },
+   {
+    "t": "Kodama (folklore)",
+    "a": [
+     "Kodama"
+    ]
+   },
+   {
+    "t": "Rokurokubi",
+    "a": []
+   },
+   {
+    "t": "Jorōgumo",
+    "a": [
+     "Jorogumo"
+    ]
+   },
+   {
+    "t": "Nue",
+    "a": []
+   },
+   {
+    "t": "Baku (folklore)",
+    "a": [
+     "Baku"
+    ]
+   },
+   {
+    "t": "Kasa-obake",
+    "a": [
+     "Karakasa"
+    ]
+   },
+   {
+    "t": "Nekomata",
+    "a": []
+   },
+   {
+    "t": "Bakeneko",
+    "a": []
+   },
+   {
+    "t": "Tsukumogami",
+    "a": []
+   },
+   {
+    "t": "Futakuchi-onna",
+    "a": []
+   },
+   {
+    "t": "Kuchisake-onna",
+    "a": [
+     "Slit-mouthed woman"
+    ]
+   },
+   {
+    "t": "Hanako-san",
+    "a": [
+     "Toilet Hanako"
+    ]
+   },
+   {
+    "t": "Yamata no Orochi",
+    "a": [
+     "Orochi"
+    ]
+   },
+   {
+    "t": "Raijū",
+    "a": [
+     "Raiju"
+    ]
+   },
+   {
+    "t": "Umibōzu",
+    "a": [
+     "Umibozu"
+    ]
+   },
+   {
+    "t": "Nurarihyon",
+    "a": []
+   },
+   {
+    "t": "Zashiki-warashi",
+    "a": []
+   },
+   {
+    "t": "Gashadokuro",
+    "a": []
+   },
+   {
+    "t": "Noppera-bō",
+    "a": [
+     "Nopperabo",
+     "Noppera-bo"
+    ]
+   },
+   {
+    "t": "Hitotsume-kozō",
+    "a": [
+     "Hitotsume-kozo"
+    ]
+   },
+   {
+    "t": "Ningyo",
+    "a": []
+   },
+   {
+    "t": "Amabie",
+    "a": []
+   },
+   {
+    "t": "Jinmenken",
+    "a": []
+   },
+   {
+    "t": "Teke Teke",
+    "a": []
+   },
+   {
+    "t": "Shuten-dōji",
+    "a": [
+     "Shuten-doji"
+    ]
+   },
+   {
+    "t": "Tamamo-no-Mae",
+    "a": []
+   },
+   {
+    "t": "Yamauba",
+    "a": [
+     "Yama-uba"
+    ]
+   },
+   {
+    "t": "Tsuchinoko",
+    "a": []
+   },
+   {
+    "t": "Onryō",
+    "a": [
+     "Onryo"
+    ]
+   },
+   {
+    "t": "Yūrei",
+    "a": [
+     "Yurei"
+    ]
+   },
+   {
+    "t": "Kamaitachi",
+    "a": []
+   },
+   {
+    "t": "Ittan-momen",
+    "a": []
+   },
+   {
+    "t": "Azukiarai",
+    "a": []
+   },
+   {
+    "t": "Nurikabe",
+    "a": []
+   },
+   {
+    "t": "Akaname",
+    "a": []
+   },
+   {
+    "t": "Wanyūdō",
+    "a": [
+     "Wanyudo"
+    ]
+   },
+   {
+    "t": "Ryūjin",
+    "a": [
+     "Ryujin"
+    ]
+   },
+   {
+    "t": "Inugami",
+    "a": []
+   },
+   {
+    "t": "Kirin (Japanese)",
+    "a": [
+     "Kirin"
+    ]
+   },
+   {
+    "t": "Tanuki",
+    "a": []
+   },
+   {
+    "t": "Jikininki",
+    "a": []
+   },
+   {
+    "t": "Ubume",
+    "a": []
+   },
+   {
+    "t": "Yōkai",
+    "a": [
+     "Yokai"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "holiday-folklore-figures",
+  "q": "Name a folklore figure like Santa Claus or the Tooth Fairy",
+  "cat": "myth",
+  "level": 1,
+  "items": [
+   {
+    "t": "Santa Claus",
+    "a": [
+     "Santa",
+     "Saint Nick",
+     "Kris Kringle"
+    ]
+   },
+   {
+    "t": "Tooth Fairy",
+    "a": []
+   },
+   {
+    "t": "Easter Bunny",
+    "a": [
+     "Easter Rabbit"
+    ]
+   },
+   {
+    "t": "Sandman",
+    "a": [
+     "The Sandman"
+    ]
+   },
+   {
+    "t": "Krampus",
+    "a": []
+   },
+   {
+    "t": "Befana",
+    "a": [
+     "La Befana"
+    ]
+   },
+   {
+    "t": "Jack Frost",
+    "a": []
+   },
+   {
+    "t": "Sinterklaas",
+    "a": []
+   },
+   {
+    "t": "Father Christmas",
+    "a": []
+   },
+   {
+    "t": "Ded Moroz",
+    "a": [
+     "Grandfather Frost"
+    ]
+   },
+   {
+    "t": "Snegurochka",
+    "a": [
+     "Snow Maiden"
+    ]
+   },
+   {
+    "t": "Bogeyman",
+    "a": [
+     "Boogeyman",
+     "Boogie man"
+    ]
+   },
+   {
+    "t": "Yule Lads",
+    "a": []
+   },
+   {
+    "t": "Nisse (folklore)",
+    "a": [
+     "Nisse",
+     "Tomte"
+    ]
+   },
+   {
+    "t": "Christkind",
+    "a": []
+   },
+   {
+    "t": "Old Man Winter",
+    "a": []
+   },
+   {
+    "t": "Mother Nature",
+    "a": []
+   },
+   {
+    "t": "Yule Cat",
+    "a": []
+   },
+   {
+    "t": "Belsnickel",
+    "a": []
+   },
+   {
+    "t": "Père Fouettard",
+    "a": [
+     "Pere Fouettard"
+    ]
+   },
+   {
+    "t": "Knecht Ruprecht",
+    "a": []
+   },
+   {
+    "t": "Grim Reaper",
+    "a": [
+     "Death"
+    ]
+   },
+   {
+    "t": "Ratoncito Pérez",
+    "a": [
+     "Ratoncito Perez",
+     "Perez Mouse",
+     "Tooth Mouse"
+    ]
+   },
+   {
+    "t": "Cupid",
+    "a": []
+   },
+   {
+    "t": "Mari Lwyd",
+    "a": []
+   },
+   {
+    "t": "Perchta",
+    "a": []
+   },
+   {
+    "t": "Joulupukki",
+    "a": []
+   },
+   {
+    "t": "Tió de Nadal",
+    "a": [
+     "Caga Tió",
+     "Caga Tio"
+    ]
+   },
+   {
+    "t": "Olentzero",
+    "a": []
+   },
+   {
+    "t": "Christmas elf",
+    "a": [
+     "Santa's elves",
+     "Elves"
+    ]
+   },
+   {
+    "t": "Rudolph the Red-Nosed Reindeer",
+    "a": [
+     "Rudolph"
+    ]
+   },
+   {
+    "t": "Frosty the Snowman",
+    "a": [
+     "Frosty"
+    ]
+   },
+   {
+    "t": "Mrs. Claus",
+    "a": [
+     "Mrs Claus"
+    ]
+   },
+   {
+    "t": "Leprechaun",
+    "a": []
+   },
+   {
+    "t": "Headless Horseman",
+    "a": []
+   },
+   {
+    "t": "Punxsutawney Phil",
+    "a": []
+   },
+   {
+    "t": "Wee Willie Winkie",
+    "a": []
+   },
+   {
+    "t": "Mother Goose",
+    "a": []
+   },
+   {
+    "t": "Ole Lukøje",
+    "a": [
+     "Ole Lukoie"
+    ]
+   },
+   {
+    "t": "Stingy Jack",
+    "a": [
+     "Jack-o'-lantern"
+    ]
+   },
+   {
+    "t": "Groundhog",
+    "a": []
+   },
+   {
+    "t": "Tooth Fairy",
+    "a": []
+   },
+   {
+    "t": "Easter Bilby",
+    "a": []
+   },
+   {
+    "t": "Zwarte Piet",
+    "a": [
+     "Black Pete"
+    ]
+   },
+   {
+    "t": "Julbock",
+    "a": [
+     "Yule Goat"
+    ]
+   },
+   {
+    "t": "Gryla",
+    "a": [
+     "Grýla"
+    ]
+   },
+   {
+    "t": "Hans Trapp",
+    "a": []
+   },
+   {
+    "t": "La Llorona",
+    "a": []
+   },
+   {
+    "t": "Bloody Mary (folklore)",
+    "a": [
+     "Bloody Mary"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "myth-names-in-space",
+  "q": "Name a planet, moon or constellation named after a figure from mythology",
+  "cat": "myth",
+  "level": 2,
+  "items": [
+   {
+    "t": "Mercury (planet)",
+    "a": [
+     "Mercury"
+    ]
+   },
+   {
+    "t": "Venus",
+    "a": []
+   },
+   {
+    "t": "Mars",
+    "a": []
+   },
+   {
+    "t": "Jupiter",
+    "a": []
+   },
+   {
+    "t": "Saturn",
+    "a": []
+   },
+   {
+    "t": "Uranus",
+    "a": []
+   },
+   {
+    "t": "Neptune",
+    "a": []
+   },
+   {
+    "t": "Pluto",
+    "a": []
+   },
+   {
+    "t": "Ceres (dwarf planet)",
+    "a": [
+     "Ceres"
+    ]
+   },
+   {
+    "t": "Eris (dwarf planet)",
+    "a": [
+     "Eris"
+    ]
+   },
+   {
+    "t": "Haumea",
+    "a": []
+   },
+   {
+    "t": "Makemake",
+    "a": []
+   },
+   {
+    "t": "Sedna (dwarf planet)",
+    "a": [
+     "Sedna"
+    ]
+   },
+   {
+    "t": "Orcus (dwarf planet)",
+    "a": [
+     "Orcus"
+    ]
+   },
+   {
+    "t": "Io (moon)",
+    "a": [
+     "Io"
+    ]
+   },
+   {
+    "t": "Europa (moon)",
+    "a": [
+     "Europa"
+    ]
+   },
+   {
+    "t": "Ganymede (moon)",
+    "a": [
+     "Ganymede"
+    ]
+   },
+   {
+    "t": "Callisto (moon)",
+    "a": [
+     "Callisto"
+    ]
+   },
+   {
+    "t": "Titan (moon)",
+    "a": [
+     "Titan"
+    ]
+   },
+   {
+    "t": "Triton (moon)",
+    "a": [
+     "Triton"
+    ]
+   },
+   {
+    "t": "Charon (moon)",
+    "a": [
+     "Charon"
+    ]
+   },
+   {
+    "t": "Phobos (moon)",
+    "a": [
+     "Phobos"
+    ]
+   },
+   {
+    "t": "Deimos (moon)",
+    "a": [
+     "Deimos"
+    ]
+   },
+   {
+    "t": "Rhea (moon)",
+    "a": [
+     "Rhea"
+    ]
+   },
+   {
+    "t": "Hyperion (moon)",
+    "a": [
+     "Hyperion"
+    ]
+   },
+   {
+    "t": "Iapetus (moon)",
+    "a": [
+     "Iapetus"
+    ]
+   },
+   {
+    "t": "Enceladus",
+    "a": []
+   },
+   {
+    "t": "Mimas (moon)",
+    "a": [
+     "Mimas"
+    ]
+   },
+   {
+    "t": "Tethys (moon)",
+    "a": [
+     "Tethys"
+    ]
+   },
+   {
+    "t": "Dione (moon)",
+    "a": [
+     "Dione"
+    ]
+   },
+   {
+    "t": "Prometheus (moon)",
+    "a": [
+     "Prometheus"
+    ]
+   },
+   {
+    "t": "Pandora (moon)",
+    "a": [
+     "Pandora"
+    ]
+   },
+   {
+    "t": "Atlas (moon)",
+    "a": [
+     "Atlas"
+    ]
+   },
+   {
+    "t": "Janus (moon)",
+    "a": [
+     "Janus"
+    ]
+   },
+   {
+    "t": "Epimetheus (moon)",
+    "a": [
+     "Epimetheus"
+    ]
+   },
+   {
+    "t": "Nereid (moon)",
+    "a": [
+     "Nereid"
+    ]
+   },
+   {
+    "t": "Proteus (moon)",
+    "a": [
+     "Proteus"
+    ]
+   },
+   {
+    "t": "Amalthea (moon)",
+    "a": [
+     "Amalthea"
+    ]
+   },
+   {
+    "t": "Metis (moon)",
+    "a": [
+     "Metis"
+    ]
+   },
+   {
+    "t": "Hydra (moon)",
+    "a": [
+     "Hydra moon"
+    ]
+   },
+   {
+    "t": "Nix (moon)",
+    "a": [
+     "Nix"
+    ]
+   },
+   {
+    "t": "Orion (constellation)",
+    "a": [
+     "Orion"
+    ]
+   },
+   {
+    "t": "Andromeda (constellation)",
+    "a": [
+     "Andromeda"
+    ]
+   },
+   {
+    "t": "Perseus (constellation)",
+    "a": [
+     "Perseus"
+    ]
+   },
+   {
+    "t": "Cassiopeia (constellation)",
+    "a": [
+     "Cassiopeia"
+    ]
+   },
+   {
+    "t": "Hercules (constellation)",
+    "a": [
+     "Hercules"
+    ]
+   },
+   {
+    "t": "Pegasus (constellation)",
+    "a": [
+     "Pegasus"
+    ]
+   },
+   {
+    "t": "Cepheus (constellation)",
+    "a": [
+     "Cepheus"
+    ]
+   },
+   {
+    "t": "Draco (constellation)",
+    "a": [
+     "Draco"
+    ]
+   },
+   {
+    "t": "Centaurus",
+    "a": []
+   },
+   {
+    "t": "Gemini (constellation)",
+    "a": [
+     "Gemini"
+    ]
+   },
+   {
+    "t": "Pleiades",
+    "a": [
+     "Seven Sisters"
+    ]
+   },
+   {
+    "t": "Castor (star)",
+    "a": [
+     "Castor"
+    ]
+   },
+   {
+    "t": "Pollux (star)",
+    "a": [
+     "Pollux"
+    ]
+   },
+   {
+    "t": "Vesta (asteroid)",
+    "a": [
+     "Vesta"
+    ]
+   },
+   {
+    "t": "Pallas (asteroid)",
+    "a": [
+     "Pallas"
+    ]
+   },
+   {
+    "t": "Juno (asteroid)",
+    "a": [
+     "Juno"
+    ]
+   },
+   {
+    "t": "Hygiea (asteroid)",
+    "a": [
+     "Hygiea"
+    ]
+   },
+   {
+    "t": "Auriga",
+    "a": []
+   },
+   {
+    "t": "Ophiuchus",
+    "a": []
+   }
+  ]
+ }
+]
