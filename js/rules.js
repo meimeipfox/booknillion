@@ -75,7 +75,13 @@
     }
     return d.seq.slice(n * 7, n * 7 + 7);
   }
+  // Days whose seven were picked by hand instead (replacing what the shuffle dealt). Never change a day that's over.
+  const FIXED = {
+    2: { daily: ['chars-harry-potter', 'christmas-characters', 'disney-villains', 'greek-gods', 'dragons', 'books-classics', 'cats'] },
+  };
   const promptsFor = (prompts, mode, day) => {
+    const fixed = FIXED[day] && FIXED[day][mode === 'sequel' ? 'sequel' : 'daily'];
+    if (fixed) { const ps = fixed.map((id) => prompts.find((p) => p.id === id)).filter(Boolean); if (ps.length === 7) return ps; }
     if (day >= NEW_DAY) return deckDay(prompts, mode === 'sequel' ? 'sequel' : 'daily', day);
     return mode === 'sequel' ? pickSequel(prompts, day) : pickPrompts(prompts, day, true);
   };
