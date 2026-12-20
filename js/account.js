@@ -298,7 +298,7 @@
     await refreshMe();
     el.innerHTML = S.user
       ? `<b>${fmt(S.user.books)}</b> BOOKS`
-      : '<button type="button" class="link" data-acct-open>SIGN IN TO COLLECT BOOKS</button>';
+      : '<button type="button" class="link" data-acct-open>SIGN IN TO SHOP &amp; COLLECT BOOKS</button>';
   }
 
   // The game asks for a hint. free: this device hasn't used today's free hint (the server has the final say).
@@ -317,6 +317,16 @@
     if (r.data && r.data.error === 'not_enough_books')
       return { ok: false, msg: `A hint costs ${r.data.cost} Books, and you have ${fmt(r.data.books)}. Every fall earns more!` };
     return { ok: false, msg: esc(nicePlease(r.data, 'The hint couldn\u2019t load. Try again.')) };
+  }
+
+  // Shop purchases need an account. Resolves true when signed in; otherwise opens the sign-in screen.
+  async function needSignIn(why) {
+    const cfg = await config();
+    if (cfg.accounts) await refreshMe();
+    if (S.user) return true;
+    S.msg = cfg.accounts ? why : 'Accounts are coming soon. You\u2019ll be able to buy once they open.';
+    openDlg('accountDlg'); renderAccount();
+    return false;
   }
 
   const signInPrompt = (why) => `<p class="acctLede">${esc(why)}</p><div class="acctBtns"><button type="button" class="big small" data-acct-open>SIGN IN</button></div>`;
@@ -355,6 +365,6 @@
     }
   }
 
-  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Try again.' })) };
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, needSignIn: (why) => needSignIn(why).catch(() => false), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Try again.' })) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();

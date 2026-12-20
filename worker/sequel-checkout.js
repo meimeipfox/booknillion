@@ -1,11 +1,15 @@
 // POST /api/sequel/checkout  →  { ident, url }
 // Creates a Tebex basket holding the Sequel Pack and returns the Tebex checkout page to send the player to.
+// The player must be signed in; their account id goes into the basket's custom data.
 
 // Shared helpers for the Sequel Pack purchase (Tebex Headless API).
 // Settings live in Cloudflare → Workers & Pages → booknillion → Settings → Variables and Secrets, never in the page:
 //   TEBEX_PUBLIC_TOKEN  the webstore's public token (starts like "abcd-…")
 //   TEBEX_PRIVATE_KEY   the webstore's private key (secret) — lets us pass the buyer's IP for fraud checks
 //   TEBEX_PACKAGE_ID    the Sequel Pack package's ID (or ident) in Tebex
+import { sameOrigin } from './http.js';
+import { currentUser } from './auth.js';
+
 const API = 'https://headless.tebex.io/api';
 
 function json(data, status = 200) {
@@ -29,6 +33,10 @@ const validIdent = (s) => typeof s === 'string' && /^[A-Za-z0-9_-]{6,80}$/.test(
 export async function onRequestPost({ request, env }) {
   const c = config(env);
   if (!c) return json({ error: 'not_configured' }, 503);
+  if (!sameOrigin(request)) return json({ error: 'bad_origin' }, 403);
+  // buying needs an account, so every purchase belongs to someone we can help if it goes wrong
+  const user = env.DB ? await currentUser(request, env) : null;
+  if (!user) return json({ error: 'signed_out', message: 'Sign in to buy from the shop.' }, 401);
 
   let day = null;
   try { const b = await request.json(); if (Number.isInteger(b.day) && b.day > 0 && b.day < 100000) day = b.day; } catch (e) { /* no body */ }
@@ -40,7 +48,7 @@ export async function onRequestPost({ request, env }) {
     complete_url: origin + '/?sequel=paid',
     cancel_url: origin + '/?sequel=cancel',
     complete_auto_redirect: true,
-    custom: { product: 'sequel', day },
+    custom: { product: 'sequel', day, user: user.id },
   };
   if (c.key && ip) basketBody.ip_address = ip;          // needs the private key; helps Tebex's fraud checks
   const made = await fetch(`${API}/accounts/${c.token}/baskets`, { method: 'POST', headers: c.headers, body: JSON.stringify(basketBody) });

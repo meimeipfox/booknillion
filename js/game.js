@@ -218,16 +218,19 @@
     btn.disabled = false;
     btn.textContent = owned ? 'PLAY TODAY\u2019S SEQUEL' : `BUY \u00b7 ${SEQUEL_PRICE}`;
     price.innerHTML = owned ? 'UNLOCKED <small>for today</small>' : `${SEQUEL_PRICE} <small>one-day pass \u00b7 today\u2019s sequel</small>`;
-    note.textContent = msg || (owned ? '' : 'Secure checkout by Tebex. Unlocks today\u2019s sequel in this browser.');
+    note.textContent = msg || (owned ? '' : 'Sign in to buy. Secure checkout by Tebex. Unlocks today\u2019s sequel in this browser.');
   }
   function showShop() { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#shopDlg').showModal(); }
+  const SIGN_IN_TO_BUY = 'Sign in to buy from the shop. Purchases belong to your account, so we can always help if something goes wrong.';
   async function buySequel() {
     if (!SEQUEL_ON_SALE) return;
+    if (window.BK_ACCOUNT && !(await window.BK_ACCOUNT.needSignIn(SIGN_IN_TO_BUY))) return;
     const btn = $('#buySequel');
     btn.disabled = true; btn.textContent = 'OPENING CHECKOUT\u2026';
     try {
       const r = await fetch('/api/sequel/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: G.day }) });
       const d = await r.json().catch(() => ({}));
+      if (r.status === 401 && window.BK_ACCOUNT) { paintShop(); window.BK_ACCOUNT.needSignIn(SIGN_IN_TO_BUY); return; }
       if (!r.ok || !d.url || !d.ident) throw new Error(d.error || 'checkout');
       try { localStorage.setItem(PENDING, JSON.stringify({ ident: d.ident, day: G.day, at: Date.now() })); } catch (e) { /* private mode */ }
       if (window.gtag) gtag('event', 'begin_checkout', { currency: 'USD', value: 2, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
