@@ -2,6 +2,7 @@
 import { json, fail, readJson, sameOrigin, now, serverDay, HttpError } from './http.js';
 import { requireUser, currentUser } from './auth.js';
 import { RULES, scoreFall } from './scoring.js';
+import { awardFall, hintedPrompts } from './books.js';
 
 // ---- nicknames: 3–16 letters, numbers or underscores; unique; nothing rude or official-looking
 const BLOCK = ['fuck', 'shit', 'cunt', 'nigg', 'fag', 'bitch', 'whore', 'slut', 'rape', 'nazi', 'hitler', 'dick', 'cock',
@@ -26,7 +27,9 @@ async function stats(env, userId, today) {
   return { falls: rows.length, best, streak, recent: rows.slice(0, 14) };
 }
 
-const publicUser = (u) => ({ nickname: u.nickname, code: u.friend_code, since: u.created_at });
+const publicUser = (u) => ({ nickname: u.nickname, code: u.friend_code, since: u.created_at, books: u.books || 0 });
+
+const booksOf = async (env, id) => ((await env.DB.prepare('SELECT books FROM users WHERE id = ?').bind(id).first()) || {}).books || 0;
 
 // GET /api/me?day=N
 export async function me({ request, env }) {
@@ -53,11 +56,12 @@ export async function setNickname({ request, env }) {
 }
 
 async function saveFall(env, request, userId, mode, day, answers) {
-  const s = await scoreFall(env, request, mode, day, answers);
+  const s = await scoreFall(env, request, mode, day, answers, await hintedPrompts(env, userId, mode, day));
   const r = await env.DB.prepare(
     'INSERT OR IGNORE INTO results (user_id, mode, day, miles, score, answers, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(userId, mode, day, s.miles, s.score, JSON.stringify(s.answers), now()).run();
-  return { ...s, saved: r.meta.changes > 0 };
+  const saved = r.meta.changes > 0;
+  return { ...s, saved, earned: saved ? await awardFall(env, userId, mode, day, s.tiers) : 0 };
 }
 
 // POST /api/results { mode, day, answers }  — a fall just played. Only the first fall of each day counts.
@@ -70,9 +74,9 @@ export async function submitResult({ request, env }) {
   const s = await saveFall(env, request, u.id, mode, day, answers);
   if (!s.saved) {                                    // already had a fall that day: report the one that counts
     const kept = await env.DB.prepare('SELECT miles, score FROM results WHERE user_id = ? AND mode = ? AND day = ?').bind(u.id, mode, day).first();
-    return json({ ok: true, saved: false, miles: kept.miles, score: kept.score });
+    return json({ ok: true, saved: false, miles: kept.miles, score: kept.score, earned: 0, books: await booksOf(env, u.id) });
   }
-  return json({ ok: true, saved: true, miles: s.miles, score: s.score });
+  return json({ ok: true, saved: true, miles: s.miles, score: s.score, earned: s.earned, books: await booksOf(env, u.id) });
 }
 
 // POST /api/results/import { results: [{ mode, day, answers }] }  — falls played on this device before signing in
@@ -82,13 +86,14 @@ export async function importResults({ request, env }) {
   const { results } = await readJson(request, 256 * 1024);
   if (!Array.isArray(results)) return fail('bad_results');
   const today = serverDay(RULES);
-  let saved = 0, skipped = 0;
-  for (const r of results.slice(0, 120)) {
+  let saved = 0, skipped = 0, earned = 0;
+  const list = results.slice(0, 120).sort((a, b) => ((a && a.day) || 0) - ((b && b.day) || 0)); // oldest first, so streak bonuses add up
+  for (const r of list) {
     if (!r || !Number.isInteger(r.day) || r.day > today + 1) { skipped++; continue; }
-    try { if ((await saveFall(env, request, u.id, r.mode, r.day, r.answers)).saved) saved++; else skipped++; }
+    try { const s = await saveFall(env, request, u.id, r.mode, r.day, r.answers); if (s.saved) { saved++; earned += s.earned; } else skipped++; }
     catch (e) { if (e instanceof HttpError) skipped++; else throw e; }
   }
-  return json({ ok: true, saved, skipped });
+  return json({ ok: true, saved, skipped, earned });
 }
 
 // POST /api/me/delete { confirm: "DELETE" }  — removes the account, its falls, friends and sessions
@@ -100,6 +105,7 @@ export async function deleteAccount({ request, env }) {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM friends WHERE user_a = ? OR user_b = ?').bind(u.id, u.id),
     env.DB.prepare('DELETE FROM results WHERE user_id = ?').bind(u.id),
+    env.DB.prepare('DELETE FROM book_ledger WHERE user_id = ?').bind(u.id),
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id),
   ]);

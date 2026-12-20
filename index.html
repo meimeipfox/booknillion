@@ -125,7 +125,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=64">
+  <link rel="stylesheet" href="css/style.css?v=65">
 </head>
 <body>
   <canvas id="bg"></canvas>
@@ -172,6 +172,10 @@
     <div class="q" id="pText"></div>
     <div class="hint">▼ rarer answers fall deeper ▼</div>
     <div class="msg" id="pMsg"></div>
+    <div class="hintRow">
+      <button type="button" id="hintBtn" class="hintBtn"><i data-icon="hint"></i><span id="hintLbl">HINT</span></button>
+      <div class="hintText" id="hintText" aria-live="polite" hidden></div>
+    </div>
   </section>
 
   <form id="answerBar" hidden autocomplete="off">
@@ -259,17 +263,56 @@
     <div class="acct" id="boardBody"></div>
   </dialog>
 
-  <dialog id="shopDlg" class="dlg" aria-labelledby="shopTitle">
+  <dialog id="shopDlg" class="dlg shop" aria-labelledby="shopTitle">
     <form method="dialog" class="dlgTop"><h2 id="shopTitle">SHOP</h2><button class="dlgX" aria-label="Close">✕</button></form>
-    <div class="dlgArt" data-icon="shop"></div>
-    <div class="offer">
-      <h3>✦ SEQUEL PACK</h3>
-      <p class="offerSub">Through the Looking-Glass</p>
-      <p>Seven prompts a day not enough? Follow the blue butterfly through the looking-glass for <strong>7 more prompts today</strong>: a whole second fall, with its own results to share.</p>
-      <p class="price" id="sequelPrice">$2 <small>one-day pass · coming soon</small></p>
-      <button type="button" id="buySequel" class="big" disabled>COMING SOON</button>
-      <p class="soon" id="shopNote" aria-live="polite">The Sequel Pack opens very soon. Check back!</p>
-    </div>
+    <div class="wallet" id="wallet"><i data-icon="books"></i><span id="walletText">BOOKS</span></div>
+
+    <section class="shopSec">
+      <h3 class="secH">THE SEQUEL PACK</h3>
+      <div class="offer seqOffer">
+        <img class="offerArt" src="assets/looking-glass.png" width="120" height="152" alt="">
+        <div class="offerBody">
+          <h4>THROUGH THE LOOKING-GLASS</h4>
+          <p>Follow the blue butterfly for <strong>7 more prompts today</strong>: a whole second fall, with its own results to share.</p>
+          <p class="price" id="sequelPrice">$2 <small>one-day pass</small></p>
+          <button type="button" id="buySequel" class="big small" disabled>COMING SOON</button>
+          <p class="soon" id="shopNote" aria-live="polite">The Sequel Pack opens very soon. Check back!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shopSec">
+      <h3 class="secH">BOOK PACKS <span class="tag">SOON</span></h3>
+      <div class="packs">
+        <div class="pack"><i data-icon="books"></i><b>100</b><span class="pName">A HANDFUL</span><button type="button" class="chip" disabled>$0.99</button></div>
+        <div class="pack best"><span class="ribbon">+10%</span><i data-icon="books"></i><b>550</b><span class="pName">A SATCHEL</span><button type="button" class="chip" disabled>$4.99</button></div>
+        <div class="pack"><span class="ribbon">+20%</span><i data-icon="books"></i><b>1,200</b><span class="pName">A LIBRARY</span><button type="button" class="chip" disabled>$9.99</button></div>
+      </div>
+      <p class="secNote">Packs open soon. Until then, every fall earns Books for free.</p>
+    </section>
+
+    <section class="shopSec">
+      <h3 class="secH">EARN &amp; SPEND</h3>
+      <div class="earnGrid">
+        <div>
+          <h5>EARN</h5>
+          <ul>
+            <li><span>Each answer</span><b>1–40</b></li>
+            <li><span>Rarer answers</span><b>earn more</b></li>
+            <li><span>Finishing the daily fall</span><b>+10</b></li>
+            <li><span>Your streak</span><b>+2 a day, up to +20</b></li>
+          </ul>
+        </div>
+        <div>
+          <h5>SPEND</h5>
+          <ul>
+            <li><span>Hint</span><b>1 free a day, then 15</b></li>
+            <li><span>New outfits</span><b>coming soon</b></li>
+          </ul>
+        </div>
+      </div>
+      <p class="secNote">A hint shows the commonest answer with most letters hidden. A hinted answer only falls as far as a Dormouse.</p>
+    </section>
     <form method="dialog" class="dlgBtns"><button class="big">OKAY</button></form>
   </dialog>
 
@@ -302,15 +345,15 @@
 
   <pre id="err" hidden></pre>
 
-  <script src="js/icons.js?v=64"></script>
-  <script src="js/title.js?v=64"></script>
-  <script src="js/prompts.js?v=64"></script>
-  <script src="js/rules.js?v=64"></script>
-  <script src="js/pixel.js?v=64"></script>
-  <script src="js/sprites.js?v=64"></script>
-  <script src="js/world.js?v=64"></script>
-  <script src="js/game.js?v=64"></script>
-  <script src="js/account.js?v=64"></script>
+  <script src="js/icons.js?v=65"></script>
+  <script src="js/title.js?v=65"></script>
+  <script src="js/prompts.js?v=65"></script>
+  <script src="js/rules.js?v=65"></script>
+  <script src="js/pixel.js?v=65"></script>
+  <script src="js/sprites.js?v=65"></script>
+  <script src="js/world.js?v=65"></script>
+  <script src="js/game.js?v=65"></script>
+  <script src="js/account.js?v=65"></script>
   <script src="js/consent.js?v=1" defer></script>
 </body>
 </html>

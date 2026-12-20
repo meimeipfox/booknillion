@@ -53,5 +53,30 @@
     });
   }
 
-  root.BK_RULES = { TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, parseList };
+  // Books: earned on every fall (rarer answers earn more), spent on hints. Server and game use the same numbers.
+  const BOOKS = {
+    tier: { dormouse: 1, card: 2, hare: 3, caterpillar: 5, hatter: 8, cheshire: 12, jabberwock: 20, booknillion: 40 },
+    daily: 10,            // for finishing the day's fall
+    streakPer: 2,         // + 2 a day of streak…
+    streakMax: 20,        // …up to 20
+    hint: 15,             // each hint after the free one
+    freeHints: 1,         // free hints a day
+  };
+  // tierIds: the fall's seven tier ids; streak: the daily streak including this fall
+  function booksFor(tierIds, mode, streak) {
+    let n = tierIds.reduce((s, id) => s + (BOOKS.tier[id] || 0), 0);
+    if (mode === 'daily') n += BOOKS.daily + Math.min(BOOKS.streakMax, BOOKS.streakPer * Math.max(0, (streak || 0) - 1));
+    return n;
+  }
+  // A hint shows the most common answer with most letters hidden: "The Jungle Book" → "T__ J_____ B___".
+  function hintAnswer(list) {
+    const top = list.reduce((b, a) => (!b || a.pct > b.pct ? a : b), null);
+    if (!top) return '';
+    const name = top.name.replace(/\s+[\u2014-]\s+.*$/, '');          // drop an "— Author" tail
+    return name.split(/(\s+)/).map((w) => [...w].map((c, i) => (i > 0 && /[\p{L}\p{N}]/u.test(c) ? '_' : c)).join('')).join('');
+  }
+  // A hinted answer can't fall deeper than the commonest tier.
+  const capHinted = (tier) => (tier === TIMEOUT ? tier : TIERS[0]);
+
+  root.BK_RULES = { BOOKS, booksFor, hintAnswer, capHinted, TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, parseList };
 })(typeof window !== 'undefined' ? window : globalThis);

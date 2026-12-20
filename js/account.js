@@ -83,29 +83,33 @@
         const day = parseInt(d, 10);
         if (!rec || !Array.isArray(rec.answers) || rec.answers.length !== 7) continue;
         const ids = G().promptIds(mode, day);
-        results.push({ mode, day, answers: rec.answers.map((a, i) => ({ p: ids[i], name: a.tier === 'timeout' || a.name === '\u2014' ? null : a.name })) });
+        results.push({ mode, day, answers: rec.answers.map((a, i) => ({ p: ids[i], name: a.tier === 'timeout' || a.name === '\u2014' ? null : a.name, ...(a.hint ? { h: true } : {}) })) });
       }
     }
-    if (results.length) await api('/api/results/import', { results });
+    if (results.length) {
+      const r = await api('/api/results/import', { results });
+      if (r.ok && r.data.earned) S.msg = `Your ${fmt(r.data.saved)} earlier fall${r.data.saved === 1 ? '' : 's'} earned ${fmt(r.data.earned)} Books!`;
+    }
     try { localStorage.setItem(IMPORTED, S.user.code); } catch (e) { /* private mode */ }
   }
 
   /* ------------------------------------------------------------ after each fall */
-  async function onFall(mode, day, ids, names) {
+  async function onFall(mode, day, ids, names, hints = []) {
     const box = $('#eAcct');
     await refreshMe();                        // they may have signed in or out in another tab
     if (!S.user) {
       if (box) box.innerHTML = '<button type="button" class="link" data-acct-open>\u2606 SIGN IN TO JOIN THE LEADERBOARD</button>';
       return;
     }
-    const r = await api('/api/results', { mode, day, answers: ids.map((p, i) => ({ p, name: names[i] })) });
+    const r = await api('/api/results', { mode, day, answers: ids.map((p, i) => ({ p, name: names[i], ...(hints[i] ? { h: true } : {}) })) });
     if (!box) return;
     if (!r.ok) { box.textContent = r.data && r.data.error === 'unknown_answer' ? 'This fall couldn\u2019t be checked, so it isn\u2019t on the leaderboard.' : 'Couldn\u2019t save this fall to your account.'; return; }
-    if (mode !== 'daily') { box.textContent = 'Saved to your account.'; return; }
-    if (!S.user.nickname) { box.innerHTML = 'Saved! <button type="button" class="link" data-acct-open>PICK A NICKNAME</button> to appear on the leaderboard.'; return; }
+    const earned = r.data.earned ? ` \u00b7 <b>+${fmt(r.data.earned)}</b> Books` : '';
+    if (mode !== 'daily') { box.innerHTML = 'Saved to your account' + earned; return; }
+    if (!S.user.nickname) { box.innerHTML = `Saved${earned}! <button type="button" class="link" data-acct-open>PICK A NICKNAME</button> to appear on the leaderboard.`; return; }
     const b = await api(`/api/board?day=${day}&scope=world`);
     const m = b.ok && b.data.mine;
-    box.innerHTML = m ? `Saved \u00b7 <b>#${fmt(m.rank)}</b> of ${fmt(b.data.total)} worldwide today` : 'Saved to your account.';
+    box.innerHTML = (m ? `Saved \u00b7 <b>#${fmt(m.rank)}</b> of ${fmt(b.data.total)} worldwide today` : 'Saved to your account') + earned;
   }
 
   /* ------------------------------------------------------------ account dialog */
@@ -120,7 +124,7 @@
     const msg = S.msg ? `<p class="acctMsg" role="status">${esc(S.msg)}</p>` : '';
     if (!S.user) {
       el.innerHTML = `
-        <p class="acctLede">Sign in to save your falls, keep your streak on every device, add friends and join today\u2019s leaderboard.</p>
+        <p class="acctLede">Sign in to save your falls, collect Books, keep your streak on every device, add friends and join today\u2019s leaderboard.</p>
         <div id="gBtn" class="gBtn"></div>${msg}
         <p class="dlgNote small">We only use your Google account to sign you in. Other players see just the nickname you pick, never your name or email. <a href="privacy.html#accounts">Privacy</a></p>`;
       try {
@@ -140,6 +144,7 @@
         <div><b>${fmt(st.streak)}</b><label>STREAK</label></div>
         <div><b>${fmt(st.best)}</b><label>BEST (MI)</label></div>
         <div><b>${fmt(st.falls)}</b><label>FALLS</label></div>
+        <div><b>${fmt(S.user.books)}</b><label>BOOKS</label></div>
       </div>
       <div class="codeRow"><label>YOUR FRIEND CODE</label><span class="code">BK-${esc(S.user.code)}</span></div>
       ${msg}
@@ -284,6 +289,36 @@
       + (b.total > 50 ? `<p class="dlgNote small">${fmt(b.total)} players today</p>` : '') + foot;
   }
 
+  /* ------------------------------------------------------------ Books: the shop's wallet, and hints */
+  async function renderWallet() {
+    const el = $('#walletText');
+    if (!el) return;
+    const cfg = await config();
+    if (!cfg.accounts) { el.textContent = 'BOOKS ARE COMING SOON'; return; }
+    await refreshMe();
+    el.innerHTML = S.user
+      ? `<b>${fmt(S.user.books)}</b> BOOKS`
+      : '<button type="button" class="link" data-acct-open>SIGN IN TO COLLECT BOOKS</button>';
+  }
+
+  // The game asks for a hint. free: this device hasn't used today's free hint (the server has the final say).
+  async function hint(mode, day, p, free) {
+    const cfg = await config();
+    if (cfg.accounts && !S.user) await refreshMe();          // they may have signed in since the page loaded
+    if (!cfg.accounts || !S.user) {
+      if (free) return { ok: true, cost: 0 };
+      return { ok: false, msg: cfg.accounts
+        ? 'That was today\u2019s free hint. <button type="button" class="link" data-acct-open>SIGN IN</button> to use Books for more.'
+        : 'That was today\u2019s free hint. More hints come with Books, soon.' };
+    }
+    const r = await api('/api/hint', { mode, day, p });
+    if (r.ok) { S.user.books = r.data.books; return { ok: true, cost: r.data.cost, books: r.data.books }; }
+    if (r.status === 401) { S.user = null; return hint(mode, day, p, free); }
+    if (r.data && r.data.error === 'not_enough_books')
+      return { ok: false, msg: `A hint costs ${r.data.cost} Books, and you have ${fmt(r.data.books)}. Every fall earns more!` };
+    return { ok: false, msg: esc(nicePlease(r.data, 'The hint couldn\u2019t load. Try again.')) };
+  }
+
   const signInPrompt = (why) => `<p class="acctLede">${esc(why)}</p><div class="acctBtns"><button type="button" class="big small" data-acct-open>SIGN IN</button></div>`;
 
   /* ------------------------------------------------------------ wiring */
@@ -298,6 +333,9 @@
       const go = () => (id === 'accountDlg' ? renderAccount() : id === 'friendsDlg' ? renderFriends() : renderBoard());
       config().then((c) => (c.accounts ? refreshMe() : null)).then(go, go);
     });
+    // the shop shows your Books whenever it opens, however it was opened
+    const shop = $('#shopDlg');
+    if (shop) new MutationObserver(() => { if (shop.open) renderWallet(); }).observe(shop, { attributes: true, attributeFilter: ['open'] });
     for (const t of document.querySelectorAll('#boardDlg .tab')) t.onclick = () => { S.scope = t.dataset.scope; renderBoard(); };
 
     // invite links: bookillion.com/?friend=CODE
@@ -317,6 +355,6 @@
     }
   }
 
-  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); } };
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Try again.' })) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();

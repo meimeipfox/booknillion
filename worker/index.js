@@ -6,6 +6,7 @@ import { onRequestPost as tebexWebhook } from './tebex-webhook.js';
 import { json, fail, HttpError } from './http.js';
 import { googleSignIn, devSignIn, signOut } from './auth.js';
 import { me, setNickname, submitResult, importResults, deleteAccount } from './account.js';
+import { buyHint } from './books.js';
 import { board, friends, addFriend, acceptFriend, removeFriend } from './social.js';
 
 // public settings the page needs (the Google client id isn't a secret)
@@ -24,13 +25,14 @@ const ROUTES = {
   'POST /api/me/delete': deleteAccount,
   'POST /api/results': submitResult,
   'POST /api/results/import': importResults,
+  'POST /api/hint': buyHint,
   'GET /api/board': board,
   'GET /api/friends': friends,
   'POST /api/friends/add': addFriend,
   'POST /api/friends/accept': acceptFriend,
   'POST /api/friends/remove': removeFriend,
 };
-const NEEDS_DB = /^\/api\/(auth|me|results|board|friends)\b/;
+const NEEDS_DB = /^\/api\/(auth|me|results|hint|board|friends)\b/;
 
 export default {
   async fetch(request, env, ctx) {

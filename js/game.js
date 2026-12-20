@@ -122,7 +122,7 @@
   /* ------------------------------------------------------------ state */
   const G = {
     state: 'start', mode: 'daily', day: dayNo(), prompts: [], i: 0,
-    miles: 0, milesShown: 0, score: 0, scoreShown: 0, answers: [], timeLeft: 25, checking: false,
+    miles: 0, milesShown: 0, score: 0, scoreShown: 0, answers: [], hints: [], timeLeft: 25, checking: false,
     fall: null, introT: 0, surpriseShown: false, zone: -1,
   };
   const cam = { x: 0, y: 0 };
@@ -211,7 +211,7 @@
     const owned = hasSequel(), btn = $('#buySequel'), price = $('#sequelPrice'), note = $('#shopNote');
     if (!owned && !SEQUEL_ON_SALE) {
       btn.disabled = true; btn.textContent = 'COMING SOON';
-      price.innerHTML = `${SEQUEL_PRICE} <small>one-day pass \u00b7 coming soon</small>`;
+      price.innerHTML = `${SEQUEL_PRICE} <small>one-day pass</small>`;
       note.textContent = msg || 'The Sequel Pack opens very soon. Check back!';
       return;
     }
@@ -273,12 +273,40 @@
     try { await ensureLists(prompts); } catch (e) { starting = false; alert('Sorry, the prompts could not load. Please check your connection and try again.'); return; }
     starting = false;
     G.mode = mode; G.prompts = prompts;
-    G.i = 0; G.miles = 0; G.milesShown = 0; G.score = 0; G.scoreShown = 0; G.answers = []; phys.v = 0; phys.phase = 'idle'; G.surpriseShown = false; G.zone = -1;
+    G.i = 0; G.miles = 0; G.milesShown = 0; G.score = 0; G.scoreShown = 0; G.answers = []; G.hints = []; phys.v = 0; phys.phase = 'idle'; G.surpriseShown = false; G.zone = -1;
     show($('#start'), false); show($('#end'), false);
     G.state = 'intro'; G.introT = 0; prevBaseY = null;
     rabbit.a = 1; alice.a = 1; alice.x = -34;
     W_.SCENE_TOP.room = mode === 'sequel'; W_.ROOM.ripple = 0;
     fly.x = -70; fly.y = -36; fly.a = mode === 'sequel' ? 1 : 0;
+  }
+
+  /* ------------------------------------------------------------ hints: the commonest answer, mostly hidden.
+   * 1 free a day; more cost Books (js/account.js asks the server). A hinted answer falls no deeper than a Dormouse. */
+  const HINTS = 'bookillion.hints';
+  const hintsUsed = () => { try { const h = JSON.parse(localStorage.getItem(HINTS)); return h && h.day === G.day ? h.ids : []; } catch (e) { return []; } };
+  const noteHint = (id) => { try { localStorage.setItem(HINTS, JSON.stringify({ day: G.day, ids: [...new Set([...hintsUsed(), id])] })); } catch (e) { /* private mode */ } };
+  function paintHint(msg) {
+    const p = G.prompts[G.i], on = !!G.hints[G.i], btn = $('#hintBtn'), txt = $('#hintText');
+    btn.hidden = on; btn.disabled = false;
+    $('#hintLbl').textContent = hintsUsed().length < R_.BOOKS.freeHints ? 'HINT \u00b7 FREE' : `HINT \u00b7 ${R_.BOOKS.hint} BOOKS`;
+    txt.hidden = !on && !msg;
+    if (on) txt.innerHTML = `<b>${esc(R_.hintAnswer(p.list))}</b><small>a hinted answer falls like a Dormouse</small>`;
+    else if (msg) txt.innerHTML = msg;
+  }
+  async function useHint() {
+    if (G.state !== 'prompt' || G.hints[G.i]) return;
+    const i = G.i, p = G.prompts[i], btn = $('#hintBtn');
+    btn.disabled = true; $('#hintLbl').textContent = '\u2026';
+    const free = hintsUsed().length < R_.BOOKS.freeHints;
+    const r = window.BK_ACCOUNT ? await window.BK_ACCOUNT.hint(G.mode, G.day, p.id, free) : { ok: free, msg: 'You\u2019ve used today\u2019s free hint.' };
+    if (G.state !== 'prompt' || G.i !== i) return;               // time ran out meanwhile
+    if (!r.ok) { paintHint(r.msg); btn.disabled = false; return; }
+    G.hints[i] = true; noteHint(p.id);
+    SND.beep(660, 0.08);
+    paintHint();
+    if (r.cost) toast(`\u2212${r.cost} Books \u00b7 ${fmt(r.books)} left`);
+    $('#answer').focus();
   }
 
   function startPrompt() {
@@ -289,6 +317,7 @@
     $('#pMsg').textContent = '';
     const inp = $('#answer'); inp.value = ''; inp.disabled = false;
     $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'DRINK ME';
+    paintHint();
     show($('#hud'), true); show($('#promptCard'), true); show($('#answerBar'), true); show($('#result'), false);
     setHUD();
     setTimeout(() => inp.focus(), 60);
@@ -325,8 +354,9 @@
   }
 
   function land(res, raw) {
-    const tier = res ? tierFor(res.pct) : TIMEOUT;
-    const entry = { q: G.prompts[G.i].q, raw: raw || '', name: res ? res.name : '\u2014', pct: res ? res.pct : null, src: res ? res.src : null, tier };
+    const hinted = !!G.hints[G.i];
+    const tier = res ? (hinted ? R_.capHinted(tierFor(res.pct)) : tierFor(res.pct)) : TIMEOUT;
+    const entry = { q: G.prompts[G.i].q, raw: raw || '', name: res ? res.name : '\u2014', pct: res ? res.pct : null, src: res ? res.src : null, tier, hint: hinted };
     G.answers.push(entry);
     G.score += tier.pts;
     const from = G.miles; G.miles += tier.mi;
@@ -352,7 +382,7 @@
     $('#tierArt').style.filter = `drop-shadow(0 0 18px ${e.tier.color})`;
     $('#rTier').textContent = e.tier.name; $('#rTier').style.color = e.tier.color;
     $('#rAnswer').textContent = e.tier.id === 'timeout' ? 'no answer' : `\u201c${e.name}\u201d`;
-    $('#rPts').innerHTML = `<b>+${e.tier.pts} PTS</b> \u00b7 fell ${fmt(e.tier.mi)} mi`;
+    $('#rPts').innerHTML = `<b>+${e.tier.pts} PTS</b> \u00b7 fell ${fmt(e.tier.mi)} mi${e.hint ? ' \u00b7 \ud83d\udca1 hint' : ''}`;
     $('#rQuote').textContent = e.tier.quote;
     $('#rPct').textContent = e.pct != null ? pctText(e.pct, e.src) : '';
     $('#nextBtn').innerHTML = G.i + 1 >= G.prompts.length ? 'LAND \u25bc' : 'KEEP FALLING \u25bc';
@@ -374,7 +404,7 @@
     if (zi === W_.ZONES.length - 1 && !G.surpriseShown) {
       return runSurprise({ name: 'the centre of the earth', tier: TIERS[7], centre: true }, finish);
     }
-    const rec = { miles: G.miles, score: G.score, answers: G.answers.map((a) => ({ q: a.q, name: a.name, pct: a.pct, src: a.src, tier: a.tier.id })) };
+    const rec = { miles: G.miles, score: G.score, answers: G.answers.map((a) => ({ q: a.q, name: a.name, pct: a.pct, src: a.src, tier: a.tier.id, ...(a.hint ? { hint: true } : {}) })) };
     if (G.mode === 'daily' && !store.days[G.day]) {
       store.streak = store.lastDay === G.day - 1 ? (store.streak || 0) + 1 : 1;
       store.lastDay = G.day;
@@ -383,7 +413,7 @@
     }
     if (G.mode === 'sequel' && !store.seq[G.day]) { store.seq[G.day] = rec; save(); }   // the sequel never touches the streak
     // signed in? save it to the account too (js/account.js re-checks it on the server for the leaderboard)
-    if (window.BK_ACCOUNT) window.BK_ACCOUNT.onFall(G.mode, G.day, G.prompts.map((p) => p.id), G.answers.map((x) => (x.tier === TIMEOUT ? null : x.name)));
+    if (window.BK_ACCOUNT) window.BK_ACCOUNT.onFall(G.mode, G.day, G.prompts.map((p) => p.id), G.answers.map((x) => (x.tier === TIMEOUT ? null : x.name)), G.answers.map((x) => !!x.hint));
     showEnd();
   }
 
@@ -492,7 +522,7 @@
     ];
     $('#eQuip').textContent = quips[Math.min(quips.length - 1, Math.floor(zi / 2))];
     $('#eList').innerHTML = G.answers.map((a) =>
-      `<li><canvas class="em" data-tier="${a.tier.id}" role="img" aria-label="${a.tier.name}"></canvas><span class="eq">${esc(a.q)}</span><span class="ea">${esc(a.name)}</span><span class="et" style="color:${a.tier.color}">${a.tier.name}</span></li>`).join('');
+      `<li><canvas class="em" data-tier="${a.tier.id}" role="img" aria-label="${a.tier.name}"></canvas><span class="eq">${esc(a.q)}</span><span class="ea">${a.hint ? '\ud83d\udca1 ' : ''}${esc(a.name)}</span><span class="et" style="color:${a.tier.color}">${a.tier.name}</span></li>`).join('');
     // each answer's tier, drawn with the same pixel art as the result card (mouse, card, hare, watch…)
     for (const cv of $('#eList').querySelectorAll('canvas.em')) {
       const art = window.SPRITES.tiers[cv.dataset.tier]; if (!art) continue;
@@ -1093,6 +1123,7 @@
     $('#startBtn').addEventListener('mouseenter', () => { face.hover = true; hop.v -= 50; });
     $('#startBtn').addEventListener('mouseleave', () => { face.hover = false; });
     $('#nextBtn').onclick = next;
+    $('#hintBtn').onclick = useHint;
     $('#againBtn').onclick = () => begin('sequel');
     $('#buySequel').onclick = () => { if (hasSequel()) { $('#shopDlg').close(); begin('sequel'); } else buySequel(); };
     $('#meadowBtn').onclick = toMeadow;

@@ -32,14 +32,16 @@ async function answerList(env, request, id) {
   return byName;
 }
 
-// answers: [{ p: promptId, name: canonical answer name, or null for "too late" }] — exactly the day's seven, in order
-export async function scoreFall(env, request, mode, day, answers) {
+// answers: [{ p: promptId, name: canonical answer name, or null for "too late", h: true if a hint was used }]
+// — exactly the day's seven, in order. hinted: prompt ids the account paid a hint for that day.
+// A hinted answer scores no better than the commonest tier (trusting a.h can only lower a score).
+export async function scoreFall(env, request, mode, day, answers, hinted = new Set()) {
   if (mode !== 'daily' && mode !== 'sequel') throw new HttpError('bad_mode');
   if (!Number.isInteger(day) || day < 1 || day > 100000) throw new HttpError('bad_day');
   if (!Array.isArray(answers) || answers.length !== 7) throw new HttpError('bad_answers');
   const expected = RULES.promptsFor(await prompts(env, request), mode, day);
   let miles = 0, score = 0;
-  const clean = [];
+  const clean = [], tiers = [];
   for (let i = 0; i < 7; i++) {
     const a = answers[i] || {}, p = expected[i];
     if (a.p !== p.id) throw new HttpError('wrong_prompts');
@@ -50,8 +52,11 @@ export async function scoreFall(env, request, mode, day, answers) {
       if (pct === undefined) throw new HttpError('unknown_answer');
       tier = RULES.tierFor(pct);
     }
+    const hint = !!a.h || hinted.has(p.id);
+    if (hint) tier = RULES.capHinted(tier);
     miles += tier.mi; score += tier.pts;
-    clean.push({ p: p.id, name });
+    clean.push(hint ? { p: p.id, name, h: true } : { p: p.id, name });
+    tiers.push(tier.id);
   }
-  return { miles, score, answers: clean };
+  return { miles, score, answers: clean, tiers };
 }
