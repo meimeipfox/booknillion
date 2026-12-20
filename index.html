@@ -129,7 +129,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=78">
+  <link rel="stylesheet" href="css/style.css?v=79">
 </head>
 <body>
   <canvas id="bg"></canvas>
@@ -150,6 +150,7 @@
       <h1 class="logo" aria-label="Bookillion">Bookillion</h1>
       <div class="sub">THE DAILY FALL</div>
       <div class="rules">7 prompts · 25 seconds each · rarer answers fall deeper</div>
+      <div class="nextFall" title="A new fall starts every day at midnight UTC">NEXT FALL IN <span class="nextIn">--:--:--</span></div>
     </div>
     <div class="startBottom">
       <button id="howBtn" class="link">? HOW TO PLAY</button>
@@ -202,11 +203,15 @@
     <div class="eKicker" id="eKick">ALICE LANDED IN</div>
     <h2 id="eZone"></h2>
     <div id="eStats"></div>
+    <div id="eBooks" class="eBooks" aria-live="polite"></div>
     <div id="eQuip"></div>
-    <ol id="eList"></ol>
+    <div class="eListWrap">
+      <ol id="eList"></ol>
+      <div class="eMore" id="eMore" aria-hidden="true">▾ SCROLL FOR ALL 7</div>
+    </div>
     <div class="eBtns">
-      <button id="shareBtn" class="big small">SHARE</button>
-      <button id="againBtn" class="chip seq"><img class="bfIcon" src="assets/butterfly.png" alt="">PLAY THE SEQUEL</button>
+      <button id="shareBtn" class="big small eWide">SHARE</button>
+      <button id="againBtn" class="chip seq eWide"><img class="bfIcon" src="assets/butterfly.png" alt="">PLAY THE SEQUEL</button>
       <button id="eBoardBtn" class="chip" data-open="boardDlg" type="button">♛ LEADERBOARD</button>
       <button id="meadowBtn" class="chip">BACK TO THE MEADOW</button>
     </div>
@@ -277,7 +282,7 @@
         <img class="offerArt" src="assets/looking-glass.png" width="120" height="152" alt="">
         <div class="offerBody">
           <h4>THROUGH THE LOOKING-GLASS</h4>
-          <p>Follow the blue butterfly for <strong>7 more prompts today</strong>: a whole second fall, with its own results to share.</p>
+          <p>Follow the blue butterfly for <strong>7 more prompts every day</strong>: a whole second fall, with its own results to share.</p>
           <p class="price" id="sequelPrice">$3 <small>yours for life</small></p>
           <button type="button" id="buySequel" class="big small" disabled>COMING SOON</button>
           <p class="soon" id="shopNote" aria-live="polite">The Sequel Pack opens very soon. Check back!</p>
@@ -334,15 +339,15 @@
 
   <pre id="err" hidden></pre>
 
-  <script src="js/icons.js?v=77"></script>
-  <script src="js/title.js?v=77"></script>
-  <script src="js/prompts.js?v=77"></script>
-  <script src="js/rules.js?v=77"></script>
-  <script src="js/pixel.js?v=77"></script>
-  <script src="js/sprites.js?v=77"></script>
+  <script src="js/icons.js?v=79"></script>
+  <script src="js/title.js?v=79"></script>
+  <script src="js/prompts.js?v=79"></script>
+  <script src="js/rules.js?v=79"></script>
+  <script src="js/pixel.js?v=79"></script>
+  <script src="js/sprites.js?v=79"></script>
   <script src="js/world.js?v=79"></script>
-  <script src="js/game.js?v=78"></script>
-  <script src="js/account.js?v=77"></script>
+  <script src="js/game.js?v=79"></script>
+  <script src="js/account.js?v=79"></script>
   <script src="js/consent.js?v=1" defer></script>
 </body>
 </html>

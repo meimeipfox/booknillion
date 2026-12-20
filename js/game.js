@@ -108,11 +108,26 @@
   }
 
   /* ------------------------------------------------------------ daily */
-  const LAUNCH = new Date(2026, 11, 19);
+  // A new fall starts for everyone at the same moment: midnight UTC (the server counts days the same way).
   function dayNo(d) {
     d = d || new Date();
-    const a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    return Math.round((a - LAUNCH) / 86400000) + 1;
+    return R_.dayFromDate(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+  // time left until the next fall, as "03:24:10"
+  function untilNext() {
+    const now = new Date(), next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+    const s = Math.max(0, Math.ceil((next - now) / 1000)), two = (n) => String(n).padStart(2, '0');
+    return `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+  }
+  // the countdowns on the meadow and the end screen; when the day turns, a player who isn't mid-fall gets the new one
+  function tickNext() {
+    if (dayNo() !== G.day) {
+      if (G.state === 'start' || G.state === 'end') { location.reload(); return; }
+      for (const el of document.querySelectorAll('.nextIn')) el.textContent = 'NOW';
+      return;
+    }
+    const t = untilNext();
+    for (const el of document.querySelectorAll('.nextIn')) el.textContent = t;
   }
   // the day's prompts come from js/rules.js, so the server can check a fall against the very same seven
   const pickPrompts = (seed, daily) => R_.pickPrompts(window.PROMPTS, seed, daily);
@@ -608,10 +623,30 @@
       const art = window.SPRITES.tiers[cv.dataset.tier]; if (!art) continue;
       cv.width = art.width; cv.height = art.height; cv.getContext('2d').drawImage(art, 0, 0);
     }
-    $('#eNext').textContent = G.mode === 'daily' ? 'next fall at midnight' : 'the sequel \u2014 not counted toward your streak \u00b7 a new one at midnight';
+    $('#eNext').innerHTML = G.mode === 'daily' ? 'next fall in <span class="nextIn"></span>' : 'the sequel \u2014 not counted toward your streak \u00b7 a new one in <span class="nextIn"></span>';
+    tickNext();
     $('#eKick').textContent = G.mode === 'sequel' ? 'THROUGH THE LOOKING-GLASS, ALICE LANDED IN' : 'ALICE LANDED IN';
     show($('#againBtn'), G.mode === 'daily');
     show($('#end'), true);
+    paintEndBooks();
+    fitEndList();
+  }
+  // Books this fall earned (js/account.js fills it in once the server has counted them; kept with the fall's record)
+  function paintEndBooks() {
+    const el = $('#eBooks'), rec = results(G.mode)[G.day], n = rec && rec.books;
+    if (n > 0) el.innerHTML = `<img class="bk" src="assets/book.png" alt=""><b>+${fmt(n)}</b> BOOKS EARNED`;
+    else if (window.BK_ACCOUNT && !window.BK_ACCOUNT.signedIn()) el.innerHTML = '<img class="bk" src="assets/book.png" alt=""><button type="button" class="link" data-acct-open>SIGN IN TO COLLECT BOOKS &amp; JOIN THE LEADERBOARD</button>';
+    else el.innerHTML = '';
+  }
+  // the answers list shows three at a time and scrolls for the rest
+  function fitEndList() {
+    const list = $('#eList'), items = [...list.children], more = $('#eMore');
+    list.style.maxHeight = ''; list.scrollTop = 0;
+    if (items.length <= 3) { more.hidden = true; return; }
+    const h = items.slice(0, 3).reduce((s, li) => s + li.offsetHeight, 0);
+    list.style.maxHeight = h + 'px';
+    more.hidden = false;
+    list.onscroll = () => { more.classList.toggle('done', list.scrollTop + list.clientHeight >= list.scrollHeight - 4); };
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -1029,10 +1064,11 @@
   const PIV = 0.55;                               // Alice's pivot: her hips, 55% down the sprite
   function standY() { return -(53 * (1 - PIV) * spx()) / U; }
 
-  let playingCls = null;
+  let playingCls = null, endedCls = null;
   function render(t) {
-    const playing = G.state !== 'start' && G.state !== 'end';
+    const playing = G.state !== 'start' && G.state !== 'end', ended = G.state === 'end';
     if (playing !== playingCls) { playingCls = playing; document.body.classList.toggle('playing', playing); }
+    if (ended !== endedCls) { endedCls = ended; document.body.classList.toggle('ended', ended); }   // phones hide the side buttons here too
     const shx = (rnd() - 0.5) * shake, shy = (rnd() - 0.5) * shake;
     const camR = { x: cam.x + shx / U, y: cam.y + shy / U };
     // background at this depth's pixel dimension
@@ -1170,6 +1206,7 @@
 
   /* ------------------------------------------------------------ wiring */
   function init() {
+    tickNext(); setInterval(tickNext, 1000);
     if (!window.PIX || !window.SPRITES || !window.WORLD) {
       const d = document.getElementById('err'); d.hidden = false;
       d.textContent = 'Some game files did not load (an old copy may be cached). Hard-refresh the page: Cmd+Shift+R (Mac) or Ctrl+Shift+R.';
@@ -1304,6 +1341,12 @@
     promptIds: (mode, day) => promptsFor(mode, day).map((p) => p.id),
     toast: (t) => toast(t),
     // what the signed-in account owns: { sequel: true | false, outfits: [ids] }
+    // the server counted this fall's Books: remember them with the fall and show them on the end screen
+    setBooks: (mode, day, n) => {
+      const rec = results(mode)[day];
+      if (rec) { rec.books = n; save(); }
+      if (G.state === 'end' && G.mode === mode && G.day === day) paintEndBooks();
+    },
     setOwned: (o) => {
       const had = hasSequel();
       ownedSequel = !!(o && (o.sequel === true || (Array.isArray(o.sequel) && o.sequel.length)));

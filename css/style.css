@@ -85,6 +85,8 @@ body.playing #tools .extra { display: none; }
 @keyframes bob { 50% { transform: translateY(-4px); } }
 .sub { margin-top: 10px; font-family: var(--label); font-size: clamp(14px, 2vw, 22px); letter-spacing: .6em; color: #5b2a5e; }
 .rules { margin-top: 14px; font-size: clamp(18px, 2.3vw, 26px); color: #4a3550; letter-spacing: .06em; }
+.nextFall { margin-top: 10px; font-family: var(--label); font-size: clamp(12px, 1.4vw, 15px); letter-spacing: .25em; }
+.nextIn { font-variant-numeric: tabular-nums; letter-spacing: .08em; }
 
 .startBottom { position: absolute; left: 50%; bottom: max(4vh, 18px); transform: translateX(-50%); width: min(600px, 92vw); }
 .startMeta { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; font-family: var(--label); font-size: 13px; letter-spacing: .2em; color: rgba(245,234,214,.8); gap: 10px; flex-wrap: wrap; }
@@ -211,15 +213,33 @@ body.playing #tools .extra { display: none; }
 .eKicker { font-family: var(--label); font-size: 12px; letter-spacing: .4em; opacity: .75; }
 #eZone { font-family: var(--px); font-size: clamp(28px, 5vw, 44px); color: var(--gold); margin: 6px 0 4px; text-shadow: 3px 3px 0 var(--ink); }
 #eStats { font-size: 26px; } #eStats b { color: var(--teal); font-weight: 400; }
-#eQuip { font-size: 20px; opacity: .75; margin: 6px 0 12px; }
-#eList { list-style: none; padding: 0; margin: 0 0 16px; text-align: left; }
+#eQuip { font-size: 18px; opacity: .7; margin: 8px 0 12px; line-height: 1.15; }
+/* the answers: three at a time in a box that scrolls for the rest */
+.eListWrap { position: relative; margin: 0 0 14px; background: rgba(0,0,0,.22); border: 2px solid rgba(241,195,74,.28); }
+#eList { list-style: none; padding: 0 12px; margin: 0; text-align: left; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(241,195,74,.5) transparent; }
+#eList li:first-child { border-top: none; }
+.eMore { padding: 5px 0 6px; font-family: var(--label); font-size: 10px; letter-spacing: .25em; color: var(--gold); opacity: .8;
+  border-top: 1px solid rgba(241,195,74,.22); background: rgba(0,0,0,.25); transition: opacity .2s; }
+.eMore.done { opacity: .3; }
+/* Books earned, under the miles */
+.eBooks { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px auto 0; font-family: var(--label); font-size: 12px; letter-spacing: .2em; color: var(--cream); }
+.eBooks:empty { display: none; }
+.eBooks .bk { width: 24px; height: auto; flex: none; }
+.eBooks b { font-family: var(--body); font-weight: 400; font-size: 24px; letter-spacing: .04em; color: var(--gold); }
+.eBooks .link { font-size: 11px; letter-spacing: .16em; color: var(--gold); text-decoration: underline; text-underline-offset: 4px; line-height: 1.5; }
 #eList li { display: grid; grid-template-columns: 30px 1fr auto; grid-template-rows: auto auto; column-gap: 10px; padding: 7px 0; border-top: 1px dashed rgba(245,234,214,.2); font-size: 19px; }
 #eList .em { grid-row: span 2; width: 30px; height: 30px; object-fit: contain; align-self: center; image-rendering: pixelated; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)); }
 #eList .eq { opacity: .6; font-size: 16px; }
 #eList .ea { grid-column: 2; }
 #eList .et { grid-row: 1 / span 2; grid-column: 3; align-self: center; font-family: var(--label); font-size: 11px; letter-spacing: .15em; }
-.eBtns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
-#eNext { margin-top: 12px; font-size: 16px; opacity: .55; letter-spacing: .1em; }
+/* buttons: Share and the Sequel full width, Leaderboard and the meadow side by side, all the same height */
+.eBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.eBtns > button { width: 100%; margin: 0; min-height: 48px; padding: 10px 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 13px; letter-spacing: .16em; line-height: 1.3; }
+.eBtns .eWide { grid-column: 1 / -1; }
+#shareBtn { font-size: 15px; letter-spacing: .26em; }
+#eNext { margin-top: 10px; font-size: 16px; opacity: .6; letter-spacing: .1em; }
+.eAcct:empty { display: none; }
 
 /* ---------------- surprise */
 #surprise { position: fixed; inset: 0; z-index: 40; background: rgba(5,3,10,0); display: grid; place-items: center; }
@@ -251,7 +271,7 @@ body.playing #tools .extra { display: none; }
   .rules { margin-top: 10px; font-size: 16px; line-height: 1.35; letter-spacing: .03em; text-wrap: balance; }
 }
 .sText.low { align-self: end; margin: 0 0 9vh; }
-.sub, .rules { color: #fff6e2;
+.sub, .rules, .nextFall { color: #fff6e2;
   text-shadow: 0 1px 2px rgba(90, 12, 24, .9), 0 0 4px rgba(90, 12, 24, .75), 0 0 12px rgba(90, 12, 24, .45); }
 .sub { color: #ffffff; }
 #howBtn { background: rgba(26,16,34,.82); border: 2px solid var(--gold); padding: 9px 16px 8px; font-size: 14px; opacity: 1; box-shadow: 3px 3px 0 var(--ink); }
@@ -451,3 +471,65 @@ body.playing #tools .extra { display: none; }
 .msg .fix b { font-weight: 400; color: #2b6f74; }
 .msg .fixHow { display: block; font-family: var(--label); font-size: 11px; letter-spacing: .14em; color: #8a7a88; margin-top: 2px; }
 #answer.suggested { color: var(--teal); }
+
+/* ---------------- phones and tablets: keep the meadow clear for Alice and the Rabbit
+ * The meadow's surface sits 62% down the screen, so on a phone the title has to finish above Alice's head
+ * and the buttons have to fit in the dirt below her feet. */
+.dlg { max-height: calc(100dvh - 24px); }
+@media (max-width: 600px) {
+  .dlg { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .dlgTop { padding: 10px 10px 10px 16px; }
+  .dlgTop h2 { font-size: 18px; }
+  .titleWrap { top: max(7vh, 50px); padding: 0 58px; }
+  .logo { width: min(66vw, calc(100vw - 116px), 340px); }
+  .sub { margin-top: 6px; font-size: 11px; }
+  .rules { margin-top: 6px; font-size: 14px; line-height: 1.3; }
+  .nextFall { margin-top: 6px; font-size: 10px; letter-spacing: .2em; }
+  .startBottom { bottom: max(12px, env(safe-area-inset-bottom)); width: min(420px, calc(100vw - 24px)); text-align: center; }
+  #howBtn { font-size: 11px; letter-spacing: .22em; padding: 7px 12px 6px; margin-bottom: 10px; }
+  #startBtn { padding: 13px 8px; font-size: 13px; letter-spacing: .14em; }
+  .startMeta { margin-top: 12px; font-size: 10px; letter-spacing: .14em; }
+  .startMeta .chip { font-size: 11px; padding: 7px 10px; letter-spacing: .14em; }
+  .bfIcon { width: 18px; }
+  .legal { margin-top: 10px; gap: 4px 12px; }
+  .legal a { font-size: 9px; letter-spacing: .12em; }
+  /* the end card fills the screen: the shop and cosmetics buttons would sit on the score */
+  body.ended #tools .extra { display: none; }
+  #end { width: calc(100vw - 16px); max-height: calc(100dvh - 84px); top: calc(50% + 30px); padding: 14px 12px; }
+  #eZone { margin: 4px 0 2px; }
+  #eStats { font-size: 22px; }
+  #eQuip { display: none; }                 /* the Alice quote: kept for bigger screens */
+  .eListWrap { margin: 10px 0 12px; }
+  #eList { padding: 0 8px; }
+  #eList li { font-size: 17px; padding: 6px 0; }
+  #eList .eq { font-size: 14px; }
+  #eList .et { font-size: 9px; letter-spacing: .1em; }
+  .eBtns { gap: 8px; }
+  .eBtns > button { min-height: 44px; font-size: 12px; letter-spacing: .12em; }
+  #eNext { margin-top: 8px; font-size: 14px; }
+  /* shop: the Sequel Pack's mirror above its text, so the text gets the full width */
+  .shop .wallet { margin: 12px 14px 4px; }
+  .shopSec { margin: 14px 14px 0; }
+  .seqOffer { flex-direction: column; text-align: center; gap: 8px; }
+  .offerArt { width: 76px; }
+  .shop .offer p { font-size: 17px; }
+}
+/* short phones (iPhone SE, mini, 12/13 with Safari's bars showing): tighter still */
+@media (max-width: 600px) and (max-height: 720px) {
+  .titleWrap { top: max(5vh, 46px); }
+  .logo { width: min(58vw, calc(100vw - 116px), 300px); }
+  .rules { font-size: 13px; }
+  #startBtn { padding: 11px 8px; }
+  .startMeta { margin-top: 8px; }
+  .legal { margin-top: 6px; }
+}
+/* wide but short screens (iPad landscape, small laptops): the logo also shrinks with the height, so the title ends above Alice */
+@media (min-width: 601px) {
+  .logo { width: min(60vw, 530px, calc(100vh - 390px)); min-width: 240px; }
+}
+@media (min-width: 601px) and (max-height: 760px) {
+  .titleWrap { top: 5vh; }
+  .sub { margin-top: 6px; }
+  .rules { margin-top: 8px; font-size: 20px; }
+  .nextFall { margin-top: 6px; }
+}

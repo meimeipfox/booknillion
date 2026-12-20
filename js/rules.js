@@ -15,7 +15,7 @@
   const TIMEOUT = { id: 'timeout', name: 'TOO LATE!', pts: 0, mi: 20, emoji: '⏱️', color: '#9aa3ad', quote: '\u201cOh dear! Oh dear! I shall be too late!\u201d' };
   const tierFor = (pct) => TIERS.find((t) => pct >= t.min) || TIERS[TIERS.length - 1];
 
-  // Day 1 is the launch day. Players count days by their own local date.
+  // Day 1 is the launch day (19 Dec 2026). A new day starts for everyone at midnight UTC.
   const LAUNCH = { y: 2026, m: 11, d: 19 };
   const dayFromDate = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(LAUNCH.y, LAUNCH.m, LAUNCH.d)) / 86400000) + 1;
 
@@ -48,7 +48,7 @@
    * and each day's seven come from different themes (`cat`) whenever the deck allows. Same for everyone.
    * Prompts added later carry `since` (the first day they may appear): a new deck starts that day, so days already
    * played never change. */
-  const NEW_DAY = 3;                       // 21 Dec 2026
+  const NEW_DAY = 3;                       // 21 Dec 2026, from 00:00 UTC
   const decks = new Map();
   function deckDay(prompts, which, day) {
     const live = prompts.filter((p) => p.pool === which && (p.since || NEW_DAY) <= day);

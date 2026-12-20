@@ -101,14 +101,15 @@
     const box = $('#eAcct');
     await refreshMe();                        // they may have signed in or out in another tab
     if (!S.user) {
-      if (box) box.innerHTML = '<button type="button" class="link" data-acct-open>\u2606 SIGN IN TO JOIN THE LEADERBOARD</button>';
+      if (box) box.innerHTML = '';     // the Books line under the miles already asks them to sign in
       return;
     }
     const r = await api('/api/results', { mode, day, answers: ids.map((p, i) => ({ p, name: names[i], ...(hints[i] ? { h: true } : {}) })) });
     if (!box) return;
     if (!r.ok) { box.textContent = r.data && r.data.error === 'unknown_answer' ? 'This fall couldn\u2019t be checked, so it isn\u2019t on the leaderboard.' : 'Couldn\u2019t save this fall to your account.'; return; }
-    const earned = r.data.earned ? ` \u00b7 <img class="bkInline" src="assets/book.png" alt=""><b>+${fmt(r.data.earned)}</b> Books` : '';
-    if (mode !== 'daily') { box.innerHTML = 'Saved to your account' + earned; return; }
+    if (r.data.earned && G()) G().setBooks(mode, day, r.data.earned);
+    const earned = '';   // Books earned have their own line under the miles (BK_GAME.setBooks)
+    if (mode !== 'daily') { box.innerHTML = ''; return; }
     if (!S.user.nickname) { box.innerHTML = `Saved${earned}! <button type="button" class="link" data-acct-open>PICK A NICKNAME</button> to appear on the leaderboard.`; return; }
     const b = await api(`/api/board?day=${day}&scope=world`);
     const m = b.ok && b.data.mine;
