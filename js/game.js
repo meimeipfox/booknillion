@@ -198,18 +198,19 @@
     $('#startBtn').innerHTML = `${sp} ${label} ${sp}`;
   }
 
-  // The Sequel Pack is a $3 one-day pass, sold through Tebex (see functions/api/sequel/). Paying unlocks today's
-  // sequel in this browser. ?sequel=1 unlocks it for testing, but only on this computer (localhost).
+  // The Sequel Pack is a $3 lifetime unlock, sold through Tebex (see worker/sequel-*.js): one purchase opens a new
+  // sequel every day, for good. ?sequel=1 unlocks it for testing, but only on this computer (localhost).
   const SEQUEL_FREE = false;
   const SEQUEL_USD = 3;                   // must match the package price in Tebex
   const SEQUEL_PRICE = '$' + SEQUEL_USD;
-  // On sale yet? While false, the shop shows the pack as "coming soon" (anyone who already bought today's pass can still play).
+  // On sale yet? While false, the shop shows the pack as "coming soon" (anyone who already bought it can still play).
   const SEQUEL_ON_SALE = false;
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  // Sequel Packs bought on a signed-in account unlock on every device (js/account.js fills this in from the server).
-  const ownedSequel = new Set();
+  // A Sequel Pack bought on a signed-in account unlocks on every device (js/account.js fills this in from the server).
+  let ownedSequel = false;
   const ownedOutfits = new Set();     // outfits bought with Books on the signed-in account
-  const hasSequel = () => { if (SEQUEL_FREE || ownedSequel.has(G.day)) return true; try { return localStorage.getItem('bookillion.sequel') === String(G.day) || (isLocal && new URLSearchParams(location.search).get('sequel') === '1'); } catch (e) { return false; } };
+  // (this browser also remembers a purchase it made; older saves hold the day it was bought, which counts too)
+  const hasSequel = () => { if (SEQUEL_FREE || ownedSequel) return true; try { return !!localStorage.getItem('bookillion.sequel') || (isLocal && new URLSearchParams(location.search).get('sequel') === '1'); } catch (e) { return false; } };
 
   // ---- buying the Sequel Pack: our server asks Tebex for a checkout page; back here, it asks Tebex whether it was paid
   const PENDING = 'bookillion.sequelPending';
@@ -217,14 +218,14 @@
     const owned = hasSequel(), btn = $('#buySequel'), price = $('#sequelPrice'), note = $('#shopNote');
     if (!owned && !SEQUEL_ON_SALE) {
       btn.disabled = true; btn.textContent = 'COMING SOON';
-      price.innerHTML = `${SEQUEL_PRICE} <small>one-day pass</small>`;
+      price.innerHTML = `${SEQUEL_PRICE} <small>yours for life</small>`;
       note.textContent = msg || 'The Sequel Pack opens very soon. Check back!';
       return;
     }
     btn.disabled = false;
     btn.textContent = owned ? 'PLAY THE SEQUEL' : `BUY \u00b7 ${SEQUEL_PRICE}`;
-    price.innerHTML = owned ? 'UNLOCKED <small>for today</small>' : `${SEQUEL_PRICE} <small>one-day pass \u00b7 today\u2019s sequel</small>`;
-    note.textContent = msg || (owned ? '' : 'Sign in to buy. Secure checkout by Tebex. Unlocks today\u2019s sequel in this browser.');
+    price.innerHTML = owned ? 'UNLOCKED <small>for life</small>' : `${SEQUEL_PRICE} <small>once \u00b7 yours for life</small>`;
+    note.textContent = msg || (owned ? 'A new sequel every day.' : 'Pay once, play a new sequel every day, forever. Sign in to buy; it unlocks on every device you sign in on. Secure checkout by Tebex.');
   }
   function showShop() { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#shopDlg').showModal(); }
   const SIGN_IN_TO_BUY = 'Sign in to buy from the shop. Purchases belong to your account, so we can always help if something goes wrong.';
@@ -237,6 +238,7 @@
       const r = await fetch('/api/sequel/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: G.day }) });
       const d = await r.json().catch(() => ({}));
       if (r.status === 401 && window.BK_ACCOUNT) { paintShop(); window.BK_ACCOUNT.needSignIn(SIGN_IN_TO_BUY); return; }
+      if (d.error === 'already_owned') { ownedSequel = true; paintShop('You already own the Sequel Pack. Enjoy!'); return; }
       if (!r.ok || !d.url || !d.ident) throw new Error(d.error || 'checkout');
       try { localStorage.setItem(PENDING, JSON.stringify({ ident: d.ident, day: G.day, at: Date.now() })); } catch (e) { /* private mode */ }
       if (window.gtag) gtag('event', 'begin_checkout', { currency: 'USD', value: SEQUEL_USD, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
@@ -258,9 +260,10 @@
         const r = await fetch('/api/sequel/status?basket=' + encodeURIComponent(p.ident), { cache: 'no-store' });
         const d = await r.json();
         if (d.paid) {
-          try { localStorage.setItem('bookillion.sequel', String(G.day)); localStorage.removeItem(PENDING); } catch (e) {}
+          try { localStorage.setItem('bookillion.sequel', 'owned'); localStorage.removeItem(PENDING); } catch (e) {}
           if (window.gtag) gtag('event', 'purchase', { transaction_id: p.ident, currency: 'USD', value: SEQUEL_USD, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
-          paintShop('Thank you! Today\u2019s sequel is unlocked.');
+          ownedSequel = true;
+          paintShop('Thank you! The Sequel Pack is yours for life: a new sequel every day.');
           showShop();
           return;
         }
@@ -1267,11 +1270,10 @@
     store: () => store,
     promptIds: (mode, day) => promptsFor(mode, day).map((p) => p.id),
     toast: (t) => toast(t),
-    // what the signed-in account owns: { sequel: [days] }
+    // what the signed-in account owns: { sequel: true | false, outfits: [ids] }
     setOwned: (o) => {
       const had = hasSequel();
-      ownedSequel.clear();
-      for (const d of (o && o.sequel) || []) ownedSequel.add(d);
+      ownedSequel = !!(o && (o.sequel === true || (Array.isArray(o.sequel) && o.sequel.length)));
       ownedOutfits.clear();
       for (const id of (o && o.outfits) || []) ownedOutfits.add(id);
       // wearing an outfit this account doesn't own (e.g. signed out): back to Classic
@@ -1279,7 +1281,7 @@
       if ((R_.BOOKS.outfits[S.outfit] || 0) > 0 && !ownedOutfits.has(S.outfit)) S.setOutfit('classic');
       if (G.repaintOutfits) G.repaintOutfits();
       paintShop();
-      if (!had && hasSequel() && G.state === 'start') toast('\u2726 Today\u2019s Sequel Pack is unlocked on this device');
+      if (!had && hasSequel() && G.state === 'start') toast('\u2726 Your Sequel Pack is unlocked on this device');
     },
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

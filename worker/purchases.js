@@ -10,6 +10,11 @@ export async function recordCheckout(env, userId, basket, product, day) {
     .bind(basket, userId, product, day, now()).run();
 }
 
+// Has this account paid for the Sequel Pack? (one purchase unlocks it for good)
+export async function ownsSequel(env, userId) {
+  return !!(await env.DB.prepare("SELECT 1 FROM purchases WHERE user_id = ? AND product = 'sequel' AND status = 'paid' LIMIT 1").bind(userId).first());
+}
+
 export async function markPaid(env, basket) {
   if (!env.DB) return;
   await env.DB.prepare("UPDATE purchases SET status = 'paid', paid_at = ? WHERE basket = ? AND status = 'pending'").bind(now(), basket).run();
@@ -27,7 +32,7 @@ async function settlePending(env, userId) {
   }));
 }
 
-// What this account owns: { sequel: [days], outfits: [ids] }  (outfits are bought with Books: see books.js)
+// What this account owns: { sequel: true once a Sequel Pack is paid for (it's for life), outfits: [ids] }  (outfits are bought with Books: see books.js)
 export async function owned(env, userId) {
   await settlePending(env, userId);
   const [paid, outfits] = await Promise.all([
@@ -35,7 +40,7 @@ export async function owned(env, userId) {
     env.DB.prepare("SELECT ref FROM book_ledger WHERE user_id = ? AND reason = 'outfit'").bind(userId).all(),
   ]);
   return {
-    sequel: paid.results.filter((r) => r.product === 'sequel').map((r) => r.day),
+    sequel: paid.results.some((r) => r.product === 'sequel'),
     outfits: outfits.results.map((r) => r.ref),
   };
 }
