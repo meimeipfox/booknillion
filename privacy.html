@@ -1,11 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) for Google Analytics, stream "Bookillion" -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1S3TVF1FEN"></script>
+  <!-- Consent Mode v2: analytics and ad cookies start off in the EEA, UK and Switzerland until the player accepts
+       (js/consent.js shows the banner); on elsewhere. A saved choice is applied before the Google tag loads. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',
+               'PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted'
+    });
+    gtag('set', 'ads_data_redaction', true);
+    try {
+      var bkC = localStorage.getItem('bookillion.consent');
+      if (bkC === 'granted' || bkC === 'denied') gtag('consent', 'update', {
+        analytics_storage: bkC, ad_storage: bkC, ad_user_data: bkC, ad_personalization: bkC });
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) for Google Analytics, stream "Bookillion" -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1S3TVF1FEN"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-1S3TVF1FEN');
   </script>
@@ -68,8 +87,9 @@
       <p>Your answers are checked inside the game, on your device, against answer lists we build in advance from public sources (Wikidata, Wikipedia and Open Library). The text you type isn't sent to us or to any other service.</p>
       <h2>FONTS</h2>
       <p>Our fonts load from Google Fonts, so Google receives your IP address and browser information when the page loads. See <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</p>
-      <h2>ANALYTICS</h2>
+      <h2 id="analytics">ANALYTICS</h2>
       <p>We use Google Analytics to measure how the game is used. It uses cookies or similar technologies to collect information like the pages you visit, how long you play, your device and browser type, and your approximate location (from your IP address). We use this only in aggregate, to understand how many people play and to improve the game. Google processes this information under <a href="https://policies.google.com/privacy" rel="noopener">its privacy policy</a>. You can block it with your browser's privacy settings or the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>.</p>
+      <p><b>Your choice.</b> If you're in the European Economic Area, the United Kingdom or Switzerland, we ask before any analytics or advertising cookies are stored, and nothing is stored unless you press Accept. If you press Reject, or haven't chosen yet, Google may still receive basic signals that don't use cookies, such as that a page was loaded, which it uses only in aggregate. Players elsewhere can make the same choice. You can change your mind at any time with the <a href="#" data-consent-open>Cookie settings</a> link at the bottom of every page, or in the game under <b>Menu → Settings</b>. Your choice is saved in your browser.</p>
       <h2>HOSTING</h2>
       <p>Like most websites, the service that hosts Bookillion may keep standard technical logs, such as IP addresses, pages requested and the time of each request, to keep the site running and secure.</p>
       <h2>ADVERTISING</h2>
@@ -87,8 +107,9 @@
     </article>
   </main>
   <footer>
-    <nav aria-label="Site"><a href="about.html">About</a><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a></nav>
+    <nav aria-label="Site"><a href="about.html">About</a><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="#" data-consent-open>Cookies</a></nav>
     <small>© 2026 Bookillion · Made by two people who love books</small>
   </footer>
+  <script src="js/consent.js?v=1" defer></script>
 </body>
 </html>

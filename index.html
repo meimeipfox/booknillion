@@ -1,11 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) for Google Analytics, stream "Bookillion" -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1S3TVF1FEN"></script>
+  <!-- Consent Mode v2: analytics and ad cookies start off in the EEA, UK and Switzerland until the player accepts
+       (js/consent.js shows the banner); on elsewhere. A saved choice is applied before the Google tag loads. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',
+               'PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted'
+    });
+    gtag('set', 'ads_data_redaction', true);
+    try {
+      var bkC = localStorage.getItem('bookillion.consent');
+      if (bkC === 'granted' || bkC === 'denied') gtag('consent', 'update', {
+        analytics_storage: bkC, ad_storage: bkC, ad_user_data: bkC, ad_personalization: bkC });
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) for Google Analytics, stream "Bookillion" -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1S3TVF1FEN"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-1S3TVF1FEN');
   </script>
@@ -133,7 +152,7 @@
         <span id="fallNo">FALL #1 · STREAK 0</span>
         <button id="sequelBtn" class="chip seq">✦ SEQUEL PACK</button>
       </div>
-      <nav class="legal" aria-label="About Bookillion"><a href="about.html">About</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      <nav class="legal" aria-label="About Bookillion"><a href="about.html">About</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" data-consent-open>Cookies</a></nav>
     </div>
   </section>
 
@@ -210,7 +229,7 @@
       <button class="menuItem" data-open="wardrobeDlg"><i data-icon="cosmetics"></i>COSMETICS</button>
       <button class="menuItem" data-open="settingsDlg"><i data-icon="settings"></i>SETTINGS</button>
     </div>
-    <nav class="menuLinks" aria-label="About Bookillion"><a href="about.html">ABOUT</a><a href="support.html">SUPPORT</a><a href="privacy.html">PRIVACY</a><a href="terms.html">TERMS</a></nav>
+    <nav class="menuLinks" aria-label="About Bookillion"><a href="about.html">ABOUT</a><a href="support.html">SUPPORT</a><a href="privacy.html">PRIVACY</a><a href="terms.html">TERMS</a><a href="#" data-consent-open>COOKIES</a></nav>
   </dialog>
 
   <dialog id="shopDlg" class="dlg" aria-labelledby="shopTitle">
@@ -237,6 +256,7 @@
     <form method="dialog" class="dlgTop"><h2 id="setTitle">SETTINGS</h2><button class="dlgX" aria-label="Close">✕</button></form>
     <div class="menuList">
       <button class="menuItem" id="setSound" type="button"><i data-icon="music"></i><span>SOUND: ON</span></button>
+      <button class="menuItem" type="button" data-consent-open><span class="mi">✦</span><span>COOKIE SETTINGS</span></button>
       <button class="menuItem" data-open="howDlg">? &nbsp;HOW TO PLAY</button>
     </div>
   </dialog>
@@ -261,5 +281,6 @@
   <script src="js/sprites.js?v=60"></script>
   <script src="js/world.js?v=60"></script>
   <script src="js/game.js?v=60"></script>
+  <script src="js/consent.js?v=1" defer></script>
 </body>
 </html>
