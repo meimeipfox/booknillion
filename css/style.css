@@ -399,6 +399,7 @@ body.playing #tools .extra { display: none; }
 .bkStack { display: flex; align-items: flex-end; justify-content: center; height: 46px; }
 .bkStack .bk { width: 34px; height: auto; margin: 0 -7px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.35)); }
 .bkStack .bk:nth-child(2) { transform: translateY(-4px); }
+.bkStack .bkArt { height: 54px; width: auto; margin-top: -8px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.35)); }
 .pack b { font-weight: 400; font-size: 28px; line-height: 1; color: var(--cream); }
 .pack .pName { font-family: var(--label); font-size: 9px; letter-spacing: .2em; opacity: .75; }
 .pack .chip { margin-top: 6px; padding: 7px 10px; font-size: 12px; letter-spacing: .12em; }
