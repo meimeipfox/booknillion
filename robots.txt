@@ -1,0 +1,5 @@
+# Bookillion: everyone is welcome to index the game.
+User-agent: *
+Allow: /
+
+Sitemap: https://bookillion.com/sitemap.xml
