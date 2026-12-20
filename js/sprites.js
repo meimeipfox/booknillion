@@ -17,7 +17,7 @@
   for (const o of OUTFITS) {
     outfitImgs[o.id] = {};
     for (const p of POSES) {
-      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=14';
+      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=15';
       outfitImgs[o.id][p] = im;
     }
   }
