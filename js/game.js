@@ -968,8 +968,8 @@
     if (G.state !== 'surprise' && window.SPRITES.ready()) {
       let pose = 'twirl', flip = 1;
       if (G.state === 'start') { pose = 'stand'; flip = -1; }
-      if (G.state === 'intro' && G.mode !== 'sequel' && G.introT < 1.9) { pose = G.introT > 0.5 && G.introT < 1.6 && Math.floor(t * 7) % 2 ? 'walk' : 'stand'; flip = -1; }
-      if (G.state === 'intro' && G.mode === 'sequel' && G.introT < 3.4) { pose = G.introT > 0.6 && G.introT < 2.2 && Math.floor(t * 7) % 2 ? 'walk' : 'stand'; flip = G.introT < 2.4 ? -1 : 1; }
+      if (G.state === 'intro' && G.mode !== 'sequel' && G.introT < 1.9) { pose = G.introT > 0.5 && G.introT < 1.6 ? 'walk' + (1 + Math.floor(t * 8) % 4) : 'stand'; flip = -1; }
+      if (G.state === 'intro' && G.mode === 'sequel' && G.introT < 3.4) { pose = G.introT > 0.6 && G.introT < 2.2 ? 'walk' + (1 + Math.floor(t * 8) % 4) : 'stand'; flip = G.introT < 2.4 ? -1 : 1; }
       if (G.state === 'result' || (G.state === 'prompt' && G.checking)) pose = 'sit';
       if (G.state === 'end') pose = 'stand';
       const im = window.SPRITES.alice[pose], w = im.naturalWidth, h = im.naturalHeight;

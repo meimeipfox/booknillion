@@ -6,7 +6,7 @@
   const GOLD = ramp(['#8a5a14', '#c8901e', '#f1c34a', '#fbe07c', '#fff6c8']);
 
   /* ================================================================ Alice (artist's sprites) */
-  const POSES = ['stand', 'walk', 'twirl', 'sit'];
+  const POSES = ['stand', 'walk', 'walk1', 'walk2', 'walk3', 'walk4', 'twirl', 'sit'];
   // Outfits (cosmetics). Classic is the artist's original; the others are recoloured/reshaped from it.
   const OUTFITS = [
     { id: 'classic', name: 'Classic Alice', note: 'Blue dress, white apron' },
@@ -17,7 +17,7 @@
   for (const o of OUTFITS) {
     outfitImgs[o.id] = {};
     for (const p of POSES) {
-      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=10';
+      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=14';
       outfitImgs[o.id][p] = im;
     }
   }
