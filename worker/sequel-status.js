@@ -2,7 +2,7 @@
 // Asks Tebex directly whether the basket was paid, so the game never takes the browser's word for it.
 
 // Shared helpers for the Sequel Pack purchase (Tebex Headless API).
-// Settings live in Cloudflare Pages → Settings → Variables and Secrets, never in the page:
+// Settings live in Cloudflare → Workers & Pages → booknillion → Settings → Variables and Secrets, never in the page:
 //   TEBEX_PUBLIC_TOKEN  the webstore's public token (starts like "abcd-…")
 //   TEBEX_PRIVATE_KEY   the webstore's private key (secret) — lets us pass the buyer's IP for fraud checks
 //   TEBEX_PACKAGE_ID    the Sequel Pack package's ID (or ident) in Tebex

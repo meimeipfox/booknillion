@@ -1,0 +1,17 @@
+// Cloudflare Workers config for bookillion.com (deployed by Workers Builds with `npx wrangler deploy`).
+// The site's files are served as static assets from the project root (see .assetsignore for what's left out);
+// worker/index.js answers the /api routes for the Sequel Pack purchase and the Tebex webhook.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "booknillion",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Keep variables set in the dashboard (Tebex keys etc.) when deploying. Secrets are always kept.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

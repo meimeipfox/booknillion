@@ -1,0 +1,11 @@
+# Not part of the public site: server code, tools, config and repo files.
+worker/
+tools/
+wrangler.jsonc
+.assetsignore
+README.md
+.git
+.gitignore
+.wrangler
+.DS_Store
+node_modules

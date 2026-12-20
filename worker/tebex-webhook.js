@@ -1,6 +1,6 @@
 // POST /api/tebex/webhook  — Tebex webhook endpoint (Developers → Webhooks → Endpoints in the Tebex panel).
 // Tebex asks for a validated endpoint when a package has no deliverable. The game itself unlocks the Sequel Pack by
-// asking Tebex whether the basket was paid (functions/api/sequel/status.js), so this endpoint only has to:
+// asking Tebex whether the basket was paid (worker/sequel-status.js), so this endpoint only has to:
 //   • accept requests from Tebex's published IP addresses,
 //   • check the X-Signature header with the endpoint's secret (Cloudflare secret TEBEX_WEBHOOK_SECRET),
 //   • answer the validation.webhook handshake with the same id,
