@@ -116,9 +116,19 @@
     for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
     return idx.slice(0, 7).map((i) => pool[i]);
   }
+  // the Sequel Pack: 7 more prompts for the day (the same for everyone), never one of the day's daily seven
+  function pickSequel(day) {
+    const daily = new Set(pickPrompts(day, true).map((p) => p.id));
+    const pool = window.PROMPTS.filter((p) => !daily.has(p.id)), r = rng(day * 7919 + 13);
+    const idx = pool.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return idx.slice(0, 7).map((i) => pool[i]);
+  }
+  const promptsFor = (mode, day) => (mode === 'sequel' ? pickSequel(day) : pickPrompts(day, true));
   const STORE_KEY = 'bookillion.v1';
   const store = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } })();
   store.days = store.days || {};
+  store.seq = store.seq || {};   // Sequel Pack results, by day
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* private mode */ } };
 
   /* ------------------------------------------------------------ sound */
@@ -151,8 +161,9 @@
   const bg = $('#bg'), fg = $('#fg');
   const bctx = bg.getContext('2d'), fctx = fg.getContext('2d');
   let rEff = 1, rPulse = 0, bufKey = '';
-  const alice = { x: -34, y: -10 };
+  const alice = { x: -34, y: -10, a: 1 };
   const rabbit = { x: -14, y: 0, a: 1 };
+  const fly = { x: -60, y: -40, a: 0 };            // the blue butterfly that leads Alice to the looking-glass (sequel)
 
   function resize() {
     W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
@@ -196,15 +207,17 @@
     $('#startBtn').innerHTML = done ? '\u25bc SEE TODAY\u2019S FALL \u25bc' : '\u25bc FOLLOW THE WHITE RABBIT \u25bc';
   }
 
-  // Unlimited is a paid unlock; until payments are set up, only a stored unlock (or ?unlimited=1 for testing) opens it
-  const hasUnlimited = () => { try { return localStorage.getItem('bookillion.unlimited') === '1' || new URLSearchParams(location.search).get('unlimited') === '1'; } catch (e) { return false; } };
+  // The Sequel Pack is bought for one day at a time. Until payments are set up, only a stored purchase for today
+  // (or ?sequel=1 for testing) opens it.
+  const hasSequel = () => { try { return localStorage.getItem('bookillion.sequel') === String(G.day) || new URLSearchParams(location.search).get('sequel') === '1'; } catch (e) { return false; } };
+  const results = (mode) => (mode === 'sequel' ? store.seq : store.days);
   let starting = false;
   async function begin(mode) {
     if (starting) return;
-    if (mode === 'unlimited' && !hasUnlimited()) { document.getElementById('shopBtn').click(); return; }
+    if (mode === 'sequel' && !hasSequel()) { document.getElementById('shopBtn').click(); return; }
     SND.beep(880, 0.1);
-    if (mode === 'daily' && store.days[G.day]) { G.mode = mode; return showStoredEnd(); }
-    const prompts = mode === 'daily' ? pickPrompts(G.day, true) : pickPrompts(Math.floor(Math.random() * 1e9), false);
+    if (results(mode)[G.day]) { G.mode = mode; W_.SCENE_TOP.room = mode === 'sequel'; return showStoredEnd(); }
+    const prompts = promptsFor(mode, G.day);
     starting = true;
     try { await ensureLists(prompts); } catch (e) { starting = false; alert('Sorry, the prompts could not load. Please check your connection and try again.'); return; }
     starting = false;
@@ -212,7 +225,9 @@
     G.i = 0; G.miles = 0; G.milesShown = 0; G.score = 0; G.scoreShown = 0; G.answers = []; phys.v = 0; phys.phase = 'idle'; G.surpriseShown = false; G.zone = -1;
     show($('#start'), false); show($('#end'), false);
     G.state = 'intro'; G.introT = 0; prevBaseY = null;
-    rabbit.a = 1;
+    rabbit.a = 1; alice.a = 1; alice.x = -34;
+    W_.SCENE_TOP.room = mode === 'sequel'; W_.ROOM.ripple = 0;
+    fly.x = -70; fly.y = -36; fly.a = mode === 'sequel' ? 1 : 0;
   }
 
   function startPrompt() {
@@ -308,21 +323,22 @@
     if (zi === W_.ZONES.length - 1 && !G.surpriseShown) {
       return runSurprise({ name: 'the centre of the earth', tier: TIERS[7], centre: true }, finish);
     }
+    const rec = { miles: G.miles, score: G.score, answers: G.answers.map((a) => ({ q: a.q, name: a.name, pct: a.pct, src: a.src, tier: a.tier.id })) };
     if (G.mode === 'daily' && !store.days[G.day]) {
       store.streak = store.lastDay === G.day - 1 ? (store.streak || 0) + 1 : 1;
       store.lastDay = G.day;
       store.best = Math.max(store.best || 0, G.miles);
-      store.days[G.day] = { miles: G.miles, score: G.score, answers: G.answers.map((a) => ({ q: a.q, name: a.name, pct: a.pct, src: a.src, tier: a.tier.id })) };
-      save();
+      store.days[G.day] = rec; save();
     }
+    if (G.mode === 'sequel' && !store.seq[G.day]) { store.seq[G.day] = rec; save(); }   // the sequel never touches the streak
     showEnd();
   }
 
   function showStoredEnd() {
-    const d = store.days[G.day];
+    const d = results(G.mode)[G.day];
     G.miles = G.milesShown = d.miles; G.score = G.scoreShown = d.score; phys.v = 0; phys.phase = 'idle'; prevBaseY = null;
     G.answers = d.answers.map((a) => ({ ...a, tier: TIERS.find((t) => t.id === a.tier) || TIMEOUT }));
-    G.prompts = pickPrompts(G.day); G.i = G.prompts.length;
+    G.prompts = promptsFor(G.mode, G.day); G.i = G.prompts.length;
     show($('#start'), false);
     alice.x = 0; cam.y = W_.yOf(G.miles) - 0.22 * Hu;
     showEnd();
@@ -330,7 +346,7 @@
 
   function shareText() {
     const zi = W_.zoneIndexForMiles(G.miles);
-    const head = G.mode === 'daily' ? `BOOKILLION #${G.day}` : 'BOOKILLION \u221e';
+    const head = G.mode === 'daily' ? `BOOKILLION #${G.day}` : `BOOKILLION #${G.day} \u00b7 THROUGH THE LOOKING-GLASS`;
     return `${head} \u00b7 ${fmt(G.miles)} mi \u00b7 ${fmt(G.score)} pts\n${G.answers.map((a) => a.tier.emoji).join('')}\nLanded: ${W_.ZONES[zi].name}`;
   }
 
@@ -349,7 +365,9 @@
     $('#eQuip').textContent = quips[Math.min(quips.length - 1, Math.floor(zi / 2))];
     $('#eList').innerHTML = G.answers.map((a) =>
       `<li><span class="em">${a.tier.emoji}</span><span class="eq">${esc(a.q)}</span><span class="ea">${esc(a.name)}</span><span class="et" style="color:${a.tier.color}">${a.tier.name}</span></li>`).join('');
-    $('#eNext').textContent = G.mode === 'daily' ? 'next fall at midnight' : 'unlimited mode \u2014 not counted toward your streak';
+    $('#eNext').textContent = G.mode === 'daily' ? 'next fall at midnight' : 'the sequel \u2014 not counted toward your streak \u00b7 a new one at midnight';
+    $('#eKick').textContent = G.mode === 'sequel' ? 'THROUGH THE LOOKING-GLASS, ALICE LANDED IN' : 'ALICE LANDED IN';
+    show($('#againBtn'), G.mode === 'daily');
     show($('#end'), true);
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -358,7 +376,8 @@
     show($('#end'), false); show($('#hud'), false); show($('#result'), false);
     show($('#promptCard'), false); show($('#answerBar'), false);
     G.state = 'start'; G.miles = G.milesShown = 0; phys.v = 0; phys.phase = 'idle'; G.fall = null; prevBaseY = null;
-    alice.x = -34; rabbit.x = -14; rabbit.a = 1;
+    alice.x = -34; alice.a = 1; rabbit.x = -14; rabbit.a = 1; fly.a = 0;
+    W_.SCENE_TOP.room = false; W_.ROOM.ripple = 0; G.mode = 'daily';
     refreshStart(); show($('#start'), true);
   }
 
@@ -634,7 +653,26 @@
   let lastT = performance.now() / 1000;
   function update(dt, t) {
     let baseY;
-    if (G.state === 'intro') {
+    if (G.state === 'intro' && G.mode === 'sequel') {
+      // through the looking-glass: a blue butterfly flutters to the mirror, Alice follows it up onto the mantel
+      // and through the glass, and falls out the other side
+      if (!G.introHold) G.introT += dt;
+      const it = G.introT, stand = standY(), mirrorY = -64;
+      if (it < 2.2) { const p = Math.min(1, it / 2.2), e = p * p * (3 - 2 * p); fly.x = -70 + 70 * e + Math.sin(it * 5) * 6 * (1 - e); fly.y = -36 + (mirrorY + 36) * e + Math.sin(it * 7) * 5 * (1 - e); }
+      else { fly.x = Math.sin(it * 4) * 2; fly.y = mirrorY + Math.cos(it * 3) * 2; fly.a = Math.max(0, 1 - (it - 2.2) * 2.5); }
+      if (it > 0.6 && it < 2.2) alice.x = -34 + 34 * ((it - 0.6) / 1.6);
+      if (it >= 2.2) alice.x = 0;
+      const mantel = stand - 34;                     // standing on the mantelpiece
+      if (it < 2.2) baseY = stand;
+      else if (it < 2.6) { const p = (it - 2.2) / 0.4; baseY = stand + (mantel - stand) * p - Math.sin(p * Math.PI) * 10; }
+      else if (it < 3.3) baseY = mantel;
+      W_.ROOM.ripple = it < 2.3 ? 0 : it < 3.3 ? (it - 2.3) / 1.0 : Math.max(0, 1 - (it - 3.3) * 2);
+      alice.a = it < 2.8 ? 1 : it < 3.3 ? 1 - (it - 2.8) / 0.5 : it < 3.5 ? 0 : 1;
+      if (it >= 3.3) { const p = Math.min(1, (it - 3.5) / 1.4); baseY = it < 3.5 ? 4 : 4 + (W_.yOf(0) - 4) * p * p; }
+      if (it > 2.75 && it - dt <= 2.75) for (let i = 0; i < 6; i++) SND.beep(1600 + i * 220, 0.12, 'sine', 0.03, i * 0.06);   // the glass chimes
+      if (it > 3.5 && it - dt <= 3.5) SND.fall();
+      if (it > 4.9) { G.milesShown = 0; phys.v = 120; phys.phase = 'idle'; squash.v = -5; shake = 4; burst(0, W_.yOf(0), '#7fb8ff', 18); SND.pomf(1); fly.a = 0; startPrompt(); }
+    } else if (G.state === 'intro') {
       G.introT += dt;
       const it = G.introT;
       if (it < 0.8) { const p = it / 0.8; rabbit.x = -14 + 14 * p; rabbit.y = -Math.abs(Math.sin(p * Math.PI * 3)) * 6; }
@@ -699,7 +737,7 @@
     // camera
     let target;
     if (G.state === 'start') target = -0.62 * Hu;
-    else if (G.state === 'intro') target = Math.max(-0.62 * Hu, alice.y - 0.62 * Hu);
+    else if (G.state === 'intro') target = G.mode === 'sequel' && G.introT < 3.4 ? -0.62 * Hu : Math.max(-0.62 * Hu, alice.y - 0.62 * Hu);
     else {
       // follow her only while she drops; once she's floating the world holds still and only she bobs
       const still = phys.phase === 'drop' && G.fall ? alice.y : W_.yOf(G.miles);
@@ -708,6 +746,7 @@
       else if (G.state === 'falling') target = still - 0.28 * Hu;
       else target = still - 0.6 * Hu;
     }
+    if (G.state === 'intro' && G.mode === 'sequel' && G.introT >= 3.3 && G.introT < 3.5) cam.y = target;   // the glass flash hides the cut
     cam.y += (target - cam.y) * Math.min(1, dt * (G.state === 'falling' || G.state === 'intro' ? 7 : 3.5));
 
     // HUD numbers roll
@@ -769,7 +808,7 @@
     const S = spx();
 
     // rabbit
-    if ((G.state === 'start' || G.state === 'intro') && rabbit.a > 0) {
+    if ((G.state === 'start' || G.state === 'intro') && rabbit.a > 0 && !W_.SCENE_TOP.room) {
       const r = window.SPRITES.rabbit;
       c.globalAlpha = rabbit.a;
       c.drawImage(r, Math.round(sx(rabbit.x) - (r.width * S) / 2), Math.round(sy(rabbit.y) - (r.height - 2) * S), r.width * S, r.height * S);
@@ -779,6 +818,23 @@
         c.fillStyle = '#2a1a24'; c.textAlign = 'center';
         c.fillText('I\u2019m late!', sx(rabbit.x), sy(rabbit.y) - r.height * S - 4);
       }
+    }
+
+    // the blue butterfly
+    if (fly.a > 0 && W_.SCENE_TOP.room) {
+      const bx = Math.round(sx(fly.x)), by = Math.round(sy(fly.y)), f = Math.abs(Math.sin(t * 14)), q = Math.max(3, Math.round(S * 2));
+      c.globalAlpha = fly.a;
+      const wing = (dx, w, h, col) => { c.fillStyle = col; c.fillRect(bx + dx * q, by - h * q, w * q, h * q); };
+      const ww = 1 + Math.round(f * 3);
+      for (const s of [-1, 1]) {
+        const x = s < 0 ? -ww : 1;
+        wing(x, ww, 4, '#1f4fd1'); wing(s < 0 ? x : x + ww - 1, 1, 4, '#0b1a4a');
+        c.fillStyle = '#7fb8ff'; c.fillRect(bx + (s < 0 ? x + ww - Math.max(1, ww - 1) : x) * q, by - 3 * q, Math.max(1, ww - 1) * q, q);
+        wing(s < 0 ? -Math.max(1, ww - 1) : 1, Math.max(1, ww - 1), 2, '#2f6fe8');
+      }
+      c.fillStyle = '#0b1a4a'; c.fillRect(bx, by - 4 * q, q, 5 * q);
+      c.globalAlpha = fly.a * 0.25; c.fillStyle = '#9fd0ff'; c.fillRect(bx - 4 * q, by - 6 * q, 9 * q, 8 * q);
+      c.globalAlpha = 1;
     }
 
     // speed streaks
@@ -810,7 +866,8 @@
     if (G.state !== 'surprise' && window.SPRITES.ready()) {
       let pose = 'twirl', flip = 1;
       if (G.state === 'start') { pose = 'stand'; flip = -1; }
-      if (G.state === 'intro' && G.introT < 1.9) { pose = G.introT > 0.5 && G.introT < 1.6 && Math.floor(t * 7) % 2 ? 'walk' : 'stand'; flip = -1; }
+      if (G.state === 'intro' && G.mode !== 'sequel' && G.introT < 1.9) { pose = G.introT > 0.5 && G.introT < 1.6 && Math.floor(t * 7) % 2 ? 'walk' : 'stand'; flip = -1; }
+      if (G.state === 'intro' && G.mode === 'sequel' && G.introT < 3.4) { pose = G.introT > 0.6 && G.introT < 2.2 && Math.floor(t * 7) % 2 ? 'walk' : 'stand'; flip = G.introT < 2.4 ? -1 : 1; }
       if (G.state === 'result' || (G.state === 'prompt' && G.checking)) pose = 'sit';
       if (G.state === 'end') pose = 'stand';
       const im = window.SPRITES.alice[pose], w = im.naturalWidth, h = im.naturalHeight;
@@ -818,6 +875,7 @@
       const sY = 1 + wind * 0.08 + squash.s * 0.06 + breathe, sX = 1 - wind * 0.05 - squash.s * 0.045;
       let fx = Math.cos(spin.a); if (Math.abs(fx) < 0.15) fx = fx < 0 ? -0.15 : 0.15;
       c.save();
+      c.globalAlpha = alice.a;
       c.translate(Math.round(sx(alice.x)), Math.round(sy(alice.y)));
       c.rotate(tilt.a);
       c.scale(sX * flip * fx, sY);
@@ -825,7 +883,7 @@
       c.restore();
       // feelings pop up in a little bubble over her head
       const expr = expressFor(G.state, t);
-      const kind = expr === 'calm' ? null : expr;
+      const kind = expr === 'calm' || alice.a < 1 ? null : expr;
       if (kind !== bubble.kind) { bubble.kind = kind; bubble.at = t; }
       if (kind) {
         const b = window.SPRITES.emote(kind), age = t - bubble.at;
@@ -835,6 +893,12 @@
         c.drawImage(b, 0, -b.height * S, b.width * S, b.height * S);
         c.restore();
       }
+    }
+
+    // the looking-glass flash as Alice passes through
+    if (G.state === 'intro' && G.mode === 'sequel' && G.introT > 3.0 && G.introT < 3.9) {
+      const p = G.introT < 3.4 ? (G.introT - 3.0) / 0.4 : 1 - (G.introT - 3.4) / 0.5;
+      c.fillStyle = `rgba(214,244,240,${(Math.max(0, p) * 0.85).toFixed(2)})`; c.fillRect(0, 0, W, H);
     }
 
     // depth ruler
@@ -881,7 +945,7 @@
     refreshStart();
 
     $('#startBtn').onclick = () => begin('daily');
-    $('#unlimitedBtn').onclick = () => begin('unlimited');
+    $('#sequelBtn').onclick = () => begin('sequel');
     const howDlg = $('#howDlg');
     $('#howBtn').onclick = () => howDlg.showModal();
     howDlg.addEventListener('click', (e) => { if (e.target === howDlg) howDlg.close(); });
@@ -895,7 +959,8 @@
     $('#startBtn').addEventListener('mouseenter', () => { face.hover = true; hop.v -= 50; });
     $('#startBtn').addEventListener('mouseleave', () => { face.hover = false; });
     $('#nextBtn').onclick = next;
-    $('#againBtn').onclick = () => begin('unlimited');
+    $('#againBtn').onclick = () => begin('sequel');
+    $('#buySequel').onclick = () => { $('#buyMsg').textContent = 'Coming soon \u2014 the White Rabbit is still setting up the till.'; };
     $('#meadowBtn').onclick = toMeadow;
     $('#shareBtn').onclick = async () => {
       const txt = shareText();
@@ -945,6 +1010,11 @@
     const q = new URLSearchParams(location.search);
     if (q.get('outfit')) window.SPRITES.setOutfit(q.get('outfit'));
     const shot = q.get('shot'); if (!shot) return;
+    if (shot === 'sequel') {   // ?shot=sequel&sequel=1[&it=2.6 to hold the intro at that moment]
+      show($('#start'), false); await begin('sequel');
+      if (q.get('it')) { G.introT = parseFloat(q.get('it')); G.introHold = true; }
+      return;
+    }
     const miles = parseFloat(q.get('miles') || '0');
     G.prompts = pickPrompts(G.day, true); G.mode = 'daily';
     await ensureLists(G.prompts);

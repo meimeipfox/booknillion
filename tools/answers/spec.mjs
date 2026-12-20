@@ -1,5 +1,5 @@
 // Bookillion prompt pool. Each prompt says exactly which Wikidata facts make an answer valid.
-// level 1 = everyday prompts (used for the daily 7); level 2 = trickier, Unlimited only.
+// level 1 = everyday prompts (used for the daily 7); level 2 = trickier, Sequel Pack only.
 //
 // Source types (see build.mjs):
 //   works      books/plays by an author (Wikidata "author")

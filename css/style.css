@@ -286,8 +286,15 @@ body.playing #tools .extra { display: none; }
 .menuLinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; padding: 0 24px 22px; margin-top: -6px; }
 .menuLinks a { text-shadow: none; color: rgba(245, 234, 214, .65); }
 
-/* shop: the Unlimited offer */
+/* shop: the Sequel Pack offer */
 .offer { margin: 4px 24px 22px; padding: 16px 18px; border: 2px solid rgba(241, 195, 74, .7); background: rgba(171, 28, 14, .18); text-align: center; }
 .offer h3 { margin: 0 0 8px; font-family: var(--label); font-weight: 400; font-size: 18px; letter-spacing: .25em; color: var(--gold); }
 .offer p { margin: 0 0 8px; font-size: 20px; line-height: 1.25; color: rgba(245, 234, 214, .85); }
 .offer .soon { margin: 0; font-size: 17px; color: rgba(245, 234, 214, .6); }
+/* the Sequel Pack: looking-glass blue */
+.chip.seq { text-shadow: 2px 2px 0 #0b1a4a; background: rgba(31, 79, 209, .55); border-color: #9fd0ff; box-shadow: 0 0 0 2px rgba(11, 26, 74, .85), 3px 3px 0 2px rgba(11, 26, 74, .45); }
+.chip.seq:hover, .chip.seq:focus-visible { background: rgba(47, 111, 232, .75); border-color: #e8fbf6; }
+.offer .offerSub { margin: -4px 0 10px; font-family: var(--label); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #9fd0ff; }
+.offer .price { margin: 10px 0 10px; font-family: var(--label); font-size: 26px; color: var(--gold); }
+.offer .price small { font-size: 12px; letter-spacing: .15em; color: rgba(245, 234, 214, .7); }
+.offer #buySequel { margin: 2px auto 10px; }

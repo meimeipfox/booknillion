@@ -26,7 +26,7 @@ Answers are checked only against lists built ahead of time (no live lookups in t
 
 - `tools/answers/spec.mjs` defines every prompt and exactly which Wikidata facts make an answer valid
   (e.g. "author is Roald Dahl", "character appears in the Harry Potter series", "won the Newbery Medal").
-  `level: 1` prompts are used for the daily 7; `level: 2` prompts are Unlimited only.
+  `level: 1` prompts are used for the daily 7; the Sequel Pack draws 7 more a day from all the others (`level: 2` prompts appear only there).
 - `node tools/answers/build.mjs [prompt-id ...]` builds the lists:
   - facts from Wikidata (large queries via the QLever mirror), and every answer needs an English Wikipedia article
     (characters excepted);
@@ -45,7 +45,7 @@ Answers are checked only against lists built ahead of time (no live lookups in t
 - Falling uses real gravity, then she settles on a spring. While dropping she spins, and rare answers make her tumble. Landings add squash and stretch, screen shake and particle bursts.
 
 ## Debug
-- `?unlimited=1` unlocks Unlimited for testing (it's a paid upgrade; payments aren't wired up yet).
+- `?sequel=1` unlocks today's Sequel Pack for testing (it's a $1.99 one-day purchase; payments aren't wired up yet). `?shot=sequel&sequel=1&it=2.5` holds the looking-glass intro at a moment.
 `index.html?shot=play|result|end|surprise|fall&miles=2400` jumps straight to a state. Add `&sim=6` to run fixed physics steps per frame, for headless screenshots. With `shot=surprise`, add `&st=4` to hold the Cheshire Cat at one moment (in seconds of its act).
 
 ## The surprise

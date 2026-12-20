@@ -587,15 +587,131 @@
     R('#3a2010', -15, -2, 30, 2); R('#0e0604', -12, -1, 24, 1);
   }
 
+  /* ---------------------------------------------------------- the drawing room (the Sequel Pack: through the looking-glass) */
+  // An original Victorian drawing room: teal walls, gilded panels, a marble fireplace and the looking-glass above it.
+  // ROOM.ripple (0..1) is set by the game while Alice passes through the glass.
+  const ROOM = { ripple: 0 };
+  const SCENE_TOP = { room: false };   // which world sits on top: the meadow (daily) or the drawing room (sequel)
+  const GILT = ['#6e4a12', '#a8771f', '#d7a83a', '#f3d98a'];
+  function giltFrame(x, y, w, h, b) {          // a gilded frame b units thick, lit from the top left
+    R(GILT[1], x, y, w, h);
+    R(GILT[3], x, y, w, 1); R(GILT[3], x, y, 1, h); R(GILT[0], x, y + h - 1, w, 1); R(GILT[0], x + w - 1, y, 1, h);
+    R(GILT[2], x + 1, y + 1, w - 2, b - 1); R(GILT[2], x + 1, y + 1, b - 1, h - 2);
+    for (let i = 0; i < w; i += 3) R(GILT[3], x + i, y + Math.floor(b / 2), 1, 1);   // beading
+    for (let i = 0; i < h; i += 3) R(GILT[0], x + w - Math.ceil(b / 2), y + i, 1, 1);
+  }
+  function drawRoom(x0, x1, y0, t, Wu, Hu) {
+    const top = Math.min(y0, -260), W = x1 - x0;
+    const Wh = Math.max(W, 200), L = x0 - (Wh - W) * 0.05, Rr = x1 + (Wh - W) * 0.05;
+    // walls: deep teal, darker towards the ceiling, with a faint damask diamond
+    R('#0c2427', x0, top, W, -150 - top);
+    ditherGrad(x0, x1, -150, -10, ['#0c2427', '#10302f', '#143a38', '#184440', '#1b4b45', '#1d5049']);
+    A(0.18);
+    for (let y = -146; y < -12; y += 8) for (let x = Math.floor(x0 / 8) * 8 + ((y / 8) & 1) * 4; x < x1; x += 8) { R('#3f7d70', x, y, 1, 1); R('#3f7d70', x - 1, y + 1, 3, 1); R('#3f7d70', x, y + 2, 1, 1); }
+    A(1);
+    // a soft pool of firelight and lamplight around the hearth
+    for (let r = 70; r > 0; r -= 10) { A(0.035); disc(0, -20, r, '#e8c37a'); }
+    A(1);
+    // gilded pilasters with damask strips, framing the room
+    for (const px of [L + Wh * 0.17, Rr - Wh * 0.17]) {
+      R('#0a1d20', px - 5, -150, 10, 140);
+      R(GILT[1], px - 4, -150, 1, 140); R(GILT[1], px + 3, -150, 1, 140);
+      for (let y = -148; y < -12; y += 4) { R('#2b5a50', px - 2, y, 4, 2); R(GILT[2], px - 1, y + 1, 2, 1); R('#16362f', px - 2, y + 2, 4, 2); }
+      const tas = Math.sin(t * 0.7 + px) * 0.6;   // a bell-pull tassel
+      R(GILT[2], px + 6, -110, 1, 70); R(GILT[1], px + 5 + tas, -40, 3, 4); R(GILT[3], px + 6 + tas, -41, 1, 2);
+    }
+    // a dark old painting on the left wall, a tall window with heavy curtains on the right
+    if (W >= 150) {
+      const pxL = L + Wh * 0.05;
+      giltFrame(pxL - 2, -108, 34, 44, 3);
+      ditherGrad(pxL + 1, pxL + 29, -105, -67, ['#1d2a2c', '#263532', '#2d3b33', '#203027']);
+      disc(pxL + 15, -86, 6, '#3a4a40'); R('#4a5a48', pxL + 9, -80, 12, 12); R('#c9b98a', pxL + 13, -90, 4, 4);   // a faint portrait
+      const wx = Rr - Wh * 0.1;
+      R('#2b4f63', wx - 12, -120, 24, 88); ditherGrad(wx - 11, wx + 11, -119, -33, ['#33607a', '#2b5269', '#244458', '#1d3747']);
+      R('#173040', wx - 1, -119, 2, 86); R('#173040', wx - 11, -78, 22, 2);
+      A(0.25 + Math.sin(t * 0.4) * 0.05); R('#a8d8e6', wx - 8, -116, 5, 30); A(1);
+      for (const s of [-1, 1]) {   // curtains, swaying a little
+        const cx = wx + s * 13, sw = Math.sin(t * 0.6 + s) * 0.8;
+        R('#5a1a24', cx - 5, -124, 10, 98); R('#7a2632', cx - 3 + sw, -124, 3, 98); R('#3d0f17', cx + 3, -124, 2, 98);
+        R(GILT[2], cx - 5, -62, 10, 2);
+      }
+      R(GILT[2], wx - 20, -126, 40, 3);
+    }
+    // the chandelier hangs from the ceiling, a little out of focus in front of everything
+    { const cx = (L + Wh * 0.3), cy = -100 + Math.sin(t * 0.5) * 0.5;
+      R(GILT[1], cx, -170, 1, 170 + cy);
+      R(GILT[2], cx - 14, cy, 29, 2); R(GILT[1], cx - 9, cy + 3, 19, 2); R(GILT[2], cx - 2, cy - 4, 5, 10);
+      for (const dx of [-14, -7, 7, 14, 0]) {
+        R(GILT[2], cx + dx - 1, cy - 3, 3, 3); R('#f3ead2', cx + dx, cy - 7, 1, 4);
+        const f = 0.6 + Math.sin(t * 9 + dx) * 0.25; A(f); R('#ffd77a', cx + dx, cy - 9, 1, 2); A(0.12 * f); disc(cx + dx, cy - 9, 5, '#ffe2a0'); A(1);
+      }
+      for (let i = 0; i < 6; i++) { R('#bfe6e2', cx - 12 + i * 5, cy + 5 + (i % 2) * 2, 1, 3); }   // crystal drops
+    }
+    // the looking-glass over the mantel
+    const mw = 44, mh = 58, mx = -mw / 2, my = -35 - mh;
+    giltFrame(mx - 4, my - 4, mw + 8, mh + 8, 4);
+    R(GILT[2], -8, my - 9, 16, 5); R(GILT[3], -3, my - 12, 6, 3); R(GILT[1], -12, my - 6, 24, 2);   // the crest
+    ditherGrad(mx, mx + mw, my, my + mh, ['#4f8f8a', '#3f7c78', '#336a68', '#2b5d5c', '#255152']);
+    // what the glass shows: the room again, dim and backwards (the chandelier, the far wall)
+    A(0.35); R('#1b4741', mx, my + mh - 16, mw, 16); R(GILT[1], mx + 30, my + 4, 1, 10); R(GILT[2], mx + 24, my + 14, 13, 1);
+    R('#5a1a24', mx + 2, my + 10, 6, 40); A(1);
+    // sheen
+    A(0.22); for (let i = 0; i < 3; i++) R('#e8fbf6', mx + 6 + i * 9 + Math.sin(t * 0.3) * 2, my + 4 + i * 2, 2, mh - 12 - i * 4); A(1);
+    // ripples while Alice steps through
+    if (ROOM.ripple > 0) {
+      const p = ROOM.ripple;
+      for (let k = 0; k < 4; k++) {
+        const r = ((t * 22 + k * 7) % 28) * (0.4 + p), a = Math.max(0, 0.55 - r / 40) * Math.min(1, p * 3);
+        A(a);
+        for (let ang = 0; ang < Math.PI * 2; ang += 0.09) {
+          const x = Math.cos(ang) * r, y = Math.sin(ang) * r * 1.25;
+          if (Math.abs(x) < mw / 2 - 1 && Math.abs(y + 0) < mh / 2 - 1) R('#e8fbf6', x, my + mh / 2 + y, 1, 1);
+        }
+      }
+      A(p * 0.5); R('#bdeee6', mx, my, mw, mh); A(1);
+    }
+    // the mantelpiece and marble fireplace
+    R('#e9e6df', -30, -34, 60, 3); R('#ffffff', -30, -34, 60, 1); R('#b8b4ab', -29, -31, 58, 2);
+    R('#dcd8cf', -26, -29, 52, 29);
+    R('#c9c4ba', -26, -29, 3, 29); R('#c9c4ba', 23, -29, 3, 29);
+    for (let i = 0; i < 9; i++) R('#b9b3a6', -24 + hash(i, 3, 91) * 48, -28 + hash(i, 4, 91) * 26, 2 + hash(i, 5, 91) * 4, 1);   // marble veins
+    // painted tiles around the opening
+    for (let i = 0; i < 8; i++) { const x = -20 + i * 5; R('#efe9dc', x, -26, 4, 4); R(['#3f7d70', '#c27a3a', '#8a2a35'][i % 3], x + 1, -25, 2, 2); }
+    for (let j = 0; j < 4; j++) for (const x of [-21, 17]) { R('#efe9dc', x, -21 + j * 5, 4, 4); R('#3f7d70', x + 1, -20 + j * 5, 2, 2); }
+    // the grate: dark, with a low fire
+    R('#14100e', -16, -21, 32, 21);
+    for (let i = 0; i < 7; i++) { const h = 3 + Math.abs(Math.sin(t * 6 + i * 1.7)) * 4; R(i % 2 ? '#f2a33a' : '#d9532c', -9 + i * 3, -3 - h, 2, h); }
+    R('#3a2a20', -12, -3, 24, 2); for (let i = 0; i < 6; i++) R('#2a2420', -14 + i * 5, -13, 1, 11);   // fire guard bars
+    R('#6e6a66', -15, -13, 30, 1);
+    // on the mantel: a red vase (left) and a clock under a glass dome (right)
+    { const vx = -22; R('#8a1d1d', vx - 3, -46, 6, 10); R('#a82a24', vx - 2, -46, 2, 9); R('#5a1010', vx - 1, -49, 2, 3); R(GILT[2], vx - 3, -37, 6, 2); R(GILT[1], vx - 4, -36, 8, 2); R('#e6c06a', vx, -43, 1, 3); }
+    { const cx = 19; A(0.35); R('#d8f2ee', cx - 5, -48, 10, 13); A(1); R('#e8fbf6', cx - 4, -49, 8, 1); R('#e8fbf6', cx - 5, -48, 1, 13);
+      disc(cx, -41, 3, GILT[2]); R('#f6f0dc', cx - 1, -42, 2, 2); R('#2a1a10', cx, -42 + (Math.floor(t) % 2), 1, 1); R('#efe9dc', cx - 5, -36, 10, 1); }
+    // a brass fire-iron stand to the side, a velvet footstool
+    R(GILT[1], -38, -24, 1, 24); R(GILT[2], -40, -26, 5, 2); R(GILT[1], -41, -16, 7, 1); R('#8a8a82', -40, -12, 1, 12);
+    R('#5a1a24', 30, -8, 16, 6); R('#7a2632', 30, -8, 16, 2); R(GILT[1], 31, -2, 1, 2); R(GILT[1], 44, -2, 1, 2);
+    // the skirting board and the floor: dark boards and a patterned rug
+    R('#0a1a1c', x0, -10, W, 2); R('#e2ddd2', x0, -10, W, 1);
+    R('#3a2416', x0, -8, W, 8);
+    for (let i = Math.floor(x0 / 14) - 1; i * 14 < x1; i++) R('#2e1c10', i * 14 + (hash(i, 1, 93) * 4 | 0), -8, 1, 8);
+    R('#4a2e1c', x0, -8, W, 1);
+    R('#6a1c24', -46, -6, 92, 6); R('#8a2a32', -45, -6, 90, 1);
+    for (let i = 0; i < 15; i++) { const x = -42 + i * 6; R(i % 2 ? '#c99a4a' : '#2b5a50', x, -4, 3, 2); }
+    R('#3d0f17', -46, -1, 92, 1);
+  }
+
   function drawTunnel(x0, x1, t) {
     ctx.fillStyle = pattern('dirt'); ctx.fillRect(x0, 0, x1 - x0, B0);
-    R('#4a8a30', x0, 0, x1 - x0, 2); R('#2f5e1f', x0, 2, x1 - x0, 1);
-    for (let i = Math.floor(x0 / 2); i * 2 < x1; i++) { const h = hash(i, 8, 71); if (h < 0.35) R(h < 0.15 ? '#2f5e1f' : '#3f7a2a', i * 2, 3, 1, 1 + h * 5); }
-    for (let y = 0; y < 40; y += 1) { // the hole itself, fading into the dark below
+    if (SCENE_TOP.room) { R('#2a1a10', x0, 0, x1 - x0, 3); R('#1a0f08', x0, 3, x1 - x0, 1); }
+    else {
+      R('#4a8a30', x0, 0, x1 - x0, 2); R('#2f5e1f', x0, 2, x1 - x0, 1);
+      for (let i = Math.floor(x0 / 2); i * 2 < x1; i++) { const h = hash(i, 8, 71); if (h < 0.35) R(h < 0.15 ? '#2f5e1f' : '#3f7a2a', i * 2, 3, 1, 1 + h * 5); }
+    }
+    if (!SCENE_TOP.room) for (let y = 0; y < 40; y += 1) { // the hole itself, fading into the dark below
       const a = Math.max(0, 0.92 - y / 40);
       R(`rgba(18,8,4,${a.toFixed(2)})`, -12, y, 24, 1); R(`rgba(58,32,16,${a.toFixed(2)})`, -13, y, 1, 1); R(`rgba(58,32,16,${a.toFixed(2)})`, 12, y, 1, 1);
     }
-    for (let i = 0; i < 9; i++) {
+    if (!SCENE_TOP.room) for (let i = 0; i < 9; i++) {
       const x = -11 + hash(i, 1, 81) * 22, len = 6 + hash(i, 2, 81) * 18;
       for (let k = 0; k < len; k += 2) R('#4a2616', x + Math.sin(t + i + k * 0.2) * 1, k, 1, 2);
     }
@@ -748,7 +864,7 @@
     K = k;
     ctx.setTransform(k, 0, 0, k, Math.round(-cam.x * k), Math.round(-cam.y * k));
     const x0 = cam.x - 2, x1 = cam.x + Wu + 2, y0 = cam.y - 2, y1 = cam.y + Hu + 2;
-    if (y0 < 0) drawSurface(x0, x1, y0, t, Wu, Hu);
+    if (y0 < 0) (SCENE_TOP.room ? drawRoom : drawSurface)(x0, x1, y0, t, Wu, Hu);
     if (y0 < B0 && y1 > 0) drawTunnel(x0, x1, t);
     const first = Math.max(0, Math.floor((y0 - B0) / ZH));
     const last = Math.min(ZONES.length - 1, Math.floor((y1 - B0) / ZH));
@@ -800,5 +916,5 @@
     }
   }
 
-  window.WORLD = { ZONES, B0, ZH, yOf, milesOf, zoneAtY, zoneIndexForMiles, draw, hash };
+  window.WORLD = { ZONES, B0, ZH, yOf, milesOf, zoneAtY, zoneIndexForMiles, draw, hash, ROOM, SCENE_TOP };
 })();
