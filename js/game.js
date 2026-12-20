@@ -227,10 +227,62 @@
     $('#startBtn').innerHTML = done ? '\u25bc SEE TODAY\u2019S FALL \u25bc' : '\u25bc FOLLOW THE WHITE RABBIT \u25bc';
   }
 
-  // The Sequel Pack is FREE while we test it. When it becomes a paid one-day purchase, set SEQUEL_FREE to false:
-  // then only a stored purchase for today (or ?sequel=1 for testing) opens it.
-  const SEQUEL_FREE = true;
-  const hasSequel = () => { if (SEQUEL_FREE) return true; try { return localStorage.getItem('bookillion.sequel') === String(G.day) || new URLSearchParams(location.search).get('sequel') === '1'; } catch (e) { return false; } };
+  // The Sequel Pack is a $2 one-day pass, sold through Tebex (see functions/api/sequel/). Paying unlocks today's
+  // sequel in this browser. ?sequel=1 unlocks it for testing, but only on this computer (localhost).
+  const SEQUEL_FREE = false;
+  const SEQUEL_PRICE = '$2';
+  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const hasSequel = () => { if (SEQUEL_FREE) return true; try { return localStorage.getItem('bookillion.sequel') === String(G.day) || (isLocal && new URLSearchParams(location.search).get('sequel') === '1'); } catch (e) { return false; } };
+
+  // ---- buying the Sequel Pack: our server asks Tebex for a checkout page; back here, it asks Tebex whether it was paid
+  const PENDING = 'bookillion.sequelPending';
+  function paintShop(msg) {
+    const owned = hasSequel(), btn = $('#buySequel'), price = $('#sequelPrice'), note = $('#shopNote');
+    btn.disabled = false;
+    btn.textContent = owned ? 'PLAY TODAY\u2019S SEQUEL' : `BUY \u00b7 ${SEQUEL_PRICE}`;
+    price.innerHTML = owned ? 'UNLOCKED <small>for today</small>' : `${SEQUEL_PRICE} <small>one-day pass \u00b7 today\u2019s sequel</small>`;
+    note.textContent = msg || (owned ? '' : 'Secure checkout by Tebex. Unlocks today\u2019s sequel in this browser.');
+  }
+  function showShop() { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#shopDlg').showModal(); }
+  async function buySequel() {
+    const btn = $('#buySequel');
+    btn.disabled = true; btn.textContent = 'OPENING CHECKOUT\u2026';
+    try {
+      const r = await fetch('/api/sequel/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: G.day }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.url || !d.ident) throw new Error(d.error || 'checkout');
+      try { localStorage.setItem(PENDING, JSON.stringify({ ident: d.ident, day: G.day, at: Date.now() })); } catch (e) { /* private mode */ }
+      if (window.gtag) gtag('event', 'begin_checkout', { currency: 'USD', value: 2, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
+      location.href = d.url;
+    } catch (e) {
+      paintShop('Checkout couldn\u2019t open just now. Please try again in a moment.');
+    }
+  }
+  async function confirmSequel() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(PENDING)); } catch (e) { p = null; }
+    const q = new URLSearchParams(location.search), back = q.get('sequel');
+    if (back) history.replaceState(null, '', location.pathname);       // tidy the address bar
+    if (back === 'cancel') { try { localStorage.removeItem(PENDING); } catch (e) {} return; }
+    if (!p || !p.ident || Date.now() - (p.at || 0) > 864e5) { try { localStorage.removeItem(PENDING); } catch (e) {} return; }
+    const tries = back === 'paid' ? 8 : 1;                               // payment can take a few seconds to settle
+    for (let i = 0; i < tries; i++) {
+      try {
+        const r = await fetch('/api/sequel/status?basket=' + encodeURIComponent(p.ident), { cache: 'no-store' });
+        const d = await r.json();
+        if (d.paid) {
+          try { localStorage.setItem('bookillion.sequel', String(G.day)); localStorage.removeItem(PENDING); } catch (e) {}
+          if (window.gtag) gtag('event', 'purchase', { transaction_id: p.ident, currency: 'USD', value: 2, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
+          paintShop('Thank you! Today\u2019s sequel is unlocked.');
+          showShop();
+          return;
+        }
+        if (d.missing) break;
+      } catch (e) { /* network hiccup: try again */ }
+      if (i < tries - 1) await new Promise((res) => setTimeout(res, 2500));
+    }
+    if (back === 'paid') { paintShop('We couldn\u2019t confirm your payment yet. Reload in a minute, or email owner@bookillion.com.'); showShop(); }
+  }
   const results = (mode) => (mode === 'sequel' ? store.seq : store.days);
   let starting = false;
   async function begin(mode) {
@@ -1062,7 +1114,7 @@
     $('#startBtn').addEventListener('mouseleave', () => { face.hover = false; });
     $('#nextBtn').onclick = next;
     $('#againBtn').onclick = () => begin('sequel');
-    $('#buySequel').onclick = () => { $('#shopDlg').close(); begin('sequel'); };
+    $('#buySequel').onclick = () => { if (hasSequel()) { $('#shopDlg').close(); begin('sequel'); } else buySequel(); };
     $('#meadowBtn').onclick = toMeadow;
     $('#shareBtn').onclick = openShare;
     const snd = $('#soundBtn');
@@ -1099,7 +1151,8 @@
     };
     $('#menuDlg').addEventListener('close', resetHome);
     $('#menuBtn').onclick = () => openDlg('menuDlg');
-    $('#shopBtn').onclick = () => openDlg('shopDlg');
+    $('#shopBtn').onclick = () => { paintShop(); openDlg('shopDlg'); };
+    paintShop(); confirmSequel();
     $('#wardrobeBtn').onclick = () => { paintOutfits(); openDlg('wardrobeDlg'); };
     $('#settingsBtn').onclick = () => openDlg('settingsDlg');
     for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => { if (b.dataset.open === 'wardrobeDlg') paintOutfits(); openDlg(b.dataset.open); };

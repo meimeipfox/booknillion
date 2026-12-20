@@ -282,7 +282,7 @@ body.playing #tools .extra { display: none; }
 @media (max-width: 600px) { .outfitGrid { grid-template-columns: repeat(3, 1fr); gap: 6px; } }
 
 /* links to the info pages */
-.legal { display: flex; justify-content: center; gap: 18px; margin-top: 14px; pointer-events: auto; }
+.legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 14px; pointer-events: auto; max-width: 100%; }
 .legal a, .menuLinks a { font-family: var(--label); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 246, 236, .8); text-decoration: none;
   text-shadow: 0 1px 2px rgba(90, 12, 24, .9), 0 0 4px rgba(90, 12, 24, .7); }
 .legal a:hover, .legal a:focus-visible, .menuLinks a:hover, .menuLinks a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 3px; outline: none; }
