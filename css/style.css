@@ -301,6 +301,7 @@ body.playing #tools .extra { display: none; }
 .offer .price { margin: 10px 0 10px; font-family: var(--label); font-size: 26px; color: var(--gold); }
 .offer .price small { font-size: 12px; letter-spacing: .15em; color: rgba(245, 234, 214, .7); }
 .offer #buySequel { margin: 2px auto 10px; }
+.offer #buySequel:disabled { opacity: .55; cursor: default; filter: grayscale(.4); transform: none; box-shadow: none; }
 /* menu: back to the main menu */
 .menuItem .mi { width: 32px; flex: none; text-align: center; font-size: 26px; line-height: 1; }
 .menuItem.warn { background: rgba(196, 30, 58, .9); color: #fff; }

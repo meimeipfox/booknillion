@@ -231,6 +231,8 @@
   // sequel in this browser. ?sequel=1 unlocks it for testing, but only on this computer (localhost).
   const SEQUEL_FREE = false;
   const SEQUEL_PRICE = '$2';
+  // On sale yet? While false, the shop shows the pack as "coming soon" (anyone who already bought today's pass can still play).
+  const SEQUEL_ON_SALE = false;
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const hasSequel = () => { if (SEQUEL_FREE) return true; try { return localStorage.getItem('bookillion.sequel') === String(G.day) || (isLocal && new URLSearchParams(location.search).get('sequel') === '1'); } catch (e) { return false; } };
 
@@ -238,6 +240,12 @@
   const PENDING = 'bookillion.sequelPending';
   function paintShop(msg) {
     const owned = hasSequel(), btn = $('#buySequel'), price = $('#sequelPrice'), note = $('#shopNote');
+    if (!owned && !SEQUEL_ON_SALE) {
+      btn.disabled = true; btn.textContent = 'COMING SOON';
+      price.innerHTML = `${SEQUEL_PRICE} <small>one-day pass \u00b7 coming soon</small>`;
+      note.textContent = msg || 'The Sequel Pack opens very soon. Check back!';
+      return;
+    }
     btn.disabled = false;
     btn.textContent = owned ? 'PLAY TODAY\u2019S SEQUEL' : `BUY \u00b7 ${SEQUEL_PRICE}`;
     price.innerHTML = owned ? 'UNLOCKED <small>for today</small>' : `${SEQUEL_PRICE} <small>one-day pass \u00b7 today\u2019s sequel</small>`;
@@ -245,6 +253,7 @@
   }
   function showShop() { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#shopDlg').showModal(); }
   async function buySequel() {
+    if (!SEQUEL_ON_SALE) return;
     const btn = $('#buySequel');
     btn.disabled = true; btn.textContent = 'OPENING CHECKOUT\u2026';
     try {
