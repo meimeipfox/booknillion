@@ -476,7 +476,10 @@
     $('#tierArt').style.filter = `drop-shadow(0 0 18px ${e.tier.color})`;
     $('#rTier').textContent = e.tier.name; $('#rTier').style.color = e.tier.color;
     $('#rAnswer').textContent = e.tier.id === 'timeout' ? 'no answer' : `\u201c${e.name}\u201d`;
-    $('#rPts').innerHTML = `<b>+${e.tier.pts} PTS</b> \u00b7 fell ${fmt(e.tier.mi)} mi${e.hint ? ' \u00b7 \ud83d\udca1 hint' : ''}`;
+    // Books this answer earns (signed-in players collect them when the fall is saved; a hinted answer earns a Dormouse's)
+    const bk = window.BK_ACCOUNT && window.BK_ACCOUNT.signedIn() ? R_.BOOKS.tier[e.tier.id] || 0 : 0;
+    $('#rPts').innerHTML = `<b>+${e.tier.pts} PTS</b> \u00b7 fell ${fmt(e.tier.mi)} mi${e.hint ? ' \u00b7 \ud83d\udca1 hint' : ''}`
+      + (bk ? `<span class="rBooks"><img class="bkInline" src="assets/book.png" alt="">+${bk} Books</span>` : '');
     $('#rQuote').textContent = e.tier.quote;
     $('#rPct').textContent = e.pct != null ? pctText(e.pct, e.src) : '';
     $('#nextBtn').innerHTML = G.i + 1 >= G.prompts.length ? 'LAND <i class="spade" aria-hidden="true"></i>' : 'KEEP FALLING <i class="spade" aria-hidden="true"></i>';

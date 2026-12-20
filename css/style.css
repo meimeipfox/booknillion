@@ -552,3 +552,7 @@ body.playing #tools .extra { display: none; }
   .rQuote { font-size: 15px; }
   .rPct { margin-bottom: 10px; }
 }
+
+/* the Books an answer earns, on the result card */
+.rBooks { display: block; font-size: .75em; color: var(--gold); margin-top: 2px; letter-spacing: .06em; }
+.rBooks .bkInline { width: 1em; vertical-align: -.12em; margin: 0 5px 0 0; image-rendering: pixelated; }
