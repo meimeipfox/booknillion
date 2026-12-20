@@ -94,6 +94,7 @@
     daily: 10,            // for finishing the day's fall
     streakPer: 2,         // + 2 a day of streak…
     streakMax: 20,        // …up to 20
+    sequel: 0.5,          // a Sequel fall earns half its answers' Books (rounded up), and no daily or streak bonus
     hint: 15,             // each hint after the free one
     freeHints: 3,         // free hints a day when signed in…
     freeHintsGuest: 1,    // …and when not
@@ -103,6 +104,7 @@
   function booksFor(tierIds, mode, streak) {
     let n = tierIds.reduce((s, id) => s + (BOOKS.tier[id] || 0), 0);
     if (mode === 'daily') n += BOOKS.daily + Math.min(BOOKS.streakMax, BOOKS.streakPer * Math.max(0, (streak || 0) - 1));
+    else n = Math.ceil(n * BOOKS.sequel);
     return n;
   }
   // A hint shows the most common answer with most letters hidden: "The Jungle Book" → "T__ J_____ B___".
