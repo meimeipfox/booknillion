@@ -203,7 +203,9 @@
   // On sale yet? While false, the shop shows the pack as "coming soon" (anyone who already bought today's pass can still play).
   const SEQUEL_ON_SALE = false;
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const hasSequel = () => { if (SEQUEL_FREE) return true; try { return localStorage.getItem('bookillion.sequel') === String(G.day) || (isLocal && new URLSearchParams(location.search).get('sequel') === '1'); } catch (e) { return false; } };
+  // Sequel Packs bought on a signed-in account unlock on every device (js/account.js fills this in from the server).
+  const ownedSequel = new Set();
+  const hasSequel = () => { if (SEQUEL_FREE || ownedSequel.has(G.day)) return true; try { return localStorage.getItem('bookillion.sequel') === String(G.day) || (isLocal && new URLSearchParams(location.search).get('sequel') === '1'); } catch (e) { return false; } };
 
   // ---- buying the Sequel Pack: our server asks Tebex for a checkout page; back here, it asks Tebex whether it was paid
   const PENDING = 'bookillion.sequelPending';
@@ -216,7 +218,7 @@
       return;
     }
     btn.disabled = false;
-    btn.textContent = owned ? 'PLAY TODAY\u2019S SEQUEL' : `BUY \u00b7 ${SEQUEL_PRICE}`;
+    btn.textContent = owned ? 'PLAY THE SEQUEL' : `BUY \u00b7 ${SEQUEL_PRICE}`;
     price.innerHTML = owned ? 'UNLOCKED <small>for today</small>' : `${SEQUEL_PRICE} <small>one-day pass \u00b7 today\u2019s sequel</small>`;
     note.textContent = msg || (owned ? '' : 'Sign in to buy. Secure checkout by Tebex. Unlocks today\u2019s sequel in this browser.');
   }
@@ -1220,6 +1222,14 @@
     store: () => store,
     promptIds: (mode, day) => promptsFor(mode, day).map((p) => p.id),
     toast: (t) => toast(t),
+    // what the signed-in account owns: { sequel: [days] }
+    setOwned: (o) => {
+      const had = hasSequel();
+      ownedSequel.clear();
+      for (const d of (o && o.sequel) || []) ownedSequel.add(d);
+      paintShop();
+      if (!had && hasSequel() && G.state === 'start') toast('\u2726 Today\u2019s Sequel Pack is unlocked on this device');
+    },
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -3,6 +3,7 @@ import { json, fail, readJson, sameOrigin, now, serverDay, HttpError } from './h
 import { requireUser, currentUser } from './auth.js';
 import { RULES, scoreFall } from './scoring.js';
 import { awardFall, hintedPrompts } from './books.js';
+import { owned } from './purchases.js';
 
 // ---- nicknames: 3–16 letters, numbers or underscores; unique; nothing rude or official-looking
 const BLOCK = ['fuck', 'shit', 'cunt', 'nigg', 'fag', 'bitch', 'whore', 'slut', 'rape', 'nazi', 'hitler', 'dick', 'cock',
@@ -36,7 +37,7 @@ export async function me({ request, env }) {
   const u = await currentUser(request, env);
   if (!u) return json({ user: null });
   const day = parseInt(new URL(request.url).searchParams.get('day'), 10);
-  return json({ user: publicUser(u), stats: await stats(env, u.id, day) });
+  return json({ user: publicUser(u), stats: await stats(env, u.id, day), owned: await owned(env, u.id) });
 }
 
 // POST /api/me/nickname { nickname }
@@ -106,6 +107,7 @@ export async function deleteAccount({ request, env }) {
     env.DB.prepare('DELETE FROM friends WHERE user_a = ? OR user_b = ?').bind(u.id, u.id),
     env.DB.prepare('DELETE FROM results WHERE user_id = ?').bind(u.id),
     env.DB.prepare('DELETE FROM book_ledger WHERE user_id = ?').bind(u.id),
+    env.DB.prepare('DELETE FROM purchases WHERE user_id = ?').bind(u.id),
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id),
   ]);

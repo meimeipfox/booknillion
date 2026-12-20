@@ -38,7 +38,10 @@
   }
   async function refreshMe() {
     const r = await api('/api/me?day=' + G().day());
-    if (r.ok) { S.user = r.data.user; S.stats = r.data.stats || null; }
+    if (r.ok) {
+      S.user = r.data.user; S.stats = r.data.stats || null;
+      if (G().setOwned) G().setOwned(r.data.owned || {});      // purchases follow the account to every device
+    }
     else if (S.user === undefined) S.user = null;
     return S.user;
   }
@@ -104,7 +107,7 @@
     const r = await api('/api/results', { mode, day, answers: ids.map((p, i) => ({ p, name: names[i], ...(hints[i] ? { h: true } : {}) })) });
     if (!box) return;
     if (!r.ok) { box.textContent = r.data && r.data.error === 'unknown_answer' ? 'This fall couldn\u2019t be checked, so it isn\u2019t on the leaderboard.' : 'Couldn\u2019t save this fall to your account.'; return; }
-    const earned = r.data.earned ? ` \u00b7 <b>+${fmt(r.data.earned)}</b> Books` : '';
+    const earned = r.data.earned ? ` \u00b7 <img class="bkInline" src="assets/book.png" alt=""><b>+${fmt(r.data.earned)}</b> Books` : '';
     if (mode !== 'daily') { box.innerHTML = 'Saved to your account' + earned; return; }
     if (!S.user.nickname) { box.innerHTML = `Saved${earned}! <button type="button" class="link" data-acct-open>PICK A NICKNAME</button> to appear on the leaderboard.`; return; }
     const b = await api(`/api/board?day=${day}&scope=world`);

@@ -17,7 +17,6 @@
     friends: line('<path d="M256 452L84 280a104 104 0 0 1 172-152a104 104 0 0 1 172 152z"/>'),
     board: line('<path d="M56 144l104 144 96-192 96 192 104-144-40 248H96z"/><path d="M96 448h320"/>'),
     help: line('<circle cx="256" cy="256" r="216"/><path d="M188 200a68 68 0 1 1 100 60c-22 12-32 28-32 52"/><circle cx="256" cy="384" r="10" fill="currentColor"/>'),
-    books: line('<path d="M256 120c-56-40-136-52-216-40v336c80-12 160 0 216 40c56-40 136-52 216-40V80c-80-12-160 0-216 40z"/><path d="M256 120v336"/>'),
     hint: line('<path d="M184 352c0-56-80-88-80-176a152 152 0 0 1 304 0c0 88-80 120-80 176z"/><path d="M200 416h112"/><path d="M224 472h64"/>'),
     cookie: line('<path d="M256 40a216 216 0 1 0 216 216a80 80 0 0 1-104-88a80 80 0 0 1-112-128z"/><circle cx="176" cy="216" r="12" fill="currentColor"/><circle cx="224" cy="352" r="12" fill="currentColor"/><circle cx="336" cy="312" r="12" fill="currentColor"/>'),
   };

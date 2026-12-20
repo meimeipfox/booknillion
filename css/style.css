@@ -370,8 +370,9 @@ body.playing #tools .extra { display: none; }
 /* ---------------- shop: wallet, sections, Sequel Pack, Book packs, earn & spend */
 .shop .wallet { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px 24px 4px; padding: 10px 14px;
   background: rgba(0,0,0,.28); border: 2px solid rgba(241,195,74,.55); font-family: var(--label); font-size: 14px; letter-spacing: .22em; color: var(--cream); }
-.shop .wallet i { width: 30px; height: 30px; flex: none; color: var(--gold); }
-.shop .wallet i svg, .pack i svg { width: 100%; height: 100%; display: block; }
+.shop .wallet .bk { width: 30px; height: auto; flex: none; }
+.bk { image-rendering: auto; }
+.bkInline { width: 18px; height: auto; vertical-align: -3px; margin: 0 2px 0 4px; }
 .shop .wallet b { font-weight: 400; font-size: 22px; color: var(--gold); letter-spacing: .08em; margin-right: 4px; }
 .shop .wallet .link { font-size: 13px; letter-spacing: .2em; color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
 .shopSec { margin: 18px 24px 0; }
@@ -387,7 +388,7 @@ body.playing #tools .extra { display: none; }
 .offerBody h4 { margin: 0 0 6px; font-family: var(--label); font-weight: 400; font-size: 14px; letter-spacing: .2em; color: #9fd0ff; }
 .shop .offer p { font-size: 18px; }
 .shop .offer .price { margin: 6px 0 8px; font-size: 22px; }
-.shop .offer #buySequel { margin: 0 0 8px; width: 100%; padding: 12px 10px; font-size: 13px; letter-spacing: .18em; white-space: nowrap; }
+.shop .offer #buySequel { margin: 0 0 8px; width: 100%; padding: 12px 8px; font-size: 13px; letter-spacing: .14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .shop .offer .soon { font-size: 16px; }
 @media (max-width: 440px) { .offerArt { width: 84px; } }
 
@@ -395,7 +396,9 @@ body.playing #tools .extra { display: none; }
 .pack { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 6px 10px;
   background: rgba(0,0,0,.25); border: 2px solid rgba(241,195,74,.3); text-align: center; }
 .pack.best { border-color: var(--gold); background: rgba(241,195,74,.08); }
-.pack i { width: 34px; height: 34px; color: var(--gold); }
+.bkStack { display: flex; align-items: flex-end; justify-content: center; height: 46px; }
+.bkStack .bk { width: 34px; height: auto; margin: 0 -7px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.35)); }
+.bkStack .bk:nth-child(2) { transform: translateY(-4px); }
 .pack b { font-weight: 400; font-size: 28px; line-height: 1; color: var(--cream); }
 .pack .pName { font-family: var(--label); font-size: 9px; letter-spacing: .2em; opacity: .75; }
 .pack .chip { margin-top: 6px; padding: 7px 10px; font-size: 12px; letter-spacing: .12em; }

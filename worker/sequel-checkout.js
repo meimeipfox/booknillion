@@ -2,36 +2,16 @@
 // Creates a Tebex basket holding the Sequel Pack and returns the Tebex checkout page to send the player to.
 // The player must be signed in; their account id goes into the basket's custom data.
 
-// Shared helpers for the Sequel Pack purchase (Tebex Headless API).
-// Settings live in Cloudflare → Workers & Pages → booknillion → Settings → Variables and Secrets, never in the page:
-//   TEBEX_PUBLIC_TOKEN  the webstore's public token (starts like "abcd-…")
-//   TEBEX_PRIVATE_KEY   the webstore's private key (secret) — lets us pass the buyer's IP for fraud checks
-//   TEBEX_PACKAGE_ID    the Sequel Pack package's ID (or ident) in Tebex
 import { sameOrigin } from './http.js';
 import { currentUser } from './auth.js';
+import { API, tebexConfig, validIdent } from './tebex.js';
+import { recordCheckout } from './purchases.js';
 
-const API = 'https://headless.tebex.io/api';
-
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
-}
-
-function config(env) {
-  const token = env.TEBEX_PUBLIC_TOKEN, key = env.TEBEX_PRIVATE_KEY, pkg = env.TEBEX_PACKAGE_ID;
-  if (!token || !pkg) return null;
-  const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
-  if (key) headers.Authorization = 'Basic ' + btoa(token + ':' + key);
-  return { token, key, pkg, headers };
-}
-
-// Basket idents are opaque strings from Tebex; accept only a safe shape before putting one in a URL.
-const validIdent = (s) => typeof s === 'string' && /^[A-Za-z0-9_-]{6,80}$/.test(s);
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 export async function onRequestPost({ request, env }) {
-  const c = config(env);
+  const c = tebexConfig(env);
   if (!c) return json({ error: 'not_configured' }, 503);
   if (!sameOrigin(request)) return json({ error: 'bad_origin' }, 403);
   // buying needs an account, so every purchase belongs to someone we can help if it goes wrong
@@ -67,5 +47,6 @@ export async function onRequestPost({ request, env }) {
 
   const url = (after.links && after.links.checkout) || (basket.links && basket.links.checkout);
   if (!url) return json({ error: 'no_checkout_link' }, 502);
+  await recordCheckout(env, user.id, basket.ident, 'sequel', day);   // pending until Tebex confirms payment
   return json({ ident: basket.ident, url });
 }
