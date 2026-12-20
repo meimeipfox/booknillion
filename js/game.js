@@ -205,6 +205,7 @@
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   // Sequel Packs bought on a signed-in account unlock on every device (js/account.js fills this in from the server).
   const ownedSequel = new Set();
+  const ownedOutfits = new Set();     // outfits bought with Books on the signed-in account
   const hasSequel = () => { if (SEQUEL_FREE || ownedSequel.has(G.day)) return true; try { return localStorage.getItem('bookillion.sequel') === String(G.day) || (isLocal && new URLSearchParams(location.search).get('sequel') === '1'); } catch (e) { return false; } };
 
   // ---- buying the Sequel Pack: our server asks Tebex for a checkout page; back here, it asks Tebex whether it was paid
@@ -1118,8 +1119,6 @@
     const howDlg = $('#howDlg');
     $('#howBtn').onclick = () => howDlg.showModal();
     howDlg.addEventListener('click', (e) => { if (e.target === howDlg) howDlg.close(); });
-    // first visit: show how to play once
-    try { if (!localStorage.getItem('bookillion.seenHow') && !new URLSearchParams(location.search).get('shot')) { localStorage.setItem('bookillion.seenHow', '1'); setTimeout(() => howDlg.showModal(), 600); } } catch (e) { /* private mode */ }
     $('#answerBar').onsubmit = (e) => { e.preventDefault(); submit(false); };
     $('#answer').addEventListener('input', () => {
       face.typeT = performance.now() / 1000; hop.v -= 22; SND.tick();
@@ -1142,19 +1141,38 @@
     snd.onclick = toggleSnd; $('#setSound').onclick = toggleSnd;
     paintSnd();
     // the icon buttons and their windows
-    // Cosmetics: one card per outfit, showing Alice standing in it
-    const paintOutfits = () => {
+    // Cosmetics: one card per outfit, showing Alice standing in it. Classic is free; the others cost Books
+    // (R_.BOOKS.outfits) and are bought once on the account. Tap a locked outfit once to choose it, again to buy.
+    let confirming = null;
+    const paintOutfits = (msg) => {
       const grid = $('#outfitGrid'), S = window.SPRITES; grid.innerHTML = '';
+      $('#wardMsg').textContent = msg || '';
       for (const o of S.outfits) {
-        const b = document.createElement('button'), on = S.outfit === o.id;
-        b.type = 'button'; b.className = 'outfit' + (on ? ' on' : ''); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on));
+        const price = R_.BOOKS.outfits[o.id] || 0, mine = !price || ownedOutfits.has(o.id), on = S.outfit === o.id;
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'outfit' + (on ? ' on' : '') + (mine ? '' : ' locked') + (confirming === o.id ? ' confirm' : '');
+        b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on));
         const img = S.outfitImgs[o.id].stand.cloneNode(); img.alt = '';
         b.append(img);
-        b.insertAdjacentHTML('beforeend', `<b>${o.name}</b><small>${on ? 'WEARING' : o.note}</small>`);
-        b.onclick = () => { S.setOutfit(o.id); paintOutfits(); };
+        const tag = on ? 'WEARING' : mine ? 'WEAR' : confirming === o.id ? `BUY \u00b7 ${fmt(price)}?`
+          : `<img class="bkInline" src="assets/book.png" alt="">${fmt(price)}`;
+        b.insertAdjacentHTML('beforeend', `<b>${o.name}</b><small>${tag}</small>`);
+        b.setAttribute('aria-label', `${o.name}${mine ? '' : `, ${price} Books`}`);
+        b.onclick = async () => {
+          if (mine) { confirming = null; S.setOutfit(o.id); return paintOutfits(); }
+          if (confirming !== o.id) { confirming = o.id; return paintOutfits(`Tap again to buy ${o.name} for ${fmt(price)} Books.`); }
+          confirming = null;
+          if (!window.BK_ACCOUNT) return paintOutfits('Outfits come with Books. Sign in to collect them.');
+          paintOutfits('Buying\u2026');
+          const r = await window.BK_ACCOUNT.buyOutfit(o.id);
+          if (r.ok) { ownedOutfits.add(o.id); S.setOutfit(o.id); SND.arp(5); paintOutfits(`${o.name} is yours!`); }
+          else paintOutfits(r.msg || '');
+        };
         grid.append(b);
       }
+      grid.insertAdjacentHTML('beforeend', '<div class="outfit soonCard" aria-hidden="true"><span class="q">?</span><b>MORE OUTFITS</b><small>COMING SOON</small></div>');
     };
+    G.repaintOutfits = () => { if ($('#wardrobeDlg').open) paintOutfits(); };
     const openDlg = (id) => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#' + id).showModal(); };
     // Menu → back to the main menu (the meadow). Mid-fall it asks twice: an unfinished fall isn't saved.
     const home = $('#homeBtn'), homeLabel = home.lastElementChild;
@@ -1169,9 +1187,9 @@
     $('#menuBtn').onclick = () => openDlg('menuDlg');
     $('#shopBtn').onclick = () => { paintShop(); openDlg('shopDlg'); };
     paintShop(); confirmSequel();
-    $('#wardrobeBtn').onclick = () => { paintOutfits(); openDlg('wardrobeDlg'); };
+    $('#wardrobeBtn').onclick = () => { confirming = null; paintOutfits(); openDlg('wardrobeDlg'); };
     $('#settingsBtn').onclick = () => openDlg('settingsDlg');
-    for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => { if (b.dataset.open === 'wardrobeDlg') paintOutfits(); openDlg(b.dataset.open); };
+    for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => { if (b.dataset.open === 'wardrobeDlg') { confirming = null; paintOutfits(); } openDlg(b.dataset.open); };
     for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
     addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && G.state === 'result') { e.preventDefault(); next(); }
@@ -1227,6 +1245,12 @@
       const had = hasSequel();
       ownedSequel.clear();
       for (const d of (o && o.sequel) || []) ownedSequel.add(d);
+      ownedOutfits.clear();
+      for (const id of (o && o.outfits) || []) ownedOutfits.add(id);
+      // wearing an outfit this account doesn't own (e.g. signed out): back to Classic
+      const S = window.SPRITES;
+      if ((R_.BOOKS.outfits[S.outfit] || 0) > 0 && !ownedOutfits.has(S.outfit)) S.setOutfit('classic');
+      if (G.repaintOutfits) G.repaintOutfits();
       paintShop();
       if (!had && hasSequel() && G.state === 'start') toast('\u2726 Today\u2019s Sequel Pack is unlocked on this device');
     },

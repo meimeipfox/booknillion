@@ -27,9 +27,15 @@ async function settlePending(env, userId) {
   }));
 }
 
-// What this account owns: { sequel: [days] }
+// What this account owns: { sequel: [days], outfits: [ids] }  (outfits are bought with Books: see books.js)
 export async function owned(env, userId) {
   await settlePending(env, userId);
-  const rows = (await env.DB.prepare("SELECT product, day FROM purchases WHERE user_id = ? AND status = 'paid'").bind(userId).all()).results;
-  return { sequel: rows.filter((r) => r.product === 'sequel').map((r) => r.day) };
+  const [paid, outfits] = await Promise.all([
+    env.DB.prepare("SELECT product, day FROM purchases WHERE user_id = ? AND status = 'paid'").bind(userId).all(),
+    env.DB.prepare("SELECT ref FROM book_ledger WHERE user_id = ? AND reason = 'outfit'").bind(userId).all(),
+  ]);
+  return {
+    sequel: paid.results.filter((r) => r.product === 'sequel').map((r) => r.day),
+    outfits: outfits.results.map((r) => r.ref),
+  };
 }

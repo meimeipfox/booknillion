@@ -61,6 +61,7 @@
     streakMax: 20,        // …up to 20
     hint: 15,             // each hint after the free one
     freeHints: 1,         // free hints a day
+    outfits: { classic: 0, gothic: 500, queen: 1200 },   // Alice's outfits, bought once with Books
   };
   // tierIds: the fall's seven tier ids; streak: the daily streak including this fall
   function booksFor(tierIds, mode, streak) {

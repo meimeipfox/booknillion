@@ -69,3 +69,25 @@ export async function buyHint({ request, env }) {
   if (!r[1].meta.changes && cost) await env.DB.prepare('UPDATE users SET books = books + ? WHERE id = ?').bind(cost, u.id).run(); // a double tap: refund
   return json({ ok: true, cost, books: await balance(env, u.id) });
 }
+
+// POST /api/outfits/buy { id }  — buy one of Alice's outfits with Books (once; it's yours for good)
+export async function buyOutfit({ request, env }) {
+  if (!sameOrigin(request)) return fail('bad_origin', 403);
+  const u = await requireUser(request, env);
+  const { id } = await readJson(request);
+  const price = B.outfits[id];
+  if (typeof price !== 'number' || price <= 0) return fail('bad_outfit');
+  if (await env.DB.prepare("SELECT 1 FROM book_ledger WHERE user_id = ? AND reason = 'outfit' AND ref = ?").bind(u.id, id).first())
+    return json({ ok: true, books: await balance(env, u.id) });
+  const r = await env.DB.batch([
+    env.DB.prepare('UPDATE users SET books = books - ? WHERE id = ? AND books >= ?').bind(price, u.id, price),
+    env.DB.prepare("INSERT OR IGNORE INTO book_ledger (user_id, delta, reason, ref, created_at) SELECT ?, ?, 'outfit', ?, ? WHERE changes() > 0")
+      .bind(u.id, -price, id, now()),
+  ]);
+  if (!r[0].meta.changes) {
+    const books = await balance(env, u.id);
+    return fail('not_enough_books', 402, { message: `You need ${price - books} more Books.`, books, cost: price });
+  }
+  if (!r[1].meta.changes) await env.DB.prepare('UPDATE users SET books = books + ? WHERE id = ?').bind(price, u.id).run(); // a double tap: refund
+  return json({ ok: true, books: await balance(env, u.id) });
+}

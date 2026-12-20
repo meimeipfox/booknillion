@@ -294,14 +294,21 @@
 
   /* ------------------------------------------------------------ Books: the shop's wallet, and hints */
   async function renderWallet() {
-    const el = $('#walletText');
-    if (!el) return;
+    const els = document.querySelectorAll('.walletText');
     const cfg = await config();
-    if (!cfg.accounts) { el.textContent = 'BOOKS ARE COMING SOON'; return; }
-    await refreshMe();
-    el.innerHTML = S.user
-      ? `<b>${fmt(S.user.books)}</b> BOOKS`
-      : '<button type="button" class="link" data-acct-open>SIGN IN TO SHOP &amp; COLLECT BOOKS</button>';
+    if (cfg.accounts) await refreshMe();
+    const html = !cfg.accounts ? 'BOOKS ARE COMING SOON'
+      : S.user ? `<b>${fmt(S.user.books)}</b> BOOKS`
+      : '<button type="button" class="link" data-acct-open>SIGN IN TO COLLECT BOOKS</button>';
+    for (const el of els) el.innerHTML = html;
+  }
+
+  // Buy one of Alice's outfits with Books. → { ok, msg }
+  async function buyOutfit(id) {
+    if (!(await needSignIn('Sign in to collect Books and buy outfits.'))) return { ok: false, msg: '' };
+    const r = await api('/api/outfits/buy', { id });
+    if (r.ok) { S.user.books = r.data.books; renderWallet(); return { ok: true }; }
+    return { ok: false, msg: nicePlease(r.data, 'That didn\u2019t work. Please try again.') };
   }
 
   // The game asks for a hint. free: this device hasn't used today's free hint (the server has the final say).
@@ -347,8 +354,8 @@
       config().then((c) => (c.accounts ? refreshMe() : null)).then(go, go);
     });
     // the shop shows your Books whenever it opens, however it was opened
-    const shop = $('#shopDlg');
-    if (shop) new MutationObserver(() => { if (shop.open) renderWallet(); }).observe(shop, { attributes: true, attributeFilter: ['open'] });
+    for (const d of document.querySelectorAll('#shopDlg, #wardrobeDlg'))
+      new MutationObserver(() => { if (d.open) renderWallet(); }).observe(d, { attributes: true, attributeFilter: ['open'] });
     for (const t of document.querySelectorAll('#boardDlg .tab')) t.onclick = () => { S.scope = t.dataset.scope; renderBoard(); };
 
     // invite links: bookillion.com/?friend=CODE
@@ -368,6 +375,6 @@
     }
   }
 
-  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, needSignIn: (why) => needSignIn(why).catch(() => false), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Try again.' })) };
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Try again.' })) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();
