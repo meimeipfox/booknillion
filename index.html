@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=38">
+  <link rel="stylesheet" href="css/style.css?v=41">
 </head>
 <body>
   <canvas id="bg"></canvas>
@@ -98,6 +98,17 @@
     <button id="sBtn" class="big small" hidden>CURIOUSER &amp; CURIOUSER ▼</button>
   </section>
 
+  <dialog id="shareDlg" class="dlg" aria-labelledby="shareTitle">
+    <form method="dialog" class="dlgTop"><h2 id="shareTitle">SHARE YOUR FALL</h2><button class="dlgX" aria-label="Close">✕</button></form>
+    <img id="shareImg" class="shareImg" alt="Your Bookillion result card">
+    <div class="shareBtns">
+      <button type="button" id="shareNative" class="big small">SHARE</button>
+      <button type="button" id="shareCopy" class="chip">COPY IMAGE</button>
+      <button type="button" id="shareSave" class="chip">DOWNLOAD</button>
+    </div>
+    <p class="dlgNote" id="shareMsg"></p>
+  </dialog>
+
   <dialog id="menuDlg" class="dlg" aria-labelledby="menuTitle">
     <form method="dialog" class="dlgTop"><h2 id="menuTitle">MENU</h2><button class="dlgX" aria-label="Close">✕</button></form>
     <div class="menuList">
@@ -151,12 +162,12 @@
 
   <pre id="err" hidden></pre>
 
-  <script src="js/icons.js?v=38"></script>
-  <script src="js/title.js?v=38"></script>
-  <script src="js/prompts.js?v=38"></script>
-  <script src="js/pixel.js?v=38"></script>
-  <script src="js/sprites.js?v=38"></script>
-  <script src="js/world.js?v=38"></script>
-  <script src="js/game.js?v=38"></script>
+  <script src="js/icons.js?v=41"></script>
+  <script src="js/title.js?v=41"></script>
+  <script src="js/prompts.js?v=41"></script>
+  <script src="js/pixel.js?v=41"></script>
+  <script src="js/sprites.js?v=41"></script>
+  <script src="js/world.js?v=41"></script>
+  <script src="js/game.js?v=41"></script>
 </body>
 </html>

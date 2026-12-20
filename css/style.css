@@ -118,9 +118,12 @@ body.playing #tools .extra { display: none; }
 .panel.score b { color: #f19a9e; }
 .progress { text-align: center; padding-top: 6px; }
 #pips { display: flex; gap: 5px; justify-content: center; }
-#pips i { width: 16px; height: 22px; background: rgba(36,20,43,.9); border: 2px solid rgba(245,234,214,.4); border-radius: 2px; }
-#pips i.cur { border-color: var(--gold); background: #a8343f; }
-#pips i.done { border-color: var(--ink); }
+#pips i { display: block; width: 27px; height: 24px; }
+#pips i svg { display: block; width: 100%; height: 100%; }
+#pips i.cur { animation: heartbeat 1.1s ease-in-out infinite; }
+#pips i.done svg { filter: drop-shadow(0 0 4px rgba(255,255,255,.18)); }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.18); } 24% { transform: scale(1); } 36% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { #pips i.cur { animation: none; } }
 #progLabel { display: block; margin-top: 5px; font-family: var(--label); font-size: 10px; letter-spacing: .3em; color: var(--cream); text-shadow: 1px 1px 0 var(--ink); }
 
 #zoneToast {
@@ -237,7 +240,7 @@ body.playing #tools .extra { display: none; }
   #hud { padding: 0 60px; }
   .panel { min-width: 92px; padding: 4px 8px 2px; }
   .panel b { font-size: 26px; }
-  #pips i { width: 10px; height: 15px; }
+  #pips i { width: 18px; height: 16px; }
   .card { padding: 16px 20px 12px; top: 84px; }
   .watch { width: 56px; height: 56px; } .watch span { font-size: 26px; }
   #answer { height: 56px; font-size: 26px; }
@@ -301,3 +304,7 @@ body.playing #tools .extra { display: none; }
 /* menu: back to the main menu */
 .menuItem .mi { width: 32px; flex: none; text-align: center; font-size: 26px; line-height: 1; }
 .menuItem.warn { background: rgba(196, 30, 58, .9); color: #fff; }
+/* share: a picture of your fall */
+.shareImg { display: block; width: min(420px, 78vw); aspect-ratio: 1; margin: 0 auto 16px; image-rendering: auto; border: 2px solid rgba(241, 195, 74, .6); box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.shareBtns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 24px 6px; }
+#shareMsg { min-height: 1.2em; text-align: center; }

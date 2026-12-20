@@ -177,15 +177,35 @@
   /* ------------------------------------------------------------ UI helpers */
   const show = (el, on) => { el.hidden = !on; };
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  // progress: one pixel heart per prompt, filled with a gradient of the tier's colour once answered
+  const HEART = ['.XX.XX.', 'XXXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..', '...X...'];
+  const HEART_PX = []; HEART.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'X') HEART_PX.push([x + 1, y + 1]); }));
+  const OUTLINE_PX = (() => { const on = new Set(HEART_PX.map(([x, y]) => x + ',' + y)), out = new Set();
+    for (const [x, y] of HEART_PX) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + dx) + ',' + (y + dy); if (!on.has(k)) out.add(k); }
+    return [...out].map((k) => k.split(',').map(Number)); })();
+  const mix = (hex, to, f) => { const a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
+    const ch = (s) => Math.round(((a >> s) & 255) * (1 - f) + ((b >> s) & 255) * f);
+    return '#' + ((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1); };
+  function heartSVG(k, state, color) {
+    const id = 'hg' + k, rects = (px, fill) => px.map(([x, y]) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`).join('');
+    const line = state === 'done' ? '#1a0f16' : state === 'cur' ? '#f1c34a' : 'rgba(245,234,214,.45)';
+    let fill = state === 'cur' ? '#5a1622' : '#24142b', defs = '';
+    if (state === 'done') {
+      defs = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${mix(color, '#ffffff', 0.55)}"/><stop offset=".45" stop-color="${color}"/><stop offset="1" stop-color="${mix(color, '#000000', 0.4)}"/></linearGradient></defs>`;
+      fill = `url(#${id})`;
+    }
+    const shine = state === 'done' ? '<rect x="2" y="2" width="1" height="1" fill="#ffffff" opacity=".85"/>' : '';
+    return `<svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true">${defs}${rects(OUTLINE_PX, line)}<path d="${HEART_PX.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join('')}" fill="${fill}"/>${shine}</svg>`;
+  }
   function setHUD() {
     const n = G.prompts.length || 7;
     $('#progLabel').textContent = `PROMPT ${Math.min(G.i + 1, n)} OF ${n}`;
     const pips = $('#pips');
     if (pips.children.length !== n) pips.innerHTML = '<i></i>'.repeat(n);
     [...pips.children].forEach((el, k) => {
-      const a = G.answers[k];
-      el.className = a ? 'done' : k === G.i ? 'cur' : '';
-      el.style.background = a ? a.tier.color : '';
+      const a = G.answers[k], state = a ? 'done' : k === G.i ? 'cur' : '';
+      const key = state + (a ? a.tier.id : '');
+      if (el.dataset.k !== key) { el.dataset.k = key; el.className = state; el.innerHTML = heartSVG(k, state, a && a.tier.color); el.title = a ? a.tier.name : ''; }
     });
   }
   function pctText(pct, src) {
@@ -345,10 +365,85 @@
     showEnd();
   }
 
+  const SITE = 'bookillion.com';
   function shareText() {
     const zi = W_.zoneIndexForMiles(G.miles);
     const head = G.mode === 'daily' ? `BOOKILLION #${G.day}` : `BOOKILLION #${G.day} \u00b7 THROUGH THE LOOKING-GLASS`;
-    return `${head} \u00b7 ${fmt(G.miles)} mi \u00b7 ${fmt(G.score)} pts\n${G.answers.map((a) => a.tier.emoji).join('')}\nLanded: ${W_.ZONES[zi].name}`;
+    return `${head} \u00b7 ${fmt(G.miles)} mi \u00b7 ${fmt(G.score)} pts \u00b7 landed in ${W_.ZONES[zi].name}\n${SITE}`;
+  }
+
+  /* ------------------------------------------------------------ the share card: a picture of your fall */
+  async function shareCard() {
+    const SZ = 1080, cv = document.createElement('canvas'); cv.width = SZ; cv.height = SZ;
+    const c = cv.getContext('2d'), seq = G.mode === 'sequel';
+    try { await document.fonts.ready; } catch (e) { /* fonts load or not */ }
+    // night-plum backdrop (looking-glass teal for the sequel), a soft glow, gold frame and heart corners
+    const bgG = c.createLinearGradient(0, 0, 0, SZ);
+    bgG.addColorStop(0, seq ? '#123b3c' : '#341f40'); bgG.addColorStop(1, seq ? '#071a1c' : '#140a1a');
+    c.fillStyle = bgG; c.fillRect(0, 0, SZ, SZ);
+    const glow = c.createRadialGradient(SZ / 2, 560, 40, SZ / 2, 560, 520);
+    glow.addColorStop(0, seq ? 'rgba(127,184,255,.22)' : 'rgba(241,195,74,.16)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = glow; c.fillRect(0, 0, SZ, SZ);
+    for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(255,246,236,${(0.15 + W_.hash(i, 1, 5) * 0.5).toFixed(2)})`; const s = W_.hash(i, 2, 5) < 0.2 ? 6 : 3; c.fillRect(Math.floor(W_.hash(i, 3, 5) * SZ / 3) * 3, Math.floor(W_.hash(i, 4, 5) * SZ / 3) * 3, s, s); }
+    c.strokeStyle = '#f1c34a'; c.lineWidth = 8; c.strokeRect(28, 28, SZ - 56, SZ - 56);
+    c.strokeStyle = 'rgba(241,195,74,.45)'; c.lineWidth = 3; c.strokeRect(48, 48, SZ - 96, SZ - 96);
+    // the title, red with a cream edge
+    const svg = (window.TITLE_SVG || '').replace(/class="tp[^"]*"|style="[^"]*"/g, '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+    const title = async (fill) => { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('fill="#ab1c0e"', `fill="${fill}"`)); await im.decode(); return im; };
+    try {
+      const tw = 760, th = tw * 750 / 1529, tx = (SZ - tw) / 2, ty = 70;
+      const edge = await title('#fff6ec'), red = await title('#c41e3a');
+      for (const [dx, dy] of [[-5, 0], [5, 0], [0, -5], [0, 5], [-4, -4], [4, 4], [-4, 4], [4, -4]]) c.drawImage(edge, tx + dx, ty + dy, tw, th);
+      c.globalAlpha = 0.5; c.drawImage(edge, tx + 10, ty + 12, tw, th); c.globalAlpha = 1;
+      c.drawImage(red, tx, ty, tw, th);
+    } catch (e) { c.fillStyle = '#fff6ec'; c.font = '120px "Jersey 10", monospace'; c.textAlign = 'center'; c.fillText('Bookillion', SZ / 2, 250); }
+    c.textAlign = 'center'; c.fillStyle = seq ? '#9fd0ff' : '#f1c34a';
+    c.font = '34px Silkscreen, monospace';
+    const spaced = (s) => s.split('').join(String.fromCharCode(8202));
+    c.fillText(spaced(seq ? `THROUGH THE LOOKING-GLASS  #${G.day}` : `THE DAILY FALL  #${G.day}`), SZ / 2, 480);
+    // seven pixel hearts, each the colour of its tier
+    const n = G.answers.length || 7, cell = 13, hw = 9 * cell, gap = 18, rowW = n * hw + (n - 1) * gap, x0 = Math.round((SZ - rowW) / 2), y0 = 540;
+    G.answers.forEach((a, k) => {
+      const hx = x0 + k * (hw + gap), col = a.tier.color;
+      c.fillStyle = '#120a12'; for (const [x, y] of OUTLINE_PX) c.fillRect(hx + x * cell, y0 + y * cell, cell, cell);
+      const gr = c.createLinearGradient(hx, y0 + cell, hx + hw * 0.4, y0 + 7 * cell);
+      gr.addColorStop(0, mix(col, '#ffffff', 0.55)); gr.addColorStop(0.45, col); gr.addColorStop(1, mix(col, '#000000', 0.4));
+      c.fillStyle = gr; for (const [x, y] of HEART_PX) c.fillRect(hx + x * cell, y0 + y * cell, cell, cell);
+      c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(hx + 2 * cell, y0 + 2 * cell, cell, cell);
+    });
+    // the numbers
+    const zi = W_.zoneIndexForMiles(G.miles);
+    c.fillStyle = '#fff6ec'; c.font = '96px "Jersey 10", VT323, monospace';
+    c.fillText(`${fmt(G.miles)} mi down`, SZ / 2, 790);
+    c.fillStyle = '#f19a9e'; c.font = '60px "Jersey 10", VT323, monospace';
+    c.fillText(`${fmt(G.score)} pts`, SZ / 2, 856);
+    c.fillStyle = 'rgba(245,234,214,.8)'; c.font = '26px Silkscreen, monospace';
+    c.fillText(spaced('ALICE LANDED IN'), SZ / 2, 920);
+    c.fillStyle = '#f1c34a'; c.font = '44px "Jersey 10", VT323, monospace';
+    c.fillText(W_.ZONES[zi].name, SZ / 2, 966);
+    c.fillStyle = 'rgba(245,234,214,.55)'; c.font = '24px Silkscreen, monospace';
+    c.fillText(spaced(SITE.toUpperCase()), SZ / 2, 1022);
+    return new Promise((ok) => cv.toBlob((b) => ok(b), 'image/png'));
+  }
+  let shareBlob = null;
+  async function openShare() {
+    const btn = $('#shareBtn'); btn.textContent = '\u2026';
+    try { shareBlob = await shareCard(); } catch (e) { shareBlob = null; }
+    btn.textContent = 'SHARE';
+    if (!shareBlob) { try { await navigator.clipboard.writeText(shareText()); btn.textContent = 'COPIED!'; } catch (e) { prompt('Copy your fall:', shareText()); } return; }
+    const img = $('#shareImg'); if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+    img.src = URL.createObjectURL(shareBlob);
+    const file = new File([shareBlob], `bookillion-${G.day}${G.mode === 'sequel' ? '-sequel' : ''}.png`, { type: 'image/png' });
+    show($('#shareNative'), !!(navigator.canShare && navigator.canShare({ files: [file] })));
+    show($('#shareCopy'), !!(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write));
+    $('#shareMsg').textContent = '';
+    $('#shareNative').onclick = async () => { try { await navigator.share({ files: [file], text: shareText() }); } catch (e) { /* cancelled */ } };
+    $('#shareCopy').onclick = async () => {
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': shareBlob })]); $('#shareMsg').textContent = 'Image copied: paste it anywhere.'; }
+      catch (e) { $('#shareMsg').textContent = 'Couldn\u2019t copy here: try DOWNLOAD instead.'; }
+    };
+    $('#shareSave').onclick = () => { const a = document.createElement('a'); a.href = img.src; a.download = file.name; document.body.append(a); a.click(); a.remove(); };
+    $('#shareDlg').showModal();
   }
 
   function showEnd() {
@@ -969,12 +1064,7 @@
     $('#againBtn').onclick = () => begin('sequel');
     $('#buySequel').onclick = () => { $('#shopDlg').close(); begin('sequel'); };
     $('#meadowBtn').onclick = toMeadow;
-    $('#shareBtn').onclick = async () => {
-      const txt = shareText();
-      try { await navigator.clipboard.writeText(txt); $('#shareBtn').textContent = 'COPIED!'; }
-      catch (e) { prompt('Copy your fall:', txt); }
-      setTimeout(() => ($('#shareBtn').textContent = 'SHARE'), 1600);
-    };
+    $('#shareBtn').onclick = openShare;
     const snd = $('#soundBtn');
     const paintSnd = () => {
       snd.classList.toggle('off', !SND.on); snd.title = SND.on ? 'Sound on' : 'Sound off'; snd.setAttribute('aria-pressed', String(SND.on));
@@ -1048,7 +1138,7 @@
     }
     if (shot === 'end') { G.i = 7; G.answers = G.prompts.map((p, k) => ({ q: p.q, name: p.list[k * 4].name, pct: p.list[k * 4].pct, tier: tierFor(p.list[k * 4].pct) })); showEnd(); cam.y = alice.y - 0.2 * Hu; }
     if (shot === 'fall') { startPrompt(); setTimeout(() => land({ ok: true, name: 'Lud-in-the-Mist', pct: parseFloat(q.get('pct') || '0.03'), src: 'crowd' }, 'x'), parseInt(q.get('at') || '2000', 10)); }
-    if (q.get('dlg')) setTimeout(() => (q.get('dlg') === 'wardrobeDlg' ? $('#wardrobeBtn').click() : $('#' + q.get('dlg')).showModal()), 300);
+    if (q.get('dlg')) setTimeout(() => (q.get('dlg') === 'wardrobeDlg' ? $('#wardrobeBtn').click() : q.get('dlg') === 'shareDlg' ? openShare() : $('#' + q.get('dlg')).showModal()), 300);
     if (q.get('toast')) setTimeout(() => toast('\u2014 ' + q.get('toast').toUpperCase() + ' \u2014'), 1200);
     if (shot === 'surprise') { G.state = 'result'; runSurprise({ name: 'Lud-in-the-Mist', tier: TIERS[7] }, () => {}); }
     G.zone = W_.zoneAtY(cam.y + Hu * 0.5);
