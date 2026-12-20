@@ -365,7 +365,12 @@
     ];
     $('#eQuip').textContent = quips[Math.min(quips.length - 1, Math.floor(zi / 2))];
     $('#eList').innerHTML = G.answers.map((a) =>
-      `<li><span class="em">${a.tier.emoji}</span><span class="eq">${esc(a.q)}</span><span class="ea">${esc(a.name)}</span><span class="et" style="color:${a.tier.color}">${a.tier.name}</span></li>`).join('');
+      `<li><canvas class="em" data-tier="${a.tier.id}" role="img" aria-label="${a.tier.name}"></canvas><span class="eq">${esc(a.q)}</span><span class="ea">${esc(a.name)}</span><span class="et" style="color:${a.tier.color}">${a.tier.name}</span></li>`).join('');
+    // each answer's tier, drawn with the same pixel art as the result card (mouse, card, hare, watch…)
+    for (const cv of $('#eList').querySelectorAll('canvas.em')) {
+      const art = window.SPRITES.tiers[cv.dataset.tier]; if (!art) continue;
+      cv.width = art.width; cv.height = art.height; cv.getContext('2d').drawImage(art, 0, 0);
+    }
     $('#eNext').textContent = G.mode === 'daily' ? 'next fall at midnight' : 'the sequel \u2014 not counted toward your streak \u00b7 a new one at midnight';
     $('#eKick').textContent = G.mode === 'sequel' ? 'THROUGH THE LOOKING-GLASS, ALICE LANDED IN' : 'ALICE LANDED IN';
     show($('#againBtn'), G.mode === 'daily');
@@ -375,7 +380,8 @@
 
   function toMeadow() {
     show($('#end'), false); show($('#hud'), false); show($('#result'), false);
-    show($('#promptCard'), false); show($('#answerBar'), false);
+    show($('#promptCard'), false); show($('#answerBar'), false); show($('#surprise'), false);
+    G.checking = false; starting = false;
     G.state = 'start'; G.miles = G.milesShown = 0; phys.v = 0; phys.phase = 'idle'; G.fall = null; prevBaseY = null;
     alice.x = -34; alice.a = 1; rabbit.x = -14; rabbit.a = 1; fly.a = 0;
     W_.SCENE_TOP.room = false; W_.ROOM.ripple = 0; G.mode = 'daily';
@@ -992,6 +998,16 @@
       }
     };
     const openDlg = (id) => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#' + id).showModal(); };
+    // Menu → back to the main menu (the meadow). Mid-fall it asks twice: an unfinished fall isn't saved.
+    const home = $('#homeBtn'), homeLabel = home.lastElementChild;
+    const resetHome = () => { home.classList.remove('warn'); homeLabel.textContent = 'BACK TO MAIN MENU'; };
+    home.onclick = () => {
+      const midFall = G.state !== 'start' && G.state !== 'end';
+      if (midFall && !home.classList.contains('warn')) { home.classList.add('warn'); homeLabel.textContent = 'TAP AGAIN TO LEAVE \u2014 THIS FALL WON\u2019T BE SAVED'; return; }
+      $('#menuDlg').close(); resetHome();
+      if (G.state !== 'start') toMeadow();
+    };
+    $('#menuDlg').addEventListener('close', resetHome);
     $('#menuBtn').onclick = () => openDlg('menuDlg');
     $('#shopBtn').onclick = () => openDlg('shopDlg');
     $('#wardrobeBtn').onclick = () => { paintOutfits(); openDlg('wardrobeDlg'); };
