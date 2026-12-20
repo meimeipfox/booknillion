@@ -436,3 +436,6 @@ body.playing #tools .extra { display: none; }
 .outfit.soonCard:hover { background: rgba(255, 246, 236, .06); transform: none; }
 .outfit .q { display: grid; place-items: center; width: 58px; height: 106px; font-family: var(--label); font-size: 34px; color: var(--gold); }
 .wardMsg { min-height: 22px; margin: 4px 24px 0; font-size: 17px; text-align: center; color: var(--gold); }
+
+/* the blue butterfly on the Sequel Pack buttons */
+.bfIcon { width: 22px; height: 15px; margin: 0 8px -2px 0; image-rendering: pixelated; vertical-align: baseline; }

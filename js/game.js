@@ -132,6 +132,7 @@
   let rEff = 1, rPulse = 0, bufKey = '';
   const alice = { x: -34, y: -10, a: 1 };
   const rabbit = { x: -14, y: 0, a: 1 };
+  const flyImg = new Image(); flyImg.src = 'assets/butterfly.png?v=1';
   const fly = { x: -60, y: -40, a: 0 };            // the blue butterfly that leads Alice to the looking-glass (sequel)
 
   function resize() {
@@ -991,20 +992,13 @@
       }
     }
 
-    // the blue butterfly
-    if (fly.a > 0 && W_.SCENE_TOP.room) {
-      const bx = Math.round(sx(fly.x)), by = Math.round(sy(fly.y)), f = Math.abs(Math.sin(t * 14)), q = Math.max(3, Math.round(S * 2));
+    // the blue butterfly (the artist's 22×15 sprite), flapping by squeezing its wings in and out
+    if (fly.a > 0 && W_.SCENE_TOP.room && flyImg.complete && flyImg.naturalWidth) {
+      const p = Math.max(1, Math.round(S * 0.8)), fw = flyImg.naturalWidth * p, fh = flyImg.naturalHeight * p;
+      const flap = 0.3 + 0.7 * Math.abs(Math.cos(t * 12)), w = Math.max(2 * p, Math.round(fw * flap / (2 * p)) * 2 * p);
+      const bx = Math.round(sx(fly.x)), by = Math.round(sy(fly.y));
       c.globalAlpha = fly.a;
-      const wing = (dx, w, h, col) => { c.fillStyle = col; c.fillRect(bx + dx * q, by - h * q, w * q, h * q); };
-      const ww = 1 + Math.round(f * 3);
-      for (const s of [-1, 1]) {
-        const x = s < 0 ? -ww : 1;
-        wing(x, ww, 4, '#1f4fd1'); wing(s < 0 ? x : x + ww - 1, 1, 4, '#0b1a4a');
-        c.fillStyle = '#7fb8ff'; c.fillRect(bx + (s < 0 ? x + ww - Math.max(1, ww - 1) : x) * q, by - 3 * q, Math.max(1, ww - 1) * q, q);
-        wing(s < 0 ? -Math.max(1, ww - 1) : 1, Math.max(1, ww - 1), 2, '#2f6fe8');
-      }
-      c.fillStyle = '#0b1a4a'; c.fillRect(bx, by - 4 * q, q, 5 * q);
-      c.globalAlpha = fly.a * 0.25; c.fillStyle = '#9fd0ff'; c.fillRect(bx - 4 * q, by - 6 * q, 9 * q, 8 * q);
+      c.drawImage(flyImg, Math.round(bx - w / 2), Math.round(by - fh), w, fh);
       c.globalAlpha = 1;
     }
 
