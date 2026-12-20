@@ -533,3 +533,22 @@ body.playing #tools .extra { display: none; }
   .rules { margin-top: 8px; font-size: 20px; }
   .nextFall { margin-top: 6px; }
 }
+
+/* the result card on phones: smaller art and text, pinned to the bottom so KEEP FALLING is always on screen */
+@media (max-width: 600px) {
+  #result { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); }
+  #tierArt { height: 92px !important; }      /* the game sets a height inline for big screens */
+  .tierName { font-size: 34px; margin-top: 2px; }
+  .rAnswer { font-size: 23px; margin-top: 2px; }
+  .rPts { font-size: 22px; margin-top: 2px; }
+  .rQuote { font-size: 16px; margin-top: 4px; line-height: 1.2; }
+  .rPct { font-size: 14px; margin: 4px 0 12px; }
+  #nextBtn { padding: 12px 20px; font-size: 14px; }
+}
+@media (max-width: 600px) and (max-height: 720px) {
+  #tierArt { height: 68px !important; }
+  .tierName { font-size: 28px; }
+  .rAnswer, .rPts { font-size: 20px; }
+  .rQuote { font-size: 15px; }
+  .rPct { margin-bottom: 10px; }
+}
