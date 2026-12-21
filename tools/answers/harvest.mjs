@@ -100,7 +100,7 @@ export const HARVEST = {
   'norse-mythology': ['Norse gods', 'Æsir', 'Vanir', 'Jötnar', 'Creatures in Norse mythology', 'Norse goddesses'].map((cat) => ({ cat })),
   'egyptian-gods': [{ cat: 'Egyptian gods' }, { cat: 'Egyptian goddesses' }, { cat: 'Egyptian deities' }],
   'greek-heroes': [{ cat: 'Greek mythological heroes' }, { cat: 'Argonauts' }, { cat: 'Achaean Leaders' }],
-  'greek-monsters': [{ cat: 'Greek legendary creatures' }, { cat: 'Monsters in Greek mythology', depth: 1, skip: SKIP }],
+  'greek-monsters': [{ cat: 'Greek legendary creatures' }, { cat: 'Monsters in Greek mythology', depth: 1, skip: SKIP + '|films|albums|songs|television|works|popular culture|video|novels|comics' }],
   'mythical-creatures': [{ cat: 'Mythological hybrids' }, { cat: 'Legendary creatures', depth: 1, skip: SKIP + '|in popular culture|films|games|lists' }],
   'holiday-folklore-figures': [{ cat: 'Christmas characters', drop: 'church|parish|cathedral|chapel' }, { cat: 'Holiday characters' }, { cat: 'Folklore characters', depth: 1, skip: SKIP }],
   'books-scary': [{ cat: 'Horror short stories' }, { cat: 'Ghost stories', depth: 1, skip: SKIP }, { cat: 'Horror novels', depth: 1, skip: SKIP + '|by country|by writer|novelists' }],
@@ -143,6 +143,43 @@ export const FICTIONAL_ONLY = new Set(['chars-harry-potter', 'chars-seuss', 'cha
   'kinds-book-villains', 'marvel-heroes', 'dc-heroes', 'marvel-villains', 'superhero-teams', 'comic-places', 'disney-princesses', 'disney-heroes',
   'chars-austen', 'chars-dickens', 'chars-shakespeare', 'chars-discworld', 'chars-christie', 'bond-characters', 'xmen-characters',
   'european-comics', 'archie-characters', 'kinds-ships', 'kinds-places', 'kinds-spies']);
+
+// answers checked by hand and found wrong for one prompt, whatever source brought them in (regex on the name):
+// a category drags in its neighbours (Ranulph Fiennes wrote about Arabia, L. Frank Baum also wrote Santa Claus)
+export const OFF = {
+  'detectives': '^(Clayface|Paladin)$',
+  'chars-oz': '^(Santa Claus|Jack Frost|Saint Nicholas|Mrs\\.? Claus|Kris Kringle)$',
+  'chars-christie': '^(Arsène Lupin|Arsene Lupin|Sherlock Holmes|Dr\\.? Watson|Father Brown|Lord Peter Wimsey)$',
+  'chars-shakespeare': ' Characters$| Plot$',
+  'got-places': '^Strongholds$',
+  'bond-characters': '^Bond girls?$',
+  'pirates': '^(Conan the Barbarian|Princess Zelda|Link|Ganon|Mario)$',
+  'monsters': '^Clayface$',
+  'marvel-heroes': '^(Jocasta|Paladin)$',
+  'dc-heroes': '^(Clayface|Teenage Mutant Ninja Turtles)$',
+  'marvel-villains': '^Nomad$',
+  'archie-characters': '^(Sonic|Doctor Eggman|Shadow the Hedgehog|Knuckles|Miles "Tails" Prower|Tails|Amy Rose|Mega Man|Dr\\.? Wily|Cream the Rabbit|Rouge the Bat|Silver the Hedgehog|Blaze the Cat|Metal Sonic|Big the Cat|Espio|Vector the Crocodile|Charmy Bee)',
+  'disney-songs': '^(Bohemian Rhapsody|Can\'t Help Falling in Love|I Knew It, I Knew You)$',
+  'fairy-tale-titles': '^(Hans Christian Andersen|Brothers Grimm|Charles Perrault|One Thousand and One Nights)$',
+  'kinds-ghosts': '^(Luke Skywalker|Qui-Gon Jinn|Obi-Wan Kenobi|Jor-El|Oliver Queen|Spike|Starscream|Pat Butcher|Roxy Mitchell|Brook|Éponine|Elongated Man|Ichigo Kurosaki|Man in Black|Jack Torrance|Chucky|Princess Leia|Dick Hallorann|Darth Vader|Freddy Krueger|Ghost Rider|Obi-Wan Kenobi|Yoda|Anakin Skywalker)$',
+  'kinds-robots': '^(Human Torch)$',
+  'kinds-pigs': '^(Big Bad Wolf|Ganon)$',
+  'kinds-rabbits': '^Jessica Rabbit$',
+  'kinds-magic-objects': '^(Star of David|Evil eye|Swastika|Noah\'s Ark|Tower of Babel)$',
+  'kinds-places': '^(Paul Atreides)$',
+  'kinds-spies': '^(Sherlock Holmes|Dr\\.? Watson|Hercule Poirot)$',
+  'greek-monsters': '^(Moloch|Great Sphinx of Giza|Orion|Minos|Labyrinth|Lamassu|Lorelei|Krull|Drag Me to Hell|Scoob!|The Lamb Lies Down on Broadway|Sinbad.*|Ouroboros|Sagittarius|Laestrygonians)$',
+  'mythical-creatures': '^(Yakub|Ravana)$',
+  'cryptids': '^Yakub$',
+  'arabian-nights': '^(Ranulph Fiennes|Mu\'awiya I|Harun al-Rashid\'s .*)$',
+  'legendary-heroes': '^(Apollo|David)$',
+  'japanese-folklore': '^(Touhou Project|Weasel)$',
+  'holiday-folklore-figures': '^(Robin Hood)$',
+};
+
+// a Wikidata label that isn't what anyone calls the character (the item behind "Miss Trunchbull" is labelled "Madame Legourdin"):
+// [new name, ...aliases]
+export const RENAME = { 'Madame Legourdin': ['Agatha Trunchbull', 'Miss Trunchbull', 'Trunchbull'] };
 
 // pages that are never an answer: index and meta pages, "unidentified" people, galleries, disambiguations
 export const JUNK = /^(\d|list of|lists of|category:|template:|gallery|timeline|index of|outline of|portal:)|\b(spectators|attendees|members|students|staff|employees|victims|guests|inhabitants|residents|crew|family|parents|siblings|twins)$|\(individual\)|^[A-Z]\.( ?[A-Z]\.)*$|\b(unidentified|unnamed|unknown|disambiguation|gallery|trivia|appearances|filmography|soundtrack|transcript|episode|season \d|in popular culture|\(film\)|\(video game\)|\(tv series\)|\(album\)|\(song\))\b|\/|['\u2019]s (great-)*(father|mother|fianc[eé]e?|wife|husband|son|daughter|parents|family|owl|wand|patronus|grandmother|grandfather|grandparents|grandson|granddaughter|aunt|uncle|cousin|niece|nephew|boyfriend|girlfriend|friends?|servant|pet|children|brother|sister|ancestors?|descendants?|relatives?|neighbou?rs?)\b/i;

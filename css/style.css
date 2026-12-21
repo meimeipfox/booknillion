@@ -659,5 +659,11 @@ body.playing #tools .extra { display: none; }
  * empty dirt between the meadow and the text. Phones under 600px tall have no room to spare and keep the bottom anchor. */
 @media (max-width: 600px) and (min-height: 600px) {
   .startBottom { top: calc(62vh + 14px); top: calc(62dvh + 14px); bottom: auto; }
-  .titleWrap { top: max(56px, calc(30vh - 100px)); }
+}
+/* every phone: the title in the sky between the trees' leaves and the far hedge. js/game.js (fitTitle) measures
+ * that gap for the screen and sets --titleTop and --logoW; the fallbacks are for the moment before it runs. */
+@media (max-width: 600px) {
+  .titleWrap { top: var(--titleTop, max(56px, calc(30vh - 100px))); }
+  .titleWrap .logo { width: var(--logoW, min(58vw, calc(100vw - 116px), 300px)); }
+  .titleWrap .sub { margin-top: 4px; }
 }

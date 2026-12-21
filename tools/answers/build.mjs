@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { wikidataByTitle, sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, find, entities, wbsearch, resolveTitles } from './lib.mjs';
 import { PROMPTS, DESC } from './spec.mjs';
-import { harvest, JUNK as NOT_ANSWER, FICTIONAL_ONLY } from './harvest.mjs';
+import { harvest, JUNK as NOT_ANSWER, FICTIONAL_ONLY, OFF, RENAME } from './harvest.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const OUT = path.join(ROOT, 'data/answers');
@@ -251,6 +251,7 @@ async function build(p) {
   if (p.src.type === 'works' && !p.src.plays) es.push(...await olWorks([...p.src.authors, ...(p.src.also || [])]));
   if (p.src.alsoTitles) es.push(...p.src.alsoTitles.map((t) => ({ qid: null, name: clean(t), article: t, sl: 0, author: '', aliases: [] })));
   // the long tail from categories, list pages and fan wikis (tools/answers/harvest.mjs); answers already here keep their place
+  for (const e of es) { const r = RENAME[e.name]; if (r) { e.name = r[0]; e.aliases = r.slice(1); } }
   { const have = new Map(); for (const e of es) for (const k of [e.name, ...(e.aliases || [])]) if (!have.has(norm(k))) have.set(norm(k), e);
     let added = 0;
     const hv = await harvest(p);
@@ -284,6 +285,7 @@ async function build(p) {
   // index pages, "unidentified" people, "X's grandmother": never an answer, whatever the source
   es = es.filter((e) => !NOT_ANSWER.test(e.name));
   // answers a person checked and found wrong for this prompt (Wikidata mislabels, internet fiction, thought experiments…)
+  if (OFF[p.id]) { const re = new RegExp(OFF[p.id], 'i'); es = es.filter((e) => !re.test(e.name)); }
   const drop = new Set((p.src.exclude || []).map(norm));
   if (drop.size) es = es.filter((e) => !drop.has(norm(e.name)));
 
@@ -306,6 +308,10 @@ async function build(p) {
       }
       p.fit = `${fit.length} answers`;
     } }
+  // a crawled answer nobody listed can be rare, never the face of the list: one month of views is noisy and bots pick on
+  // odd pages ("Jocasta (Marvel Comics)" outdrew Iron Man), so it is held to the views of the list's 10th-percentile core answer (the median one, when the core is a short hand list)
+  { const core = es.filter((e) => !e.harvested && e.pv > 0).map((e) => e.pv).sort((x, y) => y - x);
+    if (core.length >= 5) { const cap = core[Math.max(2, Math.floor(core.length * (core.length < 60 ? 0.5 : 0.1)))]; for (const e of es) if (e.harvested && e.pv > cap) e.pv = cap; } }
   if (plan.items) { const hand = es.filter((e) => !e.harvested), s = hand.map((e) => e.pv).sort((x, y) => y - x); hand.forEach((e, i) => { e.pv = Math.pow(s[i] + 1, 0.75) * Math.pow(e.pv + 1, 0.25); }); }
   // an author is as well known as their books (of this kind), not as famous as they are: Madonna wrote a children's book, Churchill won a Nobel…
   if (plan.byWorks !== undefined) {

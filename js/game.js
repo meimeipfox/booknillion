@@ -189,6 +189,34 @@
     cam.x = -Wu / 2;
     fg.width = Math.round(W * dpr); fg.height = Math.round(H * dpr);
     bufKey = '';
+    fitTitle();
+  }
+
+  // Phones: the title sits in the patch of sky between the edge trees' leaves and the far hedge, never on them.
+  // This mirrors the meadow's own layout (js/world.js drawSurface, start camera at -0.62 Hu): it finds where the
+  // leaves end above the title's width and where the hedge begins, then sizes the logo (750/1529 as tall as it
+  // is wide, plus ~24px for THE DAILY FALL) to fit, centred in that gap. Bigger screens keep the CSS layout.
+  function fitTitle() {
+    const st = document.getElementById('start');
+    if (!st) return;
+    if (W > 600) { st.style.removeProperty('--titleTop'); st.style.removeProperty('--logoW'); return; }
+    const Wh = Math.max(Wu, 200), g = Math.min(1, Wh / 288), sh = (Wh - Wu) * 0.05;
+    const L = -Wu / 2 - sh, Rr = Wu / 2 + sh, sTop = -0.62 * Hu, cTop = sTop - 10;
+    const crowns = [[L + Wh * 0.06, cTop + 26, Wh * 0.17, 40 * g], [Rr - Wh * 0.05, cTop + 22, Wh * 0.18, 38 * g]];
+    const leafEnd = x => Math.max(sTop, ...crowns.map(([cx, cy, rx, ry]) => {
+      const u = (x - cx) / rx; return Math.abs(u) < 1 ? cy + ry * Math.sqrt(1 - u * u) * 1.08 + 2 : -Infinity;   // +8% and 2u for the ragged clumps
+    }));
+    const px = y => (y - sTop) * U, hedge = px(-47) - 6, ASPECT = 750 / 1529, SUB = 24;
+    let w = Math.min(W * 0.66, W - 116, 340), top = 60;
+    for (; w >= 140; w -= 4) {
+      let end = sTop;
+      for (let x = -w / 2 / U; x <= w / 2 / U; x += 1) end = Math.max(end, leafEnd(x));
+      const from = Math.max(px(end) + 6, 56), h = w * ASPECT + SUB;
+      if (from + h <= hedge) { top = from + (hedge - from - h) / 2; break; }
+      top = from;
+    }
+    st.style.setProperty('--titleTop', Math.round(top) + 'px');
+    st.style.setProperty('--logoW', Math.round(w) + 'px');
   }
 
   /* ------------------------------------------------------------ UI helpers */
