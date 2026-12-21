@@ -55,6 +55,44 @@
   }
   const ensureLists = (ps) => Promise.all(ps.map(loadList));
 
+  /* Descriptions: hand-written keywords for an answer, so "the girl who went through the wardrobe" can find Lucy
+   * Pevensie with no name typed. data/describe/<prompt id>.js (not every prompt has one) holds
+   * { "Answer name": ["wardrobe girl", "youngest pevensie"] }: every word of one phrase must be in what was typed.
+   * It's only ever offered as a suggestion ("→ Lucy Pevensie?"), confirmed with enter, like a misspelling. */
+  const describing = {};
+  function loadDescriptions(p) {
+    if (p.desc !== undefined) return Promise.resolve();
+    describing[p.id] = describing[p.id] || new Promise((ok) => {
+      const s = document.createElement('script');
+      s.src = 'data/describe/' + p.id + '.js?v=' + ANS_V;
+      s.onload = () => { p.desc = ((window.BK_DESCRIBE || {})[p.id]) || null; ok(); };
+      s.onerror = () => { p.desc = null; ok(); };            // no descriptions for this prompt
+      document.head.append(s);
+    });
+    return describing[p.id];
+  }
+  const DSTOP = new Set(['the', 'a', 'an', 'who', 'whom', 'that', 'which', 'what', 'is', 'was', 'are', 'were', 'with', 'of', 'in', 'on', 'at', 'to',
+    'from', 'and', 'his', 'her', 'their', 'its', 'he', 'she', 'it', 'they', 'one', 'guy', 'person', 'character', 'thing', 'about', 'by', 'for', 'has',
+    'had', 'have', 'there', 'this', 'into', 'like', 'very', 'really', 'called', 'named', 'name', 'some', 'just']);
+  const dstem = (w) => (w.length > 4 && w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const dwords = (s) => norm(s).split(' ').filter((w) => w && !DSTOP.has(w)).map(dstem);
+  function describeMatch(p, raw) {
+    if (!p.desc) return null;
+    const typed = new Set(dwords(raw));
+    if (!typed.size) return null;
+    let best = null, bn = 0, tie = false;
+    for (const [name, phrases] of Object.entries(p.desc)) {
+      for (const ph of phrases) {
+        const ws = dwords(ph);
+        if (!ws.length || !ws.every((w) => typed.has(w))) continue;
+        if (ws.length > bn) { best = name; bn = ws.length; tie = false; } else if (ws.length === bn && name !== best) tie = true;
+      }
+    }
+    if (!best || tie) return null;                           // nothing, or two answers fit equally: don't guess
+    const a = p.list.find((x) => x.name === best);
+    return a ? { ...a, suggest: true } : null;
+  }
+
   // a near-miss spelling (not just extra or missing words at the end): offer it, don't take it
   const typo = (n, k) => n !== k && !n.startsWith(k + ' ') && !k.startsWith(n + ' ');
   function matchCurated(p, raw) {
@@ -112,6 +150,10 @@
         if (d && d.ok) return { ok: true, name: d.name, pct: d.pct, src: 'library' };
       } catch (e) { /* offline or Open Library is down: treated as not found */ }
     }
+    // a description ("the girl who went through the wardrobe"): offered as a suggestion, never taken on its own
+    await loadDescriptions(p);
+    const d = describeMatch(p, raw);
+    if (d) return { ok: false, suggest: d.name, hit: d };
     return { ok: false };
   }
 
@@ -475,7 +517,7 @@
     const pend = G.pending;
     if (pend && raw === pend.text) {
       clearPending(); $('#pMsg').textContent = '';
-      if (fromTimeout) return land(null);                          // never confirmed: time's up
+      // confirmed, or time ran out while the suggestion was showing: they knew it, so it counts
       return land({ ok: true, name: pend.hit.name, pct: pend.hit.pct, src: 'crowd' }, pend.raw);
     }
     clearPending();
@@ -487,7 +529,8 @@
     G.checking = false;
     if (G.state !== 'prompt') return;                             // left for the main menu meanwhile
     if (res.ok) return land(res, raw);
-    if (G.timeLeft <= 0 || fromTimeout) return land(null);
+    // time's up on a misspelling: take the suggestion rather than lose an answer they knew
+    if (G.timeLeft <= 0 || fromTimeout) return res.suggest ? land({ ok: true, name: res.hit.name, pct: res.hit.pct, src: 'crowd' }, raw) : land(null);
     if (res.suggest) {
       G.pending = { raw, text: res.suggest, hit: res.hit };
       $('#pMsg').innerHTML = `<span class="fix"><span class="was">\u201c${esc(raw)}\u201d</span> \u2192 <b>\u201c${esc(res.suggest)}\u201d</b></span>`

@@ -1,0 +1,995 @@
+{
+  "books-childrens": {
+    "The Cat in the Hat": [
+      "cat hat",
+      "cat striped hat",
+      "thing one thing two"
+    ],
+    "The Very Hungry Caterpillar": [
+      "hungry caterpillar",
+      "caterpillar eats food",
+      "caterpillar butterfly book",
+      "caterpillar eat"
+    ],
+    "Where the Wild Things Are": [
+      "wild things",
+      "max monsters",
+      "boy wolf suit monsters"
+    ],
+    "How the Grinch Stole Christmas!": [
+      "grinch",
+      "green guy stole christmas",
+      "stole christmas"
+    ],
+    "Oh, the Places You'll Go!": [
+      "places go",
+      "graduation seuss"
+    ],
+    "Green Eggs and Ham": [
+      "green eggs",
+      "sam i am",
+      "eggs ham"
+    ],
+    "The Lorax": [
+      "speaks for trees",
+      "truffula trees",
+      "lorax"
+    ],
+    "The Gruffalo": [
+      "mouse deep dark wood monster",
+      "gruffalo",
+      "purple prickles monster"
+    ],
+    "Goodnight Moon": [
+      "goodnight moon",
+      "great green room",
+      "bunny saying goodnight"
+    ],
+    "The Giving Tree": [
+      "giving tree",
+      "tree gives boy everything",
+      "tree boy apples stump"
+    ],
+    "The Polar Express": [
+      "polar express",
+      "train north pole",
+      "christmas train"
+    ],
+    "We're Going on a Bear Hunt": [
+      "bear hunt",
+      "going bear hunt"
+    ],
+    "Room on the Broom": [
+      "room broom",
+      "witch broom animals"
+    ],
+    "The Tiger Who Came to Tea": [
+      "tiger tea",
+      "tiger ate all food"
+    ],
+    "Where the Sidewalk Ends": [
+      "sidewalk ends",
+      "shel silverstein poems"
+    ],
+    "The Velveteen Rabbit": [
+      "velveteen rabbit",
+      "toy rabbit becomes real",
+      "stuffed rabbit real"
+    ],
+    "The Rainbow Fish": [
+      "rainbow fish",
+      "fish shiny scales",
+      "fish shares scales"
+    ],
+    "Guess How Much I Love You": [
+      "guess how much love",
+      "hare love moon back"
+    ],
+    "Corduroy": [
+      "bear missing button",
+      "teddy bear overalls button"
+    ],
+    "Where's Wally?": [
+      "wally",
+      "waldo",
+      "find man striped shirt"
+    ],
+    "Brown Bear, Brown Bear, What Do You See?": [
+      "brown bear see",
+      "brown bear brown bear"
+    ],
+    "Madeline": [
+      "twelve little girls",
+      "girls two straight lines paris"
+    ]
+  },
+  "kinds-ghosts": {
+    "Casper the Friendly Ghost": [
+      "friendly ghost",
+      "casper"
+    ],
+    "Jacob Marley": [
+      "scrooge partner chains",
+      "scrooge dead partner",
+      "ghost chains christmas carol"
+    ],
+    "Headless Horseman": [
+      "headless horseman",
+      "sleepy hollow ghost",
+      "horseman no head",
+      "ghost throws pumpkin",
+      "no head horse",
+      "head horse ghost"
+    ],
+    "Moaning Myrtle": [
+      "ghost girls bathroom",
+      "toilet ghost hogwarts",
+      "crying ghost bathroom",
+      "myrtle"
+    ],
+    "Nearly Headless Nick": [
+      "gryffindor ghost",
+      "almost headless",
+      "nearly headless"
+    ],
+    "Peeves": [
+      "poltergeist hogwarts",
+      "hogwarts poltergeist"
+    ],
+    "Helena Ravenclaw": [
+      "grey lady",
+      "ravenclaw ghost"
+    ],
+    "Ghost of Christmas Past": [
+      "christmas past",
+      "first ghost scrooge"
+    ],
+    "The Bloody Baron": [
+      "slytherin ghost",
+      "bloody baron"
+    ],
+    "Ghost of Christmas Present": [
+      "christmas present",
+      "second ghost scrooge"
+    ],
+    "Ghost of Christmas Yet to Come": [
+      "christmas future",
+      "christmas yet come",
+      "third ghost scrooge",
+      "last ghost scrooge"
+    ],
+    "Bloody Mary": [
+      "say name mirror three times",
+      "mirror ghost"
+    ],
+    "The Canterville Ghost": [
+      "canterville",
+      "oscar wilde ghost"
+    ],
+    "Candyman": [
+      "hook hand say name five times",
+      "bees hook hand"
+    ],
+    "Stay Puft Marshmallow Man": [
+      "marshmallow man",
+      "giant marshmallow",
+      "stay puft"
+    ],
+    "Slimer": [
+      "green ghost ghostbusters",
+      "slimer",
+      "green slime ghost"
+    ],
+    "Egon Spengler": [
+      "ghostbuster glasses scientist",
+      "egon"
+    ]
+  },
+  "chars-pooh": {
+    "Winnie the Pooh": [
+      "bear honey",
+      "yellow bear red shirt",
+      "pooh bear"
+    ],
+    "Eeyore": [
+      "sad donkey",
+      "donkey tail pin",
+      "gloomy donkey",
+      "donkey"
+    ],
+    "Tigger": [
+      "bouncy tiger",
+      "tiger bounces",
+      "tiger"
+    ],
+    "Christopher Robin": [
+      "boy owns pooh",
+      "human boy",
+      "pooh owner"
+    ],
+    "Piglet": [
+      "small pink pig",
+      "little pig",
+      "pig"
+    ],
+    "Roo": [
+      "baby kangaroo",
+      "kanga baby",
+      "joey"
+    ],
+    "Rabbit": [
+      "rabbit garden",
+      "grumpy rabbit",
+      "rabbit"
+    ],
+    "Heffalump": [
+      "elephant",
+      "pooh nightmare elephant"
+    ],
+    "Kanga": [
+      "mother kangaroo",
+      "mom kangaroo",
+      "kangaroo mum",
+      "kangaroo"
+    ],
+    "Owl": [
+      "wise bird",
+      "owl",
+      "bird can't spell"
+    ],
+    "Gopher": [
+      "gopher",
+      "digging animal whistle"
+    ]
+  },
+  "aesop-fables": {
+    "The Tortoise and the Hare": [
+      "race slow steady",
+      "turtle rabbit race",
+      "tortoise hare"
+    ],
+    "The Boy Who Cried Wolf": [
+      "cried wolf",
+      "shepherd boy lied wolf",
+      "boy lying wolf"
+    ],
+    "The Fox and the Grapes": [
+      "sour grapes",
+      "fox grapes"
+    ],
+    "The Ant and the Grasshopper": [
+      "ant grasshopper",
+      "grasshopper played summer winter"
+    ],
+    "The Lion and the Mouse": [
+      "mouse freed lion net",
+      "lion mouse"
+    ],
+    "The Town Mouse and the Country Mouse": [
+      "city mouse country mouse",
+      "town mouse",
+      "country mouse"
+    ],
+    "The Goose That Laid the Golden Eggs": [
+      "golden egg",
+      "goose gold eggs"
+    ],
+    "The Fox and the Crow": [
+      "crow cheese fox",
+      "fox flatters crow"
+    ],
+    "The North Wind and the Sun": [
+      "wind sun cloak",
+      "wind sun contest"
+    ],
+    "The Crow and the Pitcher": [
+      "crow pebbles water",
+      "crow pitcher"
+    ],
+    "Belling the Cat": [
+      "bell cat mice",
+      "mice bell"
+    ],
+    "The Frogs Who Desired a King": [
+      "frogs wanted king",
+      "frogs king log"
+    ],
+    "The Dog and Its Reflection": [
+      "dog bone reflection",
+      "dog bone water",
+      "dog drops bone"
+    ],
+    "The Fox and the Stork": [
+      "stork fox dinner",
+      "fox stork"
+    ],
+    "Androcles": [
+      "thorn lion paw",
+      "slave lion thorn"
+    ],
+    "The Wolf in Sheep's Clothing": [
+      "wolf sheep clothing",
+      "wolf disguised sheep"
+    ],
+    "The Dog in the Manger": [
+      "dog manger",
+      "dog hay won't let eat"
+    ],
+    "The Farmer and the Viper": [
+      "farmer snake frozen",
+      "farmer viper",
+      "snake bites farmer saved"
+    ]
+  },
+  "kinds-mice": {
+    "Mickey Mouse": [
+      "disney mouse",
+      "mickey",
+      "steamboat willie"
+    ],
+    "Minnie Mouse": [
+      "mickey girlfriend",
+      "minnie",
+      "disney mouse bow"
+    ],
+    "Jerry Mouse": [
+      "tom jerry",
+      "jerry",
+      "mouse chased tom"
+    ],
+    "Stuart Little": [
+      "mouse adopted family",
+      "stuart little",
+      "mouse car little family"
+    ],
+    "Speedy Gonzales": [
+      "fastest mouse mexico",
+      "speedy",
+      "mexican mouse fast"
+    ],
+    "Mighty Mouse": [
+      "superhero mouse",
+      "mighty mouse",
+      "mouse cape"
+    ],
+    "Reepicheep": [
+      "narnia mouse",
+      "talking mouse sword",
+      "mouse dawn treader"
+    ],
+    "Basil of Baker Street": [
+      "great mouse detective",
+      "mouse detective",
+      "mouse sherlock"
+    ],
+    "The Rescuers": [
+      "rescuers",
+      "bernard bianca",
+      "mice rescue aid society"
+    ],
+    "Fievel Mousekewitz": [
+      "american tail",
+      "fievel",
+      "mouse immigrant america"
+    ],
+    "Despereaux": [
+      "despereaux",
+      "mouse big ears princess"
+    ],
+    "Angelina Ballerina": [
+      "ballerina mouse",
+      "dancing mouse"
+    ],
+    "Pinky and the Brain": [
+      "take over world mice",
+      "pinky brain",
+      "lab mice world"
+    ],
+    "Jaq and Gus": [
+      "cinderella mice",
+      "mice cinderella",
+      "gus gus"
+    ],
+    "Geronimo Stilton": [
+      "mouse journalist",
+      "geronimo"
+    ],
+    "Splinter": [
+      "ninja turtles rat",
+      "turtles master rat",
+      "rat sensei"
+    ],
+    "Rizzo the Rat": [
+      "muppet rat",
+      "rizzo"
+    ]
+  },
+  "superhero-movies": {
+    "Iron Man": [
+      "robert downey jr first",
+      "tony stark movie",
+      "iron man first"
+    ],
+    "Avengers - Endgame": [
+      "endgame",
+      "final avengers",
+      "avengers thanos snap back"
+    ],
+    "The Incredible Hulk": [
+      "incredible hulk",
+      "edward norton hulk"
+    ],
+    "Thor - Ragnarok": [
+      "ragnarok",
+      "thor hulk planet sakaar"
+    ],
+    "Avengers - Infinity War": [
+      "infinity war",
+      "thanos snaps",
+      "thanos snap"
+    ],
+    "Captain America - Civil War": [
+      "civil war",
+      "avengers fight each other",
+      "team cap team iron man"
+    ],
+    "Captain America - The Winter Soldier": [
+      "winter soldier",
+      "bucky villain"
+    ],
+    "Spider-Man - Beyond the Spider-Verse": [
+      "beyond spider verse"
+    ],
+    "Avengers - Age of Ultron": [
+      "age ultron",
+      "ultron"
+    ]
+  },
+  "tmnt-characters": {
+    "Leonardo": [
+      "blue mask turtle",
+      "turtle leader",
+      "turtle swords",
+      "blue turtle"
+    ],
+    "Donatello": [
+      "purple mask turtle",
+      "smart turtle",
+      "turtle bo staff",
+      "purple turtle"
+    ],
+    "Raphael": [
+      "red mask turtle",
+      "angry turtle",
+      "turtle sai",
+      "red turtle"
+    ],
+    "Michelangelo": [
+      "orange mask turtle",
+      "party turtle",
+      "turtle nunchucks",
+      "orange turtle",
+      "pizza dude turtle"
+    ],
+    "Shredder": [
+      "turtles villain",
+      "foot clan leader",
+      "bladed armor villain"
+    ],
+    "Splinter": [
+      "rat sensei",
+      "turtles master",
+      "rat teacher",
+      "turtles father rat"
+    ],
+    "April O'Neil": [
+      "reporter friend turtles",
+      "yellow jumpsuit reporter",
+      "turtles reporter"
+    ],
+    "Casey Jones": [
+      "hockey mask vigilante",
+      "hockey mask"
+    ],
+    "Krang": [
+      "brain stomach robot",
+      "pink brain alien"
+    ],
+    "Bebop and Rocksteady": [
+      "warthog rhino",
+      "rhino warthog henchmen"
+    ],
+    "Foot Clan": [
+      "shredder ninjas",
+      "foot soldiers"
+    ]
+  },
+  "got-places": {
+    "Winterfell": [
+      "starks home",
+      "stark castle",
+      "home starks north"
+    ],
+    "King's Landing": [
+      "capital iron throne",
+      "iron throne city",
+      "lannister capital"
+    ],
+    "The Wall": [
+      "giant ice wall",
+      "wall ice north",
+      "night watch wall"
+    ],
+    "Meereen": [
+      "daenerys rules slaver city",
+      "pyramid city daenerys"
+    ],
+    "Casterly Rock": [
+      "lannister home",
+      "lannister castle"
+    ],
+    "Braavos": [
+      "faceless men city",
+      "arya trains assassin",
+      "titan braavos"
+    ],
+    "Castle Black": [
+      "night watch castle",
+      "jon snow castle wall"
+    ],
+    "Highgarden": [
+      "tyrell home",
+      "tyrell castle",
+      "rose castle"
+    ],
+    "Valyria": [
+      "doomed dragon empire",
+      "dragonlords old city",
+      "smoking ruins"
+    ],
+    "The Eyrie": [
+      "mountain castle moon door",
+      "arryn castle",
+      "moon door"
+    ],
+    "Dorne": [
+      "martell kingdom",
+      "desert kingdom south",
+      "sand snakes home"
+    ],
+    "Harrenhal": [
+      "burned castle dragon fire",
+      "melted towers castle"
+    ],
+    "Pyke": [
+      "greyjoy home",
+      "iron islands castle"
+    ],
+    "Storm's End": [
+      "baratheon castle",
+      "stannis castle"
+    ]
+  },
+  "secret-identities": {
+    "Peter Parker": [
+      "spider man real name",
+      "spiderman",
+      "spider man"
+    ],
+    "Bruce Wayne": [
+      "batman real name",
+      "batman"
+    ],
+    "Hal Jordan": [
+      "green lantern real name",
+      "green lantern pilot"
+    ],
+    "Clark Kent": [
+      "superman real name",
+      "superman",
+      "daily planet reporter glasses"
+    ],
+    "Barry Allen": [
+      "flash real name",
+      "flash"
+    ],
+    "Dick Grayson": [
+      "first robin",
+      "nightwing",
+      "robin"
+    ],
+    "Carol Danvers": [
+      "captain marvel",
+      "ms marvel"
+    ],
+    "Tony Stark": [
+      "iron man",
+      "ironman"
+    ],
+    "Steve Rogers": [
+      "captain america"
+    ],
+    "Miles Morales": [
+      "new spider man",
+      "spider verse miles",
+      "black spider man"
+    ],
+    "Diana Prince": [
+      "wonder woman"
+    ],
+    "Bruce Banner": [
+      "hulk"
+    ],
+    "Selina Kyle": [
+      "catwoman",
+      "cat woman"
+    ],
+    "T'Challa": [
+      "black panther"
+    ],
+    "Scott Lang": [
+      "ant man",
+      "antman"
+    ],
+    "Oliver Queen": [
+      "green arrow"
+    ],
+    "Barbara Gordon": [
+      "batgirl"
+    ],
+    "Clint Barton": [
+      "hawkeye"
+    ],
+    "Wade Wilson": [
+      "deadpool"
+    ],
+    "Natasha Romanoff": [
+      "black widow"
+    ],
+    "Kara Zor-El": [
+      "supergirl"
+    ]
+  },
+  "comic-animals": {
+    "Garfield": [
+      "lasagna cat",
+      "orange cat hates mondays",
+      "lazy orange cat"
+    ],
+    "Odie": [
+      "garfield dog",
+      "dog tongue garfield"
+    ],
+    "Snoopy": [
+      "charlie brown dog",
+      "peanuts dog",
+      "beagle doghouse"
+    ],
+    "Woodstock": [
+      "snoopy bird",
+      "yellow bird peanuts"
+    ],
+    "Hobbes": [
+      "calvin tiger",
+      "stuffed tiger calvin"
+    ],
+    "Rocket Raccoon": [
+      "guardians galaxy raccoon",
+      "talking raccoon"
+    ],
+    "Snowy": [
+      "tintin dog",
+      "white dog tintin"
+    ],
+    "Howard the Duck": [
+      "marvel duck",
+      "howard duck"
+    ],
+    "Krypto": [
+      "superman dog",
+      "super dog"
+    ],
+    "Scrooge McDuck": [
+      "rich duck",
+      "duck money bin",
+      "uncle scrooge"
+    ],
+    "Ace the Bat-Hound": [
+      "batman dog",
+      "bat hound"
+    ],
+    "Dogmatix": [
+      "obelix dog",
+      "asterix dog"
+    ],
+    "Lockjaw": [
+      "inhumans dog",
+      "teleporting dog"
+    ]
+  },
+  "chars-discworld": {
+    "Death": [
+      "skeleton speaks capital letters",
+      "grim reaper discworld",
+      "death horse binky"
+    ],
+    "Rincewind": [
+      "cowardly wizard",
+      "wizard hat says wizzard",
+      "running away wizard"
+    ],
+    "Tiffany Aching": [
+      "young witch chalk",
+      "nac mac feegle witch",
+      "wee free men witch"
+    ],
+    "Sam Vimes": [
+      "city watch commander",
+      "watch captain",
+      "vimes"
+    ],
+    "Granny Weatherwax": [
+      "head witch lancre",
+      "stern witch",
+      "granny"
+    ],
+    "Havelock Vetinari": [
+      "patrician",
+      "ruler ankh morpork",
+      "tyrant ankh morpork"
+    ],
+    "Susan Sto Helit": [
+      "death granddaughter",
+      "governess death"
+    ],
+    "Moist von Lipwig": [
+      "con man post office",
+      "postmaster general",
+      "going postal"
+    ],
+    "Nanny Ogg": [
+      "jolly witch",
+      "witch hedgehog song"
+    ],
+    "Twoflower": [
+      "first tourist",
+      "tourist luggage"
+    ],
+    "Angua von Überwald": [
+      "werewolf watch",
+      "werewolf"
+    ],
+    "Carrot Ironfoundersson": [
+      "human raised dwarves",
+      "tall dwarf"
+    ],
+    "Mustrum Ridcully": [
+      "archchancellor",
+      "unseen university head"
+    ],
+    "Librarian": [
+      "orangutan",
+      "ook",
+      "ape librarian"
+    ],
+    "Cut-Me-Own-Throat Dibbler": [
+      "sausage inna bun",
+      "sausage seller"
+    ]
+  },
+  "mythical-places": {
+    "Atlantis": [
+      "sunken city",
+      "underwater city",
+      "island sank sea"
+    ],
+    "El Dorado": [
+      "city gold",
+      "golden city",
+      "lost city gold"
+    ],
+    "Camelot": [
+      "king arthur castle",
+      "arthur court",
+      "round table castle"
+    ],
+    "Avalon": [
+      "arthur island",
+      "island lady lake",
+      "arthur taken die"
+    ],
+    "Mount Olympus": [
+      "greek gods home",
+      "zeus home",
+      "home gods mountain"
+    ],
+    "Valhalla": [
+      "viking heaven",
+      "hall slain warriors",
+      "odin hall"
+    ],
+    "Shangri-La": [
+      "hidden paradise himalaya",
+      "paradise valley tibet"
+    ],
+    "Tartarus": [
+      "titans prison",
+      "greek hell pit"
+    ],
+    "Greek underworld": [
+      "hades realm",
+      "realm dead hades",
+      "hades underworld"
+    ],
+    "Elysium": [
+      "greek heaven",
+      "elysian fields"
+    ],
+    "Asgard": [
+      "thor home",
+      "norse gods home",
+      "home odin thor"
+    ],
+    "Yggdrasil": [
+      "world tree",
+      "norse tree"
+    ],
+    "Midgard": [
+      "human world norse",
+      "earth norse"
+    ],
+    "Bifröst": [
+      "rainbow bridge"
+    ]
+  },
+  "fictional-fairies": {
+    "Tinker Bell": [
+      "peter pan fairy",
+      "tinkerbell",
+      "fairy dust peter pan"
+    ],
+    "Tooth fairy": [
+      "teeth pillow money",
+      "takes teeth",
+      "tooth"
+    ],
+    "Flora, Fauna, and Merryweather": [
+      "sleeping beauty fairies",
+      "three good fairies",
+      "three fairies"
+    ],
+    "Fairy Godmother": [
+      "cinderella fairy",
+      "bibbidi bobbidi boo",
+      "godmother"
+    ],
+    "Oberon": [
+      "fairy king midsummer",
+      "king fairies"
+    ],
+    "Blue Fairy": [
+      "pinocchio fairy",
+      "blue fairy"
+    ],
+    "Titania": [
+      "fairy queen midsummer",
+      "queen fairies midsummer"
+    ],
+    "Puck": [
+      "midsummer trickster",
+      "robin goodfellow"
+    ],
+    "Sugar Plum Fairy": [
+      "nutcracker fairy",
+      "sugar plum"
+    ],
+    "Queen Mab": [
+      "mab",
+      "romeo juliet fairy"
+    ],
+    "Navi": [
+      "zelda fairy",
+      "hey listen"
+    ],
+    "Cosmo and Wanda": [
+      "fairly oddparents",
+      "timmy fairies"
+    ],
+    "Glinda": [
+      "good witch oz",
+      "glinda"
+    ],
+    "Maleficent": [
+      "sleeping beauty villain",
+      "evil fairy horns",
+      "maleficent"
+    ]
+  },
+  "shakespeare-plays": {
+    "Hamlet": [
+      "be or not be",
+      "danish prince",
+      "prince denmark",
+      "skull alas yorick"
+    ],
+    "Romeo and Juliet": [
+      "star crossed lovers",
+      "balcony scene",
+      "montague capulet"
+    ],
+    "Macbeth": [
+      "scottish play",
+      "three witches",
+      "out damned spot"
+    ],
+    "A Midsummer Night's Dream": [
+      "midsummer",
+      "donkey head bottom",
+      "puck fairies forest"
+    ],
+    "Othello": [
+      "iago",
+      "moor venice",
+      "handkerchief jealousy"
+    ],
+    "King Lear": [
+      "three daughters kingdom",
+      "lear",
+      "cordelia"
+    ],
+    "The Tempest": [
+      "prospero island",
+      "shipwreck magic island",
+      "tempest"
+    ],
+    "Twelfth Night": [
+      "viola disguised man",
+      "malvolio yellow stockings",
+      "shipwrecked twins"
+    ],
+    "Much Ado About Nothing": [
+      "beatrice benedick",
+      "much ado"
+    ],
+    "The Merchant of Venice": [
+      "pound flesh",
+      "shylock"
+    ],
+    "The Taming of the Shrew": [
+      "taming shrew",
+      "kate petruchio",
+      "shrew"
+    ],
+    "As You Like It": [
+      "all world stage",
+      "rosalind forest arden"
+    ],
+    "Julius Caesar": [
+      "et tu brute",
+      "ides march",
+      "caesar stabbed"
+    ],
+    "Richard III": [
+      "horse kingdom horse",
+      "winter discontent",
+      "hunchback king"
+    ],
+    "Antony and Cleopatra": [
+      "cleopatra",
+      "egypt queen asp"
+    ],
+    "The Winter's Tale": [
+      "exit pursued bear",
+      "pursued bear"
+    ],
+    "Henry V": [
+      "once more breach",
+      "agincourt",
+      "band brothers"
+    ],
+    "The Comedy of Errors": [
+      "two sets twins",
+      "comedy errors"
+    ]
+  }
+}
