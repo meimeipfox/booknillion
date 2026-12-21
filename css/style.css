@@ -557,3 +557,52 @@ body.playing #tools .extra { display: none; }
 /* the Books an answer earns, on the result card */
 .rBooks { display: block; font-size: .75em; color: var(--gold); margin-top: 2px; letter-spacing: .06em; }
 .rBooks .bkInline { width: 1em; vertical-align: -.12em; margin: 0 5px 0 0; image-rendering: pixelated; }
+
+/* phones: the small lines under the logo get a solid dark-red pixel outline and a slightly heavier stroke,
+ * so they read against the bright sky. Shadows and strokes take no space, so nothing moves. */
+@media (max-width: 600px) {
+  .sub, .rules, .nextFall {
+    color: #fff;
+    -webkit-text-stroke: .4px #fff;
+    text-shadow:
+      1px 0 0 #5a0c18, -1px 0 0 #5a0c18, 0 1px 0 #5a0c18, 0 -1px 0 #5a0c18,
+      1px 1px 0 #5a0c18, -1px -1px 0 #5a0c18, 1px -1px 0 #5a0c18, -1px 1px 0 #5a0c18,
+      2px 2px 0 rgba(60, 8, 16, .8), 0 0 8px rgba(90, 12, 24, .6);
+  }
+}
+
+/* ---------------- How to Play: short and small */
+.howDlg { width: min(460px, calc(100vw - 24px)); }
+.howDlg .steps { margin: 4px 22px 0; }
+.howDlg .steps li { gap: 16px; padding: 14px 0; font-size: 24px; line-height: 1.15; }
+.howDlg .steps b { width: 14px; font-size: 15px; }
+.howDlg .dlgNote { margin: 8px 22px 18px; font-size: 18px; line-height: 1.25; }
+.howDlg .dlgNote a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.howDlg .dlgNote a:hover, .howDlg .dlgNote a:focus-visible { color: var(--gold); }
+.howDlg .dlgBtns .big { padding: 13px 16px; font-size: 15px; }
+@media (max-width: 600px) {
+  .howDlg .dlgTop h2 { font-size: 15px; letter-spacing: .25em; }
+  .howDlg .dlgX { width: 34px; height: 34px; font-size: 15px; }
+  .howDlg .steps { margin: 2px 16px 0; }
+  .howDlg .steps li { gap: 12px; padding: 11px 0; font-size: 19px; }
+  .howDlg .steps b { font-size: 12px; }
+  .howDlg .dlgNote { margin: 6px 16px 14px; font-size: 15px; }
+  .howDlg .dlgBtns { padding: 0 16px 16px; }
+  .howDlg .dlgBtns .big { padding: 11px 12px; font-size: 13px; }
+}
+
+/* phones: the main button's label is always one line. Its full width ("♠ FOLLOW THE WHITE RABBIT ♠") is about
+ * 20.5em in Silkscreen at this spacing, and the room for it is the screen less 54px (margins, border, padding),
+ * so the type shrinks with the screen (≈14px on a 340px-wide Galaxy A5) and stops at 15px on bigger phones. */
+@media (max-width: 600px) {
+  #startBtn { white-space: nowrap; overflow: hidden; padding-left: 4px; padding-right: 4px;
+    font-size: clamp(10px, calc((100vw - 54px) / 21), 15px); }
+}
+/* the rows under it stay one line too: on screens narrower than ~340px their type shrinks with the width instead of wrapping */
+@media (max-width: 600px) {
+  .startMeta { flex-wrap: nowrap; gap: 6px; }
+  #fallNo { white-space: nowrap; font-size: min(10px, calc((100vw - 32px) * .031)); }
+  .startMeta .chip { white-space: nowrap; font-size: min(11px, calc((100vw - 32px) * .035)); }
+  .legal { flex-wrap: nowrap; gap: 4px 10px; }
+  .legal a { white-space: nowrap; font-size: min(9px, calc((100vw - 76px) / 26)); }
+}
