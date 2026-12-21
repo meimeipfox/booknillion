@@ -14,7 +14,7 @@ import { wikiCategory, wikiLinks, wikiRedirects, wikiLengths } from './lib.mjs';
 const WP = 'en.wikipedia.org';
 export const HARVEST = {
   /* ---- today's prompts (day 2) ---- */
-  'christmas-characters': [{ cat: 'Christmas characters', depth: 1, skip: 'redirects|navigational|templates|userboxes|songs|films|episodes|music' }],
+  'christmas-characters': [{ cat: 'Christmas characters', depth: 1, drop: 'church|parish|cathedral|basilica|chapel|school|college', skip: 'redirects|navigational|templates|userboxes|songs|films|episodes|music' }],
   'cats': [{ cat: 'Fictional cats', depth: 1, drop: 'Chainsmoker', skip: 'lists|redirects|musical|real|individual cats|schr|films|television|video games' }],
   'disney-villains': [{ cat: 'Disney animated villains', depth: 1 },
     // the Disney wiki's villains, minus Marvel, Star Wars, Fox and the rest Disney bought
@@ -37,7 +37,7 @@ export const HARVEST = {
 };
 
 // pages that are never an answer: index and meta pages, "unidentified" people, galleries, disambiguations
-const JUNK = /^(\d|list of|lists of|category:|template:|gallery|timeline|index of|outline of|portal:)|\b(spectators|attendees|members|students|staff|employees|victims|guests|inhabitants|residents|crew|family|parents|siblings|twins)$|\(individual\)|^[A-Z]\.( ?[A-Z]\.)*$|\b(unidentified|unnamed|unknown|disambiguation|gallery|trivia|appearances|filmography|soundtrack|transcript|episode|season \d|in popular culture|\(film\)|\(video game\)|\(tv series\)|\(album\)|\(song\))\b|\/|'s (father|mother|wife|husband|son|daughter|parents|family|owl|wand|patronus)\b/i;
+const JUNK = /^(\d|list of|lists of|category:|template:|gallery|timeline|index of|outline of|portal:)|\b(spectators|attendees|members|students|staff|employees|victims|guests|inhabitants|residents|crew|family|parents|siblings|twins)$|\(individual\)|^[A-Z]\.( ?[A-Z]\.)*$|\b(unidentified|unnamed|unknown|disambiguation|gallery|trivia|appearances|filmography|soundtrack|transcript|episode|season \d|in popular culture|\(film\)|\(video game\)|\(tv series\)|\(album\)|\(song\))\b|\/|'s (great-)*(father|mother|wife|husband|son|daughter|parents|family|owl|wand|patronus|grandmother|grandfather|grandparents|grandson|granddaughter|aunt|uncle|cousin|niece|nephew|boyfriend|girlfriend|friends?|servant|pet|children|brother|sister|ancestors?|descendants?|relatives?|neighbou?rs?)\b/i;
 const tidy = (t) => t.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
 // harvested answers for one prompt: [{ name, article (an English Wikipedia title, for page views) | null, check, aliases, host }]

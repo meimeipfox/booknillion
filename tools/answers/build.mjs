@@ -283,13 +283,15 @@ async function build(p) {
   // answers with no Wikipedia views of their own but a fan-wiki page (fan-wiki finds, and Wikidata characters with no
   // article, like the BFG): ranked by page length, matched by rank to the answers that have both. A page longer than
   // 90% of theirs gets the views of their 90th percentile, halved (fan wikis write long pages on obscure things too).
-  { const fit = es.filter((e) => e.fanLen > 0 && e.pv > 0), fan = es.filter((e) => e.fanLen > 0 && !(e.pv > 0));
+  { const fit = es.filter((e) => e.fanLen > 0 && e.pv > 0), fan = es.filter((e) => e.fanLen > 0);
     if (fan.length && fit.length >= 5) {
       const L = fit.map((e) => e.fanLen).sort((x, y) => x - y), V = fit.map((e) => e.pv).sort((x, y) => x - y);
       for (const e of fan) {
         let i = 0; while (i < L.length && L[i] <= e.fanLen) i++;
         const q = i / L.length, v = V[Math.min(V.length - 1, Math.floor(q * (V.length - 1)))];
-        e.pv = v * 0.5 * Math.max(0.05, q);       // the shortest pages fall well below the least-known answer with views
+        // the shortest pages fall well below the least-known answer with views; an answer with a few views of its own
+        // (Hopper's Wikipedia page is a small redirect) keeps whichever is higher
+        e.pv = Math.max(e.pv || 0, v * 0.5 * Math.max(0.05, q));
       }
       p.fit = `${fit.length} answers`;
     } }
@@ -331,6 +333,13 @@ async function build(p) {
   const kind = p.src.type === 'chars' || p.src.type === 'inst' && p.src.fiction ? 'char' : ['people', 'genreAuth'].includes(p.src.type) || p.src.people ? 'person' : 'book';
   const top = es.length > 300 ? 22 : es.length > 60 ? 28 : es.length > 15 ? 34 : 40;
   const pct = shares(es.map((e) => e.pop), top);
+  // A floor under the long tail: answers to "name a…" prompts roughly follow Zipf's law (the 10th answer is given about
+  // a tenth as often as the 1st), so the n-th best-known answer is given by at least ~top/(3n)%. Without it, a big list's
+  // popularity range (Harry Potter's page against a walk-on's) would make thousands of answers a one-in-a-Bookillion.
+  // The deepest 3% (at least 3) keep their own, tiny estimate, so every prompt still has a few one-in-a-Bookillion answers.
+  const deep = pct.length >= 60 ? Math.max(3, Math.ceil(pct.length * 0.03)) : 0;
+  for (let i = 0; i < pct.length - deep; i++) pct[i] = Math.max(pct[i], (0.35 * top) / (i + 1));
+  for (let i = Math.max(0, pct.length - deep); i < pct.length; i++) pct[i] = Math.min(pct[i], 0.009);
   es.forEach((e, i) => { e.pct = pct[i]; e.keys = aliasesFor(e, kind); });
   // one book under two names ("1984" next to "Nineteen Eighty-Four"): an answer whose name is another, better-known answer's alias is dropped
   { const seen = new Map(); for (const e of es) for (const k of e.keys) { const n = norm(k.replace(/^#/, '')); if (!k.startsWith('#') && n && !seen.has(n)) seen.set(n, e); }
