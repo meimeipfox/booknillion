@@ -228,7 +228,7 @@ async function build(p) {
   const needArticle = plan.corpus ? true : plan.needArticle !== false;
   let es = qids.map((q) => [q, ent.get(q)]).filter(([, v]) => v && v.label && !BAD_LABEL.test(v.label) && (!needArticle || v.enwiki) && !(v.enwiki && BAD_LABEL.test(v.enwiki)))
     .map(([q, v]) => ({ qid: q, name: clean(v.label), article: v.enwiki, sl: v.sl, author: '', aliases: v.aliases }));
-  if (plan.fixed) es = plan.fixed.map((t) => ({ qid: null, name: clean(t), article: t, sl: 0, author: p.src.author || '', aliases: [] }));
+  if (plan.fixed) es = plan.fixed.map((t) => ({ qid: null, name: clean(t), article: t, sl: 0, author: p.src.author || '', aliases: [...((p.src.aliases || {})[t] || [])] }));
   // hand-picked answers: { t: Wikipedia title, a: [other names] }. The shown name drops a "(disambiguation)" tail.
   if (plan.items) {
     const rt = await resolveTitles(plan.items.map((it) => it.t));
