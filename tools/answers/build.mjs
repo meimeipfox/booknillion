@@ -194,13 +194,14 @@ function sameName(name, alias) {
   const n = norm(name.replace(/\s*\([^)]*\)\s*$/, '')), a = norm(alias);
   if (!n || a.length < 3 || a === n || /[^\x00-\x7f]/.test(alias.normalize('NFD').replace(/[\u0300-\u036f\u2019\u2018\u201c\u201d\u2013\u2014]/g, ''))) return false;
   const sq = (x) => x.replace(/ /g, '');
-  if (lev(sq(a), sq(n)) <= Math.max(2, Math.floor(0.3 * Math.max(sq(a).length, sq(n).length)))) return true;   // a spelling
+  const L = Math.max(sq(a).length, sq(n).length);
+  if (lev(sq(a), sq(n)) <= (L <= 6 ? 1 : Math.max(2, Math.floor(0.3 * L)))) return true;                       // a spelling
   if ((' ' + a + ' ').includes(' ' + n + ' ')) return true;                                                     // words added
   const nt = new Set(n.split(' ')), at = a.split(' ').filter((w) => !STOP.has(w) && !LIGHT.has(w));
   return at.length > 0 && at.every((w) => nt.has(w));                                                         // its own words
 }
 async function addOtherNames(p, es) {
-  const mine = es.filter((e) => !e.qid && e.article && !e.redirectViews && !e.fragment);
+  const mine = es.filter((e) => e.picked && e.article && !e.redirectViews && !e.fragment);
   if (!mine.length) return;
   const got = await otherNames(mine.map((e) => e.article));
   const names = new Set(es.map((e) => norm(e.name)));
@@ -211,7 +212,7 @@ async function addOtherNames(p, es) {
     for (const raw of [...v.redirects, ...v.wikidata]) {
       const al = raw.replace(/\s*\([^)]*\)\s*$/, '').replace(/\.$/, '').trim(), k = norm(al);
       if (!k || have.has(k) || names.has(k) || al.length > 60 || NOT_ANSWER.test(al) || !sameName(e.name, al)) continue;
-      have.add(k); e.aliases.push(al); n++;
+      have.add(k); e.aliases.push(al); (e.fetched ||= new Set()).add(k); n++;
     }
   }
   if (n) p.otherNames = n;
@@ -272,7 +273,7 @@ async function build(p) {
   const needArticle = plan.corpus ? true : plan.needArticle !== false;
   let es = qids.map((q) => [q, ent.get(q)]).filter(([, v]) => v && v.label && !BAD_LABEL.test(v.label) && (!needArticle || v.enwiki) && !(v.enwiki && BAD_LABEL.test(v.enwiki)))
     .map(([q, v]) => ({ qid: q, name: clean(v.label), article: v.enwiki, sl: v.sl, author: '', aliases: v.aliases }));
-  if (plan.fixed) es = plan.fixed.map((t) => ({ qid: null, name: clean(t), article: t, sl: 0, author: p.src.author || '', aliases: [...((p.src.aliases || {})[t] || [])] }));
+  if (plan.fixed) es = plan.fixed.map((t) => ({ picked: true, qid: null, name: clean(t), article: t, sl: 0, author: p.src.author || '', aliases: [...((p.src.aliases || {})[t] || [])] }));
   // hand-picked answers: { t: Wikipedia title, a: [other names] }. The shown name drops a "(disambiguation)" tail.
   if (plan.items) {
     const rt = await resolveTitles(plan.items.map((it) => it.t));
@@ -282,7 +283,7 @@ async function build(p) {
       if (!r || r.missing) { (p.dropped ||= []).push(it.t); continue; }
       const name = it.t.replace(/\s*\([^)]*\)\s*$/, '').trim();
       // a redirect counts its own views, not its target's: "Ursula" -> "The Little Mermaid#Characters", "Copper" -> the film
-      es.push({ qid: null, name, title: it.t, target: r.to, fragment: r.fragment, article: r.to !== it.t ? it.t : r.to, redirectViews: r.to !== it.t, w: +it.w || 1, sl: 0, author: '', aliases: (it.a || []).filter((x) => typeof x === 'string') });
+      es.push({ picked: true, qid: null, name, title: it.t, target: r.to, fragment: r.fragment, article: r.to !== it.t ? it.t : r.to, redirectViews: r.to !== it.t, w: +it.w || 1, sl: 0, author: '', aliases: (it.a || []).filter((x) => typeof x === 'string') });
     }
     // two names for one thing ("Count Dracula" next to a plain redirect to it): the redirect becomes an alias of the item that is that page
     { const main = new Map(es.filter((e) => e.title === e.target).map((e) => [e.target, e]));
@@ -293,9 +294,8 @@ async function build(p) {
     for (const e of es) e.author = au.get(e.qid) || '';
   }
   if (p.src.type === 'works' && !p.src.plays) es.push(...await olWorks([...p.src.authors, ...(p.src.also || [])]));
-  if (p.src.alsoTitles) es.push(...p.src.alsoTitles.map((t) => ({ qid: null, name: clean(t), article: t, sl: 0, author: '', aliases: [] })));
+  if (p.src.alsoTitles) es.push(...p.src.alsoTitles.map((t) => ({ picked: true, qid: null, name: clean(t), article: t, sl: 0, author: '', aliases: [] })));
   // the long tail from categories, list pages and fan wikis (tools/answers/harvest.mjs); answers already here keep their place
-  if (plan.fixed || plan.items || p.src.alsoTitles) await addOtherNames(p, es);
   for (const e of es) { const r = RENAME[e.name]; if (r) { e.name = r[0]; e.aliases = r.slice(1); } }
   { const have = new Map(); for (const e of es) for (const k of [e.name, ...(e.aliases || [])]) if (!have.has(norm(k))) have.set(norm(k), e);
     let added = 0;
@@ -321,6 +321,8 @@ async function build(p) {
       es.push(e); added++; for (const k of [h.name, ...h.aliases]) if (!have.has(norm(k))) have.set(norm(k), e);
     }
     if (added) p.harvested = added; }
+  // after the harvest, so a fetched name can't swallow a harvested answer ("Logi" is a Wikidata alias of Loki, and also Logi)
+  await addOtherNames(p, es);
   // one entry per name: keep the best-known item when two share a title (Wikidata first, Open Library fills gaps)
   const byName = new Map();
   for (const e of es) {
@@ -332,9 +334,13 @@ async function build(p) {
   }
   es = [...byName.values()];
   // index pages, "unidentified" people, "X's grandmother": never an answer, whatever the source
-  es = es.filter((e) => !NOT_ANSWER.test(e.name));
+  // (a hand-picked answer was checked by a person: "2001: A Space Odyssey" and "11/22/63" are books, not junk)
+  es = es.filter((e) => e.picked || !NOT_ANSWER.test(e.name));
+  // a fetched other name never takes another answer's name ("Logi" is a spelling of Loki, and also Logi)
+  { const own = new Set(es.map((e) => norm(e.name)));
+    for (const e of es) if (e.fetched) e.aliases = e.aliases.filter((a) => !(e.fetched.has(norm(a)) && own.has(norm(a)))); }
   // answers a person checked and found wrong for this prompt (Wikidata mislabels, internet fiction, thought experiments…)
-  if (OFF[p.id]) { const re = new RegExp(OFF[p.id], 'i'); es = es.filter((e) => !re.test(e.name)); }
+  if (OFF[p.id]) { const re = new RegExp(OFF[p.id], 'i'); es = es.filter((e) => !re.test(e.name) && !re.test(e.name.replace(/\s*:\s*/g, ' - '))); }   // a colon is written out as " - "
   const drop = new Set((p.src.exclude || []).map(norm));
   if (drop.size) es = es.filter((e) => !drop.has(norm(e.name)));
 

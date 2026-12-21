@@ -149,8 +149,8 @@ export const FICTIONAL_ONLY = new Set(['chars-harry-potter', 'chars-seuss', 'cha
 export const OFF = {
   'detectives': '^(Clayface|Paladin)$',
   'chars-oz': '^(Santa Claus|Jack Frost|Saint Nicholas|Mrs\\.? Claus|Kris Kringle)$',
-  'chars-christie': '^(Arsène Lupin|Arsene Lupin|Sherlock Holmes|Dr\\.? Watson|Father Brown|Lord Peter Wimsey)$',
-  'chars-shakespeare': ' Characters$| Plot$',
+  'chars-christie': ' - |^(CL|CX|GF|MR|RT|XVB) \\d+$|^Murder by the Book$|^(Arsène Lupin|Arsene Lupin|Sherlock Holmes|Dr\\.? Watson|Father Brown|Lord Peter Wimsey)$',
+  'chars-shakespeare': '^(Wisdom of Hamlet)$| Characters$| Plot$| - ',
   'got-places': '^Strongholds$',
   'bond-characters': '^Bond girls?$',
   'pirates': '^(Conan the Barbarian|Princess Zelda|Link|Ganon|Mario)$',
@@ -160,21 +160,30 @@ export const OFF = {
   'marvel-villains': '^Nomad$',
   'archie-characters': '^(Sonic|Doctor Eggman|Shadow the Hedgehog|Knuckles|Miles "Tails" Prower|Tails|Amy Rose|Mega Man|Dr\\.? Wily|Cream the Rabbit|Rouge the Bat|Silver the Hedgehog|Blaze the Cat|Metal Sonic|Big the Cat|Espio|Vector the Crocodile|Charmy Bee)',
   'disney-songs': '^(Bohemian Rhapsody|Can\'t Help Falling in Love|I Knew It, I Knew You)$',
-  'fairy-tale-titles': '^(Hans Christian Andersen|Brothers Grimm|Charles Perrault|One Thousand and One Nights)$',
-  'kinds-ghosts': '^(Luke Skywalker|Qui-Gon Jinn|Obi-Wan Kenobi|Jor-El|Oliver Queen|Spike|Starscream|Pat Butcher|Roxy Mitchell|Brook|Éponine|Elongated Man|Ichigo Kurosaki|Man in Black|Jack Torrance|Chucky|Princess Leia|Dick Hallorann|Darth Vader|Freddy Krueger|Ghost Rider|Obi-Wan Kenobi|Yoda|Anakin Skywalker)$',
-  'kinds-robots': '^(Human Torch)$',
+  'fairy-tale-titles': '^(Literary fairy tale|Atlantis of the Sands)$|Psychiatric Study|^Schneewittchen - |^(The Graveyard Book|Hans Christian Andersen|Brothers Grimm|Charles Perrault|One Thousand and One Nights)$',
+  'kinds-ghosts': '^(Grigori Rasputin|Ghost of David Bowie|Ghost of Pablo Picasso)$|^(Luke Skywalker|Qui-Gon Jinn|Obi-Wan Kenobi|Jor-El|Oliver Queen|Spike|Starscream|Pat Butcher|Roxy Mitchell|Brook|Éponine|Elongated Man|Ichigo Kurosaki|Man in Black|Jack Torrance|Chucky|Princess Leia|Dick Hallorann|Darth Vader|Freddy Krueger|Ghost Rider|Obi-Wan Kenobi|Yoda|Anakin Skywalker)$',
+  'kinds-robots': '^(Human Torch|Dutch Schaefer)$',
   'kinds-pigs': '^(Big Bad Wolf|Ganon)$',
   'kinds-rabbits': '^Jessica Rabbit$',
-  'kinds-magic-objects': '^(Star of David|Evil eye|Swastika|Noah\'s Ark|Tower of Babel)$',
-  'kinds-places': '^(Paul Atreides)$',
+  'kinds-magic-objects': '^(Cordyline fruticosa|Biblical clothing|Cross necklace|Mirrors in Mesoamerican culture|Chinese numismatic charm)$|^(Star of David|Evil eye|Swastika|Noah\'s Ark|Tower of Babel)$',
+  'kinds-places': '^(Princess Irulan|Kahless)$|^(Paul Atreides)$',
   'kinds-spies': '^(Sherlock Holmes|Dr\\.? Watson|Hercule Poirot)$',
-  'greek-monsters': '^(Moloch|Great Sphinx of Giza|Orion|Minos|Labyrinth|Lamassu|Lorelei|Krull|Drag Me to Hell|Scoob!|The Lamb Lies Down on Broadway|Sinbad.*|Ouroboros|Sagittarius|Laestrygonians)$',
+  'greek-monsters': '^(Venus|Unico|Sphinx tiling|Villa Solitaria|Tritón y Sirena)$|^(Moloch|Great Sphinx of Giza|Orion|Minos|Labyrinth|Lamassu|Lorelei|Krull|Drag Me to Hell|Scoob!|The Lamb Lies Down on Broadway|Sinbad.*|Ouroboros|Sagittarius|Laestrygonians)$',
   'mythical-creatures': '^(Yakub|Ravana)$',
-  'cryptids': '^Yakub$',
-  'arabian-nights': '^(Ranulph Fiennes|Mu\'awiya I|Harun al-Rashid\'s .*)$',
-  'legendary-heroes': '^(Apollo|David)$',
-  'japanese-folklore': '^(Touhou Project|Weasel)$',
+  'cryptids': '^(Macrophilia|Energy being)$|^(Yakub|SM U.*)$',
+  'arabian-nights': '^Juris Zarins$|Kampfgruppe|Green Lantern|^(Ranulph Fiennes|Mu\'awiya I|Harun al-Rashid\'s .*)$',
+  'legendary-heroes': '^(Hero\'s journey|Labours of Hercules|Tower of Hercules|Colonel Tomb|Nine Worthies|Hermes Trismegistus)$|^(Apollo|David)$',
+  'japanese-folklore': '^(Huli jing|Elekid)$|^(Touhou Project|Weasel)$',
   'holiday-folklore-figures': '^(Robin Hood)$',
+  'kinds-bears': '^(Maisy Mouse|Adil Akyuz|Mr\\.? Haney)$',
+  'egyptian-gods': '^Ancient Egyptian deities$',
+  'greek-heroes': '^Lives of Jason and Medea$',
+  'shrek-chars': 'Former Lives$',
+  'aesop-fables': '^Labyrinth of Versailles$',
+  'hp-creatures': '^(Jacob\'s American relatives|Veela hair|Horklump juice)$',
+  'mythical-places': '^(Angel|Pelléas et Mélisande|Hyperborean maidens|Sigurd)$| - The .*Musical$|^Epic - ',
+  'nursery-rhymes': '^(Mots d|Tommy Thumb|John, the Lord Chamberlain)',
+  'king-arthur': '^(Matthew|Mark) \\d+$',
 };
 
 // a crawled Wikipedia page that Wikidata knows as a real person, or as a film, album, show or game, is a neighbour of the
@@ -183,7 +192,7 @@ export const OFF = {
 export const HUMAN = 'Q5';
 export const WORK = new Set(['Q11424', 'Q202866', 'Q24869', 'Q506240', 'Q24862', 'Q24856', 'Q482994', 'Q208569', 'Q7366', 'Q134556', 'Q105543609',
   'Q5398426', 'Q581714', 'Q63952888', 'Q15416', 'Q21191270', 'Q7889', 'Q7058673', 'Q215380', 'Q2088357', 'Q4830453', 'Q43229', 'Q2743', 'Q1344', 'Q3305213', 'Q196600']);
-export const PEOPLE_OK = new Set(['arabian-nights', 'legendary-heroes', 'holiday-folklore-figures', 'christmas-characters', 'king-arthur', 'trojan-war', 'greek-heroes']);
+export const PEOPLE_OK = new Set(['japanese-folklore', 'arabian-nights', 'legendary-heroes', 'holiday-folklore-figures', 'christmas-characters', 'king-arthur', 'trojan-war', 'greek-heroes']);
 export const WORKS_OK = new Set(['books-scary', 'books-kids-series', 'picture-books', 'christmas-stories', 'fairy-tale-titles', 'nursery-rhymes', 'aesop-fables',
   'disney-songs', 'manga-series', 'comic-strips', 'superhero-movies', 'famous-graphic-novels', 'european-comics']);
 
@@ -192,7 +201,7 @@ export const WORKS_OK = new Set(['books-scary', 'books-kids-series', 'picture-bo
 export const RENAME = { 'Madame Legourdin': ['Agatha Trunchbull', 'Miss Trunchbull', 'Trunchbull'] };
 
 // pages that are never an answer: index and meta pages, "unidentified" people, galleries, disambiguations
-export const JUNK = /^(\d|list of|lists of|category:|template:|gallery|timeline|index of|outline of|portal:)|\b(spectators|attendees|members|students|staff|employees|victims|guests|inhabitants|residents|crew|family|parents|siblings|twins)$|\(individual\)|^[A-Z]\.( ?[A-Z]\.)*$|\b(unidentified|unnamed|unknown|disambiguation|gallery|trivia|appearances|filmography|soundtrack|transcript|episode|season \d|in popular culture|\(film\)|\(video game\)|\(tv series\)|\(album\)|\(song\))\b|\/|['\u2019]s (great-)*(father|mother|fianc[eé]e?|wife|husband|son|daughter|parents|family|owl|wand|patronus|grandmother|grandfather|grandparents|grandson|granddaughter|aunt|uncle|cousin|niece|nephew|boyfriend|girlfriend|friends?|servant|pet|children|brother|sister|ancestors?|descendants?|relatives?|neighbou?rs?)\b/i;
+export const JUNK = /^(minor .*characters$|features of |universe of |characters in |headteacher of |portrait of |(lower|upper) floor\b|no entry\b|room \d|(matthew|mark|luke|john) \d+$|stock character$|picture book$|counting-out game$)|\((clones?|future|past|robot|digital duplicate|duplicate|alternate)\)|\) \d+$| characters$|family tree|fictional universe$|expansion sets|productions?$|a life in pictures|\bin comics$|^(\d|list of|lists of|category:|template:|gallery|timeline|index of|outline of|portal:)|\b(spectators|attendees|members|students|staff|employees|victims|guests|inhabitants|residents|crew|family|parents|siblings|twins)$|\(individual\)|^[A-Z]\.( ?[A-Z]\.)*$|\b(unidentified|unnamed|unknown|disambiguation|gallery|trivia|appearances|filmography|soundtrack|transcript|episode|season \d|in popular culture|\(film\)|\(video game\)|\(tv series\)|\(album\)|\(song\))\b|\/|['\u2019]s (great-)*(father|mother|fianc[eé]e?|wife|husband|son|daughter|parents|family|owl|wand|patronus|grandmother|grandfather|grandparents|grandson|granddaughter|aunt|uncle|cousin|niece|nephew|boyfriend|girlfriend|friends?|servant|pet|children|brother|sister|ancestors?|descendants?|relatives?|neighbou?rs?)\b/i;
 const tidy = (t) => t.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
 // harvested answers for one prompt: [{ name, article (an English Wikipedia title, for page views) | null, check, aliases, host }]
