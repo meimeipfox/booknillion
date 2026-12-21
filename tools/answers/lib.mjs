@@ -319,6 +319,40 @@ export async function wikiRedirects(host, titles) {
   return out;
 }
 
+// Every other name for each English Wikipedia page, for hand-picked answers (which come with none of their own):
+// { title -> { redirects: [names], wikidata: [names] } }, 50 titles per request, cached. Only redirects to the whole page
+// count: one to a section ("Rosaline" -> "Romeo and Juliet#Characters") names something else. A title that is itself a
+// redirect gets nothing, because its target is something else too.
+export async function otherNames(titles) {
+  const out = new Map(), need = [];
+  const file = (t) => path.join(CACHE, 'on-' + crypto.createHash('sha1').update(t).digest('hex').slice(0, 20) + '.json');
+  for (const t of new Set(titles)) { if (fs.existsSync(file(t))) out.set(t, JSON.parse(fs.readFileSync(file(t), 'utf8'))); else need.push(t); }
+  const chunks = []; for (let i = 0; i < need.length; i += 50) chunks.push(need.slice(i, i + 50));
+  await pool(chunks, 2, async (batch) => {
+    const got = new Map(batch.map((t) => [t, { redirects: [], wikidata: [] }]));
+    const back = new Map(), isRedirect = new Set();
+    for (const j of await mw(WP_HOST, { action: 'query', prop: 'redirects', titles: batch.join('|'), rdlimit: '500', rdnamespace: '0', rdprop: 'title|fragment', redirects: '1' })) {
+      const q = j.query || {};
+      for (const n of q.normalized || []) back.set(n.to, n.from);
+      for (const r of q.redirects || []) isRedirect.add(back.get(r.from) || r.from);
+      for (const p of q.pages || []) {
+        const t = got.has(p.title) ? p.title : back.get(p.title);
+        if (got.has(t) && !isRedirect.has(t)) got.get(t).redirects.push(...(p.redirects || []).filter((r) => !r.fragment).map((r) => r.title));
+      }
+    }
+    const q = new URLSearchParams({ action: 'wbgetentities', format: 'json', sites: 'enwiki', titles: batch.filter((t) => !isRedirect.has(t)).join('|'), props: 'aliases|sitelinks', languages: 'en', sitefilter: 'enwiki' });
+    const j = q.get('titles') ? await getJSON('https://www.wikidata.org/w/api.php?' + q) : null;
+    for (const e of Object.values((j && j.entities) || {})) {
+      if (!e || e.missing !== undefined || !e.sitelinks || !e.sitelinks.enwiki) continue;
+      const st = e.sitelinks.enwiki.title, t = got.has(st) ? st : back.get(st);
+      if (got.has(t)) got.get(t).wikidata.push(...((e.aliases && e.aliases.en) || []).map((a) => a.value));
+    }
+    for (const [t, v] of got) { out.set(t, v); fs.writeFileSync(file(t), JSON.stringify(v)); }
+  });
+  return out;
+}
+const WP_HOST = 'en.wikipedia.org';
+
 // how long each page is, in bytes (50 per request): on a fan wiki, main characters have long pages and walk-ons stubs
 export async function wikiLengths(host, titles) {
   const out = new Map(), need = [];

@@ -10,7 +10,9 @@
 		"directory": ".",
 		"binding": "ASSETS",
 		"run_worker_first": [
-			"/api/*"
+			"/api/*",
+			"/fall",
+			"/fall.png"
 		]
 	},
 	// Keep variables set in the dashboard (Tebex keys etc.) when deploying. Secrets are always kept.

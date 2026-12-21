@@ -3,7 +3,7 @@
 // Output: data/answers/<id>.js (one per prompt), js/prompts.js (the prompt pool), tools/answers/report.md (for review)
 import fs from 'node:fs';
 import path from 'node:path';
-import { wikidataByTitle, sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, pageviewsSteady, find, entities, wbsearch, resolveTitles } from './lib.mjs';
+import { wikidataByTitle, sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, pageviewsSteady, find, entities, wbsearch, resolveTitles, otherNames } from './lib.mjs';
 import { PROMPTS, DESC } from './spec.mjs';
 import { harvest, JUNK as NOT_ANSWER, FICTIONAL_ONLY, OFF, RENAME, HUMAN, WORK, PEOPLE_OK, WORKS_OK } from './harvest.mjs';
 
@@ -173,6 +173,50 @@ function aliasesFor(e, kind) {
   return [...out];
 }
 
+/* ---------------------------------------------------------------- other names for hand-picked answers */
+// Hand-picked answers come with no other names, so a player who types "Romeo & Juilet" or "Hogwards" misses. Wikipedia's
+// redirects and Wikidata's aliases are full of the spellings people really use ("A Midnight Summer's Dream"), but also of
+// other things that point at the same page: characters ("Hermia and Helena" -> the play), quotes, and different answers
+// (Wikidata calls Zeus "Jupiter"). So a fetched name is kept only when it plainly is the same name: a near spelling, the
+// name with words added ("The Tragedy of Macbeth"), or the name's own words ("Professor Snape"); never another answer's name.
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) > 8) return 99;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const LIGHT = new Set(['tragedy', 'tragedie', 'play', 'shakespeare', 'shakespeares', 's', 'character', 'novel', 'book', 'story', 'tale', 'film', 'god', 'goddess']);
+function sameName(name, alias) {
+  const n = norm(name.replace(/\s*\([^)]*\)\s*$/, '')), a = norm(alias);
+  if (!n || a.length < 3 || a === n || /[^\x00-\x7f]/.test(alias.normalize('NFD').replace(/[\u0300-\u036f\u2019\u2018\u201c\u201d\u2013\u2014]/g, ''))) return false;
+  const sq = (x) => x.replace(/ /g, '');
+  if (lev(sq(a), sq(n)) <= Math.max(2, Math.floor(0.3 * Math.max(sq(a).length, sq(n).length)))) return true;   // a spelling
+  if ((' ' + a + ' ').includes(' ' + n + ' ')) return true;                                                     // words added
+  const nt = new Set(n.split(' ')), at = a.split(' ').filter((w) => !STOP.has(w) && !LIGHT.has(w));
+  return at.length > 0 && at.every((w) => nt.has(w));                                                         // its own words
+}
+async function addOtherNames(p, es) {
+  const mine = es.filter((e) => !e.qid && e.article && !e.redirectViews && !e.fragment);
+  if (!mine.length) return;
+  const got = await otherNames(mine.map((e) => e.article));
+  const names = new Set(es.map((e) => norm(e.name)));
+  let n = 0;
+  for (const e of mine) {
+    const v = got.get(e.article); if (!v) continue;
+    const have = new Set([e.name, ...e.aliases].map(norm));
+    for (const raw of [...v.redirects, ...v.wikidata]) {
+      const al = raw.replace(/\s*\([^)]*\)\s*$/, '').replace(/\.$/, '').trim(), k = norm(al);
+      if (!k || have.has(k) || names.has(k) || al.length > 60 || NOT_ANSWER.test(al) || !sameName(e.name, al)) continue;
+      have.add(k); e.aliases.push(al); n++;
+    }
+  }
+  if (n) p.otherNames = n;
+}
+
 /* ---------------------------------------------------------------- popularity -> share */
 // share of players we'd expect to give each answer: popularity^k, normalised, with k chosen so the top answer gets ~top%
 function shares(pops, top) {
@@ -251,6 +295,7 @@ async function build(p) {
   if (p.src.type === 'works' && !p.src.plays) es.push(...await olWorks([...p.src.authors, ...(p.src.also || [])]));
   if (p.src.alsoTitles) es.push(...p.src.alsoTitles.map((t) => ({ qid: null, name: clean(t), article: t, sl: 0, author: '', aliases: [] })));
   // the long tail from categories, list pages and fan wikis (tools/answers/harvest.mjs); answers already here keep their place
+  if (plan.fixed || plan.items || p.src.alsoTitles) await addOtherNames(p, es);
   for (const e of es) { const r = RENAME[e.name]; if (r) { e.name = r[0]; e.aliases = r.slice(1); } }
   { const have = new Map(); for (const e of es) for (const k of [e.name, ...(e.aliases || [])]) if (!have.has(norm(k))) have.set(norm(k), e);
     let added = 0;
@@ -430,6 +475,7 @@ for (const r of results) {
   if (r.p.resolved) rep.push('Resolved: ' + r.p.resolved.join('; '));
   if (r.p.dropped) rep.push('Not on Wikipedia (dropped): ' + r.p.dropped.join('; '));
   if (r.p.harvested) rep.push(`Harvested: ${r.p.harvested} more answers from categories and fan wikis (tools/answers/harvest.mjs)${r.p.fit ? `; fan-wiki rarity matched by page length to ${r.p.fit}` : ''}.`);
+  if (r.p.otherNames) rep.push(`Other names: ${r.p.otherNames} spellings from Wikipedia redirects and Wikidata aliases.`);
   if (r.p.realWorld) rep.push('Fan-wiki pages left out as real-world things: ' + r.p.realWorld.slice(0, 40).join('; ') + (r.p.realWorld.length > 40 ? ` … (${r.p.realWorld.length})` : ''));
   if (r.skipped) { rep.push(`**Skipped:** ${r.skipped}`, ''); continue; }
   rep.push(`${r.es.length} answers. Most common → rarest (share %):`, '');

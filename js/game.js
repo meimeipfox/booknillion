@@ -584,10 +584,17 @@
   }
 
   const SITE = 'bookillion.com';
-  function shareText() {
+  // a link to this fall: its link preview is a card of the result (drawn by the server, worker/og.js)
+  const TIER_IDS = [...TIERS.map((t) => t.id), TIMEOUT.id];
+  function shareUrl() {
+    const h = G.answers.map((a) => Math.max(0, TIER_IDS.indexOf(a.tier.id))).join('');
+    return `https://bookillion.com/fall?n=${G.day}&m=${G.mode === 'sequel' ? 's' : 'd'}&h=${h}&mi=${Math.round(G.miles)}&p=${Math.round(G.score)}`;
+  }
+  // withLink: the link on its own line, so Messages and friends turn it into the link preview
+  function shareText(withLink = true) {
     const zi = W_.zoneIndexForMiles(G.miles);
     const head = G.mode === 'daily' ? `BOOKILLION #${G.day}` : `BOOKILLION #${G.day} \u00b7 THROUGH THE LOOKING-GLASS`;
-    return `${head} \u00b7 ${fmt(G.miles)} mi \u00b7 ${fmt(G.score)} pts \u00b7 landed in ${W_.ZONES[zi].name}\n${SITE}`;
+    return `${head} \u00b7 ${fmt(G.miles)} mi \u00b7 ${fmt(G.score)} pts \u00b7 landed in ${W_.ZONES[zi].name}` + (withLink ? `\n${shareUrl()}` : '');
   }
 
   /* ------------------------------------------------------------ the share card: a picture of your fall */
@@ -645,17 +652,27 @@
   }
   let shareBlob = null;
   async function openShare() {
-    const btn = $('#shareBtn'); btn.textContent = '\u2026';
+    const btn = $('#shareBtn');
+    // phones and Safari: the share sheet with the score and the link, which Messages shows as a link preview
+    if (navigator.share) {
+      try { await navigator.share({ text: shareText(false), url: shareUrl() }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; /* sharing failed: fall back to the picture card */ }
+    }
+    btn.textContent = '\u2026';
     try { shareBlob = await shareCard(); } catch (e) { shareBlob = null; }
     btn.textContent = 'SHARE';
     if (!shareBlob) { try { await navigator.clipboard.writeText(shareText()); btn.textContent = 'COPIED!'; } catch (e) { prompt('Copy your fall:', shareText()); } return; }
     const img = $('#shareImg'); if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
     img.src = URL.createObjectURL(shareBlob);
     const file = new File([shareBlob], `bookillion-${G.day}${G.mode === 'sequel' ? '-sequel' : ''}.png`, { type: 'image/png' });
-    show($('#shareNative'), !!(navigator.canShare && navigator.canShare({ files: [file] })));
+    show($('#shareNative'), true);
+    $('#shareNative').textContent = 'COPY LINK';
     show($('#shareCopy'), !!(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write));
     $('#shareMsg').textContent = '';
-    $('#shareNative').onclick = async () => { try { await navigator.share({ files: [file], text: shareText() }); } catch (e) { /* cancelled */ } };
+    $('#shareNative').onclick = async () => {
+      try { await navigator.clipboard.writeText(shareText()); $('#shareMsg').textContent = 'Copied: paste it to a friend.'; }
+      catch (e) { prompt('Copy your fall:', shareText()); }
+    };
     $('#shareCopy').onclick = async () => {
       try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': shareBlob })]); $('#shareMsg').textContent = 'Image copied: paste it anywhere.'; }
       catch (e) { $('#shareMsg').textContent = 'Couldn\u2019t copy here: try DOWNLOAD instead.'; }
@@ -1287,6 +1304,8 @@
   /* ------------------------------------------------------------ wiring */
   function init() {
     tickNext(); setInterval(tickNext, 1000);
+    // opened from a friend's shared fall (bookillion.com/fall?…): it's just the game, so show the plain address
+    if (location.pathname === '/fall') history.replaceState(null, '', '/');
     // leaving mid-fall (refresh, closed tab, switched app): park it, so the menu offers to continue where they were
     addEventListener('pagehide', pauseFall);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pauseFall(); });

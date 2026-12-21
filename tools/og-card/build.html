@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Draws the pieces of a shared fall's link preview (1200×630): the card without its numbers, and every number, heart
+     and place name, each on the card's own background so the server can paste them in. To rebuild (after changing the title,
+     tier colours or place names): serve the repo root (python3 -m http.server 8791), then
+       "Google Chrome" --headless=new --virtual-time-budget=15000 --dump-dom http://localhost:8791/tools/og-card/build.html > /tmp/og.html
+       python3 tools/og-card/pack.py /tmp/og.html      (writes worker/og/card-d.bin, card-s.bin, meta.js) -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<script src="/js/title.js"></script>
+<script src="/js/rules.js"></script>
+</head><body><pre id="out"></pre>
+<script>
+(async () => {
+  const W = 1200, H = 630, HS = String.fromCharCode(8202);
+  const spaced = (s) => s.split('').join(HS);
+  const ZONES = ['The Rabbit Hole', 'The Hall of Doors', 'The Pool of Tears', 'The Caterpillar\u2019s Wood', 'The Mad Tea Party', 'The Queen\u2019s Garden', 'The Court of Hearts', 'Through the Looking-Glass'];
+  const R = window.BK_RULES, TIERS = [...R.TIERS, R.TIMEOUT];
+  const HEART = ['.XX.XX.', 'XXXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..', '...X...'];
+  const HEART_PX = []; HEART.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'X') HEART_PX.push([x + 1, y + 1]); }));
+  const OUTLINE_PX = (() => { const on = new Set(HEART_PX.map(([x, y]) => x + ',' + y)), out = new Set();
+    for (const [x, y] of HEART_PX) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + dx) + ',' + (y + dy); if (!on.has(k)) out.add(k); }
+    return [...out].map((k) => k.split(',').map(Number)); })();
+  const mix = (hex, to, f) => { const a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
+    const ch = (s) => Math.round(((a >> s) & 255) * (1 - f) + ((b >> s) & 255) * f);
+    return '#' + ((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1); };
+  const hash = (i, k) => { let h = Math.imul(i * 374761393 + k * 668265263, 1274126177); h ^= h >>> 13; h = Math.imul(h, 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+
+  await document.fonts.load('72px "Jersey 10"'); await document.fonts.load('28px Silkscreen'); await document.fonts.ready;
+
+  // the bands the server pastes into: [top, height, baseline]; nothing else is drawn across them
+  const BAND = { label: [318, 40, 349], hearts: [372, 82, 0], nums: [468, 76, 530], landed: [552, 44, 586] };
+  const MID_X0 = 110, MID_X1 = W - 110;           // stars stay out of this column below the title
+  const out = {};
+  for (const mode of ['d', 's']) {
+    const seq = mode === 's';
+    const bg = (c) => {
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, seq ? '#123b3c' : '#341f40'); g.addColorStop(1, seq ? '#071a1c' : '#140a1a');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+    };
+    // the card, numbers left out
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    bg(c);
+    for (let i = 0; i < 90; i++) {
+      const x = Math.floor(hash(i, 3) * W / 3) * 3, y = Math.floor(hash(i, 4) * H / 3) * 3, s = hash(i, 2) < 0.2 ? 6 : 3;
+      if (y > 300 && x > MID_X0 - 10 && x < MID_X1 + 10) continue;
+      c.fillStyle = `rgba(255,246,236,${(0.15 + hash(i, 1) * 0.5).toFixed(2)})`; c.fillRect(x, y, s, s);
+    }
+    c.strokeStyle = '#f1c34a'; c.lineWidth = 6; c.strokeRect(16, 16, W - 32, H - 32);
+    c.strokeStyle = 'rgba(241,195,74,.45)'; c.lineWidth = 2; c.strokeRect(29, 29, W - 58, H - 58);
+    const svg = (window.TITLE_SVG || '').replace(/class="tp[^"]*"|style="[^"]*"/g, '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+    const title = async (fill) => { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('fill="#ab1c0e"', `fill="${fill}"`)); await im.decode(); return im; };
+    const tw = 560, th = tw * 750 / 1529, tx = (W - tw) / 2, ty = 34;
+    const edge = await title('#fff6ec'), red = await title('#c41e3a');
+    for (const [dx, dy] of [[-4, 0], [4, 0], [0, -4], [0, 4], [-3, -3], [3, 3], [-3, 3], [3, -3]]) c.drawImage(edge, tx + dx, ty + dy, tw, th);
+    c.globalAlpha = 0.5; c.drawImage(edge, tx + 7, ty + 9, tw, th); c.globalAlpha = 1;
+    c.drawImage(red, tx, ty, tw, th);
+    const pieces = {};
+    // one piece: text (or a drawing) on the band's background, as wide as it advances
+    const piece = (key, band, w, draw) => {
+      const [top, h] = BAND[band], p = document.createElement('canvas'); p.width = Math.max(1, Math.ceil(w)); p.height = h;
+      const pc = p.getContext('2d'); pc.translate(0, -top); bg(pc); draw(pc); pieces[key] = { y: top, png: p.toDataURL() };
+    };
+    const text = (key, band, str, font, fill) => {
+      c.font = font; const w = c.measureText(str).width;
+      piece(key, band, w, (pc) => { pc.font = font; pc.fillStyle = fill; pc.textBaseline = 'alphabetic'; pc.fillText(str, 0, BAND[band][2]); });
+    };
+    // THE DAILY FALL #N
+    const LF = '28px Silkscreen, monospace', LC = seq ? '#9fd0ff' : '#f1c34a';
+    text('label', 'label', spaced(seq ? 'THROUGH THE LOOKING-GLASS  #' : 'THE DAILY FALL  #') + HS, LF, LC);
+    for (const d of '0123456789') text('l' + d, 'label', d + HS, LF, LC);
+    // the hearts, one per tier
+    const cell = 10;
+    TIERS.forEach((t, k) => piece('h' + k, 'hearts', 9 * cell, (pc) => {
+      const y0 = BAND.hearts[0] + 1, col = t.color;
+      pc.fillStyle = '#120a12'; for (const [x, y] of OUTLINE_PX) pc.fillRect(x * cell, y0 + y * cell, cell, cell);
+      const gr = pc.createLinearGradient(0, y0 + cell, 9 * cell * 0.4, y0 + 7 * cell);
+      gr.addColorStop(0, mix(col, '#ffffff', 0.55)); gr.addColorStop(0.45, col); gr.addColorStop(1, mix(col, '#000000', 0.4));
+      pc.fillStyle = gr; for (const [x, y] of HEART_PX) pc.fillRect(x * cell, y0 + y * cell, cell, cell);
+      pc.fillStyle = 'rgba(255,255,255,.85)'; pc.fillRect(2 * cell, y0 + 2 * cell, cell, cell);
+    }));
+    piece('hgap', 'hearts', 16, () => {});
+    // 1,290 mi down · 165 pts
+    const MF = '76px "Jersey 10", VT323, monospace', PF = '58px "Jersey 10", VT323, monospace';
+    for (const d of '0123456789,') text('m' + d, 'nums', d, MF, '#fff6ec');
+    text('mTail', 'nums', ' mi down', MF, '#fff6ec');
+    text('dot', 'nums', '  \u00b7  ', PF, 'rgba(245,234,214,.55)');
+    for (const d of '0123456789,') text('p' + d, 'nums', d, PF, '#f19a9e');
+    text('pTail', 'nums', ' pts', PF, '#f19a9e');
+    // ALICE LANDED IN  The Pool of Tears
+    text('landed', 'landed', spaced('ALICE LANDED IN') + '   ', '22px Silkscreen, monospace', 'rgba(245,234,214,.8)');
+    ZONES.forEach((z, k) => text('z' + k, 'landed', z, '42px "Jersey 10", VT323, monospace', '#f1c34a'));
+    out[mode] = { base: cv.toDataURL(), pieces };
+  }
+  out.tiers = TIERS.map((t) => t.id);
+  document.getElementById('out').textContent = JSON.stringify(out);
+})().catch((e) => { document.getElementById('out').textContent = 'ERROR ' + e; });
+</script></body></html>
