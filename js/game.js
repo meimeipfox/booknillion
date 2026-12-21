@@ -385,7 +385,7 @@
     const left = freeHintsLeft();
     $('#hintLbl').textContent = left > 0 ? `HINT \u00b7 ${left} FREE` : `HINT \u00b7 ${R_.BOOKS.hint} BOOKS`;
     txt.hidden = !on && !msg;
-    if (on) txt.innerHTML = `<b>${esc(R_.hintAnswer(p.list))}</b><small>a hinted answer falls like a Dormouse</small>`;
+    if (on) txt.innerHTML = `<b>${esc(R_.hintAnswer(p.list, p.q))}</b><small>a hinted answer falls like a Dormouse</small>`;
     else if (msg) txt.innerHTML = msg;
   }
   async function useHint() {

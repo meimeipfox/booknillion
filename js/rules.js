@@ -113,12 +113,21 @@
     else n = Math.ceil(n * BOOKS.sequel);
     return n;
   }
-  // A hint shows the most common answer with most letters hidden: "The Jungle Book" → "T__ J_____ B___".
-  function hintAnswer(list) {
-    const top = list.reduce((b, a) => (!b || a.pct > b.pct ? a : b), null);
+  // A hint is generous (a hinted answer only falls like a Dormouse anyway): the most common answer with just two
+  // letters missing, "The Jungle Book" → "The Ju_gle Bo_k". An answer the question already names ("…like The
+  // Tortoise and the Hare") is skipped, so the hint shows a different one.
+  function hintAnswer(list, q) {
+    const inQ = (a) => q && normTitle(q).includes(normTitle(a.name.replace(/\s+[\u2014-]\s+.*$/, '')));
+    const pool = list.filter((a) => !inQ(a));
+    const top = (pool.length ? pool : list).reduce((b, a) => (!b || a.pct > b.pct ? a : b), null);
     if (!top) return '';
     const name = top.name.replace(/\s+[\u2014-]\s+.*$/, '');          // drop an "— Author" tail
-    return name.split(/(\s+)/).map((w) => [...w].map((c, i) => (i > 0 && /[\p{L}\p{N}]/u.test(c) ? '_' : c)).join('')).join('');
+    const chars = [...name];
+    // letters that can go: not the first of a word, so every word still starts the right way
+    const can = chars.map((c, i) => (/[\p{L}\p{N}]/u.test(c) && i > 0 && /[\p{L}\p{N}]/u.test(chars[i - 1]) ? i : -1)).filter((i) => i >= 0);
+    const n = can.length >= 6 ? 2 : can.length >= 2 ? 1 : 0;
+    const gone = new Set(n === 2 ? [can[Math.floor(can.length / 3)], can[Math.floor((2 * can.length) / 3)]] : n === 1 ? [can[Math.floor(can.length / 2)]] : []);
+    return chars.map((c, i) => (gone.has(i) ? '_' : c)).join('');
   }
   // A hinted answer can't fall deeper than the commonest tier.
   const capHinted = (tier) => (tier === TIMEOUT ? tier : TIERS[0]);

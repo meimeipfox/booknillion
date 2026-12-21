@@ -1061,7 +1061,7 @@ window.PROMPTS = [
  },
  {
   "id": "aesop-fables",
-  "q": "Name one of Aesop's fables",
+  "q": "Name a fable, like The Tortoise and the Hare",
   "pool": "daily",
   "cat": "fairytale"
  },

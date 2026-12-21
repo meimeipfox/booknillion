@@ -2719,7 +2719,7 @@
  },
  {
   "id": "aesop-fables",
-  "q": "Name one of Aesop's fables",
+  "q": "Name a fable, like The Tortoise and the Hare",
   "cat": "fairytale",
   "level": 1,
   "items": [
