@@ -423,11 +423,11 @@
     const p = G.prompts[G.i], on = !!G.hints[G.i], btn = $('#hintBtn'), txt = $('#hintText');
     btn.hidden = on; btn.disabled = false;
     let lbl;
-    const price = (n) => `HINT \u00b7 ${n} BOOK${n === 1 ? '' : 'S'}`;
+    const price = (n) => `HINT \u00b7 ${n}<img class="bk" src="assets/book.png" alt=" Book${n === 1 ? '' : 's'}">`;
     if (!signedIn()) { const left = freeHintsLeft(); lbl = left > 0 ? `HINT \u00b7 ${left} FREE` : price(R_.BOOKS.hint); }
     else if (!hintQuote) lbl = 'HINT';                         // price not known yet: only a free hint can be given
     else lbl = hintQuote.cost === 0 ? `HINT \u00b7 ${hintQuote.freeLeft} FREE` : price(hintQuote.cost);
-    $('#hintLbl').textContent = lbl;
+    $('#hintLbl').innerHTML = lbl;
     txt.hidden = !on && !msg;
     if (on) txt.innerHTML = `<b>${esc(R_.hintAnswer(p.list, p.q))}</b><small>a hinted answer falls like a Dormouse</small>`;
     else if (msg) txt.innerHTML = msg;
