@@ -616,11 +616,23 @@
     const bar = $('#answerBar'); bar.classList.remove('shake'); void bar.offsetWidth; bar.classList.add('shake');
   }
 
+  // Daily play counts (worker/plays.js): each browser adds itself once per fall, when it answers its first question and when it
+  // finishes. Just a number per day on the server, nothing about the player.
+  function countPlay(step) {
+    const key = `${G.mode}:${G.day}:${step}`;
+    let done = [];
+    try { done = JSON.parse(localStorage.getItem('bookillion.counted')) || []; } catch (e) { done = []; }
+    if (done.includes(key)) return;
+    try { localStorage.setItem('bookillion.counted', JSON.stringify([...done, key].slice(-20))); } catch (e) { /* private mode */ }
+    fetch('/api/played', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: G.mode, day: G.day, step }), keepalive: true }).catch(() => {});
+  }
   function land(res, raw) {
     const hinted = !!G.hints[G.i];
     const tier = res ? (hinted ? R_.capHinted(tierFor(res.pct)) : tierFor(res.pct)) : TIMEOUT;
     const entry = { q: G.prompts[G.i].q, raw: raw || '', name: res ? res.name : '\u2014', pct: res ? res.pct : null, src: res ? res.src : null, tier, hint: hinted };
     G.answers.push(entry);
+    // analytics: someone played at least one question today (counts guests too; a resumed fall doesn't count twice)
+    if (G.answers.length === 1) { countPlay('start'); if (window.gtag) gtag('event', 'first_answer', { mode: G.mode, timed_out: !res }); }
     G.score += tier.pts;
     const from = G.miles; G.miles += tier.mi;
     G.state = 'falling';
@@ -681,6 +693,8 @@
     }
     if (G.mode === 'sequel' && !store.seq[G.day]) { store.seq[G.day] = rec; save(); }   // the sequel never touches the streak
     // signed in? save it to the account too (js/account.js re-checks it on the server for the leaderboard)
+    countPlay('finish');
+    if (window.gtag) gtag('event', 'fall_complete', { mode: G.mode, miles: G.miles });
     if (window.BK_ACCOUNT) window.BK_ACCOUNT.onFall(G.mode, G.day, G.prompts.map((p) => p.id), G.answers.map((x) => (x.tier === TIMEOUT ? null : x.name)), G.answers.map((x) => !!x.hint));
     showEnd();
   }

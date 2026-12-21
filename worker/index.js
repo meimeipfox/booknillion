@@ -10,6 +10,7 @@ import { buyHint, hintQuote, buyOutfit } from './books.js';
 import { board, friends, addFriend, acceptFriend, removeFriend, joinInvite, resetInvite } from './social.js';
 import { onLookup } from './lookup.js';
 import { checkout as booksCheckout, status as booksStatus } from './book-packs.js';
+import { played } from './plays.js';
 import { fallPage, fallImage, invitePage, inviteImage } from './og.js';
 
 // public settings the page needs (the Google client id isn't a secret)
@@ -19,6 +20,7 @@ const ROUTES = {
   'POST /api/sequel/checkout': sequelCheckout,
   'GET /api/sequel/status': sequelStatus,
   'POST /api/tebex/webhook': tebexWebhook,
+  'POST /api/played': played,
   'POST /api/books/checkout': booksCheckout,
   'GET /api/books/status': booksStatus,
   'GET /api/config': config,
