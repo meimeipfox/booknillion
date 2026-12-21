@@ -9,6 +9,12 @@
   const SITE = location.origin;
   const IMPORTED = 'bookillion.imported';        // which signed-in account this device's old falls were copied to
   const INVITE = 'bookillion.invite';           // a friend code from an invite link, waiting for sign-in
+  const ON_ACCOUNT = 'bookillion.onAccount';     // "mode:day" of falls whose Books went to an account
+  const GUEST_OUTFITS = 'bookillion.guestOutfits'; // outfits bought with guest Books on this device
+  const ls = {
+    get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+  };
 
   const S = { cfg: null, user: undefined, stats: null, scope: 'world', gisReady: null, msg: '' };
 
@@ -40,7 +46,8 @@
     const r = await api('/api/me?day=' + G().day());
     if (r.ok) {
       S.user = r.data.user; S.stats = r.data.stats || null;
-      if (G().setOwned) G().setOwned(r.data.owned || {});      // purchases follow the account to every device
+      // purchases follow the account to every device; signed out, this device's guest outfits
+      if (G().setOwned) G().setOwned(S.user ? (r.data.owned || {}) : { outfits: guestOutfits() });
     }
     else if (S.user === undefined) S.user = null;
     return S.user;
@@ -70,6 +77,7 @@
   async function afterSignIn() {
     await refreshMe();
     await importLocal();
+    await moveGuestOutfits();
     await refreshMe();
     renderAccount();
     if (S.user && S.user.nickname) await useInvite();
@@ -78,23 +86,69 @@
   // copy falls already played on this device into the account, once per account
   async function importLocal() {
     if (!S.user) return;
-    let done = null;
-    try { done = localStorage.getItem(IMPORTED); } catch (e) { /* private mode */ }
-    if (done === S.user.code) return;
-    const st = G().store(), results = [];
-    for (const [mode, key] of [['daily', 'days'], ['sequel', 'seq']]) {
-      for (const [d, rec] of Object.entries(st[key] || {})) {
-        const day = parseInt(d, 10);
-        if (!rec || !Array.isArray(rec.answers) || rec.answers.length !== 7) continue;
-        const ids = G().promptIds(mode, day);
-        results.push({ mode, day, answers: rec.answers.map((a, i) => ({ p: ids[i], name: a.tier === 'timeout' || a.name === '\u2014' ? null : a.name, ...(a.hint ? { h: true } : {}) })) });
-      }
+    const done = onAccount(), results = [];
+    for (const { mode, day, rec } of playedKeys()) {
+      if (done.has(`${mode}:${day}`)) continue;
+      const ids = G().promptIds(mode, day);
+      results.push({ mode, day, answers: rec.answers.map((a, i) => ({ p: ids[i], name: a.tier === 'timeout' || a.name === '\u2014' ? null : a.name, ...(a.hint ? { h: true } : {}) })) });
     }
     if (results.length) {
       const r = await api('/api/results/import', { results });
-      if (r.ok && r.data.earned) S.msg = `Your ${fmt(r.data.saved)} earlier fall${r.data.saved === 1 ? '' : 's'} earned ${fmt(r.data.earned)} Books!`;
+      if (!r.ok) return;                       // try again next sign-in; the guest Books stay put meanwhile
+      markOnAccount(results);
+      if (r.data.earned) S.msg = `Your ${fmt(r.data.saved)} earlier fall${r.data.saved === 1 ? '' : 's'} earned ${fmt(r.data.earned)} Books!`;
     }
     try { localStorage.setItem(IMPORTED, S.user.code); } catch (e) { /* private mode */ }
+  }
+
+  /* ------------------------------------------------------------ guest Books
+   * Playing signed out earns Books too, counted here from the falls saved on this device (the same rules as the
+   * server's), less what was spent on outfits. Signing in moves them to the account: the falls are imported and
+   * paid there, and the outfits are bought there with them. Until then they live only on this device. */
+  function playedKeys() {
+    const st = G().store(), out = [];
+    for (const [mode, key] of [['daily', 'days'], ['sequel', 'seq']])
+      for (const [d, rec] of Object.entries(st[key] || {}))
+        if (rec && Array.isArray(rec.answers) && rec.answers.length === 7) out.push({ mode, day: parseInt(d, 10), rec });
+    return out;
+  }
+  function onAccount() {
+    let keys = ls.get(ON_ACCOUNT, null);
+    if (!Array.isArray(keys)) {
+      // devices that signed in before guest Books existed: everything played until now already went to an account
+      let imported = null;
+      try { imported = localStorage.getItem(IMPORTED); } catch (e) { /* private mode */ }
+      keys = imported ? playedKeys().map((f) => `${f.mode}:${f.day}`) : [];
+      ls.set(ON_ACCOUNT, keys);
+    }
+    return new Set(keys);
+  }
+  const markOnAccount = (list) => { const k = onAccount(); for (const f of list) k.add(`${f.mode}:${f.day}`); ls.set(ON_ACCOUNT, [...k]); };
+  function guestFallBooks(mode, day, rec) {
+    const days = G().store().days || {};
+    let streak = 0;
+    if (mode === 'daily') while (days[day - streak]) streak++;
+    return window.BK_RULES.booksFor(rec.answers.map((a) => a.tier), mode, streak);
+  }
+  const guestOutfits = () => ls.get(GUEST_OUTFITS, []).filter((id) => (window.BK_RULES.BOOKS.outfits[id] || 0) > 0);
+  function guestBooks() {
+    const done = onAccount(), O = window.BK_RULES.BOOKS.outfits;
+    const earned = playedKeys().filter((f) => !done.has(`${f.mode}:${f.day}`)).reduce((s, f) => s + guestFallBooks(f.mode, f.day, f.rec), 0);
+    return Math.max(0, earned - guestOutfits().reduce((s, id) => s + O[id], 0));
+  }
+  // what one fall earned as a guest (0 once it went to an account)
+  function guestBooksFor(mode, day) {
+    const rec = G().store()[mode === 'sequel' ? 'seq' : 'days'][day];
+    if (!rec || onAccount().has(`${mode}:${day}`)) return 0;
+    return guestFallBooks(mode, day, rec);
+  }
+  // after signing in: buy the guest outfits on the account with the Books the imported falls just paid
+  async function moveGuestOutfits() {
+    const ids = guestOutfits();
+    if (!S.user || !ids.length) return;
+    const kept = [];
+    for (const id of ids) { const r = await api('/api/outfits/buy', { id }); if (!r.ok) kept.push(id); }
+    ls.set(GUEST_OUTFITS, kept);
   }
 
   /* ------------------------------------------------------------ after each fall */
@@ -102,10 +156,16 @@
     const box = $('#eAcct');
     await refreshMe();                        // they may have signed in or out in another tab
     if (!S.user) {
-      if (box) box.innerHTML = '';     // the Books line under the miles already asks them to sign in
+      // a guest: their Books stay on this device, so tempt them to sign in
+      const cfg = await config();
+      if (box) box.innerHTML = cfg.accounts
+        ? `<button type="button" class="link" data-acct-open>SIGN IN WITH GOOGLE</button> for <b>+${fmt(window.BK_RULES.BOOKS.welcome)}</b> free Books<span class="eWhy">and keep your Books, outfits &amp; streak safe on every device</span>`
+        : '';
+      if (G().setBooks) G().setBooks(mode, day, null);
       return;
     }
     const r = await api('/api/results', { mode, day, answers: ids.map((p, i) => ({ p, name: names[i], ...(hints[i] ? { h: true } : {}) })) });
+    if (r.ok) markOnAccount([{ mode, day }]);
     if (!box) return;
     if (!r.ok) { box.textContent = r.data && r.data.error === 'unknown_answer' ? 'This fall couldn\u2019t be checked, so it isn\u2019t on the leaderboard.' : 'Couldn\u2019t save this fall to your account.'; return; }
     if (r.data.earned && G()) G().setBooks(mode, day, r.data.earned);
@@ -301,13 +361,23 @@
     if (cfg.accounts) await refreshMe();
     const html = !cfg.accounts ? 'BOOKS ARE COMING SOON'
       : S.user ? `<b>${fmt(S.user.books)}</b> BOOKS`
-      : '<button type="button" class="link" data-acct-open>SIGN IN TO COLLECT BOOKS</button>';
+      : `<b>${fmt(guestBooks())}</b> BOOKS \u00b7 <button type="button" class="link" data-acct-open>SIGN IN TO KEEP THEM</button>`;
     for (const el of els) el.innerHTML = html;
   }
 
   // Buy one of Alice's outfits with Books. → { ok, msg }
   async function buyOutfit(id) {
-    if (!(await needSignIn('Sign in to collect Books and buy outfits.'))) return { ok: false, msg: '' };
+    const cfg = await config();
+    if (cfg.accounts) await refreshMe();
+    if (!S.user) {
+      // a guest spends the Books earned on this device; signing in later moves the outfit to the account
+      const price = window.BK_RULES.BOOKS.outfits[id] || 0, have = guestBooks();
+      if (price <= 0) return { ok: false, msg: '' };
+      if (have < price) return { ok: false, msg: `You need ${fmt(price - have)} more Books. Every fall earns more!` };
+      ls.set(GUEST_OUTFITS, [...new Set([...guestOutfits(), id])]);
+      renderWallet();
+      return { ok: true };
+    }
     const r = await api('/api/outfits/buy', { id });
     if (r.ok) { S.user.books = r.data.books; renderWallet(); return { ok: true }; }
     return { ok: false, msg: nicePlease(r.data, 'That didn\u2019t work. Please try again.') };
@@ -397,6 +467,6 @@
     }
   }
 
-  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Nothing was taken. Try again.' })), hintQuote: (...a) => hintQuote(...a).catch(() => null) };
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, guestBooksFor: (m, d) => { try { return guestBooksFor(m, d); } catch (e) { return 0; } }, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Nothing was taken. Try again.' })), hintQuote: (...a) => hintQuote(...a).catch(() => null) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();

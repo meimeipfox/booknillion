@@ -19,12 +19,13 @@ const ref = sql(`grant:${new Date().toISOString()}`);   // one ledger row per ru
 const command = `
 INSERT INTO book_ledger (user_id, delta, reason, ref, created_at)
   SELECT id, ${amount}, 'adjust', ${ref}, ${Date.now()} FROM users WHERE lower(email) = ${e} AND books + ${amount} >= 0;
+SELECT changes() AS n;
 UPDATE users SET books = books + ${amount} WHERE lower(email) = ${e} AND changes() > 0;
 SELECT email, nickname, books FROM users WHERE lower(email) = ${e};`;
 
 const out = JSON.parse(execFileSync('npx', ['--no-install', 'wrangler', 'd1', 'execute', 'bookillion', where, '--json', '--command', command],
   { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }));
-const changed = out[0].meta.changes > 0, user = out[2].results[0];
+const changed = out[1].results[0].n > 0, user = out[3].results[0];
 if (!user) { console.error(`No account with the email ${email}. Sign in to the game once first.`); process.exit(1); }
 if (!changed) { console.error(`Not changed: ${user.email} has ${user.books} Books, so ${amount} would go below 0.`); process.exit(1); }
 console.log(`${amount > 0 ? 'Gave' : 'Took'} ${Math.abs(amount)} Books ${amount > 0 ? 'to' : 'from'} ${user.nickname || user.email} (${where.slice(2)}). They now have ${user.books}.`);

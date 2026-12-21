@@ -688,16 +688,21 @@
     tickNext();
     $('#eKick').textContent = G.mode === 'sequel' ? 'THROUGH THE LOOKING-GLASS, ALICE LANDED IN' : 'ALICE LANDED IN';
     show($('#againBtn'), G.mode === 'daily');
+    // the Sequel: a nudge for those who don't have it yet
+    $('#againBtn').innerHTML = '<img class="bfIcon" src="assets/butterfly.png" alt="">' + (hasSequel() ? 'PLAY THE SEQUEL'
+      : '<span class="seqPitch">GET THE SEQUEL<small>want 7 more prompts every day? yours for life</small></span>');
     show($('#end'), true);
     paintEndBooks();
     fitEndList();
   }
   // Books this fall earned (js/account.js fills it in once the server has counted them; kept with the fall's record)
   function paintEndBooks() {
-    const el = $('#eBooks'), rec = results(G.mode)[G.day], n = rec && rec.books;
-    if (n > 0) el.innerHTML = `<img class="bk" src="assets/book.png" alt=""><b>+${fmt(n)}</b> BOOKS EARNED`;
-    else if (window.BK_ACCOUNT && !window.BK_ACCOUNT.signedIn()) el.innerHTML = '<img class="bk" src="assets/book.png" alt=""><button type="button" class="link" data-acct-open>SIGN IN TO COLLECT BOOKS &amp; JOIN THE LEADERBOARD</button>';
-    else el.innerHTML = '';
+    const el = $('#eBooks'), rec = results(G.mode)[G.day], A = window.BK_ACCOUNT;
+    let n = rec && rec.books;
+    if (!(n > 0) && A && !A.signedIn()) n = A.guestBooksFor(G.mode, G.day);     // a guest's Books, kept on this device
+    if (!(n > 0)) { el.innerHTML = ''; return; }
+    el.innerHTML = `<img class="bk" src="assets/book.png" alt=""><b>+${fmt(n)}</b> BOOKS EARNED<button type="button" class="link eSpend">SPEND THEM ON OUTFITS \u203a</button>`;
+    el.querySelector('.eSpend').onclick = () => $('#wardrobeBtn').click();
   }
   // the answers list shows three at a time and scrolls for the rest
   function fitEndList() {
