@@ -1,5 +1,10 @@
-// Leaderboards (today's fall, worldwide or friends) and friends (codes, invite links, requests).
-import { json, fail, readJson, sameOrigin, now, serverDay } from './http.js';
+// Leaderboards (today's fall, worldwide or friends) and friends.
+// Two ways to make friends:
+//  · an invite link (?invite=TOKEN): whoever opens it and signs in becomes your friend straight away. The token is secret
+//    (only you see it, in your Friends screen), unlike your friend code, which players you've sent requests to can see;
+//  · look someone up by username (or friend code): that sends a request, and they accept or decline it.
+// Either side can unfriend at any time.
+import { json, fail, readJson, sameOrigin, now, serverDay, randomToken } from './http.js';
 import { requireUser, currentUser } from './auth.js';
 import { RULES } from './scoring.js';
 
@@ -47,7 +52,16 @@ export async function board({ request, env }) {
   return json({ day, scope, total, top: top.map((t, i) => ({ rank: i + 1, nickname: t.nickname, miles: t.miles, score: t.score, me: !!t.me })), mine });
 }
 
-// GET /api/friends  →  your code, friends (with today's miles), requests in and out
+// The player's invite token, made the first time it's needed.
+// null until migrations/0004_invites.sql is applied (the game then shares the old request link instead).
+async function inviteToken(env, userId) {
+  try {
+    await env.DB.prepare('UPDATE users SET invite_token = ? WHERE id = ? AND invite_token IS NULL').bind(randomToken(12), userId).run();
+    return (await env.DB.prepare('SELECT invite_token FROM users WHERE id = ?').bind(userId).first()).invite_token;
+  } catch (e) { return null; }
+}
+
+// GET /api/friends  →  your invite token, friends (with today's miles), requests in and out
 export async function friends({ request, env }) {
   const u = await requireUser(request, env);
   const day = parseInt(new URL(request.url).searchParams.get('day'), 10);
@@ -57,7 +71,7 @@ export async function friends({ request, env }) {
      FROM friends f JOIN users o ON o.id = CASE WHEN f.user_a = ? THEN f.user_b ELSE f.user_a END
      WHERE f.user_a = ? OR f.user_b = ? ORDER BY o.nickname COLLATE NOCASE`)
     .bind(Number.isInteger(day) ? day : -1, u.id, u.id, u.id).all()).results;
-  const out = { code: u.friend_code, nickname: u.nickname, friends: [], incoming: [], outgoing: [] };
+  const out = { code: u.friend_code, nickname: u.nickname, invite: await inviteToken(env, u.id), friends: [], incoming: [], outgoing: [] };
   for (const r of rows) {
     const item = { nickname: r.nickname || '(no name yet)', code: r.friend_code, today: r.today };
     if (r.status === 'accepted') out.friends.push(item);
@@ -67,16 +81,21 @@ export async function friends({ request, env }) {
   return json(out);
 }
 
-// POST /api/friends/add { code }  — send a request, or accept theirs if they already asked you
+// POST /api/friends/add { name }  — find a player by username (or BK- friend code) and send them a request.
+// If they had already asked you, this accepts theirs instead.
 export async function addFriend({ request, env }) {
   if (!sameOrigin(request)) return fail('bad_origin', 403);
   const u = await requireUser(request, env);
   if (!u.nickname) return fail('need_nickname', 400, { message: 'Pick a nickname first' });
-  const code = cleanCode((await readJson(request)).code);
-  if (code.length !== 6) return fail('bad_code', 400, { message: 'That code doesn\u2019t look right' });
-  const other = await env.DB.prepare('SELECT id, nickname FROM users WHERE friend_code = ?').bind(code).first();
-  if (!other) return fail('no_such_code', 404, { message: 'No player has that code' });
-  if (other.id === u.id) return fail('self', 400, { message: 'That\u2019s your own code!' });
+  const body = await readJson(request);
+  const name = String(body.name ?? body.code ?? '').trim().replace(/^@/, '');
+  if (!name) return fail('bad_name', 400, { message: 'Type a username' });
+  let other = /^[A-Za-z0-9_]{3,16}$/.test(name)
+    ? await env.DB.prepare('SELECT id, nickname FROM users WHERE nickname = ? COLLATE NOCASE').bind(name).first() : null;
+  if (!other && /^(BK-?)?[A-Za-z0-9]{6}$/i.test(name))
+    other = await env.DB.prepare('SELECT id, nickname FROM users WHERE friend_code = ? AND nickname IS NOT NULL').bind(cleanCode(name)).first();
+  if (!other) return fail('no_such_player', 404, { message: `No player is called ${name}` });
+  if (other.id === u.id) return fail('self', 400, { message: 'That\u2019s you!' });
   const [a, b] = pair(u.id, other.id);
   const row = await env.DB.prepare('SELECT status, requested_by FROM friends WHERE user_a = ? AND user_b = ?').bind(a, b).first();
   if (row && row.status === 'accepted') return json({ ok: true, status: 'friends', nickname: other.nickname });
@@ -91,6 +110,31 @@ export async function addFriend({ request, env }) {
       .bind(a, b, u.id, now()).run();
   }
   return json({ ok: true, status: 'requested', nickname: other.nickname });
+}
+
+// POST /api/friends/invite { token }  — opened someone's invite link: you're friends now, no request needed
+export async function joinInvite({ request, env }) {
+  if (!sameOrigin(request)) return fail('bad_origin', 403);
+  const u = await requireUser(request, env);
+  if (!u.nickname) return fail('need_nickname', 400, { message: 'Pick a nickname first' });
+  const token = String((await readJson(request)).token || '');
+  const other = /^[A-Za-z0-9_-]{10,40}$/.test(token)
+    ? await env.DB.prepare('SELECT id, nickname FROM users WHERE invite_token = ?').bind(token).first() : null;
+  if (!other) return fail('bad_invite', 404, { message: 'That invite link doesn\u2019t work any more. Ask your friend for a new one.' });
+  if (other.id === u.id) return json({ ok: true, status: 'self', nickname: u.nickname });
+  const [a, b] = pair(u.id, other.id);
+  await env.DB.prepare(`INSERT INTO friends (user_a, user_b, requested_by, status, created_at) VALUES (?, ?, ?, 'accepted', ?)
+    ON CONFLICT (user_a, user_b) DO UPDATE SET status = 'accepted'`).bind(a, b, other.id, now()).run();
+  return json({ ok: true, status: 'friends', nickname: other.nickname });
+}
+
+// POST /api/friends/invite/reset  — a new invite link; the old one stops working (friends already made stay friends)
+export async function resetInvite({ request, env }) {
+  if (!sameOrigin(request)) return fail('bad_origin', 403);
+  const u = await requireUser(request, env);
+  const token = randomToken(12);
+  await env.DB.prepare('UPDATE users SET invite_token = ? WHERE id = ?').bind(token, u.id).run();
+  return json({ ok: true, invite: token });
 }
 
 // POST /api/friends/accept { code }

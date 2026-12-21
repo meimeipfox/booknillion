@@ -360,13 +360,13 @@ body.playing #tools .extra { display: none; }
   background: #fbeee4; border: 3px solid var(--gold); outline: none; }
 .acct input:focus-visible { box-shadow: 0 0 0 3px rgba(241,195,74,.45); }
 .addForm { display: flex; gap: 8px; margin: 10px 0 6px; }
-.addForm input { flex: 1; text-transform: uppercase; }
+.addForm input { flex: 1; min-width: 0; }
 .fHead { margin: 18px 0 6px; font-family: var(--label); font-weight: 400; font-size: 12px; letter-spacing: .28em; color: var(--gold); }
 .fList { list-style: none; margin: 0; padding: 0; }
 .fList li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(245,234,214,.1); font-size: 22px; }
 .fName { flex: 1; overflow-wrap: anywhere; }
-.fMi { font-size: 18px; color: rgba(245,234,214,.65); }
-.fBtns { display: flex; gap: 6px; }
+.fMi { font-size: 18px; color: rgba(245,234,214,.65); white-space: nowrap; }
+.fBtns { display: flex; gap: 6px; flex: none; }
 .fBtns .chip { padding: 6px 10px; font-size: 11px; }
 .tabs { display: flex; gap: 0; padding: 14px 24px 0; }
 .tab { flex: 1; padding: 10px 8px; font-family: var(--label); font-size: 12px; letter-spacing: .22em; color: rgba(245,234,214,.7);

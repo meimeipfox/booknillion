@@ -8,7 +8,7 @@
   const fmt = (n) => Number(n || 0).toLocaleString('en-US');
   const SITE = location.origin;
   const IMPORTED = 'bookillion.imported';        // which signed-in account this device's old falls were copied to
-  const INVITE = 'bookillion.invite';           // a friend code from an invite link, waiting for sign-in
+  const INVITE = 'bookillion.invite';           // an invite link ({ t: 'invite' | 'code', v }), waiting for sign-in
   const ON_ACCOUNT = 'bookillion.onAccount';     // "mode:day" of falls whose Books went to an account
   const GUEST_OUTFITS = 'bookillion.guestOutfits'; // outfits bought with guest Books on this device
   const GUEST_HINTS = 'bookillion.guestHints';   // "mode:day:prompt" of hints bought with guest Books on this device
@@ -288,50 +288,59 @@
     if (!S.user.nickname) { el.innerHTML = '<p class="acctLede">Pick a nickname first, so your friends know it\u2019s you.</p><div class="acctBtns"><button type="button" class="big small" data-acct-open>PICK A NICKNAME</button></div>'; return; }
     const r = await api('/api/friends?day=' + G().day());
     if (!r.ok) { el.innerHTML = `<p class="acctMsg">${esc(nicePlease(r.data))}</p>`; return; }
-    const f = r.data, link = `${SITE}/?friend=${f.code}`;
+    // an invite link makes friends straight away; until the server has invite tokens, fall back to the request link
+    const f = r.data, link = f.invite ? `${SITE}/?invite=${f.invite}` : `${SITE}/?friend=${f.code}`;
     const row = (x, btns) => `<li><span class="fName">${esc(x.nickname)}</span><span class="fMi">${x.today != null ? fmt(x.today) + ' mi today' : ''}</span>${btns}</li>`;
     el.innerHTML = `
-      <div class="codeRow"><label>YOUR FRIEND CODE</label><span class="code">BK-${esc(f.code)}</span></div>
+      <div class="codeRow"><label>YOUR USERNAME</label><span class="code">${esc(f.nickname)}</span></div>
       <div class="acctBtns"><button type="button" class="big small" id="frInvite">\u2709 SHARE INVITE LINK</button></div>
+      <p class="dlgNote small">Anyone who opens your link becomes your friend straight away.${f.invite ? ' <button type="button" class="link" id="frNewLink">NEW LINK</button>' : ''}</p>
       <p class="acctMsg" id="frMsg" role="status">${esc(S.msg)}</p>
-      <form class="addForm" id="frAdd"><input id="frCode" placeholder="BK-XXXXXX" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend code"><button class="chip" type="submit">ADD</button></form>
-      ${f.incoming.length ? `<h3 class="fHead">REQUESTS</h3><ul class="fList">${f.incoming.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-accept="${esc(x.code)}">ACCEPT</button><button type="button" class="chip" data-remove="${esc(x.code)}" aria-label="Decline">\u2715</button></span>`)).join('')}</ul>` : ''}
+      <form class="addForm" id="frAdd"><input id="frCode" placeholder="Find a username" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username"><button class="chip" type="submit">ADD</button></form>
+      <p class="dlgNote small">Adding by username sends a request for them to accept.</p>
+      ${f.incoming.length ? `<h3 class="fHead">REQUESTS</h3><ul class="fList">${f.incoming.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-accept="${esc(x.code)}">ACCEPT</button><button type="button" class="chip" data-remove="${esc(x.code)}">DECLINE</button></span>`)).join('')}</ul>` : ''}
       <h3 class="fHead">FRIENDS${f.friends.length ? ` (${f.friends.length})` : ''}</h3>
-      ${f.friends.length ? `<ul class="fList">${f.friends.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-remove="${esc(x.code)}" data-confirm="Remove ${esc(x.nickname)} from your friends?" aria-label="Remove">\u2715</button></span>`)).join('')}</ul>`
-        : '<p class="dlgNote small">No friends yet. Share your invite link, or add someone\u2019s code above.</p>'}
-      ${f.outgoing.length ? `<h3 class="fHead">WAITING FOR</h3><ul class="fList">${f.outgoing.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-remove="${esc(x.code)}" aria-label="Cancel request">\u2715</button></span>`)).join('')}</ul>` : ''}`;
+      ${f.friends.length ? `<ul class="fList">${f.friends.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-remove="${esc(x.code)}" data-confirm="Unfriend ${esc(x.nickname)}?" data-done="You and ${esc(x.nickname)} are no longer friends.">UNFRIEND</button></span>`)).join('')}</ul>`
+        : '<p class="dlgNote small">No friends yet. Share your invite link, or find someone by username above.</p>'}
+      ${f.outgoing.length ? `<h3 class="fHead">WAITING FOR</h3><ul class="fList">${f.outgoing.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-remove="${esc(x.code)}">CANCEL</button></span>`)).join('')}</ul>` : ''}`;
     S.msg = '';
     $('#frInvite').onclick = async () => {
-      const text = `Fall down the rabbit hole with me on Bookillion! Add me as a friend: ${link}`;
+      const text = `Fall down the rabbit hole with me on Bookillion! Open this to be friends: ${link}`;
       try { if (navigator.share) { await navigator.share({ title: 'Bookillion', text, url: link }); return; } } catch (e) { return; }
       try { await navigator.clipboard.writeText(link); $('#frMsg').textContent = 'Invite link copied!'; }
       catch (e) { $('#frMsg').textContent = link; }
     };
     $('#frAdd').onsubmit = async (e) => {
       e.preventDefault();
-      const r2 = await api('/api/friends/add', { code: $('#frCode').value });
+      const r2 = await api('/api/friends/add', { name: $('#frCode').value.trim() });
       S.msg = r2.ok ? (r2.data.status === 'friends' ? `You and ${r2.data.nickname} are now friends!` : `Request sent to ${r2.data.nickname}.`) : nicePlease(r2.data);
       renderFriends();
     };
     for (const b of el.querySelectorAll('[data-accept]')) b.onclick = async () => { const r2 = await api('/api/friends/accept', { code: b.dataset.accept }); S.msg = r2.ok ? 'Friend added!' : nicePlease(r2.data); renderFriends(); };
     for (const b of el.querySelectorAll('[data-remove]')) b.onclick = async () => {
       if (b.dataset.confirm && !confirm(b.dataset.confirm)) return;
-      const r2 = await api('/api/friends/remove', { code: b.dataset.remove }); S.msg = r2.ok ? '' : nicePlease(r2.data); renderFriends();
+      const r2 = await api('/api/friends/remove', { code: b.dataset.remove }); S.msg = r2.ok ? (b.dataset.done || '') : nicePlease(r2.data); renderFriends();
+    };
+    if ($('#frNewLink')) $('#frNewLink').onclick = async () => {
+      if (!confirm('Make a new invite link? Your old link will stop working. Friends you already have stay friends.')) return;
+      const r2 = await api('/api/friends/invite/reset', {});
+      S.msg = r2.ok ? 'New invite link made. Share it again to invite people.' : nicePlease(r2.data); renderFriends();
     };
   }
 
-  // a friend code from an invite link (?friend=CODE): add it once signed in with a nickname
+  // an invite link, waiting for sign-in and a nickname: ?invite=TOKEN makes friends straight away;
+  // an old ?friend=CODE link (from before invite tokens) sends a request
   async function useInvite() {
-    let code = null;
-    try { code = sessionStorage.getItem(INVITE); } catch (e) { /* private mode */ }
-    if (!code || !S.user || !S.user.nickname) return;
+    let inv = null;
+    try { inv = JSON.parse(sessionStorage.getItem(INVITE)); } catch (e) { /* private mode, or nothing saved */ }
+    if (!inv || !inv.v || !S.user || !S.user.nickname) return;
     try { sessionStorage.removeItem(INVITE); } catch (e) { /* private mode */ }
-    if (code === S.user.code) return;
-    const r = await api('/api/friends/add', { code });
-    if (r.ok) {
-      S.msg = r.data.status === 'friends' ? `You and ${r.data.nickname} are now friends!` : `Friend request sent to ${r.data.nickname}.`;
-      openDlg('friendsDlg'); renderFriends();
-    }
+    if (inv.t === 'code' && inv.v === S.user.code) return;
+    const r = inv.t === 'invite' ? await api('/api/friends/invite', { token: inv.v }) : await api('/api/friends/add', { name: inv.v });
+    if (r.ok && r.data.status === 'self') return;               // opened their own link
+    S.msg = !r.ok ? nicePlease(r.data)
+      : r.data.status === 'friends' ? `You and ${r.data.nickname} are now friends!` : `Friend request sent to ${r.data.nickname}.`;
+    openDlg('friendsDlg'); renderFriends();
   }
 
   /* ------------------------------------------------------------ leaderboard dialog */
@@ -458,11 +467,13 @@
       new MutationObserver(() => { if (d.open) renderWallet(); }).observe(d, { attributes: true, attributeFilter: ['open'] });
     for (const t of document.querySelectorAll('#boardDlg .tab')) t.onclick = () => { S.scope = t.dataset.scope; renderBoard(); };
 
-    // invite links: bookillion.com/?friend=CODE
-    const q = new URLSearchParams(location.search), code = q.get('friend');
-    if (code && /^[A-Za-z0-9-]{6,9}$/.test(code)) {
-      try { sessionStorage.setItem(INVITE, code.toUpperCase().replace(/^BK-?/, '')); } catch (e) { /* private mode */ }
-      q.delete('friend');
+    // invite links: bookillion.com/?invite=TOKEN (friends straight away), or an old bookillion.com/?friend=CODE (a request)
+    const q = new URLSearchParams(location.search), token = q.get('invite'), code = q.get('friend');
+    const inv = token && /^[A-Za-z0-9_-]{10,40}$/.test(token) ? { t: 'invite', v: token }
+      : code && /^[A-Za-z0-9-]{6,9}$/.test(code) ? { t: 'code', v: code.toUpperCase().replace(/^BK-?/, '') } : null;
+    if (inv) {
+      try { sessionStorage.setItem(INVITE, JSON.stringify(inv)); } catch (e) { /* private mode */ }
+      q.delete('invite'); q.delete('friend');
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
       setTimeout(async () => {
         await refreshMe();

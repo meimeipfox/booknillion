@@ -7,7 +7,7 @@ import { json, fail, HttpError } from './http.js';
 import { googleSignIn, devSignIn, signOut } from './auth.js';
 import { me, setNickname, submitResult, importResults, deleteAccount } from './account.js';
 import { buyHint, hintQuote, buyOutfit } from './books.js';
-import { board, friends, addFriend, acceptFriend, removeFriend } from './social.js';
+import { board, friends, addFriend, acceptFriend, removeFriend, joinInvite, resetInvite } from './social.js';
 import { onLookup } from './lookup.js';
 import { fallPage, fallImage } from './og.js';
 
@@ -36,6 +36,8 @@ const ROUTES = {
   'POST /api/friends/add': addFriend,
   'POST /api/friends/accept': acceptFriend,
   'POST /api/friends/remove': removeFriend,
+  'POST /api/friends/invite': joinInvite,
+  'POST /api/friends/invite/reset': resetInvite,
   // a shared fall: the game with a link preview of the result (worker/og.js)
   'GET /fall': fallPage,
   'GET /fall.png': fallImage,
