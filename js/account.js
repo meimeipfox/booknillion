@@ -313,8 +313,20 @@
     return { ok: false, msg: nicePlease(r.data, 'That didn\u2019t work. Please try again.') };
   }
 
-  // The game asks for a hint. free: this device hasn't used today's free hint (the server has the final say).
-  async function hint(mode, day, p, free) {
+  // What the next hint costs this account, from the server: { freeLeft, cost, books }, or null (signed out, offline…).
+  async function hintQuote(mode, day) {
+    const cfg = await config();
+    if (!cfg.accounts || !S.user) return null;
+    const r = await api(`/api/hint/quote?mode=${encodeURIComponent(mode)}&day=${encodeURIComponent(day)}`);
+    if (r.ok && Number.isInteger(r.data.cost)) { S.user.books = r.data.books; return r.data; }
+    if (r.status === 401) S.user = null;
+    return null;
+  }
+
+  // The game asks for a hint. free: a guest still has this device's free hint. maxCost: the price on the button,
+  // the most the server may take (Books cost real money, so a player is never charged more than they were shown).
+  // → { ok, cost, books } or { ok: false, msg, quote } (quote: the real price, when the server sent it)
+  async function hint(mode, day, p, free, maxCost) {
     const cfg = await config();
     if (cfg.accounts && !S.user) await refreshMe();          // they may have signed in since the page loaded
     if (!cfg.accounts || !S.user) {
@@ -323,12 +335,20 @@
         ? `That was today\u2019s free hint. <button type="button" class="link" data-acct-open>SIGN IN</button> for ${window.BK_RULES.BOOKS.freeHints} free hints a day.`
         : 'That was today\u2019s free hint. More hints come with Books, soon.' };
     }
-    const r = await api('/api/hint', { mode, day, p });
+    const r = await api('/api/hint', { mode, day, p, maxCost: maxCost || 0 });
     if (r.ok) { S.user.books = r.data.books; return { ok: true, cost: r.data.cost, books: r.data.books }; }
-    if (r.status === 401) { S.user = null; return hint(mode, day, p, free); }
-    if (r.data && r.data.error === 'not_enough_books')
-      return { ok: false, msg: `You\u2019ve used today\u2019s free hints. More cost ${r.data.cost} Books, and you have ${fmt(r.data.books)}. Every fall earns more!` };
-    return { ok: false, msg: esc(nicePlease(r.data, 'The hint couldn\u2019t load. Try again.')) };
+    if (r.status === 401) {
+      S.user = null;
+      return { ok: false, msg: 'You were signed out. <button type="button" class="link" data-acct-open>SIGN IN</button> again to use your hints.' };
+    }
+    const d = r.data || {};
+    const quote = Number.isInteger(d.cost) ? { cost: d.cost, books: d.books, freeLeft: d.freeLeft || 0 } : null;
+    if (quote) S.user.books = d.books;
+    if (d.error === 'price_changed')
+      return { ok: false, quote, msg: `No free hints left today: this one costs ${d.cost} Books (you have ${fmt(d.books)}). Nothing was taken.` };
+    if (d.error === 'not_enough_books')
+      return { ok: false, quote, msg: `A hint costs ${d.cost} Books, and you have ${fmt(d.books)}. Nothing was taken. Every fall earns more!` };
+    return { ok: false, msg: esc(nicePlease(d, 'The hint couldn\u2019t load. Nothing was taken. Try again.')) };
   }
 
   // Shop purchases need an account. Resolves true when signed in; otherwise opens the sign-in screen.
@@ -377,6 +397,6 @@
     }
   }
 
-  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Try again.' })) };
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Nothing was taken. Try again.' })), hintQuote: (...a) => hintQuote(...a).catch(() => null) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();

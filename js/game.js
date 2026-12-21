@@ -242,7 +242,10 @@
   function refreshStart() {
     const done = store.days[G.day];
     $('#fallNo').textContent = `FALL #${G.day} \u00b7 STREAK ${store.streak || 0}`;
-    const label = done ? 'SEE TODAY\u2019S FALL' : readPaused('daily') ? 'CONTINUE YOUR FALL' : 'FOLLOW THE WHITE RABBIT', sp = '<i class="spade" aria-hidden="true"></i>';
+    const pd = !done && readPaused('daily'), ps = !store.seq[G.day] && readPaused('sequel');
+    const at = (p) => `${Math.min(7, p.i + 1)}/7`;                    // the prompt they'll be on
+    const label = done ? 'SEE TODAY\u2019S FALL' : pd ? `CONTINUE YOUR FALL \u00b7 ${at(pd)}` : 'FOLLOW THE WHITE RABBIT', sp = '<i class="spade" aria-hidden="true"></i>';
+    $('#sequelBtn').innerHTML = `<img class="bfIcon" src="assets/butterfly.png" alt="">${ps ? `CONTINUE SEQUEL \u00b7 ${at(ps)}` : 'SEQUEL PACK'}`;
     $('#startBtn').innerHTML = `${sp} ${label} ${sp}`;
   }
 
@@ -374,16 +377,28 @@
   const HINTS = 'bookillion.hints';
   const hintsUsed = () => { try { const h = JSON.parse(localStorage.getItem(HINTS)); return h && h.day === G.day ? h.ids : []; } catch (e) { return []; } };
   const noteHint = (id) => { try { localStorage.setItem(HINTS, JSON.stringify({ day: G.day, ids: [...new Set([...hintsUsed(), id])] })); } catch (e) { /* private mode */ } };
-  // signed-in players get more free hints a day than guests
-  const freeHintsLeft = () => {
-    const signedIn = !!(window.BK_ACCOUNT && window.BK_ACCOUNT.signedIn());
-    return Math.max(0, (signedIn ? R_.BOOKS.freeHints : R_.BOOKS.freeHintsGuest) - hintsUsed().length);
-  };
+  // Guests: one free hint a day, counted on this device (it only ever gives a free hint, never takes Books).
+  const signedIn = () => !!(window.BK_ACCOUNT && window.BK_ACCOUNT.signedIn());
+  const freeHintsLeft = () => Math.max(0, R_.BOOKS.freeHintsGuest - hintsUsed().length);
+  // Signed in: the price comes from the server ({ freeLeft, cost, books }), because Books cost real money and the
+  // device's own count can be wrong (another device, another account on this one, hints used while signed out).
+  let hintQuote = null;
+  async function refreshHintQuote() {
+    hintQuote = null;
+    if (!signedIn() || !window.BK_ACCOUNT.hintQuote) return;
+    const i = G.i, q = await window.BK_ACCOUNT.hintQuote(G.mode, G.day);
+    if (G.i !== i) return;
+    hintQuote = q;
+    if (G.state === 'prompt' && !G.hints[G.i]) paintHint();
+  }
   function paintHint(msg) {
     const p = G.prompts[G.i], on = !!G.hints[G.i], btn = $('#hintBtn'), txt = $('#hintText');
     btn.hidden = on; btn.disabled = false;
-    const left = freeHintsLeft();
-    $('#hintLbl').textContent = left > 0 ? `HINT \u00b7 ${left} FREE` : `HINT \u00b7 ${R_.BOOKS.hint} BOOKS`;
+    let lbl;
+    if (!signedIn()) { const left = freeHintsLeft(); lbl = left > 0 ? `HINT \u00b7 ${left} FREE` : `HINT \u00b7 ${R_.BOOKS.hint} BOOKS`; }
+    else if (!hintQuote) lbl = 'HINT';                         // price not known yet: only a free hint can be given
+    else lbl = hintQuote.cost === 0 ? `HINT \u00b7 ${hintQuote.freeLeft} FREE` : `HINT \u00b7 ${hintQuote.cost} BOOKS`;
+    $('#hintLbl').textContent = lbl;
     txt.hidden = !on && !msg;
     if (on) txt.innerHTML = `<b>${esc(R_.hintAnswer(p.list, p.q))}</b><small>a hinted answer falls like a Dormouse</small>`;
     else if (msg) txt.innerHTML = msg;
@@ -391,15 +406,20 @@
   async function useHint() {
     if (G.state !== 'prompt' || G.hints[G.i]) return;
     const i = G.i, p = G.prompts[i], btn = $('#hintBtn');
+    // the most the server may take is the price the button shows (0 when it shows no price)
+    const shown = signedIn() && hintQuote ? hintQuote.cost : 0;
+    if (shown > 0 && hintQuote.books < shown)
+      return paintHint(`A hint costs ${shown} Books, and you have ${fmt(hintQuote.books)}. Every fall earns more!`);
     btn.disabled = true; $('#hintLbl').textContent = '\u2026';
-    const free = freeHintsLeft() > 0;
-    const r = window.BK_ACCOUNT ? await window.BK_ACCOUNT.hint(G.mode, G.day, p.id, free) : { ok: free, msg: 'You\u2019ve used today\u2019s free hint.' };
+    const free = !signedIn() && freeHintsLeft() > 0;
+    const r = window.BK_ACCOUNT ? await window.BK_ACCOUNT.hint(G.mode, G.day, p.id, free, shown) : { ok: free, msg: 'You\u2019ve used today\u2019s free hint.' };
     if (G.state !== 'prompt' || G.i !== i) return;               // time ran out meanwhile
-    if (!r.ok) { paintHint(r.msg); btn.disabled = false; return; }
+    if (!r.ok) { if (r.quote) hintQuote = r.quote; paintHint(r.msg); btn.disabled = false; return; }
     G.hints[i] = true; noteHint(p.id);
     SND.beep(660, 0.08);
     paintHint();
     if (r.cost) toast(`\u2212${r.cost} Books \u00b7 ${fmt(r.books)} left`);
+    refreshHintQuote();
     $('#answer').focus();
   }
 
@@ -411,7 +431,7 @@
     $('#pMsg').textContent = '';
     const inp = $('#answer'); inp.value = ''; inp.disabled = false;
     $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'DRINK ME';
-    paintHint();
+    paintHint(); refreshHintQuote();
     show($('#hud'), true); show($('#promptCard'), true); show($('#answerBar'), true); show($('#result'), false);
     setHUD();
     setTimeout(() => inp.focus(), 60);
@@ -475,6 +495,7 @@
         else showResult();
       } };
     setHUD();
+    pauseFall();          // every answer is kept, so a refresh or a closed tab picks up from here
   }
 
   function showResult() {
@@ -1219,6 +1240,9 @@
   /* ------------------------------------------------------------ wiring */
   function init() {
     tickNext(); setInterval(tickNext, 1000);
+    // leaving mid-fall (refresh, closed tab, switched app): park it, so the menu offers to continue where they were
+    addEventListener('pagehide', pauseFall);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pauseFall(); });
     if (!window.PIX || !window.SPRITES || !window.WORLD) {
       const d = document.getElementById('err'); d.hidden = false;
       d.textContent = 'Some game files did not load (an old copy may be cached). Hard-refresh the page: Cmd+Shift+R (Mac) or Ctrl+Shift+R.';

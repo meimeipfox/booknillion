@@ -6,7 +6,7 @@ import { onRequestPost as tebexWebhook } from './tebex-webhook.js';
 import { json, fail, HttpError } from './http.js';
 import { googleSignIn, devSignIn, signOut } from './auth.js';
 import { me, setNickname, submitResult, importResults, deleteAccount } from './account.js';
-import { buyHint, buyOutfit } from './books.js';
+import { buyHint, hintQuote, buyOutfit } from './books.js';
 import { board, friends, addFriend, acceptFriend, removeFriend } from './social.js';
 import { onLookup } from './lookup.js';
 
@@ -27,6 +27,7 @@ const ROUTES = {
   'POST /api/results': submitResult,
   'POST /api/results/import': importResults,
   'POST /api/hint': buyHint,
+  'GET /api/hint/quote': hintQuote,
   'POST /api/outfits/buy': buyOutfit,
   'GET /api/lookup': onLookup,
   'GET /api/board': board,
