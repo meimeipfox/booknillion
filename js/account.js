@@ -289,7 +289,7 @@
     const r = await api('/api/friends?day=' + G().day());
     if (!r.ok) { el.innerHTML = `<p class="acctMsg">${esc(nicePlease(r.data))}</p>`; return; }
     // an invite link makes friends straight away; until the server has invite tokens, fall back to the request link
-    const f = r.data, link = f.invite ? `${SITE}/?invite=${f.invite}` : `${SITE}/?friend=${f.code}`;
+    const f = r.data, link = f.invite ? `${SITE}/invite?t=${f.invite}` : `${SITE}/?friend=${f.code}`;
     const row = (x, btns) => `<li><span class="fName">${esc(x.nickname)}</span><span class="fMi">${x.today != null ? fmt(x.today) + ' mi today' : ''}</span>${btns}</li>`;
     el.innerHTML = `
       <div class="codeRow"><label>YOUR USERNAME</label><span class="code">${esc(f.nickname)}</span></div>
@@ -305,9 +305,10 @@
       ${f.outgoing.length ? `<h3 class="fHead">WAITING FOR</h3><ul class="fList">${f.outgoing.map((x) => row(x, `<span class="fBtns"><button type="button" class="chip" data-remove="${esc(x.code)}">CANCEL</button></span>`)).join('')}</ul>` : ''}`;
     S.msg = '';
     $('#frInvite').onclick = async () => {
-      const text = `Fall down the rabbit hole with me on Bookillion! Open this to be friends: ${link}`;
+      // the link goes in once: share sheets add `url` themselves, so it isn't repeated in the text
+      const text = `${f.nickname} sent you a friend request on Bookillion! Tap to accept:`;
       try { if (navigator.share) { await navigator.share({ title: 'Bookillion', text, url: link }); return; } } catch (e) { return; }
-      try { await navigator.clipboard.writeText(link); $('#frMsg').textContent = 'Invite link copied!'; }
+      try { await navigator.clipboard.writeText(`${text} ${link}`); $('#frMsg').textContent = 'Invite link copied!'; }
       catch (e) { $('#frMsg').textContent = link; }
     };
     $('#frAdd').onsubmit = async (e) => {
@@ -467,14 +468,15 @@
       new MutationObserver(() => { if (d.open) renderWallet(); }).observe(d, { attributes: true, attributeFilter: ['open'] });
     for (const t of document.querySelectorAll('#boardDlg .tab')) t.onclick = () => { S.scope = t.dataset.scope; renderBoard(); };
 
-    // invite links: bookillion.com/?invite=TOKEN (friends straight away), or an old bookillion.com/?friend=CODE (a request)
-    const q = new URLSearchParams(location.search), token = q.get('invite'), code = q.get('friend');
+    // invite links: bookillion.com/invite?t=TOKEN (friends straight away), or an old bookillion.com/?friend=CODE (a request)
+    const q = new URLSearchParams(location.search), code = q.get('friend');
+    const token = location.pathname === '/invite' ? q.get('t') : q.get('invite');
     const inv = token && /^[A-Za-z0-9_-]{10,40}$/.test(token) ? { t: 'invite', v: token }
       : code && /^[A-Za-z0-9-]{6,9}$/.test(code) ? { t: 'code', v: code.toUpperCase().replace(/^BK-?/, '') } : null;
     if (inv) {
       try { sessionStorage.setItem(INVITE, JSON.stringify(inv)); } catch (e) { /* private mode */ }
-      q.delete('invite'); q.delete('friend');
-      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+      q.delete('invite'); q.delete('friend'); q.delete('t');
+      history.replaceState(null, '', (location.pathname === '/invite' ? '/' : location.pathname) + (q.toString() ? '?' + q : ''));
       setTimeout(async () => {
         await refreshMe();
         if (S.user && S.user.nickname) useInvite();

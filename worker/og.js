@@ -7,6 +7,7 @@
 import META from './og/meta.js';
 import CARD_D from './og/card-d.bin';
 import CARD_S from './og/card-s.bin';
+import CARD_I from './og/card-i.bin';
 
 const ZONES = [[300, 'The Rabbit Hole'], [800, 'The Hall of Doors'], [1400, 'The Pool of Tears'], [2000, 'The Caterpillar\u2019s Wood'],
   [2700, 'The Mad Tea Party'], [3400, 'The Queen\u2019s Garden'], [4000, 'The Court of Hearts'], [Infinity, 'Through the Looking-Glass']];
@@ -95,5 +96,65 @@ export async function fallPage({ request, env }) {
   const out = new Response(res.body, res);
   out.headers.set('X-Robots-Tag', 'noindex');
   out.headers.set('Cache-Control', 'public, max-age=300');
+  return out;
+}
+
+/* ------------------------------------------------------------ invite links: bookillion.com/invite?t=TOKEN
+ * The game, with a link preview that says who it's from: the normal Bookillion picture with a banner,
+ * "NAME sent you a friend request · CLICK TO ACCEPT". Opening it (and signing in) makes you friends (js/account.js). */
+const inviteName = async (env, url) => {
+  const t = url.searchParams.get('t') || '';
+  if (!env.DB || !/^[A-Za-z0-9_-]{10,40}$/.test(t)) return null;
+  try {
+    const u = await env.DB.prepare('SELECT nickname FROM users WHERE invite_token = ?').bind(t).first();
+    return u && /^[A-Za-z0-9_]{3,16}$/.test(u.nickname || '') ? u.nickname : null;
+  } catch (e) { return null; }                                  // before migrations/0004_invites.sql
+};
+
+function composeInvite(name) {
+  const meta = META.i, src = new Uint8Array(CARD_I), W = meta.w, H = meta.h;
+  const img = src.slice(768, 768 + W * H);
+  const ps = [...name].map((ch) => meta.pieces['n' + ch]).concat([meta.pieces.tail]).filter(Boolean);
+  let x = Math.round((W - ps.reduce((s, p) => s + p[1], 0)) / 2);
+  for (const [off, w, h, top] of ps) {
+    for (let y = 0; y < h; y++) img.set(src.subarray(off + y * w, off + (y + 1) * w), (top + y) * W + x);
+    x += w;
+  }
+  return { img, W, H, palette: src.subarray(0, 768) };
+}
+
+export async function inviteImage({ request, env, ctx }) {
+  const url = new URL(request.url), name = await inviteName(env, url);
+  if (!name) return env.ASSETS.fetch(new Request(`${url.origin}/assets/og-image.png`));   // an old or broken link: the normal picture
+  const key = new Request(`${url.origin}/invite.png?n=${name}`);                         // the card depends only on the name
+  const hit = await caches.default.match(key);
+  if (hit) return hit;
+  const res = new Response(await png(composeInvite(name)), { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } });
+  ctx.waitUntil(caches.default.put(key, res.clone()));
+  return res;
+}
+
+export async function invitePage({ request, env }) {
+  const url = new URL(request.url), name = await inviteName(env, url);
+  const page = await env.ASSETS.fetch(new Request(`${url.origin}/`, request));
+  if (!name) return page;                                        // the game still opens, and says if the link no longer works
+  const t = url.searchParams.get('t');
+  const title = `${name} sent you a friend request on Bookillion`;
+  const desc = `Click to accept and fall down the rabbit hole together. Bookillion is the daily trivia game for books, films and pop culture.`;
+  const image = `${url.origin}/invite.png?t=${t}`, here = `${url.origin}/invite?t=${t}`;
+  const set = (value) => ({ element: (el) => el.setAttribute('content', value) });
+  const res = new HTMLRewriter()
+    .on('title', { element: (el) => el.setInnerContent(title) })
+    .on('meta[property="og:title"]', set(title)).on('meta[name="twitter:title"]', set(title))
+    .on('meta[property="og:description"]', set(desc)).on('meta[name="twitter:description"]', set(desc))
+    .on('meta[property="og:image"]', set(image)).on('meta[name="twitter:image"]', set(image))
+    .on('meta[property="og:image:alt"]', set(`${name} sent you a friend request. Click to accept.`))
+    .on('meta[name="twitter:image:alt"]', set(`${name} sent you a friend request. Click to accept.`))
+    .on('meta[property="og:url"]', set(here))
+    .on('meta[name="robots"]', set('noindex, nofollow'))
+    .transform(page);
+  const out = new Response(res.body, res);
+  out.headers.set('X-Robots-Tag', 'noindex');
+  out.headers.set('Cache-Control', 'private, max-age=0');
   return out;
 }

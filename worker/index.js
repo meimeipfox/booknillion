@@ -9,7 +9,7 @@ import { me, setNickname, submitResult, importResults, deleteAccount } from './a
 import { buyHint, hintQuote, buyOutfit } from './books.js';
 import { board, friends, addFriend, acceptFriend, removeFriend, joinInvite, resetInvite } from './social.js';
 import { onLookup } from './lookup.js';
-import { fallPage, fallImage } from './og.js';
+import { fallPage, fallImage, invitePage, inviteImage } from './og.js';
 
 // public settings the page needs (the Google client id isn't a secret)
 const config = ({ env }) => json({ googleClientId: env.GOOGLE_CLIENT_ID || null, accounts: !!env.DB });
@@ -41,6 +41,9 @@ const ROUTES = {
   // a shared fall: the game with a link preview of the result (worker/og.js)
   'GET /fall': fallPage,
   'GET /fall.png': fallImage,
+  // an invite link: the game with a "NAME sent you a friend request" preview (worker/og.js)
+  'GET /invite': invitePage,
+  'GET /invite.png': inviteImage,
 };
 const NEEDS_DB = /^\/api\/(auth|me|results|hint|outfits|board|friends)\b/;
 

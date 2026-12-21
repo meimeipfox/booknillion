@@ -12,7 +12,9 @@
 		"run_worker_first": [
 			"/api/*",
 			"/fall",
-			"/fall.png"
+			"/fall.png",
+			"/invite",
+			"/invite.png"
 		]
 	},
 	// Keep variables set in the dashboard (Tebex keys etc.) when deploying. Secrets are always kept.

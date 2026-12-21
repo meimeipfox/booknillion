@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- Draws the pieces of a shared fall's link preview (1200×630): the card without its numbers, and every number, heart
-     and place name, each on the card's own background so the server can paste them in. To rebuild (after changing the title,
+     and place name, each on the card's own background so the server can paste them in. Also the invite card (mode i):
+     the normal Bookillion picture with a "NAME sent you a friend request" banner, and a piece for each username character. To rebuild (after changing the title,
      tier colours or place names): serve the repo root (python3 -m http.server 8791), then
        "Google Chrome" --headless=new --virtual-time-budget=15000 --dump-dom http://localhost:8791/tools/og-card/build.html > /tmp/og.html
        python3 tools/og-card/pack.py /tmp/og.html      (writes worker/og/card-d.bin, card-s.bin, meta.js) -->
@@ -91,6 +92,43 @@
     text('landed', 'landed', spaced('ALICE LANDED IN') + '   ', '22px Silkscreen, monospace', 'rgba(245,234,214,.8)');
     ZONES.forEach((z, k) => text('z' + k, 'landed', z, '42px "Jersey 10", VT323, monospace', '#f1c34a'));
     out[mode] = { base: cv.toDataURL(), pieces };
+  }
+  // ---- the invite card (mode i): the normal Bookillion picture with a banner, "NAME sent you a friend request".
+  // Usernames are 3-16 of A-Z a-z 0-9 _, so each of those characters is a piece the server pastes in.
+  {
+    const base = new Image(); base.src = '/assets/og-image.png'; await base.decode();
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    c.drawImage(base, 0, 0, W, H);
+    const PANEL = '#2a1530', PX0 = 90, PX1 = W - 90, PY0 = 290, PY1 = 386;
+    c.fillStyle = 'rgba(20,10,22,.45)'; c.fillRect(PX0 + 8, PY0 + 8, PX1 - PX0, PY1 - PY0);       // drop shadow
+    c.fillStyle = PANEL; c.fillRect(PX0, PY0, PX1 - PX0, PY1 - PY0);
+    c.strokeStyle = '#f1c34a'; c.lineWidth = 4; c.strokeRect(PX0 + 2, PY0 + 2, PX1 - PX0 - 4, PY1 - PY0 - 4);
+    c.font = '22px Silkscreen, monospace'; c.fillStyle = '#f1c34a'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.fillText(spaced('CLICK TO ACCEPT') + '  \u2665', W / 2, PY1 - 16);
+    c.textAlign = 'left';
+    const NB = [PY0 + 8, 52, PY0 + 50];            // the name band: top, height, baseline
+    const pieces = {};
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_';
+    const tailText = ' sent you a friend request';
+    // the biggest size at which the widest possible name plus the words still fits inside the banner
+    let size = 50, font;
+    for (; size > 24; size -= 2) {
+      font = `${size}px "Jersey 10", VT323, monospace`; c.font = font;
+      const widest = Math.max(...[...chars].map((ch) => c.measureText(ch).width));
+      if (16 * widest + c.measureText(tailText).width <= PX1 - PX0 - 48) break;
+    }
+    const glyph = (key, str, fill) => {
+      c.font = font; const w = Math.ceil(c.measureText(str).width) + 2;
+      const p = document.createElement('canvas'); p.width = w; p.height = NB[1];
+      const pc = p.getContext('2d'); pc.fillStyle = PANEL; pc.fillRect(0, 0, w, NB[1]);
+      pc.font = font; pc.textBaseline = 'alphabetic';
+      pc.fillStyle = '#120a12'; pc.fillText(str, 2, NB[2] - NB[0] + 2);                         // pixel shadow
+      pc.fillStyle = fill; pc.fillText(str, 0, NB[2] - NB[0]);
+      pieces[key] = { y: NB[0], png: p.toDataURL() };
+    };
+    for (const ch of chars) glyph('n' + ch, ch, '#fff6ec');
+    glyph('tail', tailText, '#f19a9e');
+    out.i = { base: cv.toDataURL(), pieces };
   }
   out.tiers = TIERS.map((t) => t.id);
   document.getElementById('out').textContent = JSON.stringify(out);

@@ -1,5 +1,5 @@
 """Packs the pieces tools/og-card/build.html drew into worker/og/: per mode (d = daily, s = sequel) one .bin file
-(a 256-colour palette, the card as palette indices, then every piece) and meta.js saying where each piece is.
+(a 256-colour palette, the card as palette indices, then every piece; i = the invite card) and meta.js saying where each piece is.
 The server pastes pieces into the card and writes a PNG, so it never has to draw text itself.
 Usage: python3 tools/og-card/pack.py dump.html   (the --dump-dom output of build.html)"""
 import base64, html, io, json, re, sys
@@ -16,7 +16,7 @@ def img(url):
     return Image.open(io.BytesIO(base64.b64decode(url.split(',', 1)[1]))).convert('RGB')
 
 meta = {'tiers': data['tiers']}
-for mode in ('d', 's'):
+for mode in ('d', 's', 'i'):
     base = img(data[mode]['base'])
     W, H = base.size
     pieces = {k: (img(v['png']), v['y']) for k, v in data[mode]['pieces'].items()}
