@@ -628,3 +628,29 @@ body.playing #tools .extra { display: none; }
   .q { font-size: clamp(22px, 7.4vw, 30px); margin: 8px 0; }
   .hint { white-space: nowrap; letter-spacing: .06em; font-size: min(19px, calc((100vw - 74px) / 14)); }
 }
+
+/* ---------------- phones, the start screen: only the logo and THE DAILY FALL over the meadow, so Alice and the
+ * rabbit are never covered. The rules and the countdown sit just above the main button, and HOW TO PLAY sits
+ * beside SEQUEL PACK under it. (.startMeta's children join the grid.) Bigger screens keep the title-block layout. */
+.startInfo { display: none; }
+@media (max-width: 600px) {
+  .titleWrap .rules, .titleWrap .nextFall { display: none; }
+  .startInfo { display: block; grid-column: 1 / -1; grid-row: 1; margin-bottom: 10px; }
+  .startInfo .rules { margin-top: 0; }
+  .startBottom { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; align-items: stretch; }
+  .startMeta { display: contents; }
+  #startBtn { grid-column: 1 / -1; grid-row: 2; }
+  #howBtn, #sequelBtn { grid-row: 3; margin: 12px 0 0; width: 100%; min-height: 40px; padding: 7px 6px;
+    display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+    font-size: min(11px, calc((100vw - 40px) * .032)); letter-spacing: .14em; }
+  #howBtn { grid-column: 1; }
+  #sequelBtn { grid-column: 2; }
+  #fallNo { grid-column: 1 / -1; grid-row: 4; margin-top: 10px; text-align: center; font-family: var(--label);
+    letter-spacing: .14em; color: rgba(245,234,214,.8); }
+  .legal { grid-column: 1 / -1; grid-row: 5; }
+}
+@media (max-width: 600px) and (max-height: 720px) {
+  .startInfo { margin-bottom: 8px; }
+  #howBtn, #sequelBtn { margin-top: 8px; min-height: 36px; }
+  #fallNo { margin-top: 6px; }
+}
