@@ -488,6 +488,6 @@
     }
   }
 
-  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, guestBooks: () => { try { return guestBooks(); } catch (e) { return 0; } }, guestBooksFor: (m, d) => { try { return guestBooksFor(m, d); } catch (e) { return 0; } }, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Nothing was taken. Try again.' })), hintQuote: (...a) => hintQuote(...a).catch(() => null) };
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, guestBooks: () => { try { return guestBooks(); } catch (e) { return 0; } }, guestBooksFor: (m, d) => { try { return guestBooksFor(m, d); } catch (e) { return 0; } }, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Nothing was taken. Try again.' })), hintQuote: (...a) => hintQuote(...a).catch(() => null), refreshWallet: () => renderWallet().catch(() => {}) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();

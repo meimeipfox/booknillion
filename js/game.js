@@ -326,6 +326,14 @@
   const SEQUEL_PRICE = '$' + SEQUEL_USD;
   // On sale yet? While false, the shop shows the pack as "coming soon" (anyone who already bought it can still play).
   const SEQUEL_ON_SALE = false;
+  // Book packs on sale yet? (same idea; the packs and the Books they give are set on the server: PACKS in worker/purchases.js)
+  const PACKS_ON_SALE = false;
+  // Before the shop opens to everyone: bookillion.com/?shoptest=1 opens every checkout button, in this tab only.
+  // (Payments made this way are real: use a 100%-off Tebex coupon to test for free.)
+  const shopTest = (() => { try {
+    if (new URLSearchParams(location.search).get('shoptest') === '1') sessionStorage.setItem('bookillion.shoptest', '1');
+    return sessionStorage.getItem('bookillion.shoptest') === '1';
+  } catch (e) { return false; } })();
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   // A Sequel Pack bought on a signed-in account unlocks on every device (js/account.js fills this in from the server).
   let ownedSequel = false;
@@ -337,7 +345,7 @@
   const PENDING = 'bookillion.sequelPending';
   function paintShop(msg) {
     const owned = hasSequel(), btn = $('#buySequel'), price = $('#sequelPrice'), note = $('#shopNote');
-    if (!owned && !SEQUEL_ON_SALE) {
+    if (!owned && !(SEQUEL_ON_SALE || shopTest)) {
       btn.disabled = true; btn.textContent = 'COMING SOON';
       price.innerHTML = `${SEQUEL_PRICE} <small>yours for life</small>`;
       note.textContent = msg || 'The Sequel Pack opens very soon. Check back!';
@@ -346,12 +354,12 @@
     btn.disabled = false;
     btn.textContent = owned ? 'PLAY THE SEQUEL' : `BUY \u00b7 ${SEQUEL_PRICE}`;
     price.innerHTML = owned ? 'UNLOCKED <small>for life</small>' : `${SEQUEL_PRICE} <small>once \u00b7 yours for life</small>`;
-    note.textContent = msg || (owned ? 'A new sequel every day.' : 'Pay once, play a new sequel every day, forever. Sign in to buy; it unlocks on every device you sign in on. Secure checkout by Tebex.');
+    note.textContent = msg || (owned ? 'A new sequel every day.' : 'Pay once, play a new sequel every day, forever. Sign in to buy; it unlocks on every device you sign in on. Secure checkout by Tebex. All sales are final.');
   }
   function showShop() { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $('#shopDlg').showModal(); }
   const SIGN_IN_TO_BUY = 'Sign in to buy from the shop. Purchases belong to your account, so we can always help if something goes wrong.';
   async function buySequel() {
-    if (!SEQUEL_ON_SALE) return;
+    if (!(SEQUEL_ON_SALE || shopTest)) return;
     if (window.BK_ACCOUNT && !(await window.BK_ACCOUNT.needSignIn(SIGN_IN_TO_BUY))) return;
     const btn = $('#buySequel');
     btn.disabled = true; btn.textContent = 'OPENING CHECKOUT\u2026';
@@ -393,6 +401,66 @@
       if (i < tries - 1) await new Promise((res) => setTimeout(res, 2500));
     }
     if (back === 'paid') { paintShop('We couldn\u2019t confirm your payment yet. Reload in a minute, or email owner@bookillion.com.'); showShop(); }
+  }
+
+  // ---- buying a Book pack: the same trip to Tebex. Back here, our server asks Tebex whether it was paid and only then
+  // adds the Books, once (a buyer who closes the tab gets them the next time their account loads).
+  const PACK_USD = { handful: 1, satchel: 5, library: 10 };   // only for analytics: Tebex charges, the server pays out
+  const PACK_PENDING = 'bookillion.packPending';
+  const packsOpen = () => PACKS_ON_SALE || shopTest;
+  const n0 = (n) => Number(n || 0).toLocaleString('en-US');
+  function paintPacks(msg) {
+    const open = packsOpen();
+    for (const b of document.querySelectorAll('[data-pack]')) { b.disabled = !open; b.textContent = '$' + PACK_USD[b.dataset.pack]; }
+    $('#packsSoon').hidden = open;
+    $('#packsNote').textContent = msg || (open
+      ? 'Every fall earns Books for free, too. Sign in to buy; Books stay on your account. Secure checkout by Tebex. All sales are final: no refunds.'
+      : 'Coming soon. Every fall earns Books for free, too. Sign in to buy.');
+  }
+  async function buyPack(pack) {
+    if (!packsOpen() || !PACK_USD[pack]) return;
+    if (window.BK_ACCOUNT && !(await window.BK_ACCOUNT.needSignIn(SIGN_IN_TO_BUY))) return;
+    const btns = document.querySelectorAll('[data-pack]'), btn = document.querySelector(`[data-pack="${pack}"]`);
+    for (const b of btns) b.disabled = true;
+    btn.textContent = '\u2026';
+    try {
+      const r = await fetch('/api/books/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pack }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 401 && window.BK_ACCOUNT) { paintPacks(); window.BK_ACCOUNT.needSignIn(SIGN_IN_TO_BUY); return; }
+      if (!r.ok || !d.url || !d.ident) throw new Error(d.error || 'checkout');
+      try { localStorage.setItem(PACK_PENDING, JSON.stringify({ ident: d.ident, pack, at: Date.now() })); } catch (e) { /* private mode */ }
+      if (window.gtag) gtag('event', 'begin_checkout', { currency: 'USD', value: PACK_USD[pack], items: [{ item_id: 'books-' + pack, item_name: 'Book pack: ' + pack }] });
+      location.href = d.url;
+    } catch (e) {
+      paintPacks('Checkout couldn\u2019t open just now. Please try again in a moment.');
+    }
+  }
+  async function confirmPack() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(PACK_PENDING)); } catch (e) { p = null; }
+    const q = new URLSearchParams(location.search), back = q.get('books');
+    if (back) history.replaceState(null, '', location.pathname);
+    const drop = () => { try { localStorage.removeItem(PACK_PENDING); } catch (e) { /* private mode */ } };
+    if (back === 'cancel') { drop(); return; }
+    if (!p || !p.ident || Date.now() - (p.at || 0) > 864e5) { drop(); return; }
+    const tries = back === 'paid' ? 8 : 1;                               // payment can take a few seconds to settle
+    for (let i = 0; i < tries; i++) {
+      try {
+        const r = await fetch('/api/books/status?basket=' + encodeURIComponent(p.ident), { cache: 'no-store' });
+        const d = await r.json();
+        if (d.paid) {
+          drop();
+          if (window.gtag && PACK_USD[p.pack]) gtag('event', 'purchase', { transaction_id: p.ident, currency: 'USD', value: PACK_USD[p.pack], items: [{ item_id: 'books-' + p.pack, item_name: 'Book pack: ' + p.pack }] });
+          if (window.BK_ACCOUNT && window.BK_ACCOUNT.refreshWallet) window.BK_ACCOUNT.refreshWallet();
+          paintPacks(`Thank you! ${n0(d.pack)} Books are on your account. You now have ${n0(d.books)}.`);
+          showShop();
+          return;
+        }
+        if (d.missing || r.status === 401) break;
+      } catch (e) { /* network hiccup: try again */ }
+      if (i < tries - 1) await new Promise((res) => setTimeout(res, 2500));
+    }
+    if (back === 'paid') { paintPacks('We couldn\u2019t confirm your payment yet. Your Books will appear once it goes through; reload in a minute, or email owner@bookillion.com.'); showShop(); }
   }
   const results = (mode) => (mode === 'sequel' ? store.seq : store.days);
 
@@ -1434,6 +1502,8 @@
     $('#menuBtn').onclick = () => openDlg('menuDlg');
     $('#shopBtn').onclick = () => { paintShop(); openDlg('shopDlg'); };
     paintShop(); confirmSequel();
+    for (const b of document.querySelectorAll('[data-pack]')) b.onclick = () => buyPack(b.dataset.pack);
+    paintPacks(); confirmPack();
     $('#wardrobeBtn').onclick = () => { confirming = null; paintOutfits(); openDlg('wardrobeDlg'); };
     $('#settingsBtn').onclick = () => openDlg('settingsDlg');
     for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => { if (b.dataset.open === 'wardrobeDlg') { confirming = null; paintOutfits(); } openDlg(b.dataset.open); };
