@@ -691,4 +691,4 @@ body.playing #tools .extra { display: none; }
 .hintBtn.nudge:not([hidden]):not(:disabled) { animation: hintWobble .9s ease-in-out infinite; }
 @keyframes hintWobble { 0%, 60%, 100% { transform: rotate(0); } 10% { transform: rotate(-7deg) scale(1.06); } 20% { transform: rotate(6deg) scale(1.06); } 30% { transform: rotate(-5deg); } 40% { transform: rotate(3deg); } 50% { transform: rotate(-1deg); } }
 @media (prefers-reduced-motion: reduce) { .hintBtn.nudge:not([hidden]):not(:disabled) { animation: none; box-shadow: 0 0 0 2px var(--gold); } }
-.hintBtn .bk { width: 13px; height: auto; margin-left: 6px; vertical-align: -2px; image-rendering: pixelated; }
+.hintBtn .bk { width: 16px; height: auto; margin-left: 6px; vertical-align: -4px; image-rendering: pixelated; }
