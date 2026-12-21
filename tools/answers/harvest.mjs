@@ -134,6 +134,16 @@ export const HARVEST = {
   'japanese-folklore': [{ cat: 'Yōkai', depth: 1, skip: SKIP }, { cat: 'Japanese legendary creatures' }],
 };
 
+// prompts that ask for a character (or a fictional place or group): Wikipedia pages Wikidata knows as something real
+// are left out. Myths and legends aren't here: Zeus, King Arthur and Bigfoot aren't "fictional" to Wikidata.
+export const FICTIONAL_ONLY = new Set(['chars-harry-potter', 'chars-seuss', 'chars-dahl', 'chars-pooh', 'peanuts-characters', 'hogwarts-staff', 'cats',
+  'disney-villains', 'chars-tolkien', 'chars-narnia', 'chars-peter-pan', 'chars-oz', 'chars-sherlock', 'chars-hunger-games', 'chars-percy-jackson',
+  'twilight-chars', 'got-chars', 'shrek-chars', 'alice-characters', 'tmnt-characters', 'bond-villains', 'pirates', 'wizards-witches', 'vampires',
+  'detectives', 'dogs', 'monsters', 'kinds-ghosts', 'kinds-robots', 'kinds-bears', 'kinds-horses', 'kinds-pigs', 'kinds-rabbits', 'kinds-mice',
+  'kinds-book-villains', 'marvel-heroes', 'dc-heroes', 'marvel-villains', 'superhero-teams', 'comic-places', 'disney-princesses', 'disney-heroes',
+  'chars-austen', 'chars-dickens', 'chars-shakespeare', 'chars-discworld', 'chars-christie', 'bond-characters', 'xmen-characters',
+  'european-comics', 'archie-characters', 'kinds-ships', 'kinds-places', 'kinds-spies']);
+
 // pages that are never an answer: index and meta pages, "unidentified" people, galleries, disambiguations
 export const JUNK = /^(\d|list of|lists of|category:|template:|gallery|timeline|index of|outline of|portal:)|\b(spectators|attendees|members|students|staff|employees|victims|guests|inhabitants|residents|crew|family|parents|siblings|twins)$|\(individual\)|^[A-Z]\.( ?[A-Z]\.)*$|\b(unidentified|unnamed|unknown|disambiguation|gallery|trivia|appearances|filmography|soundtrack|transcript|episode|season \d|in popular culture|\(film\)|\(video game\)|\(tv series\)|\(album\)|\(song\))\b|\/|['\u2019]s (great-)*(father|mother|fianc[eé]e?|wife|husband|son|daughter|parents|family|owl|wand|patronus|grandmother|grandfather|grandparents|grandson|granddaughter|aunt|uncle|cousin|niece|nephew|boyfriend|girlfriend|friends?|servant|pet|children|brother|sister|ancestors?|descendants?|relatives?|neighbou?rs?)\b/i;
 const tidy = (t) => t.replace(/\s*\([^)]*\)\s*$/, '').trim();

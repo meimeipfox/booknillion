@@ -3,9 +3,9 @@
 // Output: data/answers/<id>.js (one per prompt), js/prompts.js (the prompt pool), tools/answers/report.md (for review)
 import fs from 'node:fs';
 import path from 'node:path';
-import { sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, find, entities, wbsearch, resolveTitles } from './lib.mjs';
+import { wikidataByTitle, sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, find, entities, wbsearch, resolveTitles } from './lib.mjs';
 import { PROMPTS, DESC } from './spec.mjs';
-import { harvest, JUNK as NOT_ANSWER } from './harvest.mjs';
+import { harvest, JUNK as NOT_ANSWER, FICTIONAL_ONLY } from './harvest.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const OUT = path.join(ROOT, 'data/answers');
@@ -194,15 +194,20 @@ async function bookAuthors(qids) {
 }
 
 // which English Wikipedia titles are about something fictional (a character, a fictional place or object…)
-async function fictionalTitles(titles) {
-  const out = new Set();
-  for (let i = 0; i < titles.length; i += 100) {
-    const batch = titles.slice(i, i + 100);
-    const vals = batch.map((t) => `<https://en.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_')).replace(/%2F/g, '/').replace(/[()!'*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())}>`).join(' ');
-    const rows = await sparql(`SELECT DISTINCT ?a WHERE { VALUES ?a { ${vals} } ?a schema:about ?item . ?item wdt:P31/wdt:P279* ?f . VALUES ?f { wd:Q14897293 wd:Q95074 wd:Q3895768 } }`, true);
-    for (const r of rows) out.add(decodeURIComponent(r.a.split('/wiki/').pop()).replace(/_/g, ' '));
+// (and, in `known`, which titles Wikidata has an item for at all: a redirect to a list of characters has none).
+// An item is fictional when one of its classes is: by the class's English label ("fictional human", "literary
+// character", "Marvel Comics character"…), so no query-service budget is spent walking the class tree.
+const FICTION_LABEL = /fictional|character|fictitious|superhero|supervillain|alien race|in-universe/i;
+async function fictionalTitles(titles, withKnown = false) {
+  const out = new Set(), known = new Set();
+  const items = await wikidataByTitle(titles);
+  const classIds = [...new Set([...items.values()].flatMap((v) => v.classes))];
+  const cls = await entities(classIds);
+  for (const [t, v] of items) {
+    known.add(t);
+    if (v.classes.some((c) => { const e = cls.get(c); return e && FICTION_LABEL.test(e.label || ''); })) out.add(t);
   }
-  return out;
+  return withKnown ? { fictional: out, known } : out;
 }
 
 /* ---------------------------------------------------------------- build one prompt */
@@ -254,8 +259,12 @@ async function build(p) {
     const REAL = 120000;   // views a year
     const big = hv.filter((h) => h.check && (cv.get(h.check) || 0) > REAL && !have.has(norm(h.name))).map((h) => h.check);
     const fictional = await fictionalTitles(big);   // Luna Lovegood has a big page too, but she's a character, not a real thing
+    // prompts asking for a character: a Wikipedia page Wikidata knows as something real (Vlad the Impaler in "Fictional
+    // vampires", a book, a film) is left out; a page it doesn't know (a redirect to a list of characters) stays
+    const charOnly = FICTIONAL_ONLY.has(p.id) ? await fictionalTitles(hv.filter((h) => h.host === 'en.wikipedia.org' && !have.has(norm(h.name))).map((h) => h.article), true) : null;
     for (const h of hv) {
       if (h.check && (cv.get(h.check) || 0) > REAL && !have.has(norm(h.name)) && !fictional.has(h.check)) { (p.realWorld ||= []).push(h.name); continue; }
+      if (charOnly && h.host === 'en.wikipedia.org' && !have.has(norm(h.name)) && charOnly.known.has(h.article) && !charOnly.fictional.has(h.article)) { (p.realWorld ||= []).push(h.name); continue; }
       const o = have.get(norm(h.name));
       if (o) { o.aliases = [...new Set([...(o.aliases || []), ...h.aliases])]; if (h.len) o.fanLen = Math.max(o.fanLen || 0, h.len); continue; }
       const e = { qid: null, name: h.name, article: h.article, sl: 0, author: '', aliases: h.aliases, harvested: h.host, fanLen: h.len || 0 };

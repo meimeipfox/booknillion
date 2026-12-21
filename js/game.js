@@ -1188,11 +1188,11 @@
       c.drawImage(im, Math.round(-w * S / 2), Math.round(-h * PIV * S), w * S, h * S);
       c.restore();
       // a top hat that has come off in the fall: it tumbles along just above his head
-      const hat = (pose === 'twirl' || pose === 'sit') && window.SPRITES.hat;
-      if (hat) {
+      const hat = window.SPRITES.hat, at = hat && window.SPRITES.hatAt(pose);
+      if (at) {
         const lift = pose === 'twirl' ? 7 + Math.sin(t * 2.1) * 2.5 : 4 + Math.sin(t * 1.6) * 1.5;
-        const hx = sx(alice.x) + Math.sin(t * 1.7) * 6 * S + (pose === 'twirl' ? 3 * S : 0);
-        const hy = sy(alice.y) - h * PIV * S - lift * S;
+        const hx = sx(alice.x) + (at[0] - w / 2) * S * flip * Math.sign(fx) + Math.sin(t * 1.7) * 6 * S + (pose === 'twirl' ? 3 * S : 0);
+        const hy = sy(alice.y) - (h * PIV - at[1]) * S - lift * S;
         c.save(); c.globalAlpha = alice.a;
         c.translate(Math.round(hx), Math.round(hy));
         c.rotate(pose === 'twirl' ? Math.sin(t * 2.7) * 0.7 + spin.a * 0.15 : Math.sin(t * 1.9) * 0.25);

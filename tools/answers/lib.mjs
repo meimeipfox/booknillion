@@ -320,3 +320,24 @@ export async function wikiLengths(host, titles) {
   });
   return out;
 }
+
+// What Wikidata says each English Wikipedia title is about (50 titles per request, no query-service budget):
+// { title -> { qid, classes: [instance-of QIDs] } }, or nothing for a title with no item (a redirect, say)
+export async function wikidataByTitle(titles) {
+  const out = new Map(), need = [];
+  const file = (t) => path.join(CACHE, 'wdt-' + crypto.createHash('sha1').update(t).digest('hex').slice(0, 20) + '.json');
+  for (const t of new Set(titles)) { if (fs.existsSync(file(t))) { const v = JSON.parse(fs.readFileSync(file(t), 'utf8')); if (v) out.set(t, v); } else need.push(t); }
+  const chunks = []; for (let i = 0; i < need.length; i += 50) chunks.push(need.slice(i, i + 50));
+  await pool(chunks, 2, async (batch) => {
+    const q = new URLSearchParams({ action: 'wbgetentities', format: 'json', sites: 'enwiki', titles: batch.join('|'), props: 'claims|sitelinks', sitefilter: 'enwiki' });
+    const j = await getJSON('https://www.wikidata.org/w/api.php?' + q);
+    const got = new Map();
+    for (const [id, e] of Object.entries((j && j.entities) || {})) {
+      if (!e || e.missing !== undefined || !e.sitelinks || !e.sitelinks.enwiki) continue;
+      const classes = ((e.claims && e.claims.P31) || []).map((c) => c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value.id).filter(Boolean);
+      got.set(e.sitelinks.enwiki.title, { qid: id, classes });
+    }
+    for (const t of batch) { const v = got.get(t) || got.get(t.charAt(0).toUpperCase() + t.slice(1)) || null; if (v) out.set(t, v); fs.writeFileSync(file(t), JSON.stringify(v)); }
+  });
+  return out;
+}

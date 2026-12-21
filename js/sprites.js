@@ -12,19 +12,20 @@
     { id: 'classic', name: 'Classic Alice', note: 'Blue dress, white apron' },
     { id: 'queen', name: 'Queen of Hearts', note: 'Black hair, golden crown, red & white' },
     { id: 'gothic', name: 'Emerald & Gold', note: 'Green hair, black & gold dress' },
-    // a whole new character, from the artist's sprite; his top hat flies off when he falls (drawn on its own, see hat)
-    { id: 'chocolatier', name: 'The Chocolatier', note: 'Top hat, golden cane, velvet coat', hat: true },
+    // a whole new character, Alice-sized with his own poses; his top hat flies off when he falls (drawn on its own, see hat).
+    // hat: where his head is in the hatless poses, [head centre column, head top row] in sprite pixels
+    { id: 'chocolatier', name: 'The Chocolatier', note: 'Top hat, golden cane, velvet coat', hat: { twirl: [30, 9], sit: [24.5, 2] } },
   ];
   const outfitImgs = {};
   for (const o of OUTFITS) {
     outfitImgs[o.id] = {};
     for (const p of POSES) {
-      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=29';
+      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=35';
       outfitImgs[o.id][p] = im;
     }
   }
   const outfitHats = {};
-  for (const o of OUTFITS) if (o.hat) { const im = new Image(); im.src = 'assets/alice-' + o.id + '-hat.png?v=29'; outfitHats[o.id] = im; }
+  for (const o of OUTFITS) if (o.hat) { const im = new Image(); im.src = 'assets/alice-' + o.id + '-hat.png?v=35'; outfitHats[o.id] = im; }
   const OKEY = 'bookillion.outfit';
   let outfit = 'classic';
   try { const saved = localStorage.getItem(OKEY); if (outfitImgs[saved]) outfit = saved; } catch (e) {}
@@ -247,6 +248,8 @@
     get outfit() { return outfit; },
     // the current outfit's hat, when it comes off in a fall (null for outfits without one)
     get hat() { const h = outfitHats[outfit]; return h && h.complete && h.naturalWidth ? h : null; },
+    // where the current outfit's head is in a hatless pose: [column, top row], or null
+    hatAt(pose) { const o = OUTFITS.find(x => x.id === outfit); return (o && o.hat && o.hat[pose]) || null; },
     setOutfit(id) {
       if (!outfitImgs[id]) return;
       outfit = id; this.alice = outfitImgs[id];
