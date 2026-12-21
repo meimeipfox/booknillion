@@ -27,3 +27,31 @@ export async function basketStatus(c, ident) {
   const day = b.custom && Number.isInteger(b.custom.day) ? b.custom.day : null;
   return { paid, day, missing: false };
 }
+
+// Open a Tebex checkout for one package. → { ident, url } or { error, status } (shared by the Sequel Pack and Book packs).
+// back: the word the game reads on return, e.g. 'sequel' → /?sequel=paid or /?sequel=cancel
+export async function createCheckout(c, { origin, ip, pkg, custom, back }) {
+  const basketBody = {
+    complete_url: `${origin}/?${back}=paid`,
+    cancel_url: `${origin}/?${back}=cancel`,
+    complete_auto_redirect: true,
+    custom,
+  };
+  if (c.key && ip) basketBody.ip_address = ip;          // needs the private key; helps Tebex's fraud checks
+  const made = await fetch(`${API}/accounts/${c.token}/baskets`, { method: 'POST', headers: c.headers, body: JSON.stringify(basketBody) });
+  if (!made.ok) return { error: 'basket', status: made.status, detail: (await made.text()).slice(0, 300) };
+  const basket = (await made.json()).data;
+  if (!basket || !validIdent(basket.ident)) return { error: 'basket_shape' };
+
+  // the docs show this path both with and without the store token
+  const pkgBody = JSON.stringify({ package_id: String(pkg), quantity: 1 });
+  let added = await fetch(`${API}/baskets/${basket.ident}/packages`, { method: 'POST', headers: c.headers, body: pkgBody });
+  if (added.status === 404 || added.status === 405) {
+    added = await fetch(`${API}/accounts/${c.token}/${basket.ident}/packages`, { method: 'POST', headers: c.headers, body: pkgBody });
+  }
+  if (!added.ok) return { error: 'package', status: added.status, detail: (await added.text()).slice(0, 300) };
+  const after = (await added.json()).data || basket;
+  const url = (after.links && after.links.checkout) || (basket.links && basket.links.checkout);
+  if (!url) return { error: 'no_checkout_link' };
+  return { ident: basket.ident, url };
+}

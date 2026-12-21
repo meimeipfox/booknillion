@@ -305,13 +305,13 @@
     </section>
 
     <section class="shopSec">
-      <h3 class="secH">BOOK PACKS <span class="tag">SOON</span></h3>
+      <h3 class="secH">BOOK PACKS <span class="tag" id="packsSoon">SOON</span></h3>
       <div class="packs">
-        <div class="pack"><span class="bkStack"><img class="bkArt" src="assets/book-handful.png" alt=""></span><b>300</b><span class="pName">A HANDFUL</span><span class="pBonus">&nbsp;</span><button type="button" class="chip" disabled>$1</button></div>
-        <div class="pack best"><span class="ribbon">+10%</span><span class="bkStack"><img class="bkArt" src="assets/book-satchel.png" alt=""></span><b>1,650</b><span class="pName">A SATCHEL</span><span class="pBonus">1,500<br>+ 150 BONUS</span><button type="button" class="chip" disabled>$5</button></div>
-        <div class="pack"><span class="ribbon">+20%</span><span class="bkStack"><img class="bkArt" src="assets/book-library.png" alt=""></span><b>3,600</b><span class="pName">A LIBRARY</span><span class="pBonus">3,000<br>+ 600 BONUS</span><button type="button" class="chip" disabled>$10</button></div>
+        <div class="pack"><span class="bkStack"><img class="bkArt" src="assets/book-handful.png" alt=""></span><b>300</b><span class="pName">A HANDFUL</span><span class="pBonus">&nbsp;</span><button type="button" class="chip" data-pack="handful" disabled>$1</button></div>
+        <div class="pack best"><span class="ribbon">+10%</span><span class="bkStack"><img class="bkArt" src="assets/book-satchel.png" alt=""></span><b>1,650</b><span class="pName">A SATCHEL</span><span class="pBonus">1,500<br>+ 150 BONUS</span><button type="button" class="chip" data-pack="satchel" disabled>$5</button></div>
+        <div class="pack"><span class="ribbon">+20%</span><span class="bkStack"><img class="bkArt" src="assets/book-library.png" alt=""></span><b>3,600</b><span class="pName">A LIBRARY</span><span class="pBonus">3,000<br>+ 600 BONUS</span><button type="button" class="chip" data-pack="library" disabled>$10</button></div>
       </div>
-      <p class="secNote">Coming soon. Every fall earns Books for free, too. Sign in to buy.</p>
+      <p class="secNote" id="packsNote" aria-live="polite">Coming soon. Every fall earns Books for free, too. Sign in to buy.</p>
     </section>
 
     <form method="dialog" class="dlgBtns"><button class="big">OKAY</button></form>
