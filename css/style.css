@@ -606,3 +606,22 @@ body.playing #tools .extra { display: none; }
   .legal { flex-wrap: nowrap; gap: 4px 10px; }
   .legal a { white-space: nowrap; font-size: min(9px, calc((100vw - 76px) / 26)); }
 }
+
+/* ---------------- phones, during a fall: nothing overlaps
+ * Row 1: DEPTH and SCORE side by side in the gap between the menu and sound buttons (both 44px, 8px from the edges).
+ * Row 2: the seven hearts, below the buttons. The "PROMPT 1 OF 7" under them is dropped: the card says it too.
+ * The card starts below the hearts. */
+@media (max-width: 600px) {
+  #hud { top: 8px; padding: 0 58px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: stretch; }
+  #hud .panel { min-width: 0; height: 44px; padding: 3px 8px 0; overflow: hidden; white-space: nowrap; }
+  #hud .panel label { font-size: 9px; letter-spacing: .25em; }
+  #hud .panel b { font-size: min(26px, calc((100vw - 166px) / 6.6)); }   /* "9,800 mi", the deepest fall, is 3.2em */
+  #hud .progress { grid-column: 1 / -1; grid-row: 2; padding-top: 0; }
+  #progLabel { display: none; }
+  #zoneToast { top: 78px; }
+  .card { top: 92px; }
+  .card .suit { font-size: 18px; } .card .tl { top: 6px; left: 7px; } .card .br { bottom: 6px; right: 7px; }
+  .kicker { padding-left: 16px; font-size: 11px; letter-spacing: .3em; white-space: nowrap; }
+  .q { font-size: clamp(22px, 7.4vw, 30px); margin: 8px 0; }
+  .hint { white-space: nowrap; letter-spacing: .06em; font-size: min(19px, calc((100vw - 74px) / 14)); }
+}
