@@ -654,3 +654,10 @@ body.playing #tools .extra { display: none; }
   #howBtn, #sequelBtn { margin-top: 8px; min-height: 36px; }
   #fallNo { margin-top: 6px; }
 }
+/* taller phones sit like the iPhone SE: the rules, the countdown and the buttons start just under the grass
+ * (the game draws the ground 62% down the screen) instead of being pinned to the bottom, which left a band of
+ * empty dirt between the meadow and the text. Phones under 600px tall have no room to spare and keep the bottom anchor. */
+@media (max-width: 600px) and (min-height: 600px) {
+  .startBottom { top: calc(62vh + 14px); top: calc(62dvh + 14px); bottom: auto; }
+  .titleWrap { top: max(56px, calc(30vh - 100px)); }
+}
