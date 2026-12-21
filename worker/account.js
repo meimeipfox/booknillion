@@ -2,7 +2,7 @@
 import { json, fail, readJson, sameOrigin, now, serverDay, HttpError } from './http.js';
 import { requireUser, currentUser } from './auth.js';
 import { RULES, scoreFall } from './scoring.js';
-import { awardFall, hintedPrompts } from './books.js';
+import { awardFall, hintedPrompts, grantStarter } from './books.js';
 import { owned } from './purchases.js';
 
 // ---- nicknames: 3–16 letters, numbers or underscores; unique; nothing rude or official-looking
@@ -36,6 +36,7 @@ const booksOf = async (env, id) => ((await env.DB.prepare('SELECT books FROM use
 export async function me({ request, env }) {
   const u = await currentUser(request, env);
   if (!u) return json({ user: null });
+  if (await grantStarter(env, u.id)) u.books = (u.books || 0) + RULES.BOOKS.starter;
   const day = parseInt(new URL(request.url).searchParams.get('day'), 10);
   return json({ user: publicUser(u), stats: await stats(env, u.id, day), owned: await owned(env, u.id) });
 }

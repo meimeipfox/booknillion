@@ -11,6 +11,8 @@
   const INVITE = 'bookillion.invite';           // a friend code from an invite link, waiting for sign-in
   const ON_ACCOUNT = 'bookillion.onAccount';     // "mode:day" of falls whose Books went to an account
   const GUEST_OUTFITS = 'bookillion.guestOutfits'; // outfits bought with guest Books on this device
+  const GUEST_HINTS = 'bookillion.guestHints';   // "mode:day:prompt" of hints bought with guest Books on this device
+  const books1 = (n) => (n === 1 ? '1 Book' : `${fmt(n)} Books`);
   const ls = {
     get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
@@ -131,10 +133,12 @@
     return window.BK_RULES.booksFor(rec.answers.map((a) => a.tier), mode, streak);
   }
   const guestOutfits = () => ls.get(GUEST_OUTFITS, []).filter((id) => (window.BK_RULES.BOOKS.outfits[id] || 0) > 0);
+  const guestHints = () => ls.get(GUEST_HINTS, []);
+  // what a guest has: the starter gift (every device gets it once, quietly) and their falls, less what they spent
   function guestBooks() {
-    const done = onAccount(), O = window.BK_RULES.BOOKS.outfits;
-    const earned = playedKeys().filter((f) => !done.has(`${f.mode}:${f.day}`)).reduce((s, f) => s + guestFallBooks(f.mode, f.day, f.rec), 0);
-    return Math.max(0, earned - guestOutfits().reduce((s, id) => s + O[id], 0));
+    const done = onAccount(), B = window.BK_RULES.BOOKS, O = B.outfits;
+    const earned = (B.starter || 0) + playedKeys().filter((f) => !done.has(`${f.mode}:${f.day}`)).reduce((s, f) => s + guestFallBooks(f.mode, f.day, f.rec), 0);
+    return Math.max(0, earned - guestOutfits().reduce((s, id) => s + O[id], 0) - guestHints().length * B.hint);
   }
   // what one fall earned as a guest (0 once it went to an account)
   function guestBooksFor(mode, day) {
@@ -401,9 +405,13 @@
     if (cfg.accounts && !S.user) await refreshMe();          // they may have signed in since the page loaded
     if (!cfg.accounts || !S.user) {
       if (free) return { ok: true, cost: 0 };
-      return { ok: false, msg: cfg.accounts
-        ? `That was today\u2019s free hint. <button type="button" class="link" data-acct-open>SIGN IN</button> for ${window.BK_RULES.BOOKS.freeHints} free hints a day.`
-        : 'That was today\u2019s free hint. More hints come with Books, soon.' };
+      // a guest pays with the Books on this device
+      const cost = window.BK_RULES.BOOKS.hint, ref = `${mode}:${day}:${p}`;
+      if (guestHints().includes(ref)) return { ok: true, cost: 0, books: guestBooks() };
+      const have = guestBooks();
+      if (have < cost) return { ok: false, msg: `A hint costs ${books1(cost)}, and you have ${fmt(have)}. Every fall earns more!` + (cfg.accounts ? ` <button type="button" class="link" data-acct-open>SIGN IN</button> for ${fmt(window.BK_RULES.BOOKS.welcome)} free Books.` : '') };
+      ls.set(GUEST_HINTS, [...guestHints(), ref]);
+      return { ok: true, cost, books: guestBooks() };
     }
     const r = await api('/api/hint', { mode, day, p, maxCost: maxCost || 0 });
     if (r.ok) { S.user.books = r.data.books; return { ok: true, cost: r.data.cost, books: r.data.books }; }
@@ -415,9 +423,9 @@
     const quote = Number.isInteger(d.cost) ? { cost: d.cost, books: d.books, freeLeft: d.freeLeft || 0 } : null;
     if (quote) S.user.books = d.books;
     if (d.error === 'price_changed')
-      return { ok: false, quote, msg: `No free hints left today: this one costs ${d.cost} Books (you have ${fmt(d.books)}). Nothing was taken.` };
+      return { ok: false, quote, msg: `No free hints left today: this one costs ${books1(d.cost)} (you have ${fmt(d.books)}). Nothing was taken.` };
     if (d.error === 'not_enough_books')
-      return { ok: false, quote, msg: `A hint costs ${d.cost} Books, and you have ${fmt(d.books)}. Nothing was taken. Every fall earns more!` };
+      return { ok: false, quote, msg: `A hint costs ${books1(d.cost)}, and you have ${fmt(d.books)}. Nothing was taken. Every fall earns more!` };
     return { ok: false, msg: esc(nicePlease(d, 'The hint couldn\u2019t load. Nothing was taken. Try again.')) };
   }
 
@@ -467,6 +475,6 @@
     }
   }
 
-  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, guestBooksFor: (m, d) => { try { return guestBooksFor(m, d); } catch (e) { return 0; } }, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Nothing was taken. Try again.' })), hintQuote: (...a) => hintQuote(...a).catch(() => null) };
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, guestBooks: () => { try { return guestBooks(); } catch (e) { return 0; } }, guestBooksFor: (m, d) => { try { return guestBooksFor(m, d); } catch (e) { return 0; } }, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Nothing was taken. Try again.' })), hintQuote: (...a) => hintQuote(...a).catch(() => null) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();

@@ -405,7 +405,7 @@
   const HINTS = 'bookillion.hints';
   const hintsUsed = () => { try { const h = JSON.parse(localStorage.getItem(HINTS)); return h && h.day === G.day ? h.ids : []; } catch (e) { return []; } };
   const noteHint = (id) => { try { localStorage.setItem(HINTS, JSON.stringify({ day: G.day, ids: [...new Set([...hintsUsed(), id])] })); } catch (e) { /* private mode */ } };
-  // Guests: one free hint a day, counted on this device (it only ever gives a free hint, never takes Books).
+  // Guests: one free hint a day, counted on this device; after that a hint costs Books from this device's guest wallet (js/account.js).
   const signedIn = () => !!(window.BK_ACCOUNT && window.BK_ACCOUNT.signedIn());
   const freeHintsLeft = () => Math.max(0, R_.BOOKS.freeHintsGuest - hintsUsed().length);
   // Signed in: the price comes from the server ({ freeLeft, cost, books }), because Books cost real money and the
@@ -423,9 +423,10 @@
     const p = G.prompts[G.i], on = !!G.hints[G.i], btn = $('#hintBtn'), txt = $('#hintText');
     btn.hidden = on; btn.disabled = false;
     let lbl;
-    if (!signedIn()) { const left = freeHintsLeft(); lbl = left > 0 ? `HINT \u00b7 ${left} FREE` : `HINT \u00b7 ${R_.BOOKS.hint} BOOKS`; }
+    const price = (n) => `HINT \u00b7 ${n} BOOK${n === 1 ? '' : 'S'}`;
+    if (!signedIn()) { const left = freeHintsLeft(); lbl = left > 0 ? `HINT \u00b7 ${left} FREE` : price(R_.BOOKS.hint); }
     else if (!hintQuote) lbl = 'HINT';                         // price not known yet: only a free hint can be given
-    else lbl = hintQuote.cost === 0 ? `HINT \u00b7 ${hintQuote.freeLeft} FREE` : `HINT \u00b7 ${hintQuote.cost} BOOKS`;
+    else lbl = hintQuote.cost === 0 ? `HINT \u00b7 ${hintQuote.freeLeft} FREE` : price(hintQuote.cost);
     $('#hintLbl').textContent = lbl;
     txt.hidden = !on && !msg;
     if (on) txt.innerHTML = `<b>${esc(R_.hintAnswer(p.list, p.q))}</b><small>a hinted answer falls like a Dormouse</small>`;
@@ -437,7 +438,7 @@
     // the most the server may take is the price the button shows (0 when it shows no price)
     const shown = signedIn() && hintQuote ? hintQuote.cost : 0;
     if (shown > 0 && hintQuote.books < shown)
-      return paintHint(`A hint costs ${shown} Books, and you have ${fmt(hintQuote.books)}. Every fall earns more!`);
+      return paintHint(`A hint costs ${shown === 1 ? '1 Book' : shown + ' Books'}, and you have ${fmt(hintQuote.books)}. Every fall earns more!`);
     btn.disabled = true; $('#hintLbl').textContent = '\u2026';
     const free = !signedIn() && freeHintsLeft() > 0;
     const r = window.BK_ACCOUNT ? await window.BK_ACCOUNT.hint(G.mode, G.day, p.id, free, shown) : { ok: free, msg: 'You\u2019ve used today\u2019s free hint.' };
@@ -446,7 +447,7 @@
     G.hints[i] = true; noteHint(p.id);
     SND.beep(660, 0.08);
     paintHint();
-    if (r.cost) toast(`\u2212${r.cost} Books \u00b7 ${fmt(r.books)} left`);
+    if (r.cost) toast(`\u2212${r.cost} BOOK${r.cost === 1 ? '' : 'S'} \u00b7 ${fmt(r.books)} LEFT`);
     refreshHintQuote();
     $('#answer').focus();
   }
@@ -1127,6 +1128,7 @@
       $('#timeVal').textContent = s;
       $('#watch').style.setProperty('--p', (G.timeLeft / 25).toFixed(3));
       $('#watch').classList.toggle('late', G.timeLeft <= 5);
+      $('#hintBtn').classList.toggle('nudge', G.timeLeft <= 5 && !G.hints[G.i]);   // stuck? the hint wobbles for the last 5 seconds
       if (G.timeLeft <= 0) submit(true);
     }
 

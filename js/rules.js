@@ -102,7 +102,8 @@
     streakMax: 20,        // …up to 20
     welcome: 50,          // a gift for signing up (once per account)
     sequel: 0.5,          // a Sequel fall earns half its answers' Books (rounded up), and no daily or streak bonus
-    hint: 15,             // each hint after the free one
+    hint: 1,              // each hint after the free ones
+    starter: 7,           // a quiet gift, once, for every player (a guest's on their device, an account's on the server)
     freeHints: 3,         // free hints a day when signed in…
     freeHintsGuest: 1,    // …and when not
     outfits: { classic: 0, gothic: 500, chocolatier: 600, queen: 1200 },   // Alice's outfits, bought once with Books

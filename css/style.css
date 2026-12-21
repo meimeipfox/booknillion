@@ -686,3 +686,8 @@ body.playing #tools .extra { display: none; }
   .eAcct .eWhy { font-size: min(14px, calc((100vw - 40px) * .036)); }
   .eAcct .link { letter-spacing: .1em; }
 }
+
+/* the last 5 seconds: the hint button wobbles, in case they're stuck */
+.hintBtn.nudge:not([hidden]):not(:disabled) { animation: hintWobble .9s ease-in-out infinite; }
+@keyframes hintWobble { 0%, 60%, 100% { transform: rotate(0); } 10% { transform: rotate(-7deg) scale(1.06); } 20% { transform: rotate(6deg) scale(1.06); } 30% { transform: rotate(-5deg); } 40% { transform: rotate(3deg); } 50% { transform: rotate(-1deg); } }
+@media (prefers-reduced-motion: reduce) { .hintBtn.nudge:not([hidden]):not(:disabled) { animation: none; box-shadow: 0 0 0 2px var(--gold); } }

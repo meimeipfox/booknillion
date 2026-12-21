@@ -5,6 +5,18 @@ import { requireUser } from './auth.js';
 import { RULES, prompts } from './scoring.js';
 
 const B = RULES.BOOKS;
+const books1 = (n) => (n === 1 ? '1 Book' : `${n} Books`);
+
+// Every account gets B.starter Books once, quietly (old accounts too, the next time they open the game).
+// → true when they were given just now
+export async function grantStarter(env, userId) {
+  if (!B.starter) return false;
+  const r = await env.DB.batch([
+    env.DB.prepare("INSERT OR IGNORE INTO book_ledger (user_id, delta, reason, ref, created_at) VALUES (?, ?, 'starter', 'once', ?)").bind(userId, B.starter, now()),
+    env.DB.prepare('UPDATE users SET books = books + ? WHERE id = ? AND changes() > 0').bind(B.starter, userId),
+  ]);
+  return r[0].meta.changes > 0;
+}
 
 // The daily streak that ends on `day` (falls already saved, this one included).
 async function streakTo(env, userId, day) {
@@ -88,8 +100,8 @@ export async function buyHint({ request, env }) {
   const refuse = async (cost) => {
     const books = await balance(env, u.id), freeLeft = Math.max(0, B.freeHints - await hintsUsed(env, u.id, day));
     return cost > shown
-      ? fail('price_changed', 409, { cost, books, freeLeft, message: `This hint costs ${cost} Books.` })
-      : fail('not_enough_books', 402, { cost, books, freeLeft, message: `A hint costs ${cost} Books, and you have ${books}.` });
+      ? fail('price_changed', 409, { cost, books, freeLeft, message: `This hint costs ${books1(cost)}.` })
+      : fail('not_enough_books', 402, { cost, books, freeLeft, message: `A hint costs ${books1(cost)}, and you have ${books}.` });
   };
 
   // a free one: recorded only while fewer than B.freeHints are recorded for the day, all in one statement
