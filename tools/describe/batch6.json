@@ -1,0 +1,1939 @@
+{
+  "chars-harry-potter": {
+    "Severus Snape": [
+      "potions master",
+      "always",
+      "half blood prince",
+      "greasy hair teacher"
+    ],
+    "Albus Dumbledore": [
+      "headmaster",
+      "long white beard",
+      "lemon drops"
+    ],
+    "Hermione Granger": [
+      "brightest witch",
+      "harry friend girl",
+      "know it all girl"
+    ],
+    "Draco Malfoy": [
+      "harry rival",
+      "slytherin bully",
+      "blond slytherin"
+    ],
+    "Harry Potter": [
+      "boy who lived",
+      "lightning scar",
+      "chosen one"
+    ],
+    "Lord Voldemort": [
+      "he who must not be named",
+      "you know who",
+      "dark lord",
+      "no nose"
+    ],
+    "Luna Lovegood": [
+      "loony",
+      "spectrespecs",
+      "radish earrings"
+    ],
+    "Sirius Black": [
+      "harry godfather",
+      "padfoot",
+      "escaped azkaban",
+      "black dog"
+    ],
+    "Dolores Umbridge": [
+      "pink toad",
+      "must not tell lies",
+      "cats plates"
+    ],
+    "Ron Weasley": [
+      "harry best friend",
+      "red hair best friend",
+      "scabbers"
+    ],
+    "Ginny Weasley": [
+      "harry wife",
+      "weasley sister",
+      "only weasley girl"
+    ],
+    "Minerva McGonagall": [
+      "transfiguration teacher",
+      "gryffindor head",
+      "turns into cat"
+    ],
+    "Bellatrix Lestrange": [
+      "killed sirius",
+      "crazy death eater"
+    ],
+    "Tom Riddle": [
+      "diary",
+      "young voldemort"
+    ],
+    "Newt Scamander": [
+      "fantastic beasts",
+      "magizoologist",
+      "suitcase creatures"
+    ],
+    "Remus Lupin": [
+      "werewolf teacher",
+      "moony",
+      "chocolate dementor"
+    ],
+    "Rubeus Hagrid": [
+      "half giant",
+      "you're a wizard harry",
+      "gamekeeper",
+      "keeper keys"
+    ],
+    "Dobby": [
+      "free elf",
+      "sock",
+      "house elf"
+    ],
+    "Neville Longbottom": [
+      "remembrall",
+      "killed nagini",
+      "herbology boy"
+    ]
+  },
+  "books-colour-title": {
+    "The Color Purple": [
+      "purple",
+      "celie"
+    ],
+    "The Scarlet Letter": [
+      "letter a",
+      "hester prynne",
+      "scarlet letter"
+    ],
+    "Anne of Green Gables": [
+      "anne shirley",
+      "red haired orphan",
+      "green gables"
+    ],
+    "Green Eggs and Ham": [
+      "sam i am",
+      "green eggs"
+    ],
+    "Fifty Shades of Grey": [
+      "christian grey",
+      "fifty shades"
+    ],
+    "Black Beauty": [
+      "black horse",
+      "horse autobiography"
+    ],
+    "A Study in Scarlet": [
+      "first sherlock",
+      "study scarlet"
+    ],
+    "The Scarlet Pimpernel": [
+      "pimpernel"
+    ],
+    "Red Dragon": [
+      "hannibal first",
+      "tooth fairy killer"
+    ],
+    "The Green Mile": [
+      "death row giant",
+      "john coffey"
+    ],
+    "The Hunt for Red October": [
+      "soviet submarine",
+      "red october"
+    ],
+    "Red, White & Royal Blue": [
+      "president son prince",
+      "royal blue"
+    ],
+    "The Red Badge of Courage": [
+      "civil war soldier",
+      "badge courage"
+    ],
+    "Where the Red Fern Grows": [
+      "coon dogs",
+      "red fern"
+    ],
+    "A Clockwork Orange": [
+      "alex droogs",
+      "clockwork"
+    ],
+    "The Bluest Eye": [
+      "pecola",
+      "bluest"
+    ]
+  },
+  "famous-graphic-novels": {
+    "Maus": [
+      "holocaust mice",
+      "jews mice nazis cats",
+      "mice cats"
+    ],
+    "Watchmen": [
+      "rorschach",
+      "who watches watchmen",
+      "doctor manhattan"
+    ],
+    "V for Vendetta": [
+      "guy fawkes mask",
+      "remember fifth november"
+    ],
+    "The Dark Knight Returns": [
+      "old batman",
+      "frank miller batman"
+    ],
+    "Persepolis": [
+      "iran childhood",
+      "iranian revolution girl"
+    ],
+    "Dog Man": [
+      "half dog half cop",
+      "dog cop"
+    ],
+    "Sin City": [
+      "black white noir city"
+    ],
+    "Bone": [
+      "bone cousins",
+      "fone bone"
+    ],
+    "The Sandman": [
+      "dream morpheus",
+      "endless",
+      "morpheus"
+    ],
+    "Ghost World": [
+      "enid rebecca"
+    ],
+    "Batman - The Killing Joke": [
+      "joker origin",
+      "one bad day"
+    ],
+    "Scott Pilgrim": [
+      "seven evil exes",
+      "ramona flowers"
+    ],
+    "Fun Home": [
+      "funeral home",
+      "alison bechdel"
+    ],
+    "The Walking Dead": [
+      "zombies rick grimes",
+      "zombie"
+    ]
+  },
+  "myth-names-in-space": {
+    "Mercury": [
+      "closest sun",
+      "messenger god planet",
+      "first planet"
+    ],
+    "Venus": [
+      "hottest planet",
+      "love goddess planet",
+      "second planet",
+      "morning star"
+    ],
+    "Mars": [
+      "red planet",
+      "war god planet"
+    ],
+    "Jupiter": [
+      "biggest planet",
+      "great red spot",
+      "largest planet"
+    ],
+    "Saturn": [
+      "rings planet",
+      "ringed planet"
+    ],
+    "Uranus": [
+      "sideways planet",
+      "tilted planet"
+    ],
+    "Neptune": [
+      "farthest planet",
+      "blue planet sea god",
+      "eighth planet"
+    ],
+    "Pluto": [
+      "dwarf planet underworld",
+      "not planet anymore",
+      "former planet"
+    ],
+    "Ceres": [
+      "asteroid belt dwarf"
+    ],
+    "Io": [
+      "volcanic moon"
+    ],
+    "Europa": [
+      "icy ocean moon"
+    ],
+    "Ganymede": [
+      "biggest moon",
+      "largest moon"
+    ],
+    "Orion": [
+      "hunter constellation",
+      "orion belt"
+    ],
+    "Andromeda": [
+      "galaxy"
+    ],
+    "Titan": [
+      "saturn moon",
+      "saturn biggest moon"
+    ]
+  },
+  "superman-villains": {
+    "Lex Luthor": [
+      "bald billionaire",
+      "lexcorp",
+      "bald genius"
+    ],
+    "General Zod": [
+      "kneel before zod",
+      "kryptonian general",
+      "phantom zone"
+    ],
+    "Brainiac": [
+      "bottled kandor",
+      "shrinks cities",
+      "green alien computer"
+    ],
+    "Darkseid": [
+      "apokolips",
+      "omega beams"
+    ],
+    "Doomsday": [
+      "killed superman",
+      "bone spikes monster"
+    ],
+    "Bizarro": [
+      "backwards superman",
+      "opposite superman",
+      "imperfect clone"
+    ],
+    "Metallo": [
+      "kryptonite heart",
+      "cyborg kryptonite"
+    ],
+    "Mister Mxyzptlk": [
+      "imp fifth dimension",
+      "say name backwards"
+    ],
+    "Parasite": [
+      "absorbs energy purple"
+    ],
+    "Toyman": [
+      "toy villain"
+    ],
+    "Lobo": [
+      "main man",
+      "space biker"
+    ],
+    "Livewire": [
+      "electric villain"
+    ],
+    "Silver Banshee": [
+      "scream villain"
+    ],
+    "Cyborg Superman": [
+      "half robot superman"
+    ]
+  },
+  "fantasy-books": {
+    "A Court of Thorns and Roses": [
+      "acotar",
+      "feyre",
+      "faerie romance"
+    ],
+    "The Lord of the Rings": [
+      "one ring",
+      "frodo",
+      "mordor"
+    ],
+    "Harry Potter and the Philosopher's Stone": [
+      "first harry potter",
+      "sorcerer stone",
+      "philosopher stone"
+    ],
+    "The Hobbit": [
+      "bilbo",
+      "smaug",
+      "there back again"
+    ],
+    "The Silmarillion": [
+      "silmarils",
+      "tolkien history elves"
+    ],
+    "The Titan's Curse": [
+      "third percy jackson"
+    ],
+    "A Game of Thrones": [
+      "iron throne",
+      "winter coming",
+      "stark"
+    ],
+    "Children of Blood and Bone": [
+      "zelie",
+      "orisha"
+    ],
+    "Harry Potter and the Deathly Hallows": [
+      "last harry potter",
+      "deathly hallows",
+      "horcrux hunt"
+    ],
+    "The Winds of Winter": [
+      "unfinished game thrones",
+      "never finished"
+    ],
+    "The Little Prince": [
+      "prince rose asteroid",
+      "little prince"
+    ],
+    "The Wonderful Wizard of Oz": [
+      "yellow brick road",
+      "dorothy"
+    ],
+    "The Alchemist": [
+      "shepherd boy treasure",
+      "santiago"
+    ],
+    "The Lion, the Witch, and the Wardrobe": [
+      "wardrobe",
+      "aslan white witch",
+      "narnia"
+    ],
+    "The Magician's Nephew": [
+      "narnia beginning",
+      "digory polly"
+    ],
+    "The Name of the Wind": [
+      "kvothe"
+    ],
+    "Eragon": [
+      "dragon rider boy",
+      "saphira"
+    ]
+  },
+  "books-animal-title": {
+    "To Kill a Mockingbird": [
+      "atticus finch",
+      "scout",
+      "boo radley"
+    ],
+    "Of Mice and Men": [
+      "george lennie",
+      "lennie rabbits"
+    ],
+    "The Cat in the Hat": [
+      "cat hat"
+    ],
+    "The Very Hungry Caterpillar": [
+      "hungry caterpillar",
+      "caterpillar eat"
+    ],
+    "The Lion, the Witch and the Wardrobe": [
+      "wardrobe",
+      "aslan",
+      "narnia"
+    ],
+    "The Silence of the Lambs": [
+      "hannibal lecter",
+      "clarice"
+    ],
+    "One Flew Over the Cuckoo's Nest": [
+      "nurse ratched",
+      "mental hospital",
+      "cuckoo"
+    ],
+    "Where the Crawdads Sing": [
+      "marsh girl",
+      "kya",
+      "crawdads"
+    ],
+    "The Hound of the Baskervilles": [
+      "sherlock hound",
+      "giant hound moor",
+      "baskerville"
+    ],
+    "Lonesome Dove": [
+      "cattle drive texas"
+    ],
+    "Water for Elephants": [
+      "circus elephant"
+    ],
+    "Fantastic Mr Fox": [
+      "fox farmers",
+      "boggis bunce bean"
+    ],
+    "The Curious Incident of the Dog in the Night-Time": [
+      "curious incident",
+      "dog night"
+    ],
+    "The Velveteen Rabbit": [
+      "toy rabbit real",
+      "velveteen"
+    ],
+    "The White Tiger": [
+      "white tiger",
+      "balram"
+    ],
+    "The Tale of Peter Rabbit": [
+      "peter rabbit",
+      "mcgregor"
+    ]
+  },
+  "disney-book-films": {
+    "Snow White and the Seven Dwarfs": [
+      "seven dwarfs",
+      "poisoned apple"
+    ],
+    "Pinocchio": [
+      "wooden boy",
+      "nose grows",
+      "jiminy cricket"
+    ],
+    "Bambi": [
+      "baby deer",
+      "mother shot",
+      "thumper"
+    ],
+    "Dumbo": [
+      "flying elephant",
+      "big ears"
+    ],
+    "Cinderella": [
+      "glass slipper",
+      "pumpkin carriage"
+    ],
+    "The Jungle Book": [
+      "mowgli",
+      "baloo",
+      "bare necessities"
+    ],
+    "One Hundred and One Dalmatians": [
+      "dalmatians",
+      "cruella",
+      "spotted puppies"
+    ],
+    "Sleeping Beauty": [
+      "maleficent",
+      "spinning wheel",
+      "aurora"
+    ],
+    "Alice in Wonderland": [
+      "rabbit hole",
+      "mad hatter",
+      "cheshire cat"
+    ],
+    "Lady and the Tramp": [
+      "spaghetti kiss",
+      "dogs spaghetti"
+    ],
+    "Peter Pan": [
+      "neverland",
+      "captain hook",
+      "tinker bell"
+    ],
+    "The Fox and the Hound": [
+      "tod copper",
+      "fox hound friends"
+    ],
+    "Robin Hood": [
+      "fox robin hood",
+      "rob rich",
+      "sherwood"
+    ],
+    "The Rescuers": [
+      "mice rescue",
+      "bernard bianca"
+    ],
+    "Beauty and the Beast": [
+      "beast castle",
+      "be our guest",
+      "belle"
+    ],
+    "The Sword in the Stone": [
+      "wart merlin",
+      "sword stone"
+    ],
+    "The Little Mermaid": [
+      "ariel",
+      "under sea"
+    ],
+    "Frozen": [
+      "let go",
+      "elsa anna"
+    ],
+    "Tangled": [
+      "long hair tower",
+      "rapunzel"
+    ]
+  },
+  "twilight-chars": {
+    "Bella Swan": [
+      "human girl vampire",
+      "clumsy girl forks",
+      "bella"
+    ],
+    "Edward Cullen": [
+      "sparkly vampire",
+      "sparkles sun",
+      "mind reading vampire"
+    ],
+    "Jacob Black": [
+      "werewolf",
+      "team jacob",
+      "wolf boy shirtless"
+    ],
+    "Alice Cullen": [
+      "sees future",
+      "psychic vampire"
+    ],
+    "Carlisle Cullen": [
+      "vampire doctor",
+      "cullen father"
+    ],
+    "Rosalie Hale": [
+      "blonde vampire",
+      "jealous blonde"
+    ],
+    "Esme Cullen": [
+      "cullen mother"
+    ],
+    "Emmett Cullen": [
+      "strong vampire",
+      "big vampire bear"
+    ],
+    "Jasper Hale": [
+      "controls emotions",
+      "civil war vampire"
+    ],
+    "Renesmee Cullen": [
+      "bella baby",
+      "half vampire baby"
+    ],
+    "Victoria": [
+      "red hair vampire",
+      "revenge james"
+    ],
+    "Charlie Swan": [
+      "bella dad",
+      "police chief"
+    ],
+    "James": [
+      "tracker vampire",
+      "hunter vampire"
+    ],
+    "Volturi": [
+      "vampire royalty",
+      "italian vampires"
+    ],
+    "Aro": [
+      "volturi leader"
+    ]
+  },
+  "book-to-movie": {
+    "Sunrise on the Reaping": [
+      "haymitch book"
+    ],
+    "Ramayana": [
+      "rama sita"
+    ],
+    "The Ballad of Songbirds and Snakes": [
+      "young snow",
+      "lucy gray"
+    ],
+    "Odyssey": [
+      "odysseus way home"
+    ],
+    "The Hunger Games": [
+      "katniss",
+      "district 12"
+    ],
+    "Dune": [
+      "spice desert planet",
+      "arrakis",
+      "sandworms"
+    ],
+    "A Christmas Carol": [
+      "scrooge",
+      "three ghosts"
+    ],
+    "The Lord of the Rings": [
+      "one ring",
+      "frodo"
+    ],
+    "Harry Potter and the Philosopher's Stone": [
+      "first harry potter",
+      "sorcerer stone"
+    ],
+    "Pride and Prejudice": [
+      "darcy",
+      "elizabeth bennet"
+    ],
+    "Verity": [
+      "colleen hoover thriller"
+    ],
+    "Mockingjay": [
+      "third hunger games"
+    ],
+    "Nineteen Eighty-Four": [
+      "big brother",
+      "1984"
+    ],
+    "James Bond": [
+      "007",
+      "spy"
+    ],
+    "The Great Gatsby": [
+      "green light",
+      "gatsby party"
+    ],
+    "Jurassic Park": [
+      "dinosaurs park",
+      "dinosaur"
+    ],
+    "Wicked": [
+      "elphaba",
+      "defying gravity"
+    ],
+    "Little Women": [
+      "march sisters",
+      "jo march"
+    ]
+  },
+  "greek-monsters": {
+    "Medusa": [
+      "snake hair",
+      "turns stone",
+      "gorgon"
+    ],
+    "Minotaur": [
+      "bull head man",
+      "labyrinth monster",
+      "half bull"
+    ],
+    "Polyphemus": [
+      "odysseus cyclops",
+      "cyclops eye poked"
+    ],
+    "Cerberus": [
+      "three headed dog",
+      "dog underworld"
+    ],
+    "Cyclopes": [
+      "one eye giant",
+      "one eyed giants"
+    ],
+    "Lernaean Hydra": [
+      "many heads grow back",
+      "cut head two grow",
+      "hydra"
+    ],
+    "Pegasus": [
+      "winged horse",
+      "flying horse"
+    ],
+    "Chimera": [
+      "lion goat snake",
+      "fire breathing lion goat"
+    ],
+    "Siren": [
+      "singing lure sailors",
+      "song sailors rocks"
+    ],
+    "Sphinx": [
+      "riddle lion woman",
+      "riddle monster"
+    ],
+    "Scylla": [
+      "six heads sea monster"
+    ],
+    "Centaur": [
+      "half horse half man",
+      "horse man"
+    ],
+    "Charybdis": [
+      "whirlpool"
+    ],
+    "Harpy": [
+      "bird woman",
+      "half bird woman"
+    ],
+    "Typhon": [
+      "father monsters",
+      "biggest monster"
+    ],
+    "Griffin": [
+      "eagle lion"
+    ]
+  },
+  "books-classics": {
+    "Pride and Prejudice": [
+      "darcy",
+      "elizabeth bennet",
+      "five bennet sisters"
+    ],
+    "Sense and Sensibility": [
+      "dashwood sisters"
+    ],
+    "East of Eden": [
+      "cain abel brothers"
+    ],
+    "Wuthering Heights": [
+      "heathcliff",
+      "cathy moors"
+    ],
+    "Moby-Dick": [
+      "white whale",
+      "ahab",
+      "call me ishmael"
+    ],
+    "Nineteen Eighty-Four": [
+      "big brother",
+      "1984"
+    ],
+    "Jane Eyre": [
+      "mr rochester",
+      "madwoman attic",
+      "governess thornfield"
+    ],
+    "Emma": [
+      "matchmaker emma"
+    ],
+    "To Kill a Mockingbird": [
+      "atticus finch",
+      "scout",
+      "boo radley"
+    ],
+    "Animal Farm": [
+      "pigs take over farm"
+    ],
+    "Persuasion": [
+      "anne elliot",
+      "captain wentworth"
+    ],
+    "Frankenstein": [
+      "monster made dead parts",
+      "creature"
+    ],
+    "Dracula": [
+      "vampire count"
+    ],
+    "Brave New World": [
+      "soma"
+    ],
+    "A Christmas Carol": [
+      "scrooge"
+    ],
+    "The Great Gatsby": [
+      "green light",
+      "gatsby",
+      "daisy buchanan"
+    ],
+    "Great Expectations": [
+      "pip",
+      "miss havisham"
+    ],
+    "Little Women": [
+      "march sisters",
+      "jo march"
+    ],
+    "Les Misérables": [
+      "jean valjean",
+      "stole bread",
+      "javert"
+    ],
+    "War and Peace": [
+      "napoleon russia long"
+    ],
+    "Crime and Punishment": [
+      "raskolnikov",
+      "killed pawnbroker"
+    ],
+    "The Catcher in the Rye": [
+      "holden caulfield",
+      "phonies"
+    ]
+  },
+  "cats": {
+    "Garfield": [
+      "lasagna",
+      "hates mondays",
+      "orange lazy cat"
+    ],
+    "Cheshire Cat": [
+      "grinning cat",
+      "alice cat",
+      "disappearing cat"
+    ],
+    "Puss in Boots": [
+      "cat boots",
+      "shrek cat",
+      "cat sword"
+    ],
+    "Hello Kitty": [
+      "no mouth",
+      "white cat bow",
+      "sanrio"
+    ],
+    "Tom Cat": [
+      "tom jerry",
+      "chases jerry"
+    ],
+    "Sylvester the Cat": [
+      "tweety",
+      "sufferin succotash"
+    ],
+    "Felix the Cat": [
+      "bag tricks",
+      "black cat cartoon old"
+    ],
+    "Salem Saberhagen": [
+      "sabrina cat",
+      "talking black cat witch"
+    ],
+    "Figaro": [
+      "pinocchio cat",
+      "geppetto cat"
+    ],
+    "Top Cat": [
+      "alley cat gang",
+      "top cat"
+    ],
+    "Lucifer": [
+      "cinderella cat",
+      "stepmother cat"
+    ],
+    "Pete the Cat": [
+      "white shoes",
+      "groovy buttons"
+    ],
+    "Stimpy": [
+      "ren stimpy"
+    ],
+    "Grizabella": [
+      "memory song",
+      "glamour cat"
+    ],
+    "Heathcliff": [
+      "orange comic cat"
+    ],
+    "Mrs. Norris": [
+      "filch cat"
+    ],
+    "Duchess": [
+      "aristocats"
+    ]
+  },
+  "chars-dahl": {
+    "Willy Wonka": [
+      "chocolate factory owner",
+      "golden ticket",
+      "chocolatier"
+    ],
+    "Veruca Salt": [
+      "want it now",
+      "spoiled girl squirrels",
+      "bad egg"
+    ],
+    "Agatha Trunchbull": [
+      "headmistress",
+      "chokey",
+      "hammer throw"
+    ],
+    "Violet Beauregarde": [
+      "blueberry",
+      "gum chewing",
+      "turned blue"
+    ],
+    "Tilda Wormwood": [
+      "matilda"
+    ],
+    "Grand High Witch": [
+      "witches leader",
+      "turns children mice"
+    ],
+    "Charlie Bucket": [
+      "golden ticket boy",
+      "poor boy chocolate"
+    ],
+    "Mike Teavee": [
+      "tv boy",
+      "shrunk television"
+    ],
+    "Augustus Gloop": [
+      "fat boy river",
+      "chocolate river",
+      "greedy boy"
+    ],
+    "Jenny  Honey": [
+      "miss honey",
+      "kind teacher matilda"
+    ],
+    "Harry Wormwood": [
+      "matilda father",
+      "car dealer"
+    ],
+    "Grandpa Joe": [
+      "charlie grandpa",
+      "grandpa bed"
+    ],
+    "James Henry Trotter": [
+      "giant peach"
+    ],
+    "Mr. Fox": [
+      "fantastic mr fox"
+    ],
+    "The BFG": [
+      "big friendly giant",
+      "dream catcher giant",
+      "snozzcumber"
+    ]
+  },
+  "chars-narnia": {
+    "Aslan": [
+      "lion",
+      "great lion",
+      "christ lion"
+    ],
+    "White Witch": [
+      "always winter",
+      "turkish delight",
+      "jadis",
+      "stone table witch"
+    ],
+    "Digory Kirke": [
+      "professor house",
+      "magician nephew boy"
+    ],
+    "Mr. Tumnus": [
+      "faun",
+      "umbrella faun",
+      "lamppost faun"
+    ],
+    "Susan Pevensie": [
+      "horn",
+      "oldest girl pevensie",
+      "archer pevensie"
+    ],
+    "Eustace Scrubb": [
+      "turned dragon",
+      "dawn treader boy"
+    ],
+    "Edmund Pevensie": [
+      "traitor turkish delight",
+      "betrayed siblings"
+    ],
+    "Lucy Pevensie": [
+      "youngest pevensie",
+      "found wardrobe",
+      "healing cordial"
+    ],
+    "Peter Pevensie": [
+      "high king",
+      "oldest pevensie"
+    ],
+    "Polly Plummer": [
+      "digory friend"
+    ],
+    "Tash": [
+      "calormen god",
+      "vulture god"
+    ],
+    "Reepicheep": [
+      "mouse knight",
+      "brave mouse",
+      "sword mouse"
+    ],
+    "Prince Caspian": [
+      "caspian",
+      "telmarine prince"
+    ],
+    "Jill Pole": [
+      "silver chair girl"
+    ],
+    "Lady of the Green Kirtle": [
+      "green witch serpent",
+      "silver chair witch"
+    ],
+    "Trumpkin": [
+      "dwarf"
+    ],
+    "Puddleglum": [
+      "marsh wiggle"
+    ]
+  },
+  "egyptian-gods": {
+    "Ra": [
+      "sun god",
+      "falcon sun disk",
+      "god sun"
+    ],
+    "Osiris": [
+      "god dead",
+      "underworld god",
+      "green skin mummy"
+    ],
+    "Isis": [
+      "magic goddess",
+      "osiris wife",
+      "wings goddess"
+    ],
+    "Horus": [
+      "falcon god",
+      "eye horus",
+      "falcon head"
+    ],
+    "Set": [
+      "chaos god",
+      "desert god",
+      "killed osiris"
+    ],
+    "Anubis": [
+      "jackal god",
+      "dog head",
+      "mummification",
+      "jackal head"
+    ],
+    "Thoth": [
+      "ibis head",
+      "writing god",
+      "god wisdom writing"
+    ],
+    "Bastet": [
+      "cat goddess",
+      "cat head"
+    ],
+    "Hathor": [
+      "cow goddess",
+      "cow horns"
+    ],
+    "Sekhmet": [
+      "lioness goddess",
+      "lion head goddess"
+    ],
+    "Amun": [
+      "hidden god",
+      "amun ra"
+    ],
+    "Ptah": [
+      "craftsmen god",
+      "creator memphis"
+    ],
+    "Nut": [
+      "sky goddess",
+      "goddess sky stars"
+    ],
+    "Geb": [
+      "earth god"
+    ],
+    "Sobek": [
+      "crocodile god",
+      "crocodile head"
+    ],
+    "Nephthys": [
+      "osiris sister"
+    ],
+    "Maat": [
+      "feather truth"
+    ]
+  },
+  "kinds-pigs": {
+    "Peppa Pig": [
+      "muddy puddles",
+      "pink pig cartoon",
+      "peppa"
+    ],
+    "Piglet": [
+      "pooh friend",
+      "small pink pig",
+      "very small animal"
+    ],
+    "Porky Pig": [
+      "that's all folks",
+      "stutter pig",
+      "looney tunes pig"
+    ],
+    "George Pig": [
+      "peppa brother",
+      "dinosaur pig"
+    ],
+    "The Sheep-Pig": [
+      "babe",
+      "pig herds sheep",
+      "sheep pig"
+    ],
+    "Miss Piggy": [
+      "muppet pig",
+      "kermit girlfriend",
+      "moi"
+    ],
+    "Daddy Pig": [
+      "peppa dad",
+      "big tummy"
+    ],
+    "Napoleon": [
+      "animal farm pig",
+      "dictator pig"
+    ],
+    "Old Major": [
+      "dream rebellion",
+      "animal farm old pig"
+    ],
+    "Squealer": [
+      "propaganda pig"
+    ],
+    "Snowball": [
+      "windmill pig",
+      "exiled pig"
+    ],
+    "Spider-Ham": [
+      "pig spider",
+      "peter porker"
+    ],
+    "Pumbaa": [
+      "warthog",
+      "hakuna matata pig"
+    ],
+    "Wilbur": [
+      "charlotte pig",
+      "some pig"
+    ],
+    "Hamm": [
+      "piggy bank",
+      "toy story pig"
+    ]
+  },
+  "manga-series": {
+    "Naruto": [
+      "ninja",
+      "hokage",
+      "nine tailed fox"
+    ],
+    "One Piece": [
+      "straw hat pirates",
+      "luffy",
+      "rubber pirate"
+    ],
+    "Dragon Ball": [
+      "goku",
+      "seven balls wishes",
+      "super saiyan"
+    ],
+    "Attack on Titan": [
+      "titans wall",
+      "giants eating humans",
+      "eren"
+    ],
+    "Sailor Moon": [
+      "sailor scouts",
+      "magical girls moon"
+    ],
+    "Death Note": [
+      "notebook kills",
+      "light yagami",
+      "shinigami notebook"
+    ],
+    "Jujutsu Kaisen": [
+      "cursed energy",
+      "gojo",
+      "sukuna"
+    ],
+    "Demon Slayer - Kimetsu no Yaiba": [
+      "demon slayer",
+      "tanjiro",
+      "sister demon box"
+    ],
+    "The Apothecary Diaries": [
+      "maomao",
+      "palace poison"
+    ],
+    "My Hero Academia": [
+      "quirks",
+      "deku",
+      "all might"
+    ],
+    "Chainsaw Man": [
+      "chainsaw",
+      "denji"
+    ],
+    "Fullmetal Alchemist": [
+      "alchemy brothers",
+      "armor brother"
+    ]
+  },
+  "monsters": {
+    "Godzilla": [
+      "giant lizard tokyo",
+      "king monsters",
+      "atomic breath"
+    ],
+    "Frankenstein's monster": [
+      "made dead parts",
+      "bolts neck",
+      "stitched monster"
+    ],
+    "King Kong": [
+      "giant gorilla",
+      "empire state ape",
+      "giant ape"
+    ],
+    "Pennywise": [
+      "killer clown",
+      "sewer clown",
+      "dancing clown"
+    ],
+    "Medusa": [
+      "snake hair",
+      "turns stone"
+    ],
+    "Loch Ness Monster": [
+      "nessie",
+      "scottish lake"
+    ],
+    "Bigfoot": [
+      "sasquatch",
+      "hairy ape forest"
+    ],
+    "Freddy Krueger": [
+      "claw glove dreams",
+      "elm street",
+      "kills dreams"
+    ],
+    "Jason Voorhees": [
+      "hockey mask",
+      "friday 13th",
+      "camp crystal lake"
+    ],
+    "Polyphemus": [
+      "odysseus cyclops"
+    ],
+    "Minotaur": [
+      "bull head man",
+      "labyrinth"
+    ],
+    "Kraken": [
+      "giant squid",
+      "release kraken"
+    ],
+    "Mike Wazowski": [
+      "one eye green",
+      "monsters inc green"
+    ],
+    "Cookie Monster": [
+      "cookies",
+      "blue monster cookies",
+      "om nom"
+    ],
+    "Xenomorph": [
+      "alien acid blood",
+      "chestburster"
+    ],
+    "Yeti": [
+      "abominable snowman",
+      "snow monster"
+    ]
+  },
+  "hp-places": {
+    "Hogwarts": [
+      "wizard school",
+      "school witchcraft",
+      "castle school"
+    ],
+    "Diagon Alley": [
+      "shopping street",
+      "wand shop street",
+      "behind leaky cauldron"
+    ],
+    "Hogsmeade": [
+      "wizard village",
+      "butterbeer village",
+      "village near hogwarts"
+    ],
+    "Ministry of Magic": [
+      "wizard government",
+      "phone booth entrance",
+      "toilets entrance"
+    ],
+    "Azkaban": [
+      "wizard prison",
+      "dementors prison",
+      "prison island"
+    ],
+    "Gringotts": [
+      "wizard bank",
+      "goblin bank",
+      "bank"
+    ],
+    "Platform 9¾": [
+      "train platform wall",
+      "run through wall",
+      "nine three quarters",
+      "platform"
+    ],
+    "Godric's Hollow": [
+      "harry born",
+      "potters house",
+      "harry parents house"
+    ],
+    "Shrieking Shack": [
+      "haunted house lupin",
+      "most haunted"
+    ],
+    "Malfoy Manor": [
+      "malfoy house",
+      "malfoy home"
+    ],
+    "Knockturn Alley": [
+      "dark magic shops",
+      "borgin burkes"
+    ],
+    "Privet Drive": [
+      "dursleys house",
+      "cupboard under stairs",
+      "number 4"
+    ],
+    "Room of Requirement": [
+      "come and go room",
+      "room appears",
+      "room needs"
+    ],
+    "Hog's Head": [
+      "aberforth pub",
+      "dirty pub"
+    ],
+    "Honeydukes": [
+      "sweet shop",
+      "candy shop"
+    ],
+    "Chamber of Secrets": [
+      "basilisk lair",
+      "chamber"
+    ],
+    "Grimmauld Place": [
+      "order phoenix headquarters",
+      "sirius house"
+    ]
+  },
+  "superhero-teams": {
+    "Avengers": [
+      "earth mightiest heroes",
+      "avengers assemble",
+      "iron man captain america thor team"
+    ],
+    "X-Men": [
+      "mutants team",
+      "xavier school",
+      "professor x team"
+    ],
+    "Fantastic Four": [
+      "mister fantastic human torch thing",
+      "four astronauts cosmic rays",
+      "clobbering time"
+    ],
+    "Justice League": [
+      "superman batman wonder woman team",
+      "dc heroes team"
+    ],
+    "Teen Titans": [
+      "robin team",
+      "teen heroes dc",
+      "titans go"
+    ],
+    "Justice Society of America": [
+      "first superhero team",
+      "golden age team"
+    ],
+    "Suicide Squad": [
+      "villains team",
+      "task force x",
+      "harley quinn team"
+    ],
+    "Teenage Mutant Ninja Turtles": [
+      "turtles",
+      "pizza turtles",
+      "ninja turtles"
+    ],
+    "Doom Patrol": [
+      "misfit heroes"
+    ],
+    "Thunderbolts": [
+      "villains posing heroes"
+    ],
+    "Defenders": [
+      "daredevil jessica jones luke cage",
+      "street level team"
+    ],
+    "Inhumans": [
+      "black bolt",
+      "terrigen"
+    ],
+    "Guardians of the Galaxy": [
+      "groot rocket",
+      "star lord",
+      "i am groot"
+    ],
+    "Watchmen": [
+      "rorschach"
+    ]
+  },
+  "peanuts-characters": {
+    "Charlie Brown": [
+      "good grief",
+      "zigzag shirt",
+      "kite eating tree",
+      "blockhead"
+    ],
+    "Snoopy": [
+      "beagle",
+      "red baron",
+      "doghouse dog",
+      "dog"
+    ],
+    "Lucy van Pelt": [
+      "football pull away",
+      "psychiatric booth",
+      "5 cents advice",
+      "bossy girl"
+    ],
+    "Linus van Pelt": [
+      "security blanket",
+      "great pumpkin",
+      "blanket"
+    ],
+    "Peppermint Patty": [
+      "calls chuck",
+      "freckles sporty"
+    ],
+    "Woodstock": [
+      "yellow bird",
+      "snoopy bird",
+      "bird"
+    ],
+    "Sally Brown": [
+      "charlie sister",
+      "sweet babboo"
+    ],
+    "Schroeder": [
+      "toy piano",
+      "beethoven",
+      "piano"
+    ],
+    "Pig-Pen": [
+      "dirty dust cloud",
+      "dust cloud"
+    ],
+    "Franklin": [
+      "franklin"
+    ],
+    "Rerun van Pelt": [
+      "youngest van pelt",
+      "linus brother"
+    ],
+    "Marcie": [
+      "yes sir",
+      "calls patty sir",
+      "glasses girl"
+    ],
+    "Little Red-Haired Girl": [
+      "red haired girl",
+      "charlie crush"
+    ]
+  },
+  "norse-mythology": {
+    "Odin": [
+      "allfather",
+      "one eye god",
+      "two ravens",
+      "king asgard"
+    ],
+    "Thor": [
+      "god thunder",
+      "hammer god",
+      "mjolnir"
+    ],
+    "Loki": [
+      "trickster god",
+      "god mischief",
+      "shapeshifter god"
+    ],
+    "Freyja": [
+      "love goddess cats",
+      "cat chariot",
+      "falcon cloak"
+    ],
+    "Frigg": [
+      "odin wife",
+      "queen asgard"
+    ],
+    "Baldr": [
+      "mistletoe",
+      "killed mistletoe",
+      "beautiful god"
+    ],
+    "Týr": [
+      "lost hand wolf",
+      "one hand god",
+      "god war hand"
+    ],
+    "Freyr": [
+      "fertility god",
+      "boar god"
+    ],
+    "Fenrir": [
+      "giant wolf",
+      "chained wolf",
+      "wolf ate odin"
+    ],
+    "Heimdall": [
+      "guards bifrost",
+      "rainbow bridge guard",
+      "gjallarhorn",
+      "watchman"
+    ],
+    "Jörmungandr": [
+      "world serpent",
+      "midgard serpent",
+      "snake around world"
+    ],
+    "Sleipnir": [
+      "eight legged horse",
+      "odin horse"
+    ],
+    "Ymir": [
+      "first giant",
+      "world made body"
+    ],
+    "Valkyrie": [
+      "choosers slain",
+      "warrior maidens valhalla"
+    ],
+    "Surtr": [
+      "fire giant",
+      "flaming sword giant"
+    ],
+    "Hel": [
+      "half dead goddess",
+      "goddess dead"
+    ]
+  },
+  "king-arthur": {
+    "King Arthur": [
+      "pulled sword stone",
+      "camelot king",
+      "round table king"
+    ],
+    "Merlin": [
+      "wizard",
+      "arthur wizard",
+      "camelot wizard"
+    ],
+    "Guinevere": [
+      "arthur wife",
+      "queen camelot",
+      "loved lancelot"
+    ],
+    "Lancelot": [
+      "guinevere lover",
+      "greatest knight",
+      "lake knight"
+    ],
+    "Galahad": [
+      "found holy grail",
+      "purest knight",
+      "lancelot son"
+    ],
+    "Morgan le Fay": [
+      "arthur sister sorceress",
+      "enchantress",
+      "sorceress"
+    ],
+    "Gawain": [
+      "green knight challenge",
+      "beheading game"
+    ],
+    "Mordred": [
+      "traitor son",
+      "killed arthur",
+      "arthur son"
+    ],
+    "Lady of the Lake": [
+      "gave excalibur",
+      "hand lake",
+      "lake lady"
+    ],
+    "Perceval": [
+      "grail knight fisher king",
+      "percival"
+    ],
+    "Tristan": [
+      "love potion knight",
+      "tristan isolde knight"
+    ],
+    "Uther Pendragon": [
+      "arthur father"
+    ],
+    "Iseult": [
+      "tristan love",
+      "irish princess tristan"
+    ],
+    "Bedivere": [
+      "threw excalibur back",
+      "returned excalibur"
+    ],
+    "Kay": [
+      "arthur foster brother",
+      "seneschal"
+    ],
+    "Green Knight": [
+      "green giant knight",
+      "head chopped off picked up"
+    ],
+    "Excalibur": [
+      "sword"
+    ]
+  },
+  "hogwarts-staff": {
+    "Albus Dumbledore": [
+      "headmaster",
+      "long white beard"
+    ],
+    "Severus Snape": [
+      "potions master",
+      "always",
+      "half blood prince"
+    ],
+    "Minerva McGonagall": [
+      "transfiguration",
+      "gryffindor head",
+      "turns into cat"
+    ],
+    "Rubeus Hagrid": [
+      "gamekeeper",
+      "half giant",
+      "keeper keys",
+      "care magical creatures"
+    ],
+    "Remus Lupin": [
+      "werewolf teacher",
+      "moony"
+    ],
+    "Dolores Umbridge": [
+      "pink toad",
+      "high inquisitor",
+      "must not tell lies"
+    ],
+    "Gilderoy Lockhart": [
+      "fame teacher",
+      "fraud teacher",
+      "vain teacher",
+      "memory charm backfired"
+    ],
+    "Quirinus Quirrell": [
+      "turban",
+      "stutter",
+      "voldemort back head"
+    ],
+    "Filius Flitwick": [
+      "charms teacher",
+      "tiny teacher",
+      "ravenclaw head"
+    ],
+    "Horace Slughorn": [
+      "slug club",
+      "collects students"
+    ],
+    "Sybill Trelawney": [
+      "divination",
+      "crystal ball",
+      "seer",
+      "big glasses prophecy"
+    ],
+    "Argus Filch": [
+      "caretaker",
+      "squib",
+      "mrs norris owner"
+    ],
+    "Pomona Sprout": [
+      "herbology",
+      "hufflepuff head",
+      "plants teacher"
+    ],
+    "Neville Longbottom": [
+      "herbology professor later"
+    ],
+    "Poppy Pomfrey": [
+      "nurse",
+      "hospital wing",
+      "school nurse"
+    ],
+    "Firenze": [
+      "centaur teacher"
+    ],
+    "Alastor Moody": [
+      "mad eye",
+      "magic eye"
+    ],
+    "Cuthbert Binns": [
+      "ghost teacher",
+      "history magic"
+    ]
+  },
+  "detectives": {
+    "Sherlock Holmes": [
+      "baker street",
+      "deerstalker",
+      "elementary"
+    ],
+    "Hercule Poirot": [
+      "little grey cells",
+      "belgian detective",
+      "moustache detective"
+    ],
+    "Miss Marple": [
+      "old lady detective",
+      "st mary mead",
+      "knitting detective"
+    ],
+    "Nancy Drew": [
+      "girl detective"
+    ],
+    "The Hardy Boys": [
+      "brother detectives",
+      "hardy brothers"
+    ],
+    "Jack Reacher": [
+      "ex military drifter",
+      "reacher"
+    ],
+    "Inspector Clouseau": [
+      "pink panther",
+      "clumsy inspector"
+    ],
+    "Philip Marlowe": [
+      "big sleep",
+      "chandler detective"
+    ],
+    "Columbo": [
+      "just one more thing",
+      "raincoat detective"
+    ],
+    "Sam Spade": [
+      "maltese falcon"
+    ],
+    "Lisbeth Salander": [
+      "dragon tattoo",
+      "hacker girl"
+    ],
+    "Father Brown": [
+      "priest detective"
+    ],
+    "Inspector Morse": [
+      "oxford detective",
+      "jaguar crosswords"
+    ],
+    "Encyclopedia Brown": [
+      "boy detective",
+      "kid detective"
+    ],
+    "Scooby-Doo": [
+      "mystery inc",
+      "mystery machine"
+    ],
+    "Inspector Gadget": [
+      "go go gadget"
+    ]
+  },
+  "marvel-heroes": {
+    "Spider-Man": [
+      "web slinger",
+      "peter parker",
+      "spider bite",
+      "friendly neighborhood"
+    ],
+    "Iron Man": [
+      "tony stark",
+      "metal suit",
+      "arc reactor",
+      "genius billionaire"
+    ],
+    "Captain America": [
+      "shield",
+      "steve rogers",
+      "super soldier"
+    ],
+    "Hulk": [
+      "green giant angry",
+      "hulk smash",
+      "bruce banner",
+      "angry green"
+    ],
+    "X-Men": [
+      "mutants team"
+    ],
+    "Thor": [
+      "god thunder",
+      "hammer",
+      "mjolnir"
+    ],
+    "Wolverine": [
+      "claws",
+      "adamantium",
+      "logan"
+    ],
+    "Deadpool": [
+      "merc mouth",
+      "red suit fourth wall",
+      "chimichanga"
+    ],
+    "Black Panther": [
+      "wakanda",
+      "vibranium suit",
+      "t'challa",
+      "wakanda forever"
+    ],
+    "Doctor Strange": [
+      "sorcerer supreme",
+      "time stone",
+      "magic doctor"
+    ],
+    "Hawkeye": [
+      "bow arrow avenger",
+      "archer avenger"
+    ],
+    "Black Widow": [
+      "natasha romanoff",
+      "russian spy avenger"
+    ],
+    "Fantastic Four": [
+      "four astronauts cosmic rays"
+    ],
+    "Carol Danvers": [
+      "captain marvel",
+      "photon blasts"
+    ],
+    "Scarlet Witch": [
+      "wanda",
+      "chaos magic"
+    ],
+    "Ant-Man": [
+      "shrinks",
+      "tiny hero"
+    ],
+    "Groot": [
+      "i am groot",
+      "tree"
+    ],
+    "Daredevil": [
+      "blind lawyer",
+      "man without fear"
+    ]
+  }
+}
