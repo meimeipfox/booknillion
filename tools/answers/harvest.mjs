@@ -12,15 +12,19 @@
 import { wikiCategory, wikiLinks, wikiRedirects, wikiLengths } from './lib.mjs';
 
 const WP = 'en.wikipedia.org';
+// subcategories that are never answers themselves: pictures, cast lists, the people who made it, adaptations' crews
+const SKIP = 'images|galleries|gallery|actors|actresses|cast|crew|quotes|templates|stubs|redirects|lists|navigational|writers|creators|episodes|video games|merchandise|toys|real-world|real world|production|staff|categories|disambiguation|user';
+// brands Disney bought: their characters live on the Disney wiki but aren't what players mean by Disney (Pixar stays)
+const NOT_DISNEY = ['Non-Disney characters', 'Marvel characters', 'Star Wars characters', '20th Century Studios characters', 'Avatar characters',
+  'Blue Sky Studios characters', 'The Chronicles of Narnia characters', 'Diary of a Wimpy Kid characters', 'Doug characters', 'Indiana Jones characters',
+  'The Muppets characters', 'Willow characters', 'Kingdom Hearts characters'];
 export const HARVEST = {
   /* ---- today's prompts (day 2) ---- */
   'christmas-characters': [{ cat: 'Christmas characters', depth: 1, drop: 'church|parish|cathedral|basilica|chapel|school|college', skip: 'redirects|navigational|templates|userboxes|songs|films|episodes|music' }],
   'cats': [{ cat: 'Fictional cats', depth: 1, drop: 'Chainsmoker', skip: 'lists|redirects|musical|real|individual cats|schr|films|television|video games' }],
   'disney-villains': [{ cat: 'Disney animated villains', depth: 1 },
     // the Disney wiki's villains (Pixar included), minus Marvel, Star Wars, Fox and the other brands Disney bought
-    { cat: 'Villains', host: 'disney.fandom.com', minus: ['Non-Disney characters', 'Marvel characters', 'Star Wars characters', '20th Century Studios characters',
-      'Avatar characters', 'Blue Sky Studios characters', 'The Chronicles of Narnia characters', 'Diary of a Wimpy Kid characters', 'Doug characters',
-      'Indiana Jones characters', 'The Muppets characters', 'Willow characters', 'Kingdom Hearts characters'] }],
+    { cat: 'Villains', host: 'disney.fandom.com', minus: NOT_DISNEY }],
   'greek-gods': [{ cat: 'Greek gods', drop: '^Homer$' }, { cat: 'Greek sea gods' }, { cat: 'Greek death gods' }, { cat: 'Gods', host: 'greekmythology.fandom.com' }],
   'dragons': [{ cat: 'Fictional dragons', drop: 'Godzilla|Ghidorah|Mothra|Rodan' }, { cat: 'European dragons' }, { cat: 'Chinese dragons' }],
   'chars-harry-potter': [{ cat: 'Harry Potter characters', depth: 1, skip: 'redirects|actors|lists' },
@@ -36,6 +40,98 @@ export const HARVEST = {
     { cat: 'Hogwarts employees', host: 'harrypotter.fandom.com', depth: 1, skip: 'unidentified|images' }],
   'hp-objects': [{ cat: 'Magical objects', host: 'harrypotter.fandom.com' }],
   'hp-places': [{ cat: 'Hogwarts locations', host: 'harrypotter.fandom.com' }, { cat: 'Wizarding locations', host: 'harrypotter.fandom.com' }],
+  'hp-creatures': [{ cat: 'Beasts', host: 'harrypotter.fandom.com', depth: 1, skip: SKIP + '|individual' }, { cat: 'Beings', host: 'harrypotter.fandom.com', depth: 1, skip: SKIP + '|individual' }],
+
+  /* ---- daily: characters from a story (Wikipedia, then the story's fan wiki) ---- */
+  'chars-tolkien': [{ cat: 'Middle-earth characters', depth: 2, skip: SKIP }, { cat: 'Characters', host: 'lotr.fandom.com', depth: 1, skip: SKIP }],
+  'chars-narnia': [{ cat: 'The Chronicles of Narnia characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'narnia.fandom.com', depth: 1, skip: SKIP }],
+  'chars-peter-pan': [{ cat: 'Peter Pan characters' }, { cat: 'Peter Pan characters', host: 'disney.fandom.com' }, { cat: 'Characters', host: 'peterpan.fandom.com', depth: 1, skip: SKIP + '|once upon a time|ouat' }],
+  'chars-oz': [{ cat: 'Oz (franchise) characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'oz.fandom.com', depth: 1, skip: SKIP }],
+  'chars-sherlock': [{ cat: 'Sherlock Holmes characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'bakerstreet.fandom.com', depth: 1, skip: SKIP }],
+  'chars-hunger-games': [{ cat: 'The Hunger Games characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'thehungergames.fandom.com', depth: 1, skip: SKIP }],
+  'chars-percy-jackson': ['The Lightning Thief characters', 'The Sea of Monsters characters', "The Titan's Curse characters", 'The Battle of the Labyrinth characters',
+    'The Last Olympian characters', 'Percy Jackson TV show characters', 'The Lightning Thief Movie characters'].map((cat) => ({ cat, host: 'riordan.fandom.com' })),
+  'twilight-chars': [{ cat: 'Vampires', host: 'twilightsaga.fandom.com', depth: 1, skip: SKIP }, { cat: 'Humans', host: 'twilightsaga.fandom.com', depth: 1, skip: SKIP },
+    { cat: 'Shape-shifters', host: 'twilightsaga.fandom.com', depth: 1, skip: SKIP }],
+  'got-chars': [{ cat: 'A Song of Ice and Fire characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'iceandfire.fandom.com', depth: 1, skip: SKIP }],
+  'shrek-chars': [{ cat: 'Characters', host: 'shrek.fandom.com', depth: 1, skip: SKIP }],
+  'king-arthur': [{ cat: 'Arthurian characters', depth: 1, skip: SKIP }, { cat: 'Knights of the Round Table' }],
+  'alice-characters': [{ cat: 'Lewis Carroll characters' }, { cat: 'Characters', host: 'aliceinwonderland.fandom.com', depth: 1, skip: SKIP }],
+  'tmnt-characters': [{ cat: 'Teenage Mutant Ninja Turtles characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'tmnt.fandom.com', depth: 1, skip: SKIP }],
+  'bond-villains': [{ cat: 'James Bond villains' }, { cat: 'Villains', host: 'jamesbond.fandom.com', depth: 1, skip: SKIP }, { cat: 'Henchmen', host: 'jamesbond.fandom.com' }],
+
+  /* ---- daily: kinds of characters ---- */
+  'pirates': [{ cat: 'Fictional pirates', depth: 1, skip: SKIP }, { cat: 'Pirates', host: 'pirates.fandom.com' }],
+  'wizards-witches': [{ cat: 'Fictional wizards', depth: 1, skip: SKIP }, { cat: 'Fictional witches', depth: 1, skip: SKIP }],
+  'vampires': [{ cat: 'Fictional vampires', depth: 1, skip: SKIP }],
+  'detectives': ['Fictional private investigators', 'Fictional amateur detectives', 'Fictional police detectives', 'Fictional detectives'].map((cat) => ({ cat })),
+  'dogs': [{ cat: 'Fictional dogs', depth: 1, skip: SKIP }],
+  'monsters': [{ cat: 'Fictional monsters', depth: 1, skip: SKIP }],
+  'kinds-ghosts': [{ cat: 'Fictional ghosts' }],
+  'kinds-robots': [{ cat: 'Fictional robots', depth: 1, skip: SKIP }, { cat: 'Fictional androids' }],
+  'kinds-bears': [{ cat: 'Fictional bears', depth: 1, skip: SKIP }],
+  'kinds-horses': [{ cat: 'Fictional horses', depth: 1, skip: SKIP }, { cat: 'Fictional unicorns' }],
+  'kinds-pigs': [{ cat: 'Fictional pigs', depth: 1, skip: SKIP }],
+  'kinds-rabbits': [{ cat: 'Fictional rabbits and hares', depth: 1, skip: SKIP }],
+  'kinds-mice': [{ cat: 'Fictional mice and rats', depth: 1, skip: SKIP }],
+  'kinds-book-villains': [{ cat: 'Male literary villains' }, { cat: 'Female literary villains' }, { cat: 'Literary villains' }],
+  'kinds-magic-objects': [{ cat: 'Magic items', depth: 1, skip: SKIP }, { cat: 'Mythological objects', depth: 1, skip: SKIP }, { cat: 'Mythological weapons' }],
+
+  /* ---- daily: comics ---- */
+  'marvel-heroes': [{ cat: 'Marvel Comics superheroes', depth: 1, skip: SKIP }],
+  'dc-heroes': [{ cat: 'DC Comics superheroes', depth: 1, skip: SKIP }],
+  'marvel-villains': [{ cat: 'Marvel Comics supervillains', depth: 1, skip: SKIP }],
+  'batman-villains': [{ cat: 'Villains', host: 'batman.fandom.com' }],
+  'spiderman-villains': [{ cat: 'Villains', host: 'spiderman.fandom.com' }],
+  'superhero-teams': [{ cat: 'Marvel Comics superhero teams' }, { cat: 'DC Comics superhero teams' }],
+  'comic-places': [{ cat: 'DC Comics locations', depth: 1, skip: SKIP }, { cat: 'Marvel Comics locations', depth: 1, skip: SKIP }],
+  'manga-series': [{ cat: 'Shōnen manga' }, { cat: 'Shōjo manga' }, { cat: 'Seinen manga' }, { cat: 'Josei manga' }],
+  'superhero-movies': [{ cat: 'Films based on Marvel Comics', depth: 1, skip: SKIP + '|soundtrack|cast' }, { cat: 'Films based on DC Comics', depth: 1, skip: SKIP + '|soundtrack|cast' }],
+
+  /* ---- daily: Disney (the Disney wiki, minus the brands Disney bought) ---- */
+  'disney-princesses': [{ cat: 'Disney Princess characters' }, { cat: 'Princesses', host: 'disney.fandom.com', minus: NOT_DISNEY }],
+  'disney-heroes': [{ cat: 'Princes', host: 'disney.fandom.com', minus: NOT_DISNEY }],
+  'disney-songs': [{ cat: 'Disney songs', depth: 1, skip: SKIP + '|albums|soundtracks|singers' }],
+
+  /* ---- daily: tales, rhymes and myths ---- */
+  'fairy-tale-titles': [{ cat: 'Fairy tales', depth: 1, skip: SKIP + '|characters|tropes|films|operas|ballets|adaptations|collections|writers|scholars|motifs|types' }],
+  'nursery-rhymes': [{ cat: 'English nursery rhymes' }, { cat: 'Nursery rhymes', depth: 1, skip: SKIP + '|collections|writers|characters' }],
+  'aesop-fables': [{ cat: "Aesop's Fables" }],
+  'norse-mythology': ['Norse gods', 'Æsir', 'Vanir', 'Jötnar', 'Creatures in Norse mythology', 'Norse goddesses'].map((cat) => ({ cat })),
+  'egyptian-gods': [{ cat: 'Egyptian gods' }, { cat: 'Egyptian goddesses' }, { cat: 'Egyptian deities' }],
+  'greek-heroes': [{ cat: 'Greek mythological heroes' }, { cat: 'Argonauts' }, { cat: 'Achaean Leaders' }],
+  'greek-monsters': [{ cat: 'Greek legendary creatures' }, { cat: 'Monsters in Greek mythology', depth: 1, skip: SKIP }],
+  'mythical-creatures': [{ cat: 'Mythological hybrids' }, { cat: 'Legendary creatures', depth: 1, skip: SKIP + '|in popular culture|films|games|lists' }],
+  'holiday-folklore-figures': [{ cat: 'Christmas characters', drop: 'church|parish|cathedral|chapel' }, { cat: 'Holiday characters' }, { cat: 'Folklore characters', depth: 1, skip: SKIP }],
+  'books-scary': [{ cat: 'Horror short stories' }, { cat: 'Ghost stories', depth: 1, skip: SKIP }, { cat: 'Horror novels', depth: 1, skip: SKIP + '|by country|by writer|novelists' }],
+  'books-kids-series': [{ cat: "Children's book series" }, { cat: 'Young adult novel series' }],
+
+  /* ---- Sequel Pack ---- */
+  'chars-austen': [{ cat: 'Jane Austen characters', depth: 1, skip: SKIP }],
+  'chars-dickens': [{ cat: 'Charles Dickens characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'dickens.fandom.com', depth: 1, skip: SKIP }],
+  'chars-shakespeare': [{ cat: 'Shakespearean characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'shakespeare.fandom.com', depth: 1, skip: SKIP }],
+  'chars-discworld': [{ cat: 'Discworld characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'discworld.fandom.com', depth: 1, skip: SKIP }],
+  'chars-christie': [{ cat: 'Agatha Christie characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'agathachristie.fandom.com', depth: 1, skip: SKIP }],
+  'picture-books': [{ cat: 'Picture books' }, { cat: 'American picture books' }, { cat: 'British picture books' }],
+  'got-places': [{ cat: 'Locations', host: 'iceandfire.fandom.com' }, { cat: 'Castles', host: 'iceandfire.fandom.com' }, { cat: 'Cities', host: 'iceandfire.fandom.com' }],
+  'bond-characters': [{ cat: 'Bond girls' }, { cat: 'Allies', host: 'jamesbond.fandom.com' }],
+  'superman-villains': [{ cat: 'Villains', host: 'superman.fandom.com', depth: 1, skip: SKIP }],
+  'xmen-characters': [{ cat: 'X-Men members' }],
+  'comic-strips': [{ cat: 'American comic strips' }, { cat: 'British comic strips' }, { cat: 'Gag-a-day comics' }],
+  'european-comics': ['Belgian comics characters', 'French comics characters', 'Italian comics characters', 'Asterix characters', 'The Smurfs characters'].map((cat) => ({ cat })),
+  'famous-graphic-novels': [{ cat: 'American graphic novels' }, { cat: 'Eisner Award winners for Best Graphic Album: New' }],
+  'archie-characters': [{ cat: 'Archie Comics characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'riverdale.fandom.com', depth: 1, skip: SKIP }],
+  'christmas-stories': [{ cat: 'Christmas novels' }, { cat: 'Christmas short stories' }, { cat: "Christmas children's books" }],
+  'kinds-ships': [{ cat: 'Fictional ships', depth: 1, skip: SKIP }, { cat: 'Fictional spacecraft', depth: 1, skip: SKIP }, { cat: 'Star Wars spacecraft' }],
+  'kinds-places': ['Fictional countries', 'Fictional kingdoms', 'Fictional continents', 'Fictional islands', 'Fictional city-states'].map((cat) => ({ cat, depth: 1, skip: SKIP })),
+  'kinds-spies': [{ cat: 'Fictional spies', depth: 1, skip: SKIP }],
+  'roman-gods': [{ cat: 'Roman gods' }, { cat: 'Roman goddesses' }, { cat: 'Roman deities' }],
+  'cryptids': [{ cat: 'Cryptids', depth: 1, skip: SKIP + '|cryptozoologists|hoaxes' }, { cat: 'Lake monsters' }, { cat: 'Sea monsters' }],
+  'arabian-nights': [{ cat: 'One Thousand and One Nights characters' }, { cat: 'One Thousand and One Nights', depth: 1, skip: SKIP + '|films|adaptations|translators' }],
+  'legendary-heroes': [{ cat: 'Heroes in mythology and legend', depth: 1, skip: SKIP + '|greek' }],
+  'mythical-places': [{ cat: 'Mythological places', depth: 1, skip: SKIP }],
+  'trojan-war': [{ cat: 'Characters in the Iliad' }, { cat: 'People of the Trojan War' }, { cat: 'Achaean Leaders' }, { cat: 'Trojans' }],
+  'japanese-folklore': [{ cat: 'Yōkai', depth: 1, skip: SKIP }, { cat: 'Japanese legendary creatures' }],
 };
 
 // pages that are never an answer: index and meta pages, "unidentified" people, galleries, disambiguations

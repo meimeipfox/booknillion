@@ -100,6 +100,7 @@
     daily: 10,            // for finishing the day's fall
     streakPer: 2,         // + 2 a day of streak…
     streakMax: 20,        // …up to 20
+    welcome: 50,          // a gift for signing up (once per account)
     sequel: 0.5,          // a Sequel fall earns half its answers' Books (rounded up), and no daily or streak bonus
     hint: 15,             // each hint after the free one
     freeHints: 3,         // free hints a day when signed in…

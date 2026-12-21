@@ -64,6 +64,7 @@
     if (!r.ok) { S.msg = nicePlease(r.data, 'Sign-in didn\u2019t work. Please try again.'); renderAccount(); return; }
     S.msg = '';
     await afterSignIn();
+    if (r.data.welcome && G()) G().toast(`\u2726 Welcome to Bookillion! +${r.data.welcome} Books to start`);
   }
 
   async function afterSignIn() {
