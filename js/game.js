@@ -104,6 +104,14 @@
     const hit = matchCurated(p, raw);
     if (hit && !hit.suggest) return { ok: true, name: hit.name, pct: hit.pct, src: 'crowd' };
     if (hit) return { ok: false, suggest: hit.name, hit };
+    // not on the list: on book prompts, a real book that fits still counts (the server checks Open Library)
+    if (R_.OPEN[p.id]) {
+      try {
+        const r = await fetch(`/api/lookup?p=${encodeURIComponent(p.id)}&q=${encodeURIComponent(raw)}`);
+        const d = r.ok ? await r.json() : null;
+        if (d && d.ok) return { ok: true, name: d.name, pct: d.pct, src: 'library' };
+      } catch (e) { /* offline or Open Library is down: treated as not found */ }
+    }
     return { ok: false };
   }
 
@@ -218,6 +226,7 @@
     });
   }
   function pctText(pct, src) {
+    if (src === 'library') return 'not on our list \u00b7 a real book from the library';
     if (pct >= 1) return `${pct % 1 ? pct.toFixed(1) : pct}% of readers said this`;
     const one = Math.round(100 / pct);
     return `about 1 in ${fmt(one)} readers said this`;

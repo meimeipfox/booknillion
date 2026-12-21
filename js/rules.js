@@ -123,5 +123,45 @@
   // A hinted answer can't fall deeper than the commonest tier.
   const capHinted = (tier) => (tier === TIMEOUT ? tier : TIERS[0]);
 
-  root.BK_RULES = { NEW_DAY, BOOKS, booksFor, hintAnswer, capHinted, TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, parseList };
+  /* ---- books not on a prompt's list. On book prompts, a real book found in Open Library still counts, if it fits the
+   * prompt (a genre among its subjects, a word in its title, an old enough first edition). It's off our list, so it's
+   * rare, but how rare depends on how many Open Library readers have logged it, and it's never more than a Jabberwock:
+   * One in a Bookillion stays for the deep cuts on the list. worker/lookup.js does the looking up, for the game and
+   * when the server re-scores a fall. */
+  const COLOUR = /\b(red|blue|green|yellow|black|white|gr[ae]y|pink|purple|orange|brown|gold(en)?|silver|scarlet|crimson|violet|indigo|amber|ivory|ebony|azure|emerald|ruby|sapphire|turquoise|rose|lavender|teal|maroon|beige|tan|bronze|copper|colou?r(s|ed)?)\b/;
+  const NUMBER = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|dozen|twice|half)\b/;
+  const ANIMAL = /\b(cats?|kittens?|dogs?|pupp(y|ies)|wol(f|ves)|fox(es)?|bears?|lions?|tigers?|leopards?|horses?|pon(y|ies)|mares?|stallions?|pigs?|piglets?|cows?|bulls?|oxen|sheep|lambs?|goats?|rabbits?|bunn(y|ies)|hares?|mice|mouse|rats?|birds?|crows?|ravens?|owls?|eagles?|hawks?|falcons?|swans?|geese|goose|ducks?|hens?|chickens?|roosters?|doves?|pigeons?|sparrows?|robins?|finch(es)?|parrots?|penguins?|mockingbirds?|nightingales?|larks?|fish(es)?|sharks?|whales?|dolphins?|octop(us|i)|crabs?|snakes?|serpents?|dragons?|lizards?|turtles?|tortoises?|frogs?|toads?|spiders?|bees?|butterfl(y|ies)|moths?|ants?|beetles?|crickets?|caterpillars?|monkeys?|apes?|gorillas?|elephants?|giraffes?|zebras?|deer|stags?|does?|elks?|moose|camels?|badgers?|otters?|beavers?|squirrels?|hedgehogs?|bats?|bison|buffalo(es)?|panthers?|jaguars?|cheetahs?|lynx|hounds?|wolfhounds?|unicorns?|kangaroos?|koalas?|pandas?|llamas?|donkeys?|mules?|jackals?|hyenas?|coyotes?|vultures?|pelicans?|flamingos?|peacocks?|storks?|herons?|seals?|walrus(es)?|lobsters?|snails?|worms?|wasps?|hornets?|dinosaurs?)\b/;
+  const OPEN = {
+    'books-classics':        { before: 1971, subj: /fiction|novel/ },   // a classic: a novel first published before 1971
+    'books-childrens':       { subj: /juvenile|children|picture book|board book|nursery/ },
+    'picture-books':         { subj: /picture book|board book|stories in rhyme|juvenile fiction|children/ },
+    'books-scary':           { subj: /horror|ghost|haunted|supernatural|vampire|zombie|monster|werewol|demon|occult|terror|paranormal/ },
+    'fantasy-books':         { subj: /fantasy|magic|wizard|witch|dragon|fairies|elves|sorcer|mythical/ },
+    'scifi-books':           { subj: /science fiction|space|robot|time travel|alien|extraterrestrial|dystop|cyberpunk|interplanetary|genetic engineering|artificial intelligence/ },
+    'mystery-books':         { subj: /mystery|detective|crime|murder|thriller|suspense|whodunit|investigation/ },
+    'dystopian-books':       { subj: /dystop|totalitarian|post apocalyptic|post-apocalyptic|apocalyp|utopia/ },
+    'famous-graphic-novels': { subj: /graphic novel|comic|manga|cartoons and comics/ },
+    'books-colour-title':    { title: COLOUR },
+    'books-number-title':    { title: NUMBER },
+    'books-animal-title':    { title: ANIMAL },
+  };
+  // the same tidying the game uses for answers: accents, case, punctuation and a leading "the/a/an" don't count
+  function normTitle(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/&/g, ' and ').replace(/['\u2019`".]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+      .replace(/^(the|a|an) /, '');
+  }
+  // does an Open Library book fit the prompt? book: { title, year, subjects: [] }
+  function openFits(promptId, book) {
+    const r = OPEN[promptId];
+    if (!r) return false;
+    if (r.before && !(book.year && book.year < r.before)) return false;
+    if (r.subj && !(book.subjects || []).some((x) => r.subj.test(String(x).toLowerCase()))) return false;
+    if (r.title && !r.title.test(String(book.title).toLowerCase())) return false;
+    return true;
+  }
+  // how rare a book off the list counts as, by its Open Library reading logs (a % that falls in a tier)
+  const offListPct = (logs) => (logs >= 1000 ? 0.7 : logs >= 200 ? 0.2 : logs >= 20 ? 0.05 : 0.01);
+
+  root.BK_RULES = { OPEN, normTitle, openFits, offListPct, NEW_DAY, BOOKS, booksFor, hintAnswer, capHinted, TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, parseList };
 })(typeof window !== 'undefined' ? window : globalThis);

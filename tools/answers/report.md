@@ -4,96 +4,116 @@ Generated 2026-12-20. 231 prompts in the pool.
 
 ## Name a Harry Potter character  `chars-harry-potter` (level 1)
 Resolved: series Harry Potter = Q8337 (1997–2007 fantasy book series by J. K. Rowling); universe Harry Potter universe = Q5410773 (fictional magical universe created by J. K. Rowling)
-4047 answers. Most common → rarest (share %):
+Harvested: 3371 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity fitted on 154 answers, views ~ length^1.63.
+Fan-wiki pages left out as real-world things: Abraham; Antônio Carlos Jobim; Archimedes; Aristotle; J. M. Barrie; Basil; Edwin Booth; David Bowie; Gordon Brown; John Bunyan; George W. Bush; Lord Byron; Sol Campbell; Chad; Raymond Chandler; Winston Churchill; Jeremy Clarkson; Nick Clegg; Georges Clemenceau; Bill Clinton; Calvin Coolidge; Nicolaus Copernicus; Count; Daedalus; David; David; David; Daniel Defoe; Edgar Degas; Devil; Charles Dickens; Arthur Conan Doyle; Count Dracula; Dragon; Albert Einstein; Fagin; Father Christmas; Finch; Gustave Flaubert; Friar … (145)
+3887 answers. Most common → rarest (share %):
 
-Elizabeth II 20.3 · George W. Bush 18.0 · Lionel Messi 12.0 · Henry VIII 9.0 · Elvis Presley 5.4 · Bill Clinton 5.1 · David Bowie 4.1 · Daniel Radcliffe 4.0 · Elizabeth I 3.8 · Albert Einstein 3.5 · George VI 2.5 · Winston Churchill 2.4 · William Shakespeare 1.6 · Diana, Princess of Wales 1.5 · Anne Boleyn 1.2 · Vlad the Impaler 0.71 · Mary I 0.69 · Charles Dickens 0.67 · J. K. Rowling 0.60 · Isaac Newton 0.57 · George III 0.51 · Stephen Hawking 0.35 · Wolfgang Amadeus Mozart 0.30 · Jane Austen 0.25 · Mona Lisa 0.17
+Cedric Diggory 22.0 · Albus Dumbledore 14.0 · Severus Snape 10.7 · Lord Voldemort 8.1 · Voldemort 8.0 · Draco Malfoy 5.4 · Hermione Granger 5.2 · Sirius Black 4.4 · Harry Potter 3.3 · Bellatrix Lestrange 2.7 · Luna Lovegood 2.3 · Dolores Umbridge 2.1 · Ginny Weasley 2.0 · Minerva McGonagall 1.8 · Newt Scamander 1.6 · Ron Weasley 1.6 · Remus Lupin 1.2 · Rubeus Hagrid 1.1 · Gellert Grindelwald 0.72 · Neville Longbottom 0.66 · Fred and George Weasley 0.44 · Astoria Greengrass 0.17 · Lucius Malfoy 0.12 · Nymphadora Tonks 0.055 · Narcissa Malfoy 0.036
 
-…rarest: Dinaz Zac 3.2e-26 · Rawya Zaghloul 3.2e-26 · Saberina Zeppy 3.2e-26 · Gwendolyn Zhou 3.2e-26 · Ya Zhou 3.2e-26 · Elizabeth Zita 3.2e-26 · Busisiwe Zwane 3.2e-26 · Marthe Écolière 3.2e-26
+…rarest: Barnabas Cuffe 1.4e-13 · Pierre Bonaccord 1.4e-13 · Babajide Akingbade 1.4e-13 · Sidley Smirk Platter 1.4e-13 · Cottismore Croyne 1.4e-13 · Seraphina Picquery 1.4e-13 · Ogg 1.4e-13 · Raczidian 1.4e-13
 
 ## Name a Roald Dahl character  `chars-dahl` (level 1)
 Resolved: author Roald Dahl = Q25161 (British writer and poet (1916–1990))
-156 answers. Most common → rarest (share %):
+Harvested: 132 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity fitted on 11 answers, views ~ length^0.62.
+Fan-wiki pages left out as real-world things: Basil; Earthworm; Gremlin; Mr. Bean; Queen Elizabeth II; Sergeant
+154 answers. Most common → rarest (share %):
 
-Mr. Bean 28.0 · Queen Elizabeth II 15.5 · Willy Wonka 15.0 · Oompa-Loompas 8.6 · Madame Legourdin 8.2 · Tilda Wormwood 4.3 · Matilda Wormwood 4.3 · Violet Beauregarde 2.8 · Veruca Salt 2.2 · Charlie Bucket 2.1 · Grand High Witch 2.0 · Augustus Gloop 1.2 · Mike Teavee 1.1 · Grandpa Joe 0.84 · Arthur Slugworth 0.78 · Fifinella 0.69 · Roly-Poly Bird 0.56 · Prince Pondicherry 0.53 · Muggle-Wump 0.36 · Uncle Oswald 0.18 · Grandma Georgina 0.14 · Mrs. Gloop 0.13 · Susan Irvine 0.12 · The Countess 0.095 · Mrs. Ladybug 0.089
+Willy Wonka 28.0 · Madame Legourdin 12.9 · Tilda Wormwood 5.7 · Violet Beauregarde 3.2 · Veruca Salt 2.4 · Charlie Bucket 2.3 · Grand High Witch 2.1 · Augustus Gloop 1.1 · Mike Teavee 1.0 · Harry Wormwood 0.99 · Agatha Trunchbull 0.90 · Marvin Prune 0.86 · Miranda Mary Piker 0.84 · Grandma 0.83 · Agatha Hansen 0.74 · Grandpa Joe 0.71 · James Henry Trotter 0.68 · Oompa Loompas 0.66 · Arthur Slugworth 0.65 · Sophie 0.62 · Abacus Crunch 0.60 · Zinnia Wormwood 0.58 · Michael Wormwood 0.56 · Fifinella 0.56 · Rupert Salt 0.55
 
-…rarest: Toto and Mary 0.0010 · Trunky the Elephant 0.0010 · Vermicious Knids 0.0010 · Veronica 0.0010 · Walter Boggis 0.0010 · William Bucket 0.0010 · William Gregg 0.0010 · Mrs. Wonka 0.0010
+…rarest: Jenny  Honey 0.00014 · Vic Hammond 0.00014 · Jerry Rainbow 0.00014 · Mary Hammond 0.00014 · Samantha Rainbow 0.00014 · Mrs. Fox 0.00014 · Mr Twit 0.00014 · Mrs. Twit 0.00014
 
 ## Name a Dr. Seuss character  `chars-seuss` (level 1)
 Resolved: author Dr. Seuss = Q298685 (American children's author and cartoonist (1904–1991))
-174 answers. Most common → rarest (share %):
+Harvested: 147 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+Fan-wiki pages left out as real-world things: Car; Carmen; Catherine the Great; Finch; House; Josiah; The Lorax; Mouse; Oh, the Places You'll Go!; Rabbit; Rain; Samson; Train; Willow
+156 answers. Most common → rarest (share %):
 
-Catherine the Great 28.0 · Grinch 16.1 · Oh, the Places You'll Go! 12.6 · The Lorax 9.8 · Horton Hears a Who! 7.5 · Seussical 6.0 · The Wubbulous World of Dr. Seuss 4.2 · Horton Hatches the Egg 4.1 · Nick Brown 3.6 · Horton the Elephant 3.1 · In Search of Dr. Seuss 2.5 · Bartholomew Cubbins 0.95 · The Cat in the Hat 0.28 · Cindy Lou Who 0.0075 · Thing 1 0.0075 · Thing 2 0.0075 · The Fish 0.0075 · Sour Kangaroo 0.0075 · Nazzim of Bazzim 0.0075 · Aloysius O'Hare 0.0075 · Ann Mosquito 0.0075 · Astronaut Audrey 0.0075 · Aunt Grizelda 0.0075 · Bailey 0.0075 · Bar-ba-loot 0.0075
+Grinch 28.0 · Horton the Elephant 11.0 · Bartholomew Cubbins 5.5 · The Cat in the Hat 2.8 · Cindy Lou Who 0.35 · Thing 1 0.35 · Thing 2 0.35 · The Fish 0.35 · Sour Kangaroo 0.35 · Nazzim of Bazzim 0.35 · Aloysius O'Hare 0.35 · Ann Mosquito 0.35 · Astronaut Audrey 0.35 · Aunt Grizelda 0.35 · Bailey 0.35 · Bar-ba-loot 0.35 · Bill 0.35 · Bim 0.35 · Bird Girls 0.35 · Black Fish 0.35 · Boat 0.35 · Box 0.35 · Brett and Chet 0.35 · Bub 0.35 · Bucky 0.35
 
-…rarest: Whitney and Judson 0.0075 · Whos 0.0075 · Whozits 0.0075 · Willow 0.0075 · Winston 0.0075 · Yip 0.0075 · Yummo Wickersham 0.0075 · Zellar 0.0075
+…rarest: Dr. Seuss Villains 0.35 · Whitney and Judson 0.35 · Whos 0.35 · Whozits 0.35 · Winston 0.35 · Yip 0.35 · Yummo Wickersham 0.35 · Zellar 0.35
 
 ## Name a Winnie-the-Pooh character  `chars-pooh` (level 1)
 Resolved: author A. A. Milne = Q207036 (British author known for creating Winnie-the-Pooh (1882–1956))
-214 answers. Most common → rarest (share %):
+Harvested: 2 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+11 answers. Most common → rarest (share %):
 
-New York City 28.0 · BBC 11.0 · Ewan McGregor 9.5 · Chloë Grace Moretz 8.9 · Hayley Atwell 8.0 · John Cleese 3.7 · Wayback Machine 2.4 · Toby Jones 2.1 · John Hurt 2.0 · Mark Hamill 1.9 · ISBN 1.9 · John Rhys-Davies 1.8 · Tara Strong 1.6 · Jaguar 1.4 · Cricket 1.4 · Brad Garrett 1.0 · Clint Howard 1.0 · Sophie Okonedo 0.84 · Peter Cullen 0.77 · David Ogden Stiers 0.76 · Winnie the Pooh 0.76 · Jim Cummings 0.72 · Michael York 0.55 · Kingdom Hearts 0.54 · Tom Kenny 0.52
-
-…rarest: Bother! The Brain of Pooh 0.0000023 · Shirley Slesinger Lasswell 0.0000021 · Kim Christianson 0.0000018 · Donnell Library Center 5.4e-7 · Winnie-the-Pooh: Exploring a Classic 5.4e-7 · And He Was Sad 4.9e-7 · Nick Mohamed 2.3e-7 · Bee 2.0e-12
+Winnie the Pooh 40.0 · Eeyore 13.2 · Tigger 8.7 · Christopher Robin 8.3 · Piglet 7.8 · Rabbit 4.6 · Heffalump 4.5 · Roo 4.4 · Kanga 2.9 · Owl 2.9 · Gopher 2.7
 
 ## Name a Hogwarts teacher or staff member  `hogwarts-staff` (level undefined)
-184 answers. Most common → rarest (share %):
+Harvested: 155 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity fitted on 25 answers, views ~ length^1.79.
+Fan-wiki pages left out as real-world things: David; Luna Lovegood; Neville Longbottom
+181 answers. Most common → rarest (share %):
 
-Albus Dumbledore 28.0 · Severus Snape 23.3 · Luna Lovegood 8.1 · Minerva McGonagall 7.9 · Rubeus Hagrid 7.7 · Remus Lupin 6.4 · Gilderoy Lockhart 4.3 · Dolores Umbridge 3.6 · Neville Longbottom 3.5 · Quirinus Quirrell 1.8 · Filius Flitwick 1.2 · Horace Slughorn 0.98 · Sybill Trelawney 0.88 · Argus Filch 0.60 · Pomona Sprout 0.53 · Poppy Pomfrey 0.34 · Salazar Slytherin 0.25 · Alastor Moody 0.16 · Rolanda Hooch 0.14 · Firenze 0.077 · Charity Burbage 0.040 · Cuthbert Binns 0.032 · Irma Pince 0.029 · Wilhelmina Grubbly-Plank 0.027 · Godric Gryffindor 0.022
+Albus Dumbledore 28.0 · Severus Snape 23.8 · Minerva McGonagall 9.3 · Rubeus Hagrid 9.1 · Remus Lupin 7.7 · Gilderoy Lockhart 5.5 · Dolores Umbridge 4.7 · Quirinus Quirrell 2.5 · Filius Flitwick 1.8 · Horace Slughorn 1.5 · Sybill Trelawney 1.4 · Argus Filch 0.97 · Pomona Sprout 0.87 · Poppy Pomfrey 0.59 · Patricia Rakepick 0.43 · Bartemius Crouch Junior 0.36 · Alastor Moody 0.31 · Rolanda Hooch 0.27 · Firenze 0.16 · Charity Burbage 0.091 · Cuthbert Binns 0.075 · Irma Pince 0.069 · Professor 0.067 · Wilhelmina Grubbly-Plank 0.065 · Phineas Nigellus Black 0.055
 
-…rarest: Aesop Sharp 7.4e-9 · Smoky-eyed Potions professor 7.4e-9 · Swoopstikes 7.4e-9 · Bathsheda Babbling 7.4e-9 · Clodagh Dromgoole 7.4e-9 · Elspeth MacGillony 7.4e-9 · Charles Rookwood 7.4e-9 · Matilda Weasley 7.4e-9
+…rarest: Ernesto Jag 0.0000070 · Propella Propentus 0.0000064 · Antoine Charrier 0.0000061 · Emerett Picardy 0.0000058 · Astronomy department 0.0000055 · Tatienne Tarantule 0.0000038 · L. Lebas 0.0000034 · Eugènie Maxine 0.0000030
 
 ## Name a place in the world of Harry Potter  `hp-places` (level undefined)
-261 answers. Most common → rarest (share %):
+Harvested: 229 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+Fan-wiki pages left out as real-world things: Alchemy; East Wing; East Wing; Montmartre
+258 answers. Most common → rarest (share %):
 
-East Wing 28.0 · Hogwarts 21.8 · Diagon Alley 5.3 · Hogsmeade 5.3 · Azkaban 4.2 · Ministry of Magic 4.0 · Gringotts 3.0 · Godric's Hollow 2.7 · Platform 9¾ 2.5 · Shrieking Shack 2.3 · Malfoy Manor 1.9 · Knockturn Alley 1.9 · Privet Drive 1.6 · Boulevard Haussmann 1.6 · Standing stones 1.3 · Room of Requirement 1.3 · Little Hangleton 1.3 · Durmstrang 1.3 · Hog's Head 1.2 · Honeydukes 1.1 · Chamber of Secrets 1.1 · Beauxbatons 1.0 · Weasleys' Wizard Wheezes 0.69 · Ollivanders 0.57 · Little Whinging 0.52
+Hogwarts 28.0 · Diagon Alley 7.7 · Hogsmeade 7.7 · Azkaban 6.3 · Ministry of Magic 5.9 · Gringotts 4.5 · Godric's Hollow 4.1 · Platform 9¾ 3.9 · Shrieking Shack 3.6 · Malfoy Manor 3.1 · Knockturn Alley 2.9 · Privet Drive 2.6 · Room of Requirement 2.2 · Little Hangleton 2.2 · Durmstrang 2.1 · Hog's Head 2.0 · Honeydukes 1.9 · Chamber of Secrets 1.9 · Beauxbatons 1.7 · Weasleys' Wizard Wheezes 1.2 · Ollivanders 0.99 · Little Whinging 0.92 · Spinner's End 0.86 · Nurmengard 0.58 · Grimmauld Place 0.39
 
-…rarest: Ty Draig 0.00027 · VIP Box Two 0.00027 · Percy Weasley's London residence 0.00027 · Winifred Whittle's cottage 0.00027 · Wiz-O-Farm 0.00027 · Wizard Broadway 0.00027 · Wizarding library in Prague 0.00027 · Zombie Trail 0.00027
+…rarest: Ty Draig 0.00090 · VIP Box Two 0.00090 · Percy Weasley's London residence 0.00090 · Winifred Whittle's cottage 0.00090 · Wiz-O-Farm 0.00090 · Wizard Broadway 0.00090 · Wizarding library in Prague 0.00090 · Zombie Trail 0.00090
 
 ## Name a magical object from Harry Potter  `hp-objects` (level undefined)
-361 answers. Most common → rarest (share %):
+Harvested: 330 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity fitted on 8 answers, views ~ length^0.00.
+Fan-wiki pages left out as real-world things: Typewriter
+360 answers. Most common → rarest (share %):
 
-Elder Wand 22.0 · Magic lantern 10.2 · Philosopher's stone 9.0 · Cloak of invisibility 7.7 · Music box 6.3 · Horcrux 5.4 · Marauder's Map 4.4 · Sorting Hat 4.4 · Pensieve 3.8 · Time-Turner 3.1 · Mirror of Erised 2.4 · Deathly Hallows 2.3 · Golden Snitch 2.3 · Deluminator 1.7 · Grand Staircase 1.4 · Portkey 1.4 · Sword of Gryffindor 1.4 · Nimbus 2000 1.1 · Goblet of Fire 1.1 · Tom Riddle's diary 0.99 · Ghost band 0.91 · Watering can 0.88 · Vanishing Cabinet 0.78 · Polyjuice Potion 0.77 · Resurrection stone 0.74
+Elder Wand 22.0 · Philosopher's stone 6.4 · Cloak of invisibility 5.2 · Horcrux 3.1 · Marauder's Map 2.4 · Sorting Hat 2.3 · Pensieve 1.9 · Time-Turner 1.5 · Mirror of Erised 1.0 · Deathly Hallows 0.99 · Golden Snitch 0.97 · Deluminator 0.61 · Portkey 0.49 · Sword of Gryffindor 0.47 · Nimbus 2000 0.36 · Goblet of Fire 0.34 · Tom Riddle's diary 0.30 · Vanishing Cabinet 0.22 · Polyjuice Potion 0.21 · Resurrection stone 0.20 · Felix Felicis 0.17 · Activity Chest 0.15 · Admonitor 0.15 · Advertising blackboard 0.15 · Anti-Cheating Quill 0.15
 
-…rarest: Ronald Weasley's wireless radio 0.000030 · Winged catapult 0.000030 · Winged Keys 0.000030 · Wireless 0.000030 · Wizard Cracker 0.000030 · Wizard Skittles 0.000030 · Wizard's Checkers 0.000030 · Wizengamot Accusation Chair 0.000030
+…rarest: Hand of Glory 0.086 · Butterbeer 0.018 · Remembrall 0.012 · Quaffle 0.0029 · Sneakoscope 0.0022 · Wand 0.000012 · Gillyweed 0.0000058 · Amortentia 0.0000051
 
 ## Name a famous cat from a book, film or cartoon  `cats` (level undefined)
-213 answers. Most common → rarest (share %):
+Harvested: 174 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+212 answers. Most common → rarest (share %):
 
-Garfield 28.0 · Chainsmoker Cat 16.3 · Cheshire Cat 11.5 · Catwoman 10.8 · Puss in Boots 5.6 · Hello Kitty 5.4 · Tom Cat 3.5 · Black Cat 3.0 · Felix the Cat 2.4 · Sylvester the Cat 2.1 · Nyan Cat 1.5 · Pusheen 1.5 · Eevee 0.89 · Catgirl 0.84 · Salem Saberhagen 0.83 · Lolcat 0.80 · Cheetah 0.66 · Mittens 0.63 · Old Possum's Book of Practical Cats 0.57 · Ray cat 0.36 · Wampus cat 0.28 · The Legend of Luo Xiaohei 0.27 · Figaro 0.27 · Yandere Dark Elf: She Chased Me All the Way From Another World! 0.24 · Fritz the Cat 0.19
+Garfield 28.0 · Cheshire Cat 12.8 · Catwoman 12.2 · Puss in Boots 6.8 · Hello Kitty 6.6 · Tom Cat 4.5 · Black Cat 3.9 · Felix the Cat 3.3 · Sylvester the Cat 2.9 · Nyan Cat 2.2 · Pusheen 2.1 · Eevee 1.4 · Catgirl 1.3 · Salem Saberhagen 1.3 · Lolcat 1.2 · Cheetah 1.0 · Mittens 1.0 · Old Possum's Book of Practical Cats 0.92 · Ray cat 0.61 · Wampus cat 0.50 · The Legend of Luo Xiaohei 0.47 · Figaro 0.47 · Yandere Dark Elf: She Chased Me All the Way From Another World! 0.44 · Fritz the Cat 0.35 · Top Cat 0.33
 
-…rarest: Sakamoto 8.5e-14 · Sekhmet 8.5e-14 · Shnookums and Meat 8.5e-14 · Sox 8.5e-14 · Talking Tom 8.5e-14 · Tomcat Murr 8.5e-14 · Xal-Kor the Human Cat 8.5e-14 · Mike Goutokuji 8.5e-14
+…rarest: Sakamoto 5.4e-12 · Sekhmet 5.4e-12 · Shnookums and Meat 5.4e-12 · Sox 5.4e-12 · Talking Tom 5.4e-12 · Tomcat Murr 5.4e-12 · Xal-Kor the Human Cat 5.4e-12 · Mike Goutokuji 5.4e-12
 
 ## Name a famous dragon from a story, film or game  `dragons` (level undefined)
 Not on Wikipedia (dropped): Elliott (Pete's Dragon); Draco (Dragonheart); Chrysophylax; Thorn (Inheritance Cycle); Firnen; Ddraig
-269 answers. Most common → rarest (share %):
+Harvested: 123 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+179 answers. Most common → rarest (share %):
 
-Godzilla Minus Zero 28.0 · King Ghidorah 5.2 · Godzilla: King of the Monsters 3.5 · Ouroboros 2.4 · Ghidorah, the Three-Headed Monster 1.7 · Godzilla, Mothra and King Ghidorah: Giant Monsters All-Out Attack 1.4 · Typhon 1.3 · Smaug 1.3 · Godzilla vs. King Ghidorah 1.2 · Lernaean Hydra 1.2 · Echidna 1.1 · Puff, the Magic Dragon 1.1 · Princess Zelda 1.1 · Chinese dragon 1.0 · Destroy All Monsters 1.0 · Invasion of Astro-Monster 1.0 · The Lair of the White Worm 1.0 · Wyvern 0.84 · Bowser 0.82 · Mushu 0.79 · Godzilla Junior 0.78 · Charizard 0.71 · Godzilla vs. Gigan 0.68 · Lindworm 0.67 · Melusine 0.67
+Smaug 28.0 · Puff, the Magic Dragon 18.8 · Chinese dragon 13.9 · Wyvern 6.5 · Mushu 5.1 · Charizard 3.5 · Melusine 2.8 · Cockatrice 2.4 · Azure Dragon 2.0 · Spyro 1.8 · Jabberwocky 1.4 · Saphira 1.2 · Falkor 1.1 · Fáfnir 1.1 · Norbert 1.1 · European dragon 0.98 · Tatzelwurm 0.85 · Dragon King 0.71 · Shenron 0.67 · Germanic dragon 0.63 · Nidhogg 0.58 · Fin Fang Foom 0.52 · Tarasque 0.49 · Lockheed 0.36 · Salamanders in folklore 0.31
 
-…rarest: Disney Dragonkind 0.00012 · Islands Part 2: Whipple the Happy Dragon 0.00012 · Magellan 0.00012 · Spit Fyre 0.00012 · Starfall Dragon 0.00012 · Stuffy 0.00012 · Tarragon the Dragon 0.00012 · Valoo 0.00012
+…rarest: Cordelia 1.1e-13 · Disney Dragonkind 1.1e-13 · Islands Part 2: Whipple the Happy Dragon 1.1e-13 · Magellan 1.1e-13 · Spit Fyre 1.1e-13 · Starfall Dragon 1.1e-13 · Stuffy 1.1e-13 · Tarragon the Dragon 1.1e-13
 
 ## Name a Peanuts character  `peanuts-characters` (level undefined)
-99 answers. Most common → rarest (share %):
+Harvested: 78 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity fitted on 18 answers, views ~ length^1.71.
+Fan-wiki pages left out as real-world things: June; Lydia; Baron; World War II
+96 answers. Most common → rarest (share %):
 
-World War II 28.0 · Charlie Brown 8.0 · Snoopy 7.2 · Lucy van Pelt 5.1 · Linus van Pelt 4.5 · Peppermint Patty 4.1 · Sally Brown 3.7 · Woodstock 3.7 · Schroeder 3.4 · Franklin 3.2 · Pig-Pen 3.2 · Marcie 2.8 · Rerun van Pelt 2.8 · Great Pumpkin 2.6 · Frieda 2.4 · Patty 2.1 · Violet Gray 2.0 · Little Red-Haired Girl 1.8 · Shermy 1.7 · Russell Anderson 1.1 · Red Baron 1.1 · Eudora 0.84 · Kite-Eating Tree 0.76 · Mary Jo 0.34 · First Girl 0.32
+Charlie Brown 28.0 · Snoopy 21.7 · Lucy van Pelt 8.9 · Linus van Pelt 6.5 · Peppermint Patty 5.1 · Sally Brown 3.9 · Woodstock 3.9 · Schroeder 3.2 · Franklin 2.9 · Pig-Pen 2.9 · Marcie 2.1 · Rerun van Pelt 2.0 · Great Pumpkin 1.7 · Frieda 1.4 · Patty 0.97 · Violet Gray 0.87 · Little Red-Haired Girl 0.63 · Shermy 0.58 · Janice Emmons 0.23 · Red Baron 0.11 · Eudora 0.095 · Lila 0.083 · Mimi 0.075 · Clara 0.074 · Kite-Eating Tree 0.073
 
-…rarest: Linus' blanket-hating grandmother 0.012 · Mrs. Nelson 0.012 · Miss Othmar 0.012 · Mr. Reichardt 0.012 · Snoopy's fiancée 0.012 · Helen Sweetstory 0.012 · Thompson 0.012 · Woodstock's grandfather 0.012
+…rarest: Beach-Beagle 0.0031 · Mr. Reichardt 0.0028 · Woodstock's grandfather 0.0016 · Sandy 0.0011 · Mia 0.0010 · Mora 0.0010 · Caddymaster 0.000044 · Babette 0.000025
 
 ## Name a Disney villain  `disney-villains` (level undefined)
-3061 answers. Most common → rarest (share %):
+Harvested: 2379 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity fitted on 39 answers, views ~ length^0.00.
+Fan-wiki pages left out as real-world things: Abraxas; Aconcagua; Adonis; Amaryllis; Anansi; Anteater; Arachne; Arachnid; Athena; Athena; Banshee; Banshee; Banshee; Baron; Beowulf; Blackbeard; Bluebeard; Cain; Cain; Calliope; Captain Nemo; Cassandra; Cerberus; Chameleon; Chandra; Charybdis; Circe; Circe; Clanker; Clementine; Colonel; Cookie; The Core; Coyote; Croesus; Death; Dijon; Dingo; Doctor Octopus; Dominion … (155)
+2420 answers. Most common → rarest (share %):
 
-Doctor Doom 22.0 · King Arthur 6.4 · Jean Grey 5.7 · Scarlet Witch 4.5 · Victor Hugo 4.0 · Kang the Conqueror 3.0 · Cardinal Richelieu 2.3 · Morgan le Fay 1.9 · Kylo Ren 1.3 · Emma Frost 1.2 · Agatha Harkness 1.2 · Jolly Roger 1.1 · Wonder Man 1.0 · Bucky Barnes 1.0 · Jack Frost 1.00 · Molecule Man 1.00 · Long John Silver 0.99 · Praetorian Guard 0.91 · Nurse Ratched 0.85 · Grim Reaper 0.83 · U.S. Agent 0.82 · Evil Queen 0.82 · El Capitan 0.79 · Jabba the Hutt 0.76 · Cassandra Nova 0.74
+Evil Queen 22.0 · Dr. Doofenshmirtz 10.4 · Ursula 8.0 · Lady Tremaine 7.3 · Gaston 4.6 · Scar 4.0 · Claude Frollo 3.2 · Jafar 3.2 · Cruella de Vil 1.5 · King Louie 1.4 · Hades 1.3 · Iago 1.1 · Shan Yu 1.0 · Mother Gothel 0.82 · Dr. Facilier 0.69 · Hans 0.57 · Captain Hook 0.48 · Shere Khan 0.47 · Yzma 0.43 · Queen of Hearts 0.32 · Governor Ratcliffe 0.30 · Kaa 0.21 · Magica De Spell 0.19 · Beagle Boys 0.17 · Clayton 0.15
 
-…rarest: Zorlock and Grot 8.6e-7 · Zoso 8.6e-7 · Zoster 8.6e-7 · Zudarban 8.6e-7 · Zurg 8.6e-7 · Zurg Bots 8.6e-7 · Zutho 8.6e-7 · Zyclops 8.6e-7
+…rarest: Dr. Hämsterviel 0.0000098 · Percival C. McLeach 9.1e-7 · Pete 3.1e-10 · Oogie Boogie 2.4e-10 · Lotso 4.5e-11 · Charles Muntz 2.1e-11 · Zira 1.3e-11 · Hopper 6.9e-14
 
 ## Name a Christmas story character  `christmas-characters` (level undefined)
-512 answers. Most common → rarest (share %):
+Harvested: 163 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+200 answers. Most common → rarest (share %):
 
-Santa Claus 22.0 · Saint Nicholas 20.6 · Rudolph the Red-Nosed Reindeer 9.8 · The Cat in the Hat 6.8 · Mrs. Claus 5.6 · Santa Claus's reindeer 3.1 · Zwarte Piet 3.0 · Grinch 2.4 · Rise of the Guardians 2.1 · Biblical Magi 1.5 · Ebenezer Scrooge 1.4 · Saint Lucy 1.4 · Frosty the Snowman 1.3 · Gävle goat 1.3 · Humpty Dumpty 1.2 · Paddington Bear 1.1 · Thomas the Tank Engine 1.0 · Brother Bear 1.00 · Snow White 0.93 · The Santa Clauses 0.87 · The Santa Clause 3: The Escape Clause 0.70 · Krampus 0.61 · Saint Nicholas Day 0.49 · Tiny Tim 0.48 · Captain Underpants 0.47
+Santa Claus 28.0 · Saint Nicholas 26.1 · Rudolph the Red-Nosed Reindeer 11.9 · Mrs. Claus 6.7 · Santa Claus's reindeer 3.6 · Zwarte Piet 3.4 · Grinch 2.7 · Rise of the Guardians 2.3 · Biblical Magi 1.7 · Ebenezer Scrooge 1.5 · Saint Lucy 1.5 · Frosty the Snowman 1.5 · Gävle goat 1.4 · The Santa Clause 3: The Escape Clause 0.74 · Krampus 0.64 · Tiny Tim 0.49 · Bob Cratchit 0.46 · Jacob Marley 0.46 · Ghost of Christmas Past 0.44 · Cindy Lou Who 0.39 · Ghost of Christmas Present 0.36 · Ghost of Christmas Yet to Come 0.34 · Jack Frost 0.23 · Grýla 0.23 · Gawain 0.21
 
-…rarest: Mr. and Mrs. Turtle 3.1e-12 · Dr. Tuttle 3.1e-12 · Viki 3.1e-12 · Sammy Watts 3.1e-12 · Weekum 3.1e-12 · Isla Williamson 3.1e-12 · Mr. Wolf 3.1e-12 · Queen Zurline 3.1e-12
+…rarest: Christkind 5.2e-10 · Elf on the Shelf 3.7e-12 · Scott Calvin 3.7e-12 · Statue of the Sailor 8.0e-13 · Knick 8.0e-13 · Old St. Wenceslaus Catholic Parish House 8.0e-13 · Sacred Heart-Saint Wenceslaus Church 8.0e-13 · St. Wenceslaus Catholic Church and Parish House 8.0e-13
 
 ## Name a Greek god or goddess  `greek-gods` (level undefined)
-602 answers. Most common → rarest (share %):
+Harvested: 168 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity fitted on 29 answers, views ~ length^1.30.
+Fan-wiki pages left out as real-world things: Euphrates; Hermaphroditus; Janus
+236 answers. Most common → rarest (share %):
 
-Homer 21.3 · Zeus 14.1 · Athena 7.3 · Poseidon 7.2 · Hades 6.4 · Apollo 6.2 · Artemis 6.1 · Hera 6.0 · Aphrodite 4.0 · Hermes 3.4 · Ares 2.6 · Yahweh 2.3 · Hephaestus 2.0 · Dionysus 1.7 · Demeter 1.2 · Heracles 1.2 · Persephone 1.2 · Hecate 0.68 · Hestia 0.63 · Colossus of Rhodes 0.57 · Eros 0.44 · Cronus 0.39 · Nike 0.37 · Helium 0.34 · Gaia 0.31
+Zeus 18.6 · Athena 9.7 · Poseidon 9.5 · Hades 8.4 · Apollo 8.1 · Artemis 8.1 · Hera 7.9 · Aphrodite 5.3 · Hermes 4.5 · Ares 3.5 · Hephaestus 2.7 · Dionysus 2.2 · Demeter 1.6 · Heracles 1.6 · Persephone 1.6 · Hecate 0.90 · Hestia 0.83 · Eros 0.58 · Cronus 0.51 · Nike 0.48 · Gaia 0.41 · Uranus 0.40 · Pan 0.33 · Helios 0.20 · Rhea 0.13
 
-…rarest: Kirke 9.1e-24 · Psamathe 9.1e-24 · Anaresineos 9.1e-24 · Ikhthyokentauroi 9.1e-24 · Aura 9.1e-24 · Krios 9.1e-24 · Theia 9.1e-24 · Pothos 9.1e-24
+…rarest: Epidotes 2.1e-11 · Acratopotes 1.7e-11 · Agreus and Nomios 1.6e-11 · Kephisos 7.1e-12 · Aoös 3.8e-13 · Cabeirus 3.8e-13 · Epactaeus 9.9e-14 · Pyrrhichos 1.2e-23

@@ -193,6 +193,18 @@ async function bookAuthors(qids) {
   return out;
 }
 
+// which English Wikipedia titles are about something fictional (a character, a fictional place or object…)
+async function fictionalTitles(titles) {
+  const out = new Set();
+  for (let i = 0; i < titles.length; i += 100) {
+    const batch = titles.slice(i, i + 100);
+    const vals = batch.map((t) => `<https://en.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_')).replace(/%2F/g, '/').replace(/[()!'*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())}>`).join(' ');
+    const rows = await sparql(`SELECT DISTINCT ?a WHERE { VALUES ?a { ${vals} } ?a schema:about ?item . ?item wdt:P31/wdt:P279* ?f . VALUES ?f { wd:Q14897293 wd:Q95074 wd:Q3895768 } }`, true);
+    for (const r of rows) out.add(decodeURIComponent(r.a.split('/wiki/').pop()).replace(/_/g, ' '));
+  }
+  return out;
+}
+
 /* ---------------------------------------------------------------- build one prompt */
 async function build(p) {
   const t0 = Date.now(), T = (m) => process.env.VERBOSE && console.log(`    ${((Date.now() - t0) / 1000).toFixed(1)}s ${m}`);
@@ -236,10 +248,17 @@ async function build(p) {
   // the long tail from categories, list pages and fan wikis (tools/answers/harvest.mjs); answers already here keep their place
   { const have = new Map(); for (const e of es) for (const k of [e.name, ...(e.aliases || [])]) if (!have.has(norm(k))) have.set(norm(k), e);
     let added = 0;
-    for (const h of await harvest(p)) {
+    const hv = await harvest(p);
+    // a fan-wiki name that is a big Wikipedia page is a real-world thing, not this prompt's answer (unless it was already one)
+    const cv = await pageviewsBatch(hv.filter((h) => h.check).map((h) => h.check));
+    const REAL = 120000;   // views a year
+    const big = hv.filter((h) => h.check && (cv.get(h.check) || 0) > REAL && !have.has(norm(h.name))).map((h) => h.check);
+    const fictional = await fictionalTitles(big);   // Luna Lovegood has a big page too, but she's a character, not a real thing
+    for (const h of hv) {
+      if (h.check && (cv.get(h.check) || 0) > REAL && !have.has(norm(h.name)) && !fictional.has(h.check)) { (p.realWorld ||= []).push(h.name); continue; }
       const o = have.get(norm(h.name));
-      if (o) { o.aliases = [...new Set([...(o.aliases || []), ...h.aliases])]; continue; }
-      const e = { qid: null, name: h.name, article: h.article, sl: 0, author: '', aliases: h.aliases, harvested: h.host };
+      if (o) { o.aliases = [...new Set([...(o.aliases || []), ...h.aliases])]; if (h.len) o.fanLen = Math.max(o.fanLen || 0, h.len); continue; }
+      const e = { qid: null, name: h.name, article: h.article, sl: 0, author: '', aliases: h.aliases, harvested: h.host, fanLen: h.len || 0 };
       es.push(e); added++; for (const k of [h.name, ...h.aliases]) if (!have.has(norm(k))) have.set(norm(k), e);
     }
     if (added) p.harvested = added; }
@@ -261,6 +280,19 @@ async function build(p) {
   for (const e of es) e.pv = (e.article ? pvs.get(e.article) || 0 : 0) * (e.redirectViews ? 4 : 1) * (e.w || 1);   // w: a hand-set weight (a general page like "Vampire" in a Harry Potter list)
   // hand-picked lists are written best-known first, and one month of views is noisy ("Ancalagon" spiked past Smaug):
   // the i-th item gets the i-th highest view count, blended 3:1 with its own views
+  // answers with no Wikipedia views of their own but a fan-wiki page (fan-wiki finds, and Wikidata characters with no
+  // article, like the BFG): ranked by page length, matched by rank to the answers that have both. A page longer than
+  // 90% of theirs gets the views of their 90th percentile, halved (fan wikis write long pages on obscure things too).
+  { const fit = es.filter((e) => e.fanLen > 0 && e.pv > 0), fan = es.filter((e) => e.fanLen > 0 && !(e.pv > 0));
+    if (fan.length && fit.length >= 5) {
+      const L = fit.map((e) => e.fanLen).sort((x, y) => x - y), V = fit.map((e) => e.pv).sort((x, y) => x - y);
+      for (const e of fan) {
+        let i = 0; while (i < L.length && L[i] <= e.fanLen) i++;
+        const q = i / L.length, v = V[Math.min(V.length - 1, Math.floor(q * (V.length - 1)))];
+        e.pv = v * 0.5 * Math.max(0.05, q);       // the shortest pages fall well below the least-known answer with views
+      }
+      p.fit = `${fit.length} answers`;
+    } }
   if (plan.items) { const hand = es.filter((e) => !e.harvested), s = hand.map((e) => e.pv).sort((x, y) => y - x); hand.forEach((e, i) => { e.pv = Math.pow(s[i] + 1, 0.75) * Math.pow(e.pv + 1, 0.25); }); }
   // an author is as well known as their books (of this kind), not as famous as they are: Madonna wrote a children's book, Churchill won a Nobel…
   if (plan.byWorks !== undefined) {
@@ -359,6 +391,8 @@ for (const r of results) {
   rep.push(`## ${r.p.q}  \`${r.p.id}\` (level ${r.p.level})`);
   if (r.p.resolved) rep.push('Resolved: ' + r.p.resolved.join('; '));
   if (r.p.dropped) rep.push('Not on Wikipedia (dropped): ' + r.p.dropped.join('; '));
+  if (r.p.harvested) rep.push(`Harvested: ${r.p.harvested} more answers from categories and fan wikis (tools/answers/harvest.mjs)${r.p.fit ? `; fan-wiki rarity matched by page length to ${r.p.fit}` : ''}.`);
+  if (r.p.realWorld) rep.push('Fan-wiki pages left out as real-world things: ' + r.p.realWorld.slice(0, 40).join('; ') + (r.p.realWorld.length > 40 ? ` … (${r.p.realWorld.length})` : ''));
   if (r.skipped) { rep.push(`**Skipped:** ${r.skipped}`, ''); continue; }
   rep.push(`${r.es.length} answers. Most common → rarest (share %):`, '');
   rep.push(r.es.slice(0, 25).map((e) => `${e.name} ${fmt(e.pct)}`).join(' · '));

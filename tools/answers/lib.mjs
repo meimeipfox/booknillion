@@ -301,3 +301,20 @@ export async function wikiRedirects(host, titles) {
   });
   return out;
 }
+
+// how long each page is, in bytes (50 per request): on a fan wiki, main characters have long pages and walk-ons stubs
+export async function wikiLengths(host, titles) {
+  const out = new Map(), need = [];
+  const file = (t) => path.join(CACHE, 'len-' + crypto.createHash('sha1').update(host + '|' + t).digest('hex').slice(0, 20) + '.json');
+  for (const t of new Set(titles)) { if (fs.existsSync(file(t))) out.set(t, JSON.parse(fs.readFileSync(file(t), 'utf8'))); else need.push(t); }
+  const chunks = []; for (let i = 0; i < need.length; i += 50) chunks.push(need.slice(i, i + 50));
+  await pool(chunks, 3, async (batch) => {
+    const got = new Map(batch.map((t) => [t, 0]));
+    for (const j of await mw(host, { action: 'query', prop: 'info', titles: batch.join('|') })) {
+      const back = new Map(((j.query && j.query.normalized) || []).map((n) => [n.to, n.from]));
+      for (const p of (j.query && j.query.pages) || []) { const t = got.has(p.title) ? p.title : back.get(p.title); if (got.has(t)) got.set(t, p.length || 0); }
+    }
+    for (const [t, v] of got) { out.set(t, v); fs.writeFileSync(file(t), JSON.stringify(v)); }
+  });
+  return out;
+}

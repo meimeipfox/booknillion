@@ -1,6 +1,7 @@
 // Re-scoring a fall on the server, with the same rules (js/rules.js) and answer lists the game uses.
 import '../js/rules.js';
 import { HttpError } from './http.js';
+import { lookupBook } from './lookup.js';
 
 export const RULES = globalThis.BK_RULES;
 
@@ -48,7 +49,15 @@ export async function scoreFall(env, request, mode, day, answers, hinted = new S
     let tier = RULES.TIMEOUT;
     const name = a.name == null || a.name === '' || a.name === '\u2014' ? null : String(a.name).slice(0, 300);
     if (name !== null) {
-      const pct = (await answerList(env, request, p.id)).get(name);
+      let pct = (await answerList(env, request, p.id)).get(name);
+      // not on the list: a book prompt also takes a real book that fits it (see lookup.js), as rare as Open Library says
+      if (pct === undefined && RULES.OPEN[p.id]) {
+        const cut = name.lastIndexOf(' \u2014 '), title = cut > 0 ? name.slice(0, cut) : name, author = cut > 0 ? name.slice(cut + 3) : '';
+        // the way the game looked it up first (title alone), then with the author
+        let r = await lookupBook(p.id, title, '').catch(() => ({ ok: false }));
+        if (!(r.ok && r.name === name) && author) r = await lookupBook(p.id, title, author).catch(() => ({ ok: false }));
+        if (r.ok && r.name === name) pct = r.pct;
+      }
       if (pct === undefined) throw new HttpError('unknown_answer');
       tier = RULES.tierFor(pct);
     }

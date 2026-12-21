@@ -8,6 +8,7 @@ import { googleSignIn, devSignIn, signOut } from './auth.js';
 import { me, setNickname, submitResult, importResults, deleteAccount } from './account.js';
 import { buyHint, buyOutfit } from './books.js';
 import { board, friends, addFriend, acceptFriend, removeFriend } from './social.js';
+import { onLookup } from './lookup.js';
 
 // public settings the page needs (the Google client id isn't a secret)
 const config = ({ env }) => json({ googleClientId: env.GOOGLE_CLIENT_ID || null, accounts: !!env.DB });
@@ -27,6 +28,7 @@ const ROUTES = {
   'POST /api/results/import': importResults,
   'POST /api/hint': buyHint,
   'POST /api/outfits/buy': buyOutfit,
+  'GET /api/lookup': onLookup,
   'GET /api/board': board,
   'GET /api/friends': friends,
   'POST /api/friends/add': addFriend,
