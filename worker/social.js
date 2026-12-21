@@ -26,6 +26,7 @@ export async function board({ request, env }) {
   const me = await currentUser(request, env);
   if (scope === 'friends' && !me) return fail('signed_out', 401);
 
+  // a new board every day (results are per day): the world shows today's top 25, friends up to 50
   let filter = '', binds = [day];
   if (scope === 'friends') {
     const ids = [me.id, ...(await friendIds(env, me.id))];
@@ -34,7 +35,7 @@ export async function board({ request, env }) {
   }
   const base = `FROM results r JOIN users u ON u.id = r.user_id WHERE r.mode = 'daily' AND r.day = ? AND u.nickname IS NOT NULL${filter}`;
   const top = (await env.DB.prepare(
-    `SELECT u.nickname, r.miles, r.score, r.user_id = ? AS me ${base} ORDER BY r.miles DESC, r.created_at ASC LIMIT 50`)
+    `SELECT u.nickname, r.miles, r.score, r.user_id = ? AS me ${base} ORDER BY r.miles DESC, r.created_at ASC LIMIT ${scope === 'world' ? 25 : 50}`)
     .bind(me ? me.id : '', ...binds).all()).results;
   const total = (await env.DB.prepare(`SELECT COUNT(*) AS n ${base}`).bind(...binds).first()).n;
 
