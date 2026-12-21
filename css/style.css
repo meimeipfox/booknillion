@@ -63,6 +63,7 @@ body.playing #tools .extra { display: none; }
 .link { background: none; border: none; font-family: var(--label); font-size: 13px; letter-spacing: .3em; color: var(--cream); padding: 6px 0; opacity: .85; }
 
 /* ---------------- start screen */
+#startBtn { white-space: nowrap; padding-left: 10px; padding-right: 10px; }   /* one line at every size: "CONTINUE YOUR FALL · 4/7" is the longest label */
 .screen { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
 .screen > * { pointer-events: auto; }
 .titleWrap { position: absolute; top: 9vh; left: 0; right: 0; text-align: center; pointer-events: none; }
@@ -598,7 +599,7 @@ body.playing #tools .extra { display: none; }
  * so the type shrinks with the screen (≈14px on a 340px-wide Galaxy A5) and stops at 15px on bigger phones. */
 @media (max-width: 600px) {
   #startBtn { white-space: nowrap; overflow: hidden; padding-left: 4px; padding-right: 4px;
-    font-size: clamp(10px, calc((100vw - 54px) / 21), 15px); }
+    font-size: clamp(10px, calc((100vw - 54px) / 22), 15px); }   /* fits the longest label, "CONTINUE YOUR FALL · 4/7" */
 }
 /* the rows under it stay one line too: on screens narrower than ~340px their type shrinks with the width instead of wrapping */
 @media (max-width: 600px) {
