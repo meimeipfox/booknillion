@@ -85,6 +85,21 @@ export function pageviews(title) {
   });
 }
 
+// a typical month of English Wikipedia views over the last 12 full months (the median month, x12 for a year):
+// one month of news or bot traffic (Cedric Diggory, "Jocasta (Marvel Comics)") doesn't move it
+export function pageviewsSteady(title) {
+  return cached('pvm', title, async () => {
+    const now = new Date(), end = new Date(now.getFullYear(), now.getMonth(), 0), start = new Date(end.getFullYear() - 1, end.getMonth() + 1, 1);
+    const f = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}01`;
+    const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/${encodeURIComponent(title.replace(/ /g, '_'))}/monthly/${f(start)}/${f(end).slice(0, 6)}${String(end.getDate())}`;
+    const j = await getJSON(url);
+    const a = ((j && j.items) || []).map((i) => i.views).sort((x, y) => x - y);
+    if (a.length < 3) return null;
+    while (a.length < 12) a.unshift(0);
+    return a[a.length >> 1] * 12;
+  });
+}
+
 // how many Open Library readers logged a book (want to read / reading / read), matched by title and author
 export function openLibrary(title, author) {
   return cached('ol', title + '|' + author, async () => {

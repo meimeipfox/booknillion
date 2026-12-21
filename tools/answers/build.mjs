@@ -3,9 +3,9 @@
 // Output: data/answers/<id>.js (one per prompt), js/prompts.js (the prompt pool), tools/answers/report.md (for review)
 import fs from 'node:fs';
 import path from 'node:path';
-import { wikidataByTitle, sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, find, entities, wbsearch, resolveTitles } from './lib.mjs';
+import { wikidataByTitle, sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, pageviewsSteady, find, entities, wbsearch, resolveTitles } from './lib.mjs';
 import { PROMPTS, DESC } from './spec.mjs';
-import { harvest, JUNK as NOT_ANSWER, FICTIONAL_ONLY, OFF, RENAME } from './harvest.mjs';
+import { harvest, JUNK as NOT_ANSWER, FICTIONAL_ONLY, OFF, RENAME, HUMAN, WORK, PEOPLE_OK, WORKS_OK } from './harvest.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const OUT = path.join(ROOT, 'data/answers');
@@ -263,7 +263,11 @@ async function build(p) {
     // prompts asking for a character: a Wikipedia page Wikidata knows as something real (Vlad the Impaler in "Fictional
     // vampires", a book, a film) is left out; a page it doesn't know (a redirect to a list of characters) stays
     const charOnly = FICTIONAL_ONLY.has(p.id) ? await fictionalTitles(hv.filter((h) => h.host === 'en.wikipedia.org' && !have.has(norm(h.name))).map((h) => h.article), true) : null;
+    const what = await wikidataByTitle(hv.filter((h) => h.host === 'en.wikipedia.org' && !have.has(norm(h.name))).map((h) => h.article));
+    const wrongKind = (h) => { const w = h.host === 'en.wikipedia.org' && what.get(h.article); if (!w) return false;
+      return (!PEOPLE_OK.has(p.id) && w.classes.includes(HUMAN)) || (!WORKS_OK.has(p.id) && w.classes.some((c) => WORK.has(c))); };
     for (const h of hv) {
+      if (!have.has(norm(h.name)) && wrongKind(h)) { (p.realWorld ||= []).push(h.name); continue; }
       if (h.check && (cv.get(h.check) || 0) > REAL && !have.has(norm(h.name)) && !fictional.has(h.check)) { (p.realWorld ||= []).push(h.name); continue; }
       if (charOnly && h.host === 'en.wikipedia.org' && !have.has(norm(h.name)) && charOnly.known.has(h.article) && !charOnly.fictional.has(h.article)) { (p.realWorld ||= []).push(h.name); continue; }
       const o = have.get(norm(h.name));
@@ -291,6 +295,11 @@ async function build(p) {
 
   T('authors/ol works'); const pvs = await pageviewsBatch(es.filter((e) => e.article).map((e) => e.article));
   for (const e of es) e.pv = (e.article ? pvs.get(e.article) || 0 : 0) * (e.redirectViews ? 4 : 1) * (e.w || 1);   // w: a hand-set weight (a general page like "Vampire" in a Harry Potter list)
+  // the top of the list decides which answers are "obvious": there a single month is too noisy, so the 40 best-viewed
+  // answers use their median month of the last year instead
+  { const top = es.filter((e) => e.article && e.pv > 0).sort((x, y) => y.pv - x.pv).slice(0, 40);
+    const st = await pool(top, 6, (e) => pageviewsSteady(e.article));
+    top.forEach((e, i) => { if (st[i] != null) e.pv = st[i] * (e.redirectViews ? 4 : 1) * (e.w || 1); }); }
   // hand-picked lists are written best-known first, and one month of views is noisy ("Ancalagon" spiked past Smaug):
   // the i-th item gets the i-th highest view count, blended 3:1 with its own views
   // answers with no Wikipedia views of their own but a fan-wiki page (fan-wiki finds, and Wikidata characters with no

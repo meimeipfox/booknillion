@@ -33,7 +33,7 @@ export const HARVEST = {
   /* ---- the smallest lists ---- */
   'chars-seuss': [{ cat: 'Dr. Seuss characters' }, { cat: 'Characters', host: 'seuss.fandom.com' }],
   'chars-dahl': [{ cat: 'Roald Dahl characters' }, { cat: 'Characters', host: 'roalddahl.fandom.com' }],
-  'chars-pooh': [{ cat: 'Winnie-the-Pooh characters' }],
+  'chars-pooh': [{ cat: 'Winnie-the-Pooh characters' }, { cat: 'Winnie-the-Pooh character redirects' }, { cat: 'Winnie the Pooh characters', host: 'disney.fandom.com', skip: SKIP }],
   'peanuts-characters': [{ cat: 'Peanuts characters' }, { cat: 'Girls', host: 'peanuts.fandom.com' }, { cat: 'Boys', host: 'peanuts.fandom.com' },
     { cat: 'Unseen characters', host: 'peanuts.fandom.com' }],
   'hogwarts-staff': [{ cat: 'Professors', host: 'harrypotter.fandom.com' }, { cat: 'Hogwarts Headmasters and Headmistresses', host: 'harrypotter.fandom.com' },
@@ -176,6 +176,16 @@ export const OFF = {
   'japanese-folklore': '^(Touhou Project|Weasel)$',
   'holiday-folklore-figures': '^(Robin Hood)$',
 };
+
+// a crawled Wikipedia page that Wikidata knows as a real person, or as a film, album, show or game, is a neighbour of the
+// category, not an answer (Ranulph Fiennes in "One Thousand and One Nights", "Drag Me to Hell" in "Monsters in Greek
+// mythology") — except where the prompt asks for people or for titles
+export const HUMAN = 'Q5';
+export const WORK = new Set(['Q11424', 'Q202866', 'Q24869', 'Q506240', 'Q24862', 'Q24856', 'Q482994', 'Q208569', 'Q7366', 'Q134556', 'Q105543609',
+  'Q5398426', 'Q581714', 'Q63952888', 'Q15416', 'Q21191270', 'Q7889', 'Q7058673', 'Q215380', 'Q2088357', 'Q4830453', 'Q43229', 'Q2743', 'Q1344', 'Q3305213', 'Q196600']);
+export const PEOPLE_OK = new Set(['arabian-nights', 'legendary-heroes', 'holiday-folklore-figures', 'christmas-characters', 'king-arthur', 'trojan-war', 'greek-heroes']);
+export const WORKS_OK = new Set(['books-scary', 'books-kids-series', 'picture-books', 'christmas-stories', 'fairy-tale-titles', 'nursery-rhymes', 'aesop-fables',
+  'disney-songs', 'manga-series', 'comic-strips', 'superhero-movies', 'famous-graphic-novels', 'european-comics']);
 
 // a Wikidata label that isn't what anyone calls the character (the item behind "Miss Trunchbull" is labelled "Madame Legourdin"):
 // [new name, ...aliases]
