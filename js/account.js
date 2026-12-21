@@ -159,7 +159,7 @@
       // a guest: their Books stay on this device, so tempt them to sign in
       const cfg = await config();
       if (box) box.innerHTML = cfg.accounts
-        ? `<button type="button" class="link" data-acct-open>SIGN IN WITH GOOGLE</button> for <b>+${fmt(window.BK_RULES.BOOKS.welcome)}</b> free Books<span class="eWhy">and keep your Books, outfits &amp; streak safe on every device</span>`
+        ? `<button type="button" class="link" data-acct-open>SIGN IN WITH GOOGLE</button> for <b>+${fmt(window.BK_RULES.BOOKS.welcome)}</b> free Books<span class="eWhy">keep your Books, outfits &amp; streak on every device</span>`
         : '';
       if (G().setBooks) G().setBooks(mode, day, null);
       return;

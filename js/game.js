@@ -694,6 +694,7 @@
     show($('#end'), true);
     paintEndBooks();
     fitEndList();
+    if (document.fonts) document.fonts.ready.then(() => { if (!$('#end').hidden) fitEndList(); });   // measured again in the real font
   }
   // Books this fall earned (js/account.js fills it in once the server has counted them; kept with the fall's record)
   function paintEndBooks() {
@@ -708,8 +709,9 @@
   function fitEndList() {
     const list = $('#eList'), items = [...list.children], more = $('#eMore');
     list.style.maxHeight = ''; list.scrollTop = 0;
-    if (items.length <= 3) { more.hidden = true; return; }
-    const h = items.slice(0, 3).reduce((s, li) => s + li.offsetHeight, 0);
+    const shown = W <= 600 && H < 720 ? 2 : 3;      // short phones: two at a time, so the whole card fits
+    if (items.length <= shown) { more.hidden = true; return; }
+    const h = items.slice(0, shown).reduce((s, li) => s + li.offsetHeight, 0);
     list.style.maxHeight = h + 'px';
     more.hidden = false;
     list.onscroll = () => { more.classList.toggle('done', list.scrollTop + list.clientHeight >= list.scrollHeight - 4); };

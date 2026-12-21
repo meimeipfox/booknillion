@@ -682,5 +682,7 @@ body.playing #tools .extra { display: none; }
   .seqPitch small { font-size: min(14px, calc((100vw - 40px) * .038)); }
   .eBtns i { width: 15px; height: 15px; }
   #eBoardBtn, #meadowBtn { font-size: min(12px, calc((100vw - 40px) * .029)); letter-spacing: .1em; gap: 6px; }
-  .eAcct { font-size: 17px; } .eAcct .eWhy { font-size: 14px; }
+  .eAcct { font-size: min(17px, calc((100vw - 40px) * .046)); white-space: nowrap; margin-top: 8px; }
+  .eAcct .eWhy { font-size: min(14px, calc((100vw - 40px) * .036)); }
+  .eAcct .link { letter-spacing: .1em; }
 }
