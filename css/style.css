@@ -535,9 +535,11 @@ body.playing #tools .extra { display: none; }
   .nextFall { margin-top: 6px; }
 }
 
-/* the result card on phones: smaller art and text, pinned to the bottom so KEEP FALLING is always on screen */
+/* the result card on phones: smaller art and text, centred on the screen. Its middle sits at 55% rather than 50%
+ * because the camera holds Alice about 28% down during a result: this keeps the card's top (~37%) clear of her feet. */
 @media (max-width: 600px) {
-  #result { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); }
+  #result { top: 55%; transform: translate(-50%, -50%); animation-name: riseMid; }
+  @keyframes riseMid { from { opacity: 0; transform: translate(-50%, calc(-50% + 20px)); } }
   #tierArt { height: 92px !important; }      /* the game sets a height inline for big screens */
   .tierName { font-size: 34px; margin-top: 2px; }
   .rAnswer { font-size: 23px; margin-top: 2px; }

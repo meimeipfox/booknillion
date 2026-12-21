@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, find, entities, wbsearch, resolveTitles } from './lib.mjs';
 import { PROMPTS, DESC } from './spec.mjs';
-import { harvest } from './harvest.mjs';
+import { harvest, JUNK as NOT_ANSWER } from './harvest.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const OUT = path.join(ROOT, 'data/answers');
@@ -272,6 +272,8 @@ async function build(p) {
     byName.set(k, keep);
   }
   es = [...byName.values()];
+  // index pages, "unidentified" people, "X's grandmother": never an answer, whatever the source
+  es = es.filter((e) => !NOT_ANSWER.test(e.name));
   // answers a person checked and found wrong for this prompt (Wikidata mislabels, internet fiction, thought experiments…)
   const drop = new Set((p.src.exclude || []).map(norm));
   if (drop.size) es = es.filter((e) => !drop.has(norm(e.name)));
@@ -332,6 +334,9 @@ async function build(p) {
 
   const kind = p.src.type === 'chars' || p.src.type === 'inst' && p.src.fiction ? 'char' : ['people', 'genreAuth'].includes(p.src.type) || p.src.people ? 'person' : 'book';
   const top = es.length > 300 ? 22 : es.length > 60 ? 28 : es.length > 15 ? 34 : 40;
+  // WHY="Hopper" node tools/answers/build.mjs disney-villains  — how one answer's rarity was worked out
+  if (process.env.WHY) for (const e of es) if (norm(e.name) === norm(process.env.WHY))
+    console.log(`  WHY ${e.name}: article=${e.article} views=${Math.round(e.pv)} fanLen=${e.fanLen || 0} harvested=${e.harvested || 'no'} pop=${Math.round(e.pop)} rank=${es.indexOf(e) + 1}/${es.length}`);
   const pct = shares(es.map((e) => e.pop), top);
   // A floor under the long tail: answers to "name a…" prompts roughly follow Zipf's law (the 10th answer is given about
   // a tenth as often as the 1st), so the n-th best-known answer is given by at least ~top/(3n)%. Without it, a big list's

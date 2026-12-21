@@ -286,7 +286,7 @@ export function wikiLinks(host, page, sections = null) {
 // the other names that redirect to each title (50 per request): { title -> [aliases] }
 export async function wikiRedirects(host, titles) {
   const out = new Map(), need = [];
-  const file = (t) => path.join(CACHE, 'rd-' + crypto.createHash('sha1').update(host + '|' + t).digest('hex').slice(0, 20) + '.json');
+  const file = (t) => path.join(CACHE, 'rd2-' + crypto.createHash('sha1').update(host + '|' + t).digest('hex').slice(0, 20) + '.json');
   for (const t of new Set(titles)) { if (fs.existsSync(file(t))) out.set(t, JSON.parse(fs.readFileSync(file(t), 'utf8'))); else need.push(t); }
   const chunks = []; for (let i = 0; i < need.length; i += 50) chunks.push(need.slice(i, i + 50));
   await pool(chunks, 3, async (batch) => {
@@ -294,8 +294,10 @@ export async function wikiRedirects(host, titles) {
     for (const j of await mw(host, { action: 'query', prop: 'redirects', titles: batch.join('|'), rdlimit: '500', rdnamespace: '0', redirects: '1' })) {
       const q = j.query || {}, back = new Map();
       for (const n of q.normalized || []) back.set(n.to, n.from);
-      for (const r of q.redirects || []) back.set(r.to, back.get(r.from) || r.from);
-      for (const p of q.pages || []) { const t = got.has(p.title) ? p.title : back.get(p.title); if (got.has(t)) got.get(t).push(...(p.redirects || []).map((r) => r.title)); }
+      // a title that is itself a redirect ("Hopper (A Bug's Life)" -> "A Bug's Life") gets no aliases: the target's
+      // other names (Flik, Dot…) belong to something else
+      const isRedirect = new Set((q.redirects || []).map((r) => back.get(r.from) || r.from));
+      for (const p of q.pages || []) { const t = got.has(p.title) ? p.title : null; if (t && !isRedirect.has(t)) got.get(t).push(...(p.redirects || []).map((r) => r.title)); }
     }
     for (const [t, v] of got) { out.set(t, v); fs.writeFileSync(file(t), JSON.stringify(v)); }
   });

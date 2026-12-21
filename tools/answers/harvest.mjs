@@ -17,8 +17,10 @@ export const HARVEST = {
   'christmas-characters': [{ cat: 'Christmas characters', depth: 1, drop: 'church|parish|cathedral|basilica|chapel|school|college', skip: 'redirects|navigational|templates|userboxes|songs|films|episodes|music' }],
   'cats': [{ cat: 'Fictional cats', depth: 1, drop: 'Chainsmoker', skip: 'lists|redirects|musical|real|individual cats|schr|films|television|video games' }],
   'disney-villains': [{ cat: 'Disney animated villains', depth: 1 },
-    // the Disney wiki's villains, minus Marvel, Star Wars, Fox and the rest Disney bought
-    { cat: 'Villains', host: 'disney.fandom.com', minus: ['Acquired characters', 'Non-Disney characters'] }],
+    // the Disney wiki's villains (Pixar included), minus Marvel, Star Wars, Fox and the other brands Disney bought
+    { cat: 'Villains', host: 'disney.fandom.com', minus: ['Non-Disney characters', 'Marvel characters', 'Star Wars characters', '20th Century Studios characters',
+      'Avatar characters', 'Blue Sky Studios characters', 'The Chronicles of Narnia characters', 'Diary of a Wimpy Kid characters', 'Doug characters',
+      'Indiana Jones characters', 'The Muppets characters', 'Willow characters', 'Kingdom Hearts characters'] }],
   'greek-gods': [{ cat: 'Greek gods', drop: '^Homer$' }, { cat: 'Greek sea gods' }, { cat: 'Greek death gods' }, { cat: 'Gods', host: 'greekmythology.fandom.com' }],
   'dragons': [{ cat: 'Fictional dragons', drop: 'Godzilla|Ghidorah|Mothra|Rodan' }, { cat: 'European dragons' }, { cat: 'Chinese dragons' }],
   'chars-harry-potter': [{ cat: 'Harry Potter characters', depth: 1, skip: 'redirects|actors|lists' },
@@ -37,7 +39,7 @@ export const HARVEST = {
 };
 
 // pages that are never an answer: index and meta pages, "unidentified" people, galleries, disambiguations
-const JUNK = /^(\d|list of|lists of|category:|template:|gallery|timeline|index of|outline of|portal:)|\b(spectators|attendees|members|students|staff|employees|victims|guests|inhabitants|residents|crew|family|parents|siblings|twins)$|\(individual\)|^[A-Z]\.( ?[A-Z]\.)*$|\b(unidentified|unnamed|unknown|disambiguation|gallery|trivia|appearances|filmography|soundtrack|transcript|episode|season \d|in popular culture|\(film\)|\(video game\)|\(tv series\)|\(album\)|\(song\))\b|\/|'s (great-)*(father|mother|wife|husband|son|daughter|parents|family|owl|wand|patronus|grandmother|grandfather|grandparents|grandson|granddaughter|aunt|uncle|cousin|niece|nephew|boyfriend|girlfriend|friends?|servant|pet|children|brother|sister|ancestors?|descendants?|relatives?|neighbou?rs?)\b/i;
+export const JUNK = /^(\d|list of|lists of|category:|template:|gallery|timeline|index of|outline of|portal:)|\b(spectators|attendees|members|students|staff|employees|victims|guests|inhabitants|residents|crew|family|parents|siblings|twins)$|\(individual\)|^[A-Z]\.( ?[A-Z]\.)*$|\b(unidentified|unnamed|unknown|disambiguation|gallery|trivia|appearances|filmography|soundtrack|transcript|episode|season \d|in popular culture|\(film\)|\(video game\)|\(tv series\)|\(album\)|\(song\))\b|\/|['\u2019]s (great-)*(father|mother|fianc[eé]e?|wife|husband|son|daughter|parents|family|owl|wand|patronus|grandmother|grandfather|grandparents|grandson|granddaughter|aunt|uncle|cousin|niece|nephew|boyfriend|girlfriend|friends?|servant|pet|children|brother|sister|ancestors?|descendants?|relatives?|neighbou?rs?)\b/i;
 const tidy = (t) => t.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
 // harvested answers for one prompt: [{ name, article (an English Wikipedia title, for page views) | null, check, aliases, host }]
