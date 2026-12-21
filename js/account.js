@@ -368,12 +368,15 @@
       + (b.total > b.top.length ? `<p class="dlgNote small">${fmt(b.total)} players today</p>` : '') + foot;
     // past the top 10 the list scrolls: it's exactly 10 rows tall, and opens on your own row if you're further down
     const list = $('#boardList'), li = list ? list.children : [];
+    // (measured once the dialog is laid out; until then, and if it can't be measured, the CSS cap of 10 rows holds)
     if (li.length > 10) {
       list.classList.add('scroll');
-      const h = li[10].offsetTop - li[0].offsetTop;
-      list.style.maxHeight = (h > 0 ? h : 440) + 'px';
-      const mine = list.querySelector('li.me');
-      if (mine && mine.offsetTop - li[0].offsetTop >= list.clientHeight) list.scrollTop = mine.offsetTop - li[0].offsetTop - list.clientHeight / 2;
+      requestAnimationFrame(() => {
+        const top = li[0].getBoundingClientRect().top, h = li[10].getBoundingClientRect().top - top || li[0].getBoundingClientRect().height * 10;
+        if (h > 0) list.style.maxHeight = h + 'px';
+        const mine = list.querySelector('li.me');
+        if (mine) { const y = mine.getBoundingClientRect().top - top; if (y >= list.clientHeight) list.scrollTop = y - list.clientHeight / 2; }
+      });
     }
   }
 
