@@ -1,0 +1,698 @@
+{
+  "mystery-books": {
+    "The Da Vinci Code": [
+      "robert langdon louvre",
+      "da vinci",
+      "holy grail code dan brown"
+    ],
+    "Murder on the Orient Express": [
+      "orient express",
+      "murder train poirot",
+      "train murder christie"
+    ],
+    "The Hound of the Baskervilles": [
+      "hound baskerville",
+      "sherlock giant dog",
+      "moor hound"
+    ],
+    "A Study in Scarlet": [
+      "first sherlock holmes",
+      "study scarlet"
+    ],
+    "The Murder of Roger Ackroyd": [
+      "narrator killer",
+      "roger ackroyd"
+    ],
+    "The Murders in the Rue Morgue": [
+      "orangutan killer",
+      "rue morgue",
+      "poe detective"
+    ],
+    "The Shadow of the Wind": [
+      "cemetery forgotten books",
+      "barcelona book"
+    ],
+    "The A.B.C. Murders": [
+      "abc murders",
+      "alphabet murders"
+    ]
+  },
+  "christmas-stories": {
+    "A Christmas Carol": [
+      "scrooge ghosts",
+      "scrooge",
+      "three ghosts christmas"
+    ],
+    "How the Grinch Stole Christmas!": [
+      "grinch",
+      "stole christmas",
+      "whoville"
+    ],
+    "The Polar Express": [
+      "train north pole",
+      "polar express",
+      "christmas train"
+    ],
+    "The Nutcracker and the Mouse King": [
+      "nutcracker",
+      "mouse king",
+      "sugar plum ballet"
+    ],
+    "A Visit from St. Nicholas": [
+      "twas night before christmas",
+      "night before christmas"
+    ],
+    "The Gift of the Magi": [
+      "sold hair watch chain",
+      "gift magi",
+      "sold hair comb"
+    ],
+    "Miracle on 34th Street": [
+      "macy santa court",
+      "34th street",
+      "santa trial"
+    ],
+    "A Christmas Story": [
+      "red ryder bb gun",
+      "shoot your eye out",
+      "leg lamp"
+    ],
+    "The Little Match Girl": [
+      "match girl",
+      "girl freezes matches"
+    ],
+    "Rudolph the Red-Nosed Reindeer": [
+      "red nose reindeer",
+      "rudolph"
+    ],
+    "The Snowman": [
+      "snowman comes alive flies",
+      "walking air"
+    ],
+    "The Nightmare Before Christmas": [
+      "jack skellington",
+      "halloween town christmas",
+      "nightmare christmas"
+    ],
+    "Frosty the Snowman": [
+      "frosty",
+      "snowman magic hat"
+    ]
+  },
+  "chars-potter-beatrix": {
+    "Peter Rabbit": [
+      "rabbit blue jacket",
+      "naughty rabbit garden",
+      "peter rabbit"
+    ],
+    "Flopsy Rabbit": [
+      "flopsy",
+      "peter sister"
+    ],
+    "Tom Kitten": [
+      "kitten clothes",
+      "tom kitten"
+    ],
+    "Mr. McGregor": [
+      "farmer garden chases rabbit",
+      "angry gardener",
+      "gardener"
+    ],
+    "Jemima Puddle-Duck": [
+      "duck bonnet",
+      "duck shawl",
+      "jemima"
+    ],
+    "Tommy Brock": [
+      "badger",
+      "tommy brock"
+    ],
+    "Benjamin Bunny": [
+      "peter cousin",
+      "benjamin"
+    ],
+    "Mr. Jeremy Fisher": [
+      "frog fishing",
+      "frog lily pad"
+    ],
+    "Johnny Town-Mouse": [
+      "town mouse",
+      "johnny mouse"
+    ],
+    "Pigling Bland": [
+      "pig",
+      "pigling"
+    ]
+  },
+  "kinds-places": {
+    "Middle-earth": [
+      "lord rings world",
+      "tolkien world",
+      "hobbit world"
+    ],
+    "Mordor": [
+      "sauron land",
+      "mount doom land",
+      "one does not simply walk"
+    ],
+    "Gondor": [
+      "minas tirith",
+      "aragorn kingdom",
+      "white city"
+    ],
+    "Narnia": [
+      "wardrobe land",
+      "aslan land",
+      "land through wardrobe"
+    ],
+    "Rohan": [
+      "horse lords",
+      "theoden kingdom",
+      "horse kingdom"
+    ],
+    "The Shire": [
+      "hobbit home",
+      "hobbiton",
+      "where hobbits live"
+    ],
+    "Land of Oz": [
+      "yellow brick road",
+      "emerald city",
+      "dorothy land"
+    ],
+    "Neverland": [
+      "peter pan island",
+      "never grow up island",
+      "lost boys island"
+    ],
+    "Wonderland": [
+      "alice rabbit hole",
+      "alice land",
+      "rabbit hole"
+    ],
+    "Wakanda": [
+      "black panther country",
+      "vibranium"
+    ],
+    "Camelot": [
+      "arthur castle",
+      "round table"
+    ],
+    "Atlantis": [
+      "sunken city",
+      "underwater city"
+    ],
+    "El Dorado": [
+      "city gold",
+      "golden city"
+    ],
+    "Westeros": [
+      "game thrones continent",
+      "seven kingdoms"
+    ]
+  },
+  "dc-heroes": {
+    "Superman": [
+      "man steel",
+      "last son krypton",
+      "kryptonian"
+    ],
+    "Batman": [
+      "dark knight",
+      "caped crusader",
+      "bat man"
+    ],
+    "Wonder Woman": [
+      "amazon princess",
+      "lasso truth",
+      "diana themyscira"
+    ],
+    "Aquaman": [
+      "king atlantis",
+      "talks fish",
+      "sea king"
+    ],
+    "Hal Jordan": [
+      "green lantern pilot",
+      "green lantern ring"
+    ],
+    "Wally West": [
+      "kid flash grown",
+      "flash wally"
+    ],
+    "John Stewart": [
+      "green lantern marine",
+      "justice league green lantern"
+    ],
+    "Martian Manhunter": [
+      "green martian",
+      "martian",
+      "jonn jonzz"
+    ],
+    "Shazam": [
+      "captain marvel dc",
+      "boy says magic word",
+      "billy batson"
+    ],
+    "Green Arrow": [
+      "archer dc",
+      "oliver queen",
+      "robin hood hero"
+    ],
+    "Cyborg": [
+      "half robot",
+      "teen titans robot",
+      "victor stone"
+    ],
+    "Black Canary": [
+      "canary cry",
+      "sonic scream"
+    ]
+  },
+  "chars-tolkien": {
+    "Sauron": [
+      "dark lord",
+      "eye fire",
+      "lord rings",
+      "great eye"
+    ],
+    "Aragorn": [
+      "strider",
+      "ranger king",
+      "isildur heir",
+      "king gondor"
+    ],
+    "Gollum": [
+      "my precious",
+      "smeagol",
+      "ring obsessed creature"
+    ],
+    "Tom Bombadil": [
+      "yellow boots singing",
+      "old forest",
+      "bombadil"
+    ],
+    "Gandalf": [
+      "grey wizard",
+      "white wizard",
+      "you shall not pass",
+      "wizard staff hat"
+    ],
+    "Morgoth": [
+      "first dark lord",
+      "melkor",
+      "sauron master"
+    ],
+    "Galadriel": [
+      "elf queen lothlorien",
+      "lady light",
+      "lothlorien"
+    ],
+    "Arwen": [
+      "aragorn wife",
+      "evenstar",
+      "elf aragorn love"
+    ],
+    "Saruman": [
+      "white wizard traitor",
+      "isengard",
+      "evil wizard"
+    ],
+    "Elrond": [
+      "rivendell lord",
+      "rivendell elf",
+      "arwen father"
+    ],
+    "Frodo Baggins": [
+      "ring bearer",
+      "hobbit carries ring",
+      "frodo"
+    ],
+    "Éowyn": [
+      "i am no man",
+      "shieldmaiden rohan",
+      "killed witch king"
+    ],
+    "Bilbo Baggins": [
+      "hobbit hero",
+      "there back again",
+      "found ring"
+    ],
+    "Thranduil": [
+      "elf king mirkwood",
+      "legolas father",
+      "mirkwood king"
+    ],
+    "Legolas": [
+      "elf archer",
+      "fellowship elf",
+      "elf bow"
+    ],
+    "Gimli": [
+      "fellowship dwarf",
+      "dwarf axe"
+    ],
+    "Samwise Gamgee": [
+      "frodo gardener",
+      "sam",
+      "frodo best friend"
+    ],
+    "Smaug": [
+      "dragon lonely mountain",
+      "hobbit dragon",
+      "dragon gold"
+    ]
+  },
+  "holiday-folklore-figures": {
+    "Santa Claus": [
+      "brings presents christmas",
+      "north pole",
+      "father christmas red suit",
+      "santa"
+    ],
+    "Krampus": [
+      "christmas demon",
+      "punishes naughty children",
+      "horned christmas"
+    ],
+    "Tooth Fairy": [
+      "takes teeth",
+      "money tooth pillow",
+      "teeth"
+    ],
+    "Sandman": [
+      "sand sleep",
+      "brings dreams",
+      "sleep sand"
+    ],
+    "Easter Bunny": [
+      "easter eggs rabbit",
+      "easter rabbit",
+      "hides eggs"
+    ],
+    "Sinterklaas": [
+      "dutch santa",
+      "saint nicholas netherlands"
+    ],
+    "Befana": [
+      "italian christmas witch",
+      "witch epiphany"
+    ],
+    "Jack Frost": [
+      "frost nipping",
+      "winter spirit",
+      "frost"
+    ],
+    "Bogeyman": [
+      "boogeyman",
+      "monster under bed",
+      "boogie man"
+    ],
+    "Ded Moroz": [
+      "russian santa",
+      "grandfather frost"
+    ],
+    "Yule Lads": [
+      "icelandic christmas",
+      "thirteen lads"
+    ],
+    "Grim Reaper": [
+      "death scythe",
+      "reaper"
+    ]
+  },
+  "manga-characters": {
+    "Naruto Uzumaki": [
+      "orange ninja",
+      "nine tailed fox",
+      "believe it",
+      "hokage dream"
+    ],
+    "Sasuke Uchiha": [
+      "naruto rival",
+      "sharingan avenger",
+      "uchiha survivor"
+    ],
+    "Kakashi Hatake": [
+      "copy ninja",
+      "masked ninja",
+      "team seven teacher"
+    ],
+    "Monkey D. Luffy": [
+      "rubber pirate",
+      "straw hat",
+      "pirate king"
+    ],
+    "Itachi Uchiha": [
+      "sasuke brother",
+      "killed clan"
+    ],
+    "Sakura Haruno": [
+      "pink hair ninja",
+      "team seven girl"
+    ],
+    "Roronoa Zoro": [
+      "three sword swordsman",
+      "green hair swordsman"
+    ],
+    "Goku": [
+      "dragon ball",
+      "saiyan",
+      "kamehameha"
+    ],
+    "Orochimaru": [
+      "snake ninja",
+      "snake sannin"
+    ],
+    "Tony Tony Chopper": [
+      "reindeer doctor",
+      "blue nose reindeer"
+    ],
+    "Light Yagami": [
+      "death note",
+      "kira"
+    ]
+  },
+  "book-animals": {
+    "Paddington Bear": [
+      "marmalade bear",
+      "bear from peru",
+      "bear duffle coat"
+    ],
+    "Peter Rabbit": [
+      "mcgregor garden rabbit",
+      "rabbit blue jacket"
+    ],
+    "Mr. Toad": [
+      "toad hall",
+      "toad car",
+      "wind willows toad"
+    ],
+    "Black Beauty": [
+      "black horse",
+      "horse autobiography"
+    ],
+    "Curious George": [
+      "monkey yellow hat",
+      "curious monkey"
+    ],
+    "Rikki-Tikki-Tavi": [
+      "mongoose cobra",
+      "mongoose"
+    ],
+    "Shere Khan": [
+      "jungle book tiger",
+      "tiger mowgli"
+    ],
+    "Bagheera": [
+      "black panther mowgli",
+      "jungle book panther"
+    ],
+    "Baloo": [
+      "jungle book bear",
+      "bear necessities"
+    ],
+    "Babar the Elephant": [
+      "elephant king",
+      "elephant green suit"
+    ],
+    "Kaa": [
+      "jungle book snake",
+      "python hypnotize"
+    ],
+    "Frog and Toad": [
+      "frog toad friends",
+      "frog toad"
+    ],
+    "Wilbur": [
+      "some pig",
+      "charlotte web pig"
+    ],
+    "Charlotte A. Cavatica": [
+      "spider web words",
+      "charlotte web spider",
+      "spider saves pig"
+    ]
+  },
+  "chars-seuss": {
+    "Grinch": [
+      "stole christmas",
+      "green christmas hater",
+      "heart three sizes"
+    ],
+    "Horton the Elephant": [
+      "elephant hears who",
+      "elephant egg",
+      "horton"
+    ],
+    "The Cat in the Hat": [
+      "cat striped hat",
+      "cat hat"
+    ],
+    "Cindy Lou Who": [
+      "little who girl",
+      "girl grinch"
+    ],
+    "The Fish": [
+      "fish bowl cat hat",
+      "goldfish cat hat"
+    ],
+    "Sour Kangaroo": [
+      "kangaroo horton",
+      "mean kangaroo"
+    ],
+    "Thing One and Thing Two": [
+      "thing 1 2",
+      "things cat hat",
+      "two things blue hair"
+    ]
+  },
+  "shrek-chars": {
+    "Shrek": [
+      "green ogre",
+      "ogre swamp",
+      "ogre"
+    ],
+    "Donkey": [
+      "talking donkey",
+      "annoying donkey",
+      "eddie murphy donkey"
+    ],
+    "Princess Fiona": [
+      "princess ogre night",
+      "fiona",
+      "ogre princess"
+    ],
+    "Lord Farquaad": [
+      "short lord",
+      "duloc ruler",
+      "tiny villain"
+    ],
+    "Puss in Boots": [
+      "cat boots",
+      "sword cat",
+      "cat big eyes"
+    ],
+    "Fairy Godmother": [
+      "shrek 2 villain fairy",
+      "godmother"
+    ],
+    "Gingerbread Man": [
+      "gingy",
+      "not gumdrop buttons",
+      "cookie man"
+    ],
+    "Prince Charming": [
+      "charming",
+      "fairy godmother son"
+    ],
+    "Pinocchio": [
+      "wooden puppet nose",
+      "nose grows"
+    ],
+    "Big Bad Wolf": [
+      "wolf grandma nightgown",
+      "wolf grandma clothes"
+    ],
+    "Rumpelstiltskin": [
+      "shrek forever after villain",
+      "contract villain"
+    ],
+    "Three Blind Mice": [
+      "blind mice"
+    ],
+    "Dragon": [
+      "dragon married donkey",
+      "dragon castle"
+    ]
+  },
+  "japanese-folklore": {
+    "Kitsune": [
+      "fox spirit",
+      "nine tailed fox",
+      "magic fox"
+    ],
+    "Kappa": [
+      "water creature cucumber",
+      "river turtle demon",
+      "water bowl head"
+    ],
+    "Oni": [
+      "japanese demon ogre",
+      "red demon club",
+      "ogre"
+    ],
+    "Tengu": [
+      "long nose mountain goblin",
+      "crow goblin",
+      "bird man mountain"
+    ],
+    "Bake-danuki": [
+      "raccoon dog",
+      "tanuki",
+      "shape shifting raccoon"
+    ],
+    "Yuki-onna": [
+      "snow woman",
+      "snow lady"
+    ],
+    "Jorōgumo": [
+      "spider woman",
+      "spider lady"
+    ],
+    "Rokurokubi": [
+      "long neck woman",
+      "stretching neck"
+    ],
+    "Kuchisake-onna": [
+      "slit mouth woman",
+      "am i pretty"
+    ],
+    "Yamata no Orochi": [
+      "eight headed serpent",
+      "eight headed dragon"
+    ],
+    "Nekomata": [
+      "two tailed cat",
+      "forked tail cat"
+    ],
+    "Bakeneko": [
+      "monster cat",
+      "ghost cat"
+    ],
+    "Tsukumogami": [
+      "objects come alive",
+      "haunted objects",
+      "old tools spirits"
+    ],
+    "Hanako-san": [
+      "toilet ghost",
+      "school bathroom ghost"
+    ],
+    "Kasa-obake": [
+      "umbrella ghost",
+      "umbrella one eye",
+      "umbrella"
+    ]
+  }
+}

@@ -1,0 +1,751 @@
+{
+  "christmas-characters": {
+    "Santa Claus": [
+      "father christmas",
+      "north pole presents",
+      "red suit sleigh",
+      "santa"
+    ],
+    "Rudolph the Red-Nosed Reindeer": [
+      "red nose reindeer",
+      "red nosed",
+      "rudolph"
+    ],
+    "Mrs. Claus": [
+      "santa wife",
+      "wife santa"
+    ],
+    "Santa Claus's reindeer": [
+      "santa reindeer",
+      "dasher dancer",
+      "reindeer pull sleigh"
+    ],
+    "Grinch": [
+      "stole christmas",
+      "green christmas hater",
+      "heart grew three sizes"
+    ],
+    "Ebenezer Scrooge": [
+      "bah humbug",
+      "christmas miser",
+      "scrooge"
+    ],
+    "Frosty the Snowman": [
+      "snowman magic hat",
+      "frosty",
+      "snowman comes alive"
+    ],
+    "Krampus": [
+      "christmas demon",
+      "punishes naughty"
+    ],
+    "Tiny Tim": [
+      "god bless us every",
+      "cratchit son crutch"
+    ],
+    "Bob Cratchit": [
+      "scrooge clerk",
+      "scrooge employee"
+    ],
+    "Jacob Marley": [
+      "scrooge partner",
+      "ghost chains"
+    ],
+    "Ghost of Christmas Past": [
+      "christmas past"
+    ],
+    "Cindy Lou Who": [
+      "little who girl",
+      "girl grinch"
+    ],
+    "Ghost of Christmas Present": [
+      "christmas present"
+    ],
+    "Ghost of Christmas Yet to Come": [
+      "christmas future",
+      "christmas yet come"
+    ],
+    "Jack Frost": [
+      "frost nipping nose",
+      "winter spirit"
+    ]
+  },
+  "roman-gods": {
+    "Jupiter": [
+      "king roman gods",
+      "roman zeus",
+      "thunder roman"
+    ],
+    "Juno": [
+      "queen roman gods",
+      "roman hera",
+      "jupiter wife"
+    ],
+    "Apollo": [
+      "sun god",
+      "god music"
+    ],
+    "Pluto": [
+      "roman underworld",
+      "roman hades",
+      "god underworld"
+    ],
+    "Neptune": [
+      "roman sea god",
+      "roman poseidon",
+      "god sea"
+    ],
+    "Minerva": [
+      "roman athena",
+      "goddess wisdom"
+    ],
+    "Diana": [
+      "roman artemis",
+      "goddess hunt",
+      "moon goddess"
+    ],
+    "Venus": [
+      "goddess love",
+      "roman aphrodite",
+      "love goddess"
+    ],
+    "Mars": [
+      "god war",
+      "roman ares",
+      "war god"
+    ],
+    "Mercury": [
+      "messenger god",
+      "roman hermes",
+      "winged sandals"
+    ],
+    "Vesta": [
+      "goddess hearth",
+      "vestal virgins"
+    ],
+    "Vulcan": [
+      "god fire forge",
+      "roman hephaestus",
+      "blacksmith god"
+    ],
+    "Ceres": [
+      "goddess harvest",
+      "roman demeter",
+      "grain goddess"
+    ],
+    "Bacchus": [
+      "god wine",
+      "roman dionysus",
+      "wine god"
+    ],
+    "Janus": [
+      "two faced god",
+      "god doors",
+      "god beginnings january"
+    ],
+    "Saturn": [
+      "roman cronus",
+      "god time saturday",
+      "father jupiter"
+    ]
+  },
+  "books-number-title": {
+    "Nineteen Eighty-Four": [
+      "1984",
+      "big brother",
+      "orwell dystopia"
+    ],
+    "Fahrenheit 451": [
+      "book burning",
+      "firemen burn books",
+      "451"
+    ],
+    "Catch-22": [
+      "catch 22",
+      "war pilot crazy",
+      "heller"
+    ],
+    "Slaughterhouse-Five": [
+      "slaughterhouse",
+      "billy pilgrim",
+      "so it goes"
+    ],
+    "The Three Musketeers": [
+      "musketeers",
+      "all for one",
+      "d artagnan"
+    ],
+    "Around the World in Eighty Days": [
+      "around world",
+      "phileas fogg",
+      "80 days"
+    ],
+    "One Hundred Years of Solitude": [
+      "hundred years solitude",
+      "macondo",
+      "buendia family"
+    ],
+    "Twenty Thousand Leagues Under the Seas": [
+      "captain nemo",
+      "nautilus",
+      "20000 leagues",
+      "leagues under sea"
+    ],
+    "The Seven Husbands of Evelyn Hugo": [
+      "evelyn hugo",
+      "seven husbands"
+    ],
+    "The Hundred and One Dalmatians": [
+      "101 dalmatians",
+      "dalmatians",
+      "cruella"
+    ],
+    "The Five People You Meet in Heaven": [
+      "five people heaven"
+    ],
+    "2001 - A Space Odyssey": [
+      "space odyssey",
+      "hal 9000",
+      "2001"
+    ],
+    "Thirteen Reasons Why": [
+      "13 reasons",
+      "tapes suicide"
+    ],
+    "11/22/63": [
+      "stop kennedy assassination",
+      "time travel kennedy"
+    ],
+    "The 7 Habits of Highly Effective People": [
+      "7 habits",
+      "seven habits",
+      "highly effective"
+    ]
+  },
+  "chars-christie": {
+    "Hercule Poirot": [
+      "belgian detective",
+      "little grey cells",
+      "moustache detective",
+      "poirot"
+    ],
+    "Miss Marple": [
+      "old lady detective",
+      "knitting detective",
+      "st mary mead",
+      "marple"
+    ],
+    "Ariadne Oliver": [
+      "crime novelist friend poirot",
+      "apple eating author"
+    ],
+    "Inspector Japp": [
+      "scotland yard poirot friend",
+      "japp"
+    ],
+    "Parker Pyne": [
+      "are you happy",
+      "happiness detective"
+    ],
+    "Vera Claythorne": [
+      "and then there were none governess",
+      "governess island"
+    ],
+    "Anthony Marston": [
+      "first die island",
+      "reckless driver island"
+    ]
+  },
+  "european-comics": {
+    "Tintin": [
+      "boy reporter quiff",
+      "belgian reporter",
+      "reporter dog snowy"
+    ],
+    "Captain Haddock": [
+      "tintin captain",
+      "blistering barnacles",
+      "drunk sailor tintin"
+    ],
+    "Snowy": [
+      "tintin dog",
+      "white terrier"
+    ],
+    "Professor Calculus": [
+      "deaf professor tintin",
+      "tintin scientist"
+    ],
+    "Gargamel": [
+      "smurfs villain",
+      "wizard hates smurfs",
+      "evil wizard smurfs"
+    ],
+    "Thomson and Thompson": [
+      "twin detectives tintin",
+      "bowler hat detectives"
+    ],
+    "Obelix": [
+      "fat gaul menhir",
+      "fell in magic potion",
+      "asterix friend"
+    ],
+    "Lucky Luke": [
+      "cowboy faster than shadow",
+      "cowboy shoots shadow"
+    ],
+    "Asterix": [
+      "little gaul",
+      "gaul winged helmet",
+      "magic potion gaul"
+    ],
+    "Smurfette": [
+      "girl smurf",
+      "female smurf",
+      "blonde smurf"
+    ],
+    "Papa Smurf": [
+      "red hat smurf",
+      "leader smurfs",
+      "old smurf beard"
+    ],
+    "Bianca Castafiore": [
+      "opera singer tintin",
+      "jewel song"
+    ],
+    "Dogmatix": [
+      "obelix dog",
+      "asterix dog"
+    ],
+    "Getafix": [
+      "druid",
+      "potion druid"
+    ]
+  },
+  "bond-characters": {
+    "Honey Ryder": [
+      "bikini shell beach",
+      "dr no bond girl",
+      "ursula andress"
+    ],
+    "Vesper Lynd": [
+      "casino royale bond girl",
+      "bond loved betrayed",
+      "vesper"
+    ],
+    "Pussy Galore": [
+      "goldfinger pilot",
+      "flying circus goldfinger"
+    ],
+    "Tracy Bond": [
+      "bond wife",
+      "bond married",
+      "on her majesty"
+    ],
+    "Solitaire": [
+      "tarot cards psychic",
+      "live let die girl"
+    ],
+    "Natalya Simonova": [
+      "goldeneye programmer",
+      "russian programmer"
+    ],
+    "Holly Goodhead": [
+      "moonraker astronaut",
+      "nasa scientist bond"
+    ],
+    "Madeleine Swann": [
+      "spectre psychiatrist",
+      "no time die bond girl"
+    ],
+    "Wai Lin": [
+      "chinese agent bond",
+      "michelle yeoh bond"
+    ],
+    "Jinx": [
+      "halle berry bond",
+      "die another day"
+    ],
+    "Christmas Jones": [
+      "nuclear physicist bond",
+      "world not enough"
+    ],
+    "Q": [
+      "gadget maker",
+      "quartermaster",
+      "gadgets bond"
+    ],
+    "M": [
+      "bond boss",
+      "head mi6"
+    ],
+    "Miss Moneypenny": [
+      "m secretary",
+      "secretary flirts bond"
+    ]
+  },
+  "kinds-fictional-food": {
+    "Butterbeer": [
+      "harry potter drink",
+      "hogsmeade drink",
+      "three broomsticks drink"
+    ],
+    "Bertie Bott's Every Flavour Beans": [
+      "every flavour beans",
+      "jelly beans every flavor",
+      "earwax beans"
+    ],
+    "Chocolate Frog": [
+      "frog cards wizard",
+      "jumping chocolate",
+      "chocolate frog"
+    ],
+    "Everlasting Gobstopper": [
+      "never ends sweet",
+      "gobstopper",
+      "wonka candy lasts forever"
+    ],
+    "Polyjuice Potion": [
+      "potion turn someone else",
+      "transform potion",
+      "look like someone"
+    ],
+    "Wonka Bar": [
+      "golden ticket chocolate",
+      "wonka chocolate"
+    ],
+    "Felix Felicis": [
+      "liquid luck",
+      "luck potion"
+    ],
+    "Lembas": [
+      "elvish bread",
+      "elf bread",
+      "waybread"
+    ],
+    "Scooby Snacks": [
+      "scooby treats",
+      "dog biscuit scooby"
+    ],
+    "Krabby Patty": [
+      "spongebob burger",
+      "krusty krab burger",
+      "secret formula burger"
+    ],
+    "Snozzcumber": [
+      "bfg vegetable",
+      "giant cucumber"
+    ],
+    "Duff Beer": [
+      "homer beer",
+      "simpsons beer"
+    ],
+    "Soylent Green": [
+      "made people",
+      "soylent"
+    ],
+    "Nuka-Cola": [
+      "fallout drink",
+      "fallout soda"
+    ],
+    "Slurm": [
+      "futurama soda",
+      "futurama drink"
+    ],
+    "Squishee": [
+      "kwik e mart drink",
+      "simpsons slushie"
+    ]
+  },
+  "arabian-nights": {
+    "Aladdin": [
+      "magic lamp",
+      "lamp genie",
+      "boy lamp"
+    ],
+    "Sinbad the Sailor": [
+      "seven voyages",
+      "sailor voyages",
+      "sinbad"
+    ],
+    "Scheherazade": [
+      "told stories 1001 nights",
+      "storyteller queen",
+      "tells stories survive"
+    ],
+    "Harun al-Rashid": [
+      "caliph baghdad",
+      "baghdad caliph"
+    ],
+    "Morgiana": [
+      "ali baba servant",
+      "slave girl forty thieves"
+    ],
+    "Roc": [
+      "giant bird",
+      "huge bird sinbad"
+    ],
+    "Jinn": [
+      "genie",
+      "djinn",
+      "lamp spirit"
+    ],
+    "Ali Baba and the Forty Thieves": [
+      "open sesame",
+      "forty thieves",
+      "40 thieves"
+    ]
+  },
+  "kinds-robots": {
+    "R2-D2": [
+      "star wars beeping robot",
+      "blue white droid",
+      "r2"
+    ],
+    "C-3PO": [
+      "gold droid",
+      "golden robot star wars",
+      "protocol droid"
+    ],
+    "BB-8": [
+      "ball droid",
+      "orange ball robot"
+    ],
+    "Terminator": [
+      "arnold robot",
+      "ill be back",
+      "arnold schwarzenegger"
+    ],
+    "Optimus Prime": [
+      "autobots leader",
+      "transformers leader",
+      "truck robot"
+    ],
+    "T-1000": [
+      "liquid metal",
+      "liquid metal terminator"
+    ],
+    "WALL-E": [
+      "trash robot",
+      "pixar robot",
+      "garbage robot"
+    ],
+    "K-2SO": [
+      "rogue one droid",
+      "sarcastic droid"
+    ],
+    "Bumblebee": [
+      "yellow transformer",
+      "yellow car robot",
+      "camaro robot"
+    ],
+    "Megatron": [
+      "decepticon leader",
+      "evil transformer"
+    ],
+    "Data": [
+      "star trek android",
+      "android wants be human"
+    ],
+    "HAL 9000": [
+      "space odyssey computer",
+      "red eye computer",
+      "sorry dave"
+    ],
+    "Ultron": [
+      "avengers robot villain"
+    ],
+    "Bender": [
+      "futurama robot",
+      "bite shiny metal"
+    ],
+    "Doraemon": [
+      "blue robot cat",
+      "robot cat pocket"
+    ]
+  },
+  "disney-sidekicks": {
+    "Jiminy Cricket": [
+      "pinocchio conscience",
+      "cricket conscience",
+      "talking cricket"
+    ],
+    "Thumper": [
+      "bambi rabbit",
+      "rabbit thumps foot"
+    ],
+    "Tinker Bell": [
+      "peter pan fairy",
+      "tinkerbell"
+    ],
+    "Figaro": [
+      "pinocchio cat",
+      "geppetto cat"
+    ],
+    "Baloo": [
+      "jungle book bear",
+      "bare necessities bear"
+    ],
+    "Flower": [
+      "bambi skunk",
+      "skunk"
+    ],
+    "Bagheera": [
+      "jungle book panther",
+      "black panther mowgli"
+    ],
+    "Little John": [
+      "robin hood bear",
+      "robin hood friend"
+    ],
+    "Jaq and Gus": [
+      "cinderella mice",
+      "mice cinderella"
+    ],
+    "Sebastian": [
+      "little mermaid crab",
+      "crab",
+      "under sea crab"
+    ],
+    "Timothy Q. Mouse": [
+      "dumbo mouse",
+      "dumbo friend"
+    ],
+    "Cogsworth": [
+      "clock beauty beast",
+      "talking clock"
+    ],
+    "Flounder": [
+      "ariel fish",
+      "yellow fish mermaid"
+    ],
+    "Iago": [
+      "jafar parrot",
+      "aladdin parrot",
+      "parrot"
+    ],
+    "Archimedes": [
+      "merlin owl",
+      "sword stone owl"
+    ],
+    "Lumière": [
+      "candlestick",
+      "talking candle",
+      "be our guest"
+    ],
+    "Mushu": [
+      "mulan dragon",
+      "little dragon"
+    ],
+    "Genie": [
+      "aladdin genie",
+      "blue genie"
+    ]
+  },
+  "vampires": {
+    "Count Dracula": [
+      "bram stoker vampire",
+      "transylvania count",
+      "dracula"
+    ],
+    "Edward Cullen": [
+      "twilight vampire",
+      "sparkly vampire",
+      "bella boyfriend"
+    ],
+    "Lestat de Lioncourt": [
+      "anne rice vampire",
+      "vampire chronicles",
+      "lestat"
+    ],
+    "Louis de Pointe du Lac": [
+      "interview vampire",
+      "louis vampire"
+    ],
+    "Claudia": [
+      "child vampire",
+      "vampire girl interview"
+    ],
+    "Carmilla": [
+      "female vampire laura",
+      "lesbian vampire"
+    ],
+    "Count Orlok": [
+      "nosferatu",
+      "bald rat vampire"
+    ],
+    "Blade": [
+      "daywalker",
+      "vampire hunter half",
+      "wesley snipes"
+    ],
+    "Count von Count": [
+      "sesame street vampire",
+      "counting vampire",
+      "one ah ah"
+    ],
+    "Damon Salvatore": [
+      "vampire diaries bad brother",
+      "damon"
+    ],
+    "Spike": [
+      "buffy vampire blonde",
+      "william bloody"
+    ],
+    "Angel": [
+      "buffy vampire soul",
+      "vampire with soul"
+    ],
+    "Klaus Mikaelson": [
+      "original hybrid",
+      "originals vampire"
+    ],
+    "Stefan Salvatore": [
+      "vampire diaries good brother",
+      "stefan"
+    ]
+  },
+  "mythical-creatures": {
+    "Dragon": [
+      "fire breathing",
+      "breathes fire",
+      "winged lizard"
+    ],
+    "Phoenix": [
+      "rises ashes",
+      "fire bird reborn",
+      "bird reborn"
+    ],
+    "Unicorn": [
+      "horse horn",
+      "horned horse",
+      "one horn horse"
+    ],
+    "Mermaid": [
+      "half fish woman",
+      "fish tail woman",
+      "sea maiden"
+    ],
+    "Griffin": [
+      "eagle lion",
+      "lion eagle",
+      "half eagle half lion"
+    ],
+    "Pegasus": [
+      "winged horse",
+      "flying horse",
+      "horse wings"
+    ],
+    "Mothman": [
+      "moth man",
+      "red eyes moth"
+    ],
+    "Scylla": [
+      "six headed sea monster",
+      "rock monster odyssey"
+    ],
+    "Fairy": [
+      "tiny winged person",
+      "fairy"
+    ]
+  }
+}

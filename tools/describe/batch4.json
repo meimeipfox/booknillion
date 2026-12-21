@@ -1,0 +1,835 @@
+{
+  "chars-percy-jackson": {
+    "Percy Jackson": [
+      "son poseidon",
+      "lightning thief hero",
+      "demigod water powers"
+    ],
+    "Annabeth Chase": [
+      "daughter athena",
+      "wise girl",
+      "percy girlfriend"
+    ],
+    "Nico di Angelo": [
+      "son hades",
+      "ghost king",
+      "shadow travel"
+    ],
+    "Luke Castellan": [
+      "son hermes villain",
+      "kronos host",
+      "traitor camp half blood"
+    ],
+    "Thalia Grace": [
+      "daughter zeus",
+      "turned into tree",
+      "hunter artemis"
+    ],
+    "Jason Grace": [
+      "son jupiter",
+      "roman demigod lightning"
+    ],
+    "Grover Underwood": [
+      "satyr",
+      "percy best friend goat",
+      "goat friend"
+    ],
+    "Bianca di Angelo": [
+      "nico sister",
+      "hunter died"
+    ],
+    "Tyson": [
+      "cyclops brother",
+      "percy brother cyclops"
+    ],
+    "Rachel Elizabeth Dare": [
+      "oracle",
+      "mortal sees through mist"
+    ],
+    "Piper McLean": [
+      "daughter aphrodite",
+      "charmspeak"
+    ],
+    "Leo Valdez": [
+      "son hephaestus",
+      "fire user",
+      "builds argo"
+    ]
+  },
+  "dragons": {
+    "Smaug": [
+      "hobbit dragon",
+      "lonely mountain dragon",
+      "dragon gold erebor"
+    ],
+    "Puff, the Magic Dragon": [
+      "magic dragon song",
+      "honah lee",
+      "puff"
+    ],
+    "Mushu": [
+      "mulan dragon",
+      "little red dragon"
+    ],
+    "Charizard": [
+      "pokemon dragon",
+      "orange pokemon dragon"
+    ],
+    "Spyro": [
+      "purple dragon game",
+      "purple dragon"
+    ],
+    "Jabberwocky": [
+      "jaws that bite",
+      "vorpal sword",
+      "alice dragon poem"
+    ],
+    "Saphira": [
+      "eragon dragon",
+      "blue dragon eragon"
+    ],
+    "Fáfnir": [
+      "sigurd dragon",
+      "norse dragon gold",
+      "fafnir"
+    ],
+    "Norbert": [
+      "hagrid dragon",
+      "baby dragon harry potter",
+      "norwegian ridgeback"
+    ],
+    "Nidhogg": [
+      "gnaws world tree",
+      "dragon world tree roots"
+    ],
+    "Shenron": [
+      "dragon ball dragon",
+      "wish dragon dragon ball"
+    ],
+    "Falkor": [
+      "neverending story dragon",
+      "luck dragon",
+      "dog face dragon"
+    ],
+    "Toothless": [
+      "night fury",
+      "how train dragon",
+      "hiccup dragon"
+    ]
+  },
+  "kinds-horses": {
+    "Black Beauty": [
+      "black horse book",
+      "horse autobiography"
+    ],
+    "Spirit - Stallion of the Cimarron": [
+      "wild mustang cartoon",
+      "spirit horse"
+    ],
+    "Shadowfax": [
+      "gandalf horse",
+      "lord horses"
+    ],
+    "Pegasus": [
+      "winged horse",
+      "flying horse"
+    ],
+    "Bullseye": [
+      "woody horse",
+      "toy story horse"
+    ],
+    "Boxer": [
+      "animal farm horse",
+      "hard working horse"
+    ],
+    "War Horse": [
+      "joey war",
+      "war horse"
+    ],
+    "Mister Ed": [
+      "talking horse tv",
+      "mister ed"
+    ],
+    "Sleipnir": [
+      "eight legged horse",
+      "odin horse"
+    ],
+    "Rocinante": [
+      "don quixote horse"
+    ],
+    "Flicka": [
+      "my friend flicka"
+    ],
+    "Twilight Sparkle": [
+      "purple pony",
+      "my little pony purple"
+    ],
+    "Rainbow Dash": [
+      "rainbow pony",
+      "blue pony rainbow mane"
+    ]
+  },
+  "marvel-villains": {
+    "Thanos": [
+      "infinity gauntlet",
+      "purple titan",
+      "snapped half universe"
+    ],
+    "Doctor Doom": [
+      "fantastic four villain",
+      "latveria ruler",
+      "metal mask villain"
+    ],
+    "Magneto": [
+      "master magnetism",
+      "x men villain metal",
+      "mutant controls metal"
+    ],
+    "Galactus": [
+      "eats planets",
+      "planet eater",
+      "devourer worlds"
+    ],
+    "Loki": [
+      "thor brother",
+      "god mischief",
+      "trickster god"
+    ],
+    "Kang the Conqueror": [
+      "time traveling conqueror",
+      "kang"
+    ],
+    "Ultron": [
+      "avengers robot",
+      "evil ai robot"
+    ],
+    "Red Skull": [
+      "captain america nazi villain",
+      "hydra leader",
+      "red face nazi"
+    ],
+    "Dormammu": [
+      "dark dimension",
+      "doctor strange villain",
+      "bargain"
+    ],
+    "Apocalypse": [
+      "first mutant",
+      "en sabah nur"
+    ],
+    "Hela": [
+      "goddess death thor",
+      "thor sister"
+    ],
+    "Sabretooth": [
+      "wolverine enemy",
+      "claws villain"
+    ],
+    "Juggernaut": [
+      "unstoppable",
+      "xavier brother"
+    ],
+    "MODOK": [
+      "big head small body",
+      "giant head"
+    ],
+    "Venom": [
+      "black symbiote",
+      "symbiote"
+    ],
+    "Green Goblin": [
+      "goblin glider",
+      "norman osborn"
+    ]
+  },
+  "disney-princesses": {
+    "Snow White": [
+      "seven dwarfs",
+      "poisoned apple",
+      "mirror mirror"
+    ],
+    "Cinderella": [
+      "glass slipper",
+      "pumpkin carriage",
+      "lost shoe"
+    ],
+    "Ariel": [
+      "little mermaid",
+      "mermaid red hair",
+      "mermaid"
+    ],
+    "Aurora": [
+      "sleeping beauty",
+      "spinning wheel sleep",
+      "pricked finger"
+    ],
+    "Belle": [
+      "beauty beast",
+      "book loving princess",
+      "yellow dress beast"
+    ],
+    "Rapunzel": [
+      "long hair tower",
+      "tangled",
+      "magic hair"
+    ],
+    "Princess Jasmine": [
+      "aladdin princess",
+      "tiger rajah",
+      "magic carpet princess"
+    ],
+    "Merida": [
+      "brave",
+      "red curly hair archer",
+      "scottish princess"
+    ],
+    "Moana": [
+      "ocean chose",
+      "maui",
+      "polynesian princess",
+      "wayfinder"
+    ],
+    "Pocahontas": [
+      "colors wind",
+      "john smith",
+      "native american princess"
+    ],
+    "Tiana": [
+      "princess frog",
+      "new orleans princess",
+      "frog kiss"
+    ]
+  },
+  "chars-sherlock": {
+    "Sherlock Holmes": [
+      "great detective",
+      "221b baker street",
+      "deerstalker pipe",
+      "elementary"
+    ],
+    "Professor Moriarty": [
+      "napoleon crime",
+      "holmes nemesis",
+      "reichenbach falls"
+    ],
+    "Mycroft Holmes": [
+      "sherlock brother",
+      "older brother holmes",
+      "diogenes club"
+    ],
+    "Dr. Watson": [
+      "holmes partner doctor",
+      "sherlock sidekick",
+      "holmes assistant"
+    ],
+    "Inspector Lestrade": [
+      "scotland yard inspector",
+      "police inspector holmes"
+    ],
+    "Mary Morstan": [
+      "watson wife",
+      "sign four"
+    ],
+    "Mrs. Hudson": [
+      "landlady",
+      "baker street landlady"
+    ],
+    "Sebastian Moran": [
+      "moriarty henchman",
+      "air gun sniper"
+    ],
+    "Baker Street Irregulars": [
+      "street urchins",
+      "street kids holmes"
+    ]
+  },
+  "bond-villains": {
+    "Ernst Stavro Blofeld": [
+      "white cat villain",
+      "spectre leader",
+      "bald scar villain"
+    ],
+    "Auric Goldfinger": [
+      "gold obsessed",
+      "fort knox",
+      "expect die"
+    ],
+    "Jaws": [
+      "metal teeth",
+      "steel teeth giant"
+    ],
+    "Julius No": [
+      "dr no",
+      "metal hands"
+    ],
+    "Francisco Scaramanga": [
+      "golden gun",
+      "three nipples"
+    ],
+    "Oddjob": [
+      "hat bowler throws",
+      "killer hat",
+      "deadly bowler hat"
+    ],
+    "Le Chiffre": [
+      "bleeds eye",
+      "casino royale villain",
+      "poker villain"
+    ],
+    "Rosa Klebb": [
+      "poison shoe",
+      "knife shoe"
+    ],
+    "Hugo Drax": [
+      "moonraker villain",
+      "space station villain"
+    ],
+    "Alec Trevelyan": [
+      "006",
+      "goldeneye villain",
+      "traitor agent"
+    ],
+    "Raoul Silva": [
+      "skyfall villain",
+      "former agent javier bardem"
+    ],
+    "Max Zorin": [
+      "view kill villain",
+      "silicon valley flood"
+    ],
+    "Dr. Kananga": [
+      "mr big",
+      "live let die villain"
+    ]
+  },
+  "kinds-rabbits": {
+    "Bugs Bunny": [
+      "whats up doc",
+      "looney tunes rabbit",
+      "carrot rabbit"
+    ],
+    "Lola Bunny": [
+      "bugs girlfriend",
+      "space jam rabbit"
+    ],
+    "Peter Rabbit": [
+      "mcgregor garden",
+      "blue jacket rabbit"
+    ],
+    "White Rabbit": [
+      "late rabbit",
+      "alice rabbit pocket watch",
+      "rabbit watch"
+    ],
+    "Roger Rabbit": [
+      "framed roger",
+      "who framed"
+    ],
+    "Br'er Rabbit": [
+      "tar baby",
+      "brer rabbit",
+      "briar patch"
+    ],
+    "The Velveteen Rabbit": [
+      "toy rabbit becomes real",
+      "velveteen"
+    ],
+    "March Hare": [
+      "mad tea party hare",
+      "hare tea party"
+    ],
+    "Thumper": [
+      "bambi rabbit",
+      "thumps foot"
+    ],
+    "Judy Hopps": [
+      "zootopia rabbit",
+      "bunny cop",
+      "police rabbit"
+    ],
+    "Miffy": [
+      "dutch rabbit",
+      "simple white rabbit"
+    ],
+    "Energizer Bunny": [
+      "drum battery bunny",
+      "keeps going"
+    ],
+    "Hazel": [
+      "watership down",
+      "watership"
+    ]
+  },
+  "book-to-animated": {
+    "A Christmas Carol": [
+      "scrooge",
+      "three ghosts"
+    ],
+    "The Lord of the Rings": [
+      "one ring",
+      "frodo ring"
+    ],
+    "Animal Farm": [
+      "pigs take over farm",
+      "all animals equal"
+    ],
+    "Don Quixote": [
+      "windmills knight",
+      "fights windmills"
+    ],
+    "The Hobbit": [
+      "bilbo dragon",
+      "bilbo"
+    ],
+    "The Three Musketeers": [
+      "musketeers",
+      "all for one"
+    ],
+    "The Cat in the Hat": [
+      "cat hat"
+    ],
+    "Alice's Adventures in Wonderland": [
+      "alice rabbit hole",
+      "wonderland",
+      "mad hatter"
+    ],
+    "The Hunchback of Notre Dame": [
+      "quasimodo",
+      "bell ringer",
+      "hunchback"
+    ],
+    "Treasure Island": [
+      "long john silver",
+      "treasure map pirates"
+    ],
+    "The Little Prince": [
+      "little prince",
+      "prince rose asteroid"
+    ],
+    "The Wonderful Wizard of Oz": [
+      "yellow brick road",
+      "dorothy oz",
+      "wizard oz"
+    ],
+    "The War of the Worlds": [
+      "martians invade",
+      "martian tripods"
+    ]
+  },
+  "kinds-magic-objects": {
+    "One Ring": [
+      "one ring rule them all",
+      "sauron ring",
+      "frodo ring",
+      "my precious"
+    ],
+    "Grimoire": [
+      "spell book",
+      "book spells"
+    ],
+    "Rings of Power": [
+      "elven rings",
+      "rings power"
+    ],
+    "Ark of the Covenant": [
+      "indiana jones ark",
+      "lost ark",
+      "ten commandments box"
+    ],
+    "Trojan Horse": [
+      "wooden horse",
+      "horse troy"
+    ],
+    "Excalibur": [
+      "sword stone",
+      "arthur sword",
+      "king arthur sword"
+    ],
+    "Holy Grail": [
+      "cup christ",
+      "grail"
+    ]
+  },
+  "spiderman-villains": {
+    "Green Goblin": [
+      "norman osborn",
+      "goblin glider",
+      "pumpkin bombs"
+    ],
+    "Venom": [
+      "black symbiote",
+      "eddie brock",
+      "we are venom"
+    ],
+    "Doctor Octopus": [
+      "doc ock",
+      "metal arms",
+      "four mechanical arms",
+      "octopus arms"
+    ],
+    "Carnage": [
+      "red symbiote",
+      "cletus kasady"
+    ],
+    "Sandman": [
+      "sand villain",
+      "man made sand",
+      "turns into sand"
+    ],
+    "Kraven the Hunter": [
+      "hunter",
+      "big game hunter"
+    ],
+    "Vulture": [
+      "winged villain",
+      "bird wings villain",
+      "adrian toomes"
+    ],
+    "Mysterio": [
+      "fishbowl head",
+      "illusion villain",
+      "fish bowl helmet"
+    ],
+    "Kingpin": [
+      "crime boss bald",
+      "wilson fisk"
+    ],
+    "Electro": [
+      "electricity villain",
+      "lightning villain"
+    ],
+    "Lizard": [
+      "curt connors",
+      "lizard man",
+      "turns into lizard"
+    ],
+    "Black Cat": [
+      "cat burglar",
+      "felicia hardy"
+    ],
+    "Shocker": [
+      "vibration gauntlets",
+      "shock gloves"
+    ],
+    "Rhino": [
+      "rhino suit",
+      "rhino"
+    ]
+  },
+  "pirates": {
+    "Long John Silver": [
+      "one legged pirate parrot",
+      "treasure island cook",
+      "pirate peg leg parrot"
+    ],
+    "Captain Flint": [
+      "flint treasure",
+      "silver parrot",
+      "treasure buried flint"
+    ],
+    "Jack Sparrow": [
+      "johnny depp pirate",
+      "black pearl captain",
+      "captain jack"
+    ],
+    "Captain Hook": [
+      "hook hand",
+      "peter pan pirate",
+      "crocodile ate hand"
+    ],
+    "Billy Bones": [
+      "old sea dog black spot",
+      "admiral benbow"
+    ],
+    "Davy Jones": [
+      "octopus face pirate",
+      "flying dutchman captain",
+      "tentacle beard"
+    ],
+    "Hector Barbossa": [
+      "undead pirate apple",
+      "barbossa"
+    ],
+    "Monkey D. Luffy": [
+      "straw hat",
+      "rubber pirate",
+      "one piece"
+    ],
+    "Elizabeth Swann": [
+      "governor daughter pirates",
+      "pirate king elizabeth"
+    ],
+    "Mr. Smee": [
+      "hook sidekick",
+      "hook first mate"
+    ],
+    "Will Turner": [
+      "blacksmith pirate",
+      "orlando bloom pirate"
+    ],
+    "Dread Pirate Roberts": [
+      "princess bride pirate",
+      "westley pirate"
+    ],
+    "Blackbeard": [
+      "queen anne revenge",
+      "edward teach"
+    ]
+  },
+  "hp-creatures": {
+    "Hippogriff": [
+      "half horse half eagle",
+      "buckbeak",
+      "eagle horse"
+    ],
+    "Dementor": [
+      "soul suckers",
+      "azkaban guards",
+      "dementors",
+      "suck happiness"
+    ],
+    "House-elf": [
+      "dobby",
+      "kreacher",
+      "elf servant"
+    ],
+    "Boggart": [
+      "turns into fear",
+      "shape fear",
+      "riddikulus"
+    ],
+    "Phoenix": [
+      "fawkes",
+      "dumbledore bird",
+      "fire bird"
+    ],
+    "Thestral": [
+      "invisible horse death",
+      "skeletal winged horse",
+      "see only seen death"
+    ],
+    "Basilisk": [
+      "giant snake chamber",
+      "chamber secrets snake",
+      "snake petrifies"
+    ],
+    "Niffler": [
+      "loves shiny",
+      "steals gold",
+      "platypus shiny"
+    ],
+    "Werewolf": [
+      "lupin",
+      "full moon wolf"
+    ],
+    "Grindylow": [
+      "water demon lake",
+      "lake creature"
+    ],
+    "Unicorn": [
+      "unicorn blood",
+      "horned horse forest"
+    ],
+    "Centaur": [
+      "half horse half man",
+      "firenze",
+      "horse man"
+    ],
+    "Acromantula": [
+      "giant spider",
+      "aragog",
+      "spiders forest"
+    ],
+    "Goblin": [
+      "gringotts",
+      "bank workers",
+      "griphook"
+    ],
+    "Troll": [
+      "troll dungeon",
+      "troll bathroom",
+      "mountain troll"
+    ],
+    "Mandrake": [
+      "screaming plant",
+      "plant scream",
+      "baby root plant"
+    ]
+  },
+  "kinds-book-villains": {
+    "Lord Voldemort": [
+      "he who must not be named",
+      "dark lord harry",
+      "tom riddle",
+      "you know who"
+    ],
+    "Dolores Umbridge": [
+      "pink toad",
+      "pink teacher cats",
+      "must not tell lies"
+    ],
+    "Sauron": [
+      "eye fire",
+      "dark lord rings",
+      "great eye"
+    ],
+    "Bellatrix Lestrange": [
+      "killed sirius",
+      "crazy death eater",
+      "voldemort follower woman"
+    ],
+    "Lucius Malfoy": [
+      "draco father",
+      "malfoy dad"
+    ],
+    "Witch-king of Angmar": [
+      "nazgul leader",
+      "no man can kill",
+      "ringwraith king"
+    ],
+    "Gollum": [
+      "my precious",
+      "smeagol"
+    ],
+    "Saruman": [
+      "white wizard traitor",
+      "isengard wizard"
+    ],
+    "Professor Moriarty": [
+      "holmes nemesis",
+      "napoleon crime"
+    ],
+    "Quirinus Quirrell": [
+      "voldemort back head",
+      "turban teacher",
+      "face back head"
+    ],
+    "Cruella de Vil": [
+      "dalmatian coat",
+      "puppy fur coat",
+      "cruella"
+    ],
+    "Shelob": [
+      "giant spider frodo",
+      "spider lair"
+    ],
+    "Pennywise": [
+      "killer clown",
+      "clown sewer",
+      "it clown"
+    ],
+    "President Snow": [
+      "hunger games president",
+      "roses president"
+    ],
+    "Gríma Wormtongue": [
+      "theoden advisor",
+      "wormtongue"
+    ],
+    "Miss Trunchbull": [
+      "matilda headmistress",
+      "throws children",
+      "chokey"
+    ]
+  }
+}
