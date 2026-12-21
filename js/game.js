@@ -1437,6 +1437,7 @@
     addEventListener('pagehide', pauseFall);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pauseFall(); });
     if (!window.PIX || !window.SPRITES || !window.WORLD) {
+      document.documentElement.classList.remove('boot');
       const d = document.getElementById('err'); d.hidden = false;
       d.textContent = 'Some game files did not load (an old copy may be cached). Hard-refresh the page: Cmd+Shift+R (Mac) or Ctrl+Shift+R.';
       return;
@@ -1527,7 +1528,8 @@
     });
 
     debugShot();
-    requestAnimationFrame(frame);
+    // first frame drawn: show the page (it starts hidden, see index.html)
+    requestAnimationFrame((t) => { frame(t); document.documentElement.classList.remove('boot'); });
   }
 
   // ?shot=play|result|end|surprise&miles=1234 — jump to a state (for screenshots)

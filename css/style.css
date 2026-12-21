@@ -12,6 +12,7 @@
   --body: 'VT323', monospace;
 }
 * { box-sizing: border-box; }
+html.boot body { visibility: hidden; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #120a14; color: var(--cream); font-family: var(--body); }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
