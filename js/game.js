@@ -325,9 +325,9 @@
   const SEQUEL_USD = 3;                   // must match the package price in Tebex
   const SEQUEL_PRICE = '$' + SEQUEL_USD;
   // On sale yet? While false, the shop shows the pack as "coming soon" (anyone who already bought it can still play).
-  const SEQUEL_ON_SALE = false;
+  const SEQUEL_ON_SALE = true;
   // Book packs on sale yet? (same idea; the packs and the Books they give are set on the server: PACKS in worker/purchases.js)
-  const PACKS_ON_SALE = false;
+  const PACKS_ON_SALE = true;
   // Before the shop opens to everyone: bookillion.com/?shoptest=1 opens every checkout button, in this tab only.
   // (Payments made this way are real: use a 100%-off Tebex coupon to test for free.)
   const shopTest = (() => { try {
