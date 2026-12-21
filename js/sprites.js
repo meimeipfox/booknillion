@@ -12,6 +12,8 @@
     { id: 'classic', name: 'Classic Alice', note: 'Blue dress, white apron' },
     { id: 'queen', name: 'Queen of Hearts', note: 'Black hair, golden crown, red & white' },
     { id: 'gothic', name: 'Emerald & Gold', note: 'Green hair, black & gold dress' },
+    // a whole new character, from the artist's sprite; his top hat flies off when he falls (drawn on its own, see hat)
+    { id: 'chocolatier', name: 'The Chocolatier', note: 'Top hat, golden cane, velvet coat', hat: true },
   ];
   const outfitImgs = {};
   for (const o of OUTFITS) {
@@ -21,6 +23,8 @@
       outfitImgs[o.id][p] = im;
     }
   }
+  const outfitHats = {};
+  for (const o of OUTFITS) if (o.hat) { const im = new Image(); im.src = 'assets/alice-' + o.id + '-hat.png?v=29'; outfitHats[o.id] = im; }
   const OKEY = 'bookillion.outfit';
   let outfit = 'classic';
   try { const saved = localStorage.getItem(OKEY); if (outfitImgs[saved]) outfit = saved; } catch (e) {}
@@ -241,6 +245,8 @@
     outfits: OUTFITS,
     outfitImgs,
     get outfit() { return outfit; },
+    // the current outfit's hat, when it comes off in a fall (null for outfits without one)
+    get hat() { const h = outfitHats[outfit]; return h && h.complete && h.naturalWidth ? h : null; },
     setOutfit(id) {
       if (!outfitImgs[id]) return;
       outfit = id; this.alice = outfitImgs[id];

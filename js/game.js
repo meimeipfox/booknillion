@@ -1187,6 +1187,18 @@
       c.scale(sX * flip * fx, sY);
       c.drawImage(im, Math.round(-w * S / 2), Math.round(-h * PIV * S), w * S, h * S);
       c.restore();
+      // a top hat that has come off in the fall: it tumbles along just above his head
+      const hat = (pose === 'twirl' || pose === 'sit') && window.SPRITES.hat;
+      if (hat) {
+        const lift = pose === 'twirl' ? 7 + Math.sin(t * 2.1) * 2.5 : 4 + Math.sin(t * 1.6) * 1.5;
+        const hx = sx(alice.x) + Math.sin(t * 1.7) * 6 * S + (pose === 'twirl' ? 3 * S : 0);
+        const hy = sy(alice.y) - h * PIV * S - lift * S;
+        c.save(); c.globalAlpha = alice.a;
+        c.translate(Math.round(hx), Math.round(hy));
+        c.rotate(pose === 'twirl' ? Math.sin(t * 2.7) * 0.7 + spin.a * 0.15 : Math.sin(t * 1.9) * 0.25);
+        c.drawImage(hat, Math.round(-hat.width * S / 2), Math.round(-hat.height * S / 2), hat.width * S, hat.height * S);
+        c.restore();
+      }
       // feelings pop up in a little bubble over her head
       const expr = expressFor(G.state, t);
       const kind = expr === 'calm' || alice.a < 1 ? null : expr;

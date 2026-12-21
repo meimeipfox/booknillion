@@ -105,7 +105,7 @@
     hint: 15,             // each hint after the free one
     freeHints: 3,         // free hints a day when signed in…
     freeHintsGuest: 1,    // …and when not
-    outfits: { classic: 0, gothic: 500, queen: 1200 },   // Alice's outfits, bought once with Books
+    outfits: { classic: 0, gothic: 500, chocolatier: 600, queen: 1200 },   // Alice's outfits, bought once with Books
   };
   // tierIds: the fall's seven tier ids; streak: the daily streak including this fall
   function booksFor(tierIds, mode, streak) {
