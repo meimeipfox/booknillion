@@ -719,4 +719,3 @@ body.playing #tools .extra { display: none; }
 }
 /* phones that place the start buttons from the top: if the anchor ad would cover them, they sit just above it */
 .startBottom.lift { top: auto !important; bottom: calc(max(4vh, 18px) + var(--anchor, 0px)) !important; }
-}
