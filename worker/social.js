@@ -17,23 +17,24 @@ async function friendIds(env, userId) {
   return rows.map((r) => (r.user_a === userId ? r.user_b : r.user_a));
 }
 
-// GET /api/board?day=N&scope=world|friends  →  top 50, plus your own row and rank
+// GET /api/board?day=N&scope=world|friends&mode=daily|sequel  →  top 50, plus your own row and rank
 export async function board({ request, env }) {
   const q = new URL(request.url).searchParams;
   const day = parseInt(q.get('day'), 10), scope = q.get('scope') === 'friends' ? 'friends' : 'world';
+  const mode = q.get('mode') === 'sequel' ? 'sequel' : 'daily';   // the daily fall's board, or the Sequel's
   const today = serverDay(RULES);
   if (!Number.isInteger(day) || day < 1 || day > today + 1) return fail('bad_day');
   const me = await currentUser(request, env);
   if (scope === 'friends' && !me) return fail('signed_out', 401);
 
   // a new board every day (results are per day): the world shows today's top 25, friends up to 50
-  let filter = '', binds = [day];
+  let filter = '', binds = [mode, day];
   if (scope === 'friends') {
     const ids = [me.id, ...(await friendIds(env, me.id))];
     filter = ` AND r.user_id IN (${ids.map(() => '?').join(',')})`;
-    binds = [day, ...ids];
+    binds = [mode, day, ...ids];
   }
-  const base = `FROM results r JOIN users u ON u.id = r.user_id WHERE r.mode = 'daily' AND r.day = ? AND u.nickname IS NOT NULL${filter}`;
+  const base = `FROM results r JOIN users u ON u.id = r.user_id WHERE r.mode = ? AND r.day = ? AND u.nickname IS NOT NULL${filter}`;
   const top = (await env.DB.prepare(
     `SELECT u.nickname, r.miles, r.score, r.user_id = ? AS me ${base} ORDER BY r.miles DESC, r.created_at ASC LIMIT ${scope === 'world' ? 25 : 50}`)
     .bind(me ? me.id : '', ...binds).all()).results;
@@ -41,8 +42,8 @@ export async function board({ request, env }) {
 
   let mine = null;
   if (me) {
-    const r = await env.DB.prepare("SELECT miles, score, created_at FROM results WHERE user_id = ? AND mode = 'daily' AND day = ?")
-      .bind(me.id, day).first();
+    const r = await env.DB.prepare('SELECT miles, score, created_at FROM results WHERE user_id = ? AND mode = ? AND day = ?')
+      .bind(me.id, mode, day).first();
     if (r) {
       const ahead = (await env.DB.prepare(
         `SELECT COUNT(*) AS n ${base} AND (r.miles > ? OR (r.miles = ? AND r.created_at < ?))`)
@@ -50,7 +51,7 @@ export async function board({ request, env }) {
       mine = { rank: ahead + 1, miles: r.miles, score: r.score, nickname: me.nickname };
     }
   }
-  return json({ day, scope, total, top: top.map((t, i) => ({ rank: i + 1, nickname: t.nickname, miles: t.miles, score: t.score, me: !!t.me })), mine });
+  return json({ day, mode, scope, total, top: top.map((t, i) => ({ rank: i + 1, nickname: t.nickname, miles: t.miles, score: t.score, me: !!t.me })), mine });
 }
 
 // The player's invite token, made the first time it's needed.

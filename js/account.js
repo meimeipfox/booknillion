@@ -177,11 +177,10 @@
     if (!r.ok) { box.textContent = r.data && r.data.error === 'unknown_answer' ? 'This fall couldn\u2019t be checked, so it isn\u2019t on the leaderboard.' : 'Couldn\u2019t save this fall to your account.'; return; }
     if (r.data.earned && G()) G().setBooks(mode, day, r.data.earned);
     const earned = '';   // Books earned have their own line under the miles (BK_GAME.setBooks)
-    if (mode !== 'daily') { box.innerHTML = ''; return; }
     if (!S.user.nickname) { box.innerHTML = `Saved${earned}! <button type="button" class="link" data-acct-open>PICK A NICKNAME</button> to appear on the leaderboard.`; return; }
-    const b = await api(`/api/board?day=${day}&scope=world`);
+    const b = await api(`/api/board?day=${day}&scope=world&mode=${mode === 'sequel' ? 'sequel' : 'daily'}`);
     const m = b.ok && b.data.mine;
-    box.innerHTML = (m ? `Saved \u00b7 <b>#${fmt(m.rank)}</b> of ${fmt(b.data.total)} worldwide today` : 'Saved to your account') + earned;
+    box.innerHTML = (m ? `Saved \u00b7 <b>#${fmt(m.rank)}</b> of ${fmt(b.data.total)} ${mode === 'sequel' ? 'on the Sequel board' : 'worldwide'} today` : 'Saved to your account') + earned;
   }
 
   /* ------------------------------------------------------------ account dialog */
@@ -350,30 +349,43 @@
   }
 
   /* ------------------------------------------------------------ leaderboard dialog */
+  // Two boards side by side: today's daily fall and today's Sequel (each its own top 25, or friends).
   async function renderBoard() {
     const el = $('#boardBody');
     for (const t of document.querySelectorAll('#boardDlg .tab')) t.setAttribute('aria-selected', String(t.dataset.scope === S.scope));
     const cfg = await config();
     if (!cfg.accounts) { el.innerHTML = '<p class="dlgNote">The leaderboard is coming soon.</p>'; return; }
     if (S.user === undefined) await refreshMe();
-    if (S.scope === 'friends' && !S.user) { el.innerHTML = signInPrompt('Sign in to compare today\u2019s fall with your friends.'); return; }
+    if (S.scope === 'friends' && !S.user) { el.innerHTML = signInPrompt('Sign in to compare today\u2019s falls with your friends.'); return; }
     el.innerHTML = '<p class="dlgNote">Loading\u2026</p>';
     const day = G().day();
-    $('#boardSub').textContent = `TODAY\u2019S FALL \u00b7 #${day}`;
-    const r = await api(`/api/board?day=${day}&scope=${S.scope}`);
-    if (!r.ok) { el.innerHTML = `<p class="acctMsg">${esc(nicePlease(r.data))}</p>`; return; }
-    const b = r.data;
-    const rows = b.top.map((t) => `<li class="${t.me ? 'me' : ''}"><span class="bRank">${t.rank}</span><span class="bName">${esc(t.nickname)}</span><span class="bMi">${fmt(t.miles)} mi</span></li>`).join('');
+    $('#boardSub').textContent = `TODAY \u00b7 #${day}`;
+    const [daily, sequel] = await Promise.all(['daily', 'sequel'].map((m) => api(`/api/board?day=${day}&scope=${S.scope}&mode=${m}`)));
+    if (!daily.ok) { el.innerHTML = `<p class="acctMsg">${esc(nicePlease(daily.data))}</p>`; return; }
+    const row = (t) => `<li class="${t.me ? 'me' : ''}"><span class="bRank">${t.rank}</span><span class="bName">${esc(t.nickname)}</span><span class="bMi">${fmt(t.miles)}<small> mi</small></span></li>`;
+    const col = (mode, r) => {
+      const seq = mode === 'sequel', b = r.ok ? r.data : { top: [], mine: null };
+      const head = seq ? '<img src="assets/butterfly.png" alt="">THE SEQUEL' : '<img src="assets/book.png" alt="">DAILY FALL';
+      const rows = b.top.map(row).join('');
+      let foot = '';
+      if (S.user && S.user.nickname) {
+        if (b.mine && !b.top.some((t) => t.me)) foot = `<ol class="board">${row({ ...b.mine, me: true })}</ol>`;
+        else if (!b.mine) foot = `<p class="dlgNote small">${seq ? 'Play today\u2019s Sequel to get on this board.' : 'Play today\u2019s fall to get on this board.'}</p>`;
+      }
+      const empty = S.scope === 'friends' ? `None of your friends have played ${seq ? 'the Sequel' : 'today'} yet.` : `Nobody has ${seq ? 'played the Sequel' : 'fallen'} today yet. Be the first!`;
+      return `<section class="boardCol${seq ? ' seq' : ''}"><h3 class="boardHead">${head}</h3>`
+        + (!r.ok ? `<p class="dlgNote small">${esc(nicePlease(r.data))}</p>` : rows ? `<ol class="board">${rows}</ol>` : `<p class="dlgNote small">${empty}</p>`)
+        + foot + '</section>';
+    };
     let foot = '';
-    if (!S.user) foot = `<div class="boardFoot">${signInPrompt('Sign in to put your fall on the board.')}</div>`;
+    if (!S.user) foot = `<div class="boardFoot">${signInPrompt('Sign in to put your falls on the boards.')}</div>`;
     else if (!S.user.nickname) foot = '<div class="boardFoot"><button type="button" class="link" data-acct-open>PICK A NICKNAME TO APPEAR HERE</button></div>';
-    else if (b.mine && !b.top.some((t) => t.me)) foot = `<ol class="board"><li class="me"><span class="bRank">${b.mine.rank}</span><span class="bName">${esc(b.mine.nickname)}</span><span class="bMi">${fmt(b.mine.miles)} mi</span></li></ol>`;
-    else if (!b.mine) foot = '<p class="dlgNote small">Play today\u2019s fall to get on the board.</p>';
-    el.innerHTML = (rows ? `<ol class="board" id="boardList">${rows}</ol>` : `<p class="dlgNote">${S.scope === 'friends' ? 'None of your friends have fallen today yet.' : 'Nobody has fallen today yet. Be the first!'}</p>`) + foot;
-    // past the top 10 the list scrolls: it's exactly 10 rows tall, and opens on your own row if you're further down
-    const list = $('#boardList'), li = list ? list.children : [];
+    el.innerHTML = `<div class="boardCols">${col('daily', daily)}${col('sequel', sequel)}</div>` + foot;
+    // past the top 10 a list scrolls: it's exactly 10 rows tall, and opens on your own row if you're further down
     // (measured once the dialog is laid out; until then, and if it can't be measured, the CSS cap of 10 rows holds)
-    if (li.length > 10) {
+    for (const list of el.querySelectorAll('.boardCol > ol.board:first-of-type')) {
+      const li = list.children;
+      if (li.length <= 10) continue;
       list.classList.add('scroll');
       requestAnimationFrame(() => {
         const top = li[0].getBoundingClientRect().top, h = li[10].getBoundingClientRect().top - top || li[0].getBoundingClientRect().height * 10;
