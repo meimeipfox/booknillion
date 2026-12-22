@@ -1383,16 +1383,19 @@
       c.scale(sX * flip * fx, sY);
       c.drawImage(im, Math.round(-w * S / 2), Math.round(-h * PIV * S), w * S, h * S);
       c.restore();
-      // a top hat that has come off in the fall: it tumbles along just above his head
-      const hat = window.SPRITES.hat, at = hat && window.SPRITES.hatAt(pose);
-      if (at) {
-        const lift = pose === 'twirl' ? 7 + Math.sin(t * 2.1) * 2.5 : 4 + Math.sin(t * 1.6) * 1.5;
-        const hx = sx(alice.x) + (at[0] - w / 2) * S * flip * Math.sign(fx) + Math.sin(t * 1.7) * 6 * S + (pose === 'twirl' ? 3 * S : 0);
+      // things that came off in the fall (a top hat, a Santa hat, a present): they tumble along just out of reach
+      for (const pr of window.SPRITES.propsFor(pose)) {
+        const im2 = pr.im, at = pr.at, ph = pr.i * 1.9, side = pr.float === 'side', fall = pose === 'twirl';
+        const lift = side ? (fall ? 2 + Math.sin(t * 2.4 + ph) * 3 : 1 + Math.sin(t * 1.6 + ph))
+          : fall ? 7 + Math.sin(t * 2.1 + ph) * 2.5 : 4 + Math.sin(t * 1.6 + ph) * 1.5;
+        const drift = side ? (fall ? 3 + Math.sin(t * 1.3 + ph) * 3 : 2) : Math.sin(t * 1.7 + ph) * 6 + (fall ? 3 : 0);
+        const hx = sx(alice.x) + ((at[0] - w / 2) + drift) * S * flip * Math.sign(fx);
         const hy = sy(alice.y) - (h * PIV - at[1]) * S - lift * S;
         c.save(); c.globalAlpha = alice.a;
         c.translate(Math.round(hx), Math.round(hy));
-        c.rotate(pose === 'twirl' ? Math.sin(t * 2.7) * 0.7 + spin.a * 0.15 : Math.sin(t * 1.9) * 0.25);
-        c.drawImage(hat, Math.round(-hat.width * S / 2), Math.round(-hat.height * S / 2), hat.width * S, hat.height * S);
+        c.rotate(side ? (fall ? t * 2.2 + ph + spin.a * 0.2 : Math.sin(t * 1.5) * 0.2)
+          : fall ? Math.sin(t * 2.7 + ph) * 0.7 + spin.a * 0.15 : Math.sin(t * 1.9 + ph) * 0.25);
+        c.drawImage(im2, Math.round(-im2.width * S / 2), Math.round(-im2.height * S / 2), im2.width * S, im2.height * S);
         c.restore();
       }
       // feelings pop up in a little bubble over her head
@@ -1530,18 +1533,39 @@
     // the icon buttons and their windows
     // Cosmetics: one card per outfit, showing Alice standing in it. Classic is free; the others cost Books
     // (R_.BOOKS.outfits) and are bought once on the account. Tap a locked outfit once to choose it, again to buy.
-    let confirming = null;
+    let confirming = null, justOpened = null;
     const paintOutfits = (msg) => {
       const grid = $('#outfitGrid'), S = window.SPRITES; grid.innerHTML = '';
       $('#wardMsg').textContent = msg || '';
       for (const o of S.outfits) {
+        // a gift-wrapped outfit (Christmas): a present until it's tapped, then it unwraps and it's theirs for free
+        if (S.isWrapped(o.id)) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'outfit wrapped';
+          b.setAttribute('aria-label', `A present: ${o.name}. Tap to open it, it's free`);
+          const img = S.outfitWrap[o.id][0].cloneNode(); img.alt = '';
+          b.append(img);
+          b.insertAdjacentHTML('beforeend', `<b>${o.name}</b><small>TAP TO OPEN</small>`);
+          b.onclick = () => {
+            if (b.classList.contains('opening')) return;
+            confirming = null; b.classList.add('opening');
+            SND.beep(440, 0.06); setTimeout(() => SND.beep(523, 0.06), 160); setTimeout(() => SND.beep(659, 0.06), 320);
+            setTimeout(() => { img.src = S.outfitWrap[o.id][1].src; SND.pomf(3); }, 620);
+            setTimeout(() => {
+              S.unwrap(o.id); S.setOutfit(o.id); justOpened = o.id; SND.arp(7);
+              paintOutfits(`Merry Christmas! ${o.name} is yours, free.`);
+            }, 1050);
+          };
+          grid.append(b);
+          continue;
+        }
         const price = R_.BOOKS.outfits[o.id] || 0, mine = !price || ownedOutfits.has(o.id), on = S.outfit === o.id;
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'outfit' + (on ? ' on' : '') + (mine ? '' : ' locked') + (confirming === o.id ? ' confirm' : '');
+        b.type = 'button'; b.className = 'outfit' + (on ? ' on' : '') + (mine ? '' : ' locked') + (confirming === o.id ? ' confirm' : '') + (justOpened === o.id ? ' unwrapped' : '');
         b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on));
         const img = S.outfitImgs[o.id].stand.cloneNode(); img.alt = '';
         b.append(img);
-        const tag = on ? 'WEARING' : mine ? 'WEAR' : confirming === o.id ? `BUY \u00b7 ${fmt(price)}?`
+        const tag = on ? 'WEARING' : mine ? (o.free ? 'FREE' : 'WEAR') : confirming === o.id ? `BUY \u00b7 ${fmt(price)}?`
           : `<img class="bkInline" src="assets/book.png" alt="">${fmt(price)}`;
         b.insertAdjacentHTML('beforeend', `<b>${o.name}</b><small>${tag}</small>`);
         b.setAttribute('aria-label', `${o.name}${mine ? '' : `, ${price} Books`}`);
@@ -1557,6 +1581,7 @@
         };
         grid.append(b);
       }
+      justOpened = null;
       grid.insertAdjacentHTML('beforeend', '<div class="outfit soonCard" aria-hidden="true"><span class="q">?</span><b>MORE OUTFITS</b><small>COMING SOON</small></div>');
     };
     G.repaintOutfits = () => { if ($('#wardrobeDlg').open) paintOutfits(); };

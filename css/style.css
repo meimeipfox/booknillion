@@ -455,6 +455,19 @@ body.playing #tools .extra { display: none; }
 .outfit img { max-width: 100%; }
 .outfit.confirm { border-color: var(--gold); background: rgba(241,195,74,.14); }
 .outfit.confirm small { font-family: var(--label); font-size: 10px; letter-spacing: .08em; }
+/* a gift-wrapped outfit: it wobbles now and then until tapped, shakes, the lid flies off, and the outfit pops out */
+.outfit.wrapped { position: relative; border-color: var(--gold); background: rgba(241, 195, 74, .12); }
+.outfit.wrapped img { scale: 1.22; animation: giftWobble 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+.outfit.wrapped small { color: var(--gold); opacity: 1; font-family: var(--label); font-size: 10px; letter-spacing: .1em; white-space: nowrap; }
+.outfit.wrapped.opening img { animation: giftShake .62s linear; }
+.outfit.wrapped.opening small { visibility: hidden; }
+.outfit.unwrapped img { animation: pop .5s ease-out; }
+.outfit.unwrapped { animation: giftGlow 1.2s ease-out; }
+@keyframes giftWobble { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-6deg); } 82% { transform: rotate(5deg); } 88% { transform: rotate(-3deg); } 94% { transform: rotate(2deg); } }
+@keyframes giftShake { 0% { transform: rotate(0); } 15% { transform: rotate(-8deg) scale(1.04); } 30% { transform: rotate(8deg) scale(1.06); } 45% { transform: rotate(-9deg) scale(1.08); }
+  60% { transform: rotate(9deg) scale(1.1); } 75% { transform: rotate(-6deg) scale(1.12); } 90% { transform: translateY(-4px) scale(1.15, .9); } 100% { transform: translateY(0) scale(1); } }
+@keyframes giftGlow { 0% { box-shadow: 0 0 0 2px rgba(110, 15, 30, .85), 0 0 0 0 rgba(241, 195, 74, .9); } 100% { box-shadow: 0 0 0 2px rgba(110, 15, 30, .85), 0 0 0 18px rgba(241, 195, 74, 0); } }
+@media (prefers-reduced-motion: reduce) { .outfit.wrapped img, .outfit.wrapped.opening img, .outfit.unwrapped img, .outfit.unwrapped { animation: none; } }
 .outfit.soonCard { justify-content: center; opacity: .55; border-style: dashed; cursor: default; }
 .outfit.soonCard:hover { background: rgba(255, 246, 236, .06); transform: none; }
 .outfit .q { display: grid; place-items: center; width: 58px; height: 106px; font-family: var(--label); font-size: 34px; color: var(--gold); }

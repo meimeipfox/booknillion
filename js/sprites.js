@@ -10,25 +10,39 @@
   // Outfits (cosmetics). Classic is the artist's original; the others are recoloured/reshaped from it.
   const OUTFITS = [
     { id: 'classic', name: 'Classic Alice', note: 'Blue dress, white apron' },
+    // free for Christmas 2026 (price 0 in rules.js); sprites drawn by tools/sprites/christmas.py.
+    // His Santa hat and the present both fly off when he falls; sitting, he's got the present back on his knees.
+    // wrapped: in Cosmetics he's a wrapped present until it's tapped open (once, remembered on this device)
+    { id: 'christmas', name: 'Christmas Special 2026', note: 'Santa hat, curly shoes, a present', free: true, wrapped: true,
+      props: [{ id: 'hat', at: { twirl: [20, 10], sit: [24.5, 5] } }, { id: 'gift', float: 'side', at: { twirl: [34, 19] } }] },
     { id: 'queen', name: 'Queen of Hearts', note: 'Black hair, golden crown, red & white' },
     { id: 'gothic', name: 'Emerald & Gold', note: 'Green hair, black & gold dress' },
-    // a whole new character, Alice-sized with his own poses; his top hat flies off when he falls (drawn on its own, see hat).
-    // hat: where his head is in the hatless poses, [head centre column, head top row] in sprite pixels
-    { id: 'chocolatier', name: 'The Chocolatier', note: 'Top hat, golden cane, velvet coat', hat: { twirl: [30, 9], sit: [24.5, 2] } },
+    // a whole new character, Alice-sized with his own poses; his top hat flies off when he falls (drawn on its own, see props).
+    // props: things that come off in a fall, each drawn from assets/alice-<outfit>-<id>.png.
+    //   at: per pose, the spot it hangs around, [column, row] in sprite pixels (a hat: head centre column, head top row)
+    //   float: how it drifts there: 'hat' bobs above the spot, 'side' tumbles beside it (a present just out of reach)
+    { id: 'chocolatier', name: 'The Chocolatier', note: 'Top hat, golden cane, velvet coat', props: [{ id: 'hat', at: { twirl: [30, 9], sit: [24.5, 2] } }] },
   ];
   const outfitImgs = {};
   for (const o of OUTFITS) {
     outfitImgs[o.id] = {};
     for (const p of POSES) {
-      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=35';
+      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=36';
       outfitImgs[o.id][p] = im;
     }
   }
-  const outfitHats = {};
-  for (const o of OUTFITS) if (o.hat) { const im = new Image(); im.src = 'assets/alice-' + o.id + '-hat.png?v=35'; outfitHats[o.id] = im; }
+  const outfitProps = {};
+  for (const o of OUTFITS) outfitProps[o.id] = (o.props || []).map((p) => { const im = new Image(); im.src = 'assets/alice-' + o.id + '-' + p.id + '.png?v=36'; return { ...p, im }; });
+  // the wrapped present (shut, then with its lid flying off) for outfits that come gift-wrapped
+  const outfitWrap = {};
+  for (const o of OUTFITS) if (o.wrapped) outfitWrap[o.id] = ['present', 'present-open'].map((k) => { const im = new Image(); im.src = 'assets/alice-' + o.id + '-' + k + '.png?v=36'; return im; });
+  const UKEY = 'bookillion.unwrapped';
+  let unwrapped = [];
+  try { unwrapped = JSON.parse(localStorage.getItem(UKEY) || '[]'); } catch (e) {}
   const OKEY = 'bookillion.outfit';
   let outfit = 'classic';
-  try { const saved = localStorage.getItem(OKEY); if (outfitImgs[saved]) outfit = saved; } catch (e) {}
+  const isWrapped = (id) => { const o = OUTFITS.find((x) => x.id === id); return !!(o && o.wrapped && !unwrapped.includes(id)); };
+  try { const saved = localStorage.getItem(OKEY); if (outfitImgs[saved] && !isWrapped(saved)) outfit = saved; } catch (e) {}
   const aliceImgs = outfitImgs[outfit];
 
   /* ---- emote bubbles: how Alice is feeling, without touching her face */
@@ -246,12 +260,20 @@
     outfits: OUTFITS,
     outfitImgs,
     get outfit() { return outfit; },
-    // the current outfit's hat, when it comes off in a fall (null for outfits without one)
-    get hat() { const h = outfitHats[outfit]; return h && h.complete && h.naturalWidth ? h : null; },
-    // where the current outfit's head is in a hatless pose: [column, top row], or null
-    hatAt(pose) { const o = OUTFITS.find(x => x.id === outfit); return (o && o.hat && o.hat[pose]) || null; },
+    // what the current outfit has come off in this pose (a hat, a present…): [{ im, at: [column, row], float, i }]
+    propsFor(pose) {
+      return (outfitProps[outfit] || []).map((p, i) => ({ im: p.im, at: p.at[pose], float: p.float || 'hat', i }))
+        .filter((p) => p.at && p.im.complete && p.im.naturalWidth);
+    },
+    outfitWrap,
+    // a gift-wrapped outfit that hasn't been opened yet
+    isWrapped,
+    unwrap(id) {
+      if (!unwrapped.includes(id)) unwrapped.push(id);
+      try { localStorage.setItem(UKEY, JSON.stringify(unwrapped)); } catch (e) {}
+    },
     setOutfit(id) {
-      if (!outfitImgs[id]) return;
+      if (!outfitImgs[id] || isWrapped(id)) return;
       outfit = id; this.alice = outfitImgs[id];
       try { localStorage.setItem(OKEY, id); } catch (e) {}
     },
