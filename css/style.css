@@ -694,3 +694,34 @@ body.playing #tools .extra { display: none; }
 @keyframes hintWobble { 0%, 60%, 100% { transform: rotate(0); } 10% { transform: rotate(-7deg) scale(1.06); } 20% { transform: rotate(6deg) scale(1.06); } 30% { transform: rotate(-5deg); } 40% { transform: rotate(3deg); } 50% { transform: rotate(-1deg); } }
 @media (prefers-reduced-motion: reduce) { .hintBtn.nudge:not([hidden]):not(:disabled) { animation: none; box-shadow: 0 0 0 2px var(--gold); } }
 .hintBtn .bk { width: 16px; height: auto; margin-left: 6px; vertical-align: -4px; image-rendering: pixelated; }
+
+/* ---- Ezoic ads (as on Herdict). Sequel Pack owners see none (html.ad-free) and keep the full layout. ----
+   Wide screens: the side ads (160px) sit in the empty meadow beside the game, so the corner buttons move in
+   to leave at least 220px clear on each side. Under 1280px nothing changes. */
+@media (min-width: 1280px) {
+  html:not(.ad-free) { --side: max(220px, calc((100vw - 1600px) / 2)); }
+  html:not(.ad-free) #menuBtn { left: calc(14px + var(--side)); }
+  html:not(.ad-free) #tools { right: calc(14px + var(--side)); }
+}
+.side-ad { display: none; }
+@media (min-width: 1280px) and (min-height: 700px) {
+  html:not(.ad-free) .side-ad {
+    display: block !important; position: fixed !important; top: 0 !important; bottom: auto !important; margin: 0 !important;
+    z-index: 3 !important; width: 160px !important; min-height: 600px;
+  }
+  html:not(.ad-free) .side-ad-left { left: calc((var(--side, 220px) - 160px) / 2) !important; right: auto !important; }
+  html:not(.ad-free) .side-ad-right { right: calc((var(--side, 220px) - 160px) / 2) !important; left: auto !important; }
+}
+@media (max-height: 969px) { html:not(.ad-free) .side-ad-right { display: none !important; } }
+/* The anchor ad along the bottom: game.js measures its height into --anchor, and everything pinned to the
+   bottom (the start buttons, the answer box, the end card, the cookie banner) sits just above it. */
+#answerBar { bottom: calc(max(3.5vh, 14px) + var(--anchor, 0px)); }
+.startBottom { bottom: calc(max(4vh, 18px) + var(--anchor, 0px)); }
+#sBtn { bottom: calc(6vh + var(--anchor, 0px)); }
+#end { margin-top: calc(var(--anchor, 0px) / -2); }
+@media (max-width: 600px) {
+  .startBottom { bottom: calc(max(4vh, 24px, env(safe-area-inset-bottom)) + var(--anchor, 0px)); }
+  #end { max-height: calc(100dvh - 84px - var(--anchor, 0px)); }
+}
+/* phones that place the start buttons from the top: if the anchor ad would cover them, they sit just above it */
+.startBottom.lift { top: auto !important; bottom: calc(max(4vh, 18px) + var(--anchor, 0px)) !important; }

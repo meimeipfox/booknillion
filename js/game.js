@@ -367,7 +367,7 @@
       const r = await fetch('/api/sequel/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: G.day }) });
       const d = await r.json().catch(() => ({}));
       if (r.status === 401 && window.BK_ACCOUNT) { paintShop(); window.BK_ACCOUNT.needSignIn(SIGN_IN_TO_BUY); return; }
-      if (d.error === 'already_owned') { ownedSequel = true; paintShop('You already own the Sequel Pack. Enjoy!'); return; }
+      if (d.error === 'already_owned') { ownedSequel = true; goAdFree(); paintShop('You already own the Sequel Pack. Enjoy!'); return; }
       if (!r.ok || !d.url || !d.ident) throw new Error(d.error || 'checkout');
       try { localStorage.setItem(PENDING, JSON.stringify({ ident: d.ident, day: G.day, at: Date.now() })); } catch (e) { /* private mode */ }
       if (window.gtag) gtag('event', 'begin_checkout', { currency: 'USD', value: SEQUEL_USD, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
@@ -391,7 +391,7 @@
         if (d.paid) {
           try { localStorage.setItem('bookillion.sequel', 'owned'); localStorage.removeItem(PENDING); } catch (e) {}
           if (window.gtag) gtag('event', 'purchase', { transaction_id: p.ident, currency: 'USD', value: SEQUEL_USD, items: [{ item_id: 'sequel', item_name: 'Sequel Pack' }] });
-          ownedSequel = true;
+          ownedSequel = true; goAdFree();
           paintShop('Thank you! The Sequel Pack is yours for life: a new sequel every day.');
           showShop();
           return;
@@ -1429,7 +1429,42 @@
   }
 
   /* ------------------------------------------------------------ wiring */
+  // ---- Ezoic ads (as on Herdict) ----
+  // The anchor ad along the bottom: its height goes into --anchor, and the answer box, start buttons and end card
+  // sit just above it (css). Measured every 1.5 s, since the ad arrives (and changes size) whenever Ezoic likes.
+  const OURS = '#start, #end, #hud, #answerBar, #result, #tools, #menuBtn, #ckBanner, #err, #surprise, dialog, canvas, .screen, .card, .floater';
+  function anchorHeight() {
+    let top = innerHeight;
+    for (const x of [0.3, 0.5, 0.7].map((f) => innerWidth * f)) {
+      for (const el of document.elementsFromPoint(x, innerHeight - 3)) {
+        if (el === document.body || el === document.documentElement || el.closest(OURS)) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 250 || r.height < 30 || r.height > 250 || r.bottom < innerHeight - 4) continue;
+        top = Math.min(top, r.top);
+      }
+    }
+    return Math.ceil(innerHeight - top);
+  }
+  function checkAnchor() {
+    const root = document.documentElement.style, px = (document.documentElement.classList.contains('ad-free') ? 0 : anchorHeight()) + 'px';
+    if (root.getPropertyValue('--anchor') !== px) root.setProperty('--anchor', px);
+    // phones that place the start buttons from the top: lift them above the ad if it would cover them
+    const sb = document.querySelector('.startBottom');
+    if (sb) { sb.classList.remove('lift'); if (parseInt(px, 10) && sb.getBoundingClientRect().bottom > innerHeight - parseInt(px, 10) - 8) sb.classList.add('lift'); }
+  }
+  // Sequel Pack owners get no ads, from the moment it's theirs (not just from the next visit)
+  function goAdFree() {
+    if (document.documentElement.classList.contains('ad-free')) return;
+    document.documentElement.classList.add('ad-free');
+    const ez = window.ezstandalone;
+    if (ez && ez.cmd) ez.cmd.push(() => { try { ez.setEzoicAnchorAd && ez.setEzoicAnchorAd(false); ez.destroyAll && ez.destroyAll(); } catch (e) {} });
+    for (const el of document.querySelectorAll('.side-ad')) el.remove();
+    checkAnchor();
+  }
+
   function init() {
+    setInterval(checkAnchor, 1500); addEventListener('resize', checkAnchor);
+    if (hasSequel()) goAdFree();
     tickNext(); setInterval(tickNext, 1000);
     // opened from a friend's shared fall (bookillion.com/fall?…): it's just the game, so show the plain address
     if (location.pathname === '/fall') history.replaceState(null, '', '/');
@@ -1590,6 +1625,7 @@
       if ((R_.BOOKS.outfits[S.outfit] || 0) > 0 && !ownedOutfits.has(S.outfit)) S.setOutfit('classic');
       if (G.repaintOutfits) G.repaintOutfits();
       paintShop();
+      if (hasSequel()) { try { localStorage.setItem('bookillion.sequel', 'owned'); } catch (e) {} goAdFree(); }
       if (!had && hasSequel() && G.state === 'start') toast('\u2726 Your Sequel Pack is unlocked on this device');
     },
   };

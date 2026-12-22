@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Ezoic (its setup: consent scripts first, then the header script, at the top of <head> on every page).
+  <!-- Ezoic (its setup: consent scripts first, then the header script, at the top of <head> on every page), as on Herdict.
        Ezoic's consent message is the one cookie question in the UK, the EU and nearby; js/consent.js passes its answer
-       to Google Analytics. Full-screen (vignette) ads are off, so a fall is never interrupted. -->
+       to Google Analytics. Full-screen (vignette) ads are always off, so a fall is never interrupted. Ads only start with
+       showAds() (end of <body>); Sequel Pack owners get no ads at all (html.ad-free, and every ad format off). -->
   <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
   <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
   <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
-  <script>window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || []; ezstandalone.cmd.push(function () { ezstandalone.config({ disableInterstitial: true }); });</script>
+  <script>window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || []; (function () { var adFree = false; try { adFree = !!localStorage.getItem('bookillion.sequel'); } catch (e) {} if (adFree) document.documentElement.classList.add('ad-free'); ezstandalone.cmd.push(adFree ? function () { ezstandalone.config({ disableInterstitial: true, disableVideo: true, disableLeftSideRail: true, disableRightSideRail: true, disableSidebarFloating: true }); ezstandalone.setEzoicAnchorAd(false); } : function () { ezstandalone.config({ disableInterstitial: true }); }); })();</script>
   <script src="//ezoicanalytics.com/analytics.js"></script>
   <!-- Consent Mode v2: analytics and ad cookies start off in the EEA, UK and Switzerland until the player accepts
        (Ezoic's consent message asks, and js/consent.js passes the answer on); on elsewhere. A saved choice is applied before the Google tag loads. -->
@@ -114,7 +115,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/pages.css?v=2">
+  <link rel="stylesheet" href="css/pages.css?v=3">
 </head>
 <body>
   <header class="top">
@@ -140,6 +141,24 @@
     <nav aria-label="Site"><a href="about.html" aria-current="page">About</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" data-consent-open>Cookies</a></nav>
     <small>© 2026 Bookillion · Made by two people who love books</small>
   </footer>
-  <script src="js/consent.js?v=2" defer></script>
+  <script src="js/consent.js?v=3" defer></script>
+  <!-- Ezoic: side ads in the empty space beside the game on wide screens (css: .side-ad), then start the ads.
+       Sequel Pack owners (html.ad-free) never get this call. Slot numbers are Bookillion's placeholders in Ezoic. -->
+  <script>
+  (function () {
+    if (document.documentElement.classList.contains('ad-free')) return;
+    var SLOTS = { left: 0, right: 0 };   // Ezoic placeholder ids for the side ads (0: not set up yet)
+    var wide = matchMedia('(min-width:1280px) and (min-height:700px)').matches, sides = [];
+    if (wide && SLOTS.left) sides.push(['left', SLOTS.left]);
+    if (wide && SLOTS.right && innerHeight >= 970) sides.push(['right', SLOTS.right]);
+    sides.forEach(function (s) {
+      var box = document.createElement('div');
+      box.className = 'side-ad side-ad-' + s[0];
+      box.innerHTML = '<div id="ezoic-pub-ad-placeholder-' + s[1] + '"></div>';
+      document.body.appendChild(box);
+    });
+    ezstandalone.cmd.push(function () { ezstandalone.showAds(); });
+  })();
+  </script>
 </body>
 </html>

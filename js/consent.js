@@ -24,7 +24,7 @@
   }
 
   var css = '' +
-    '#ckBanner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;width:min(560px,calc(100vw - 24px));box-sizing:border-box;' +
+    '#ckBanner{position:fixed;left:50%;bottom:calc(16px + var(--anchor, 0px));transform:translateX(-50%);z-index:9999;width:min(560px,calc(100vw - 24px));box-sizing:border-box;' +
     'background:rgba(26,16,34,.96);border:3px solid #f1c34a;box-shadow:6px 6px 0 rgba(0,0,0,.4);color:#fbeee4;padding:16px 18px 18px;' +
     'font:19px/1.35 "VT323",ui-monospace,monospace;text-align:left}' +
     '#ckBanner[hidden]{display:none}' +
