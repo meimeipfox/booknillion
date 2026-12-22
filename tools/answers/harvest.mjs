@@ -101,7 +101,7 @@ export const HARVEST = {
       .map((cat) => ({ cat, host: 'disney.fandom.com', depth: 1, skip: SKIP, minus: ['Songs introduced in remakes', 'Non-Disney songs'] }))],
 
   /* ---- daily: tales, rhymes and myths ---- */
-  'fairy-tale-titles': [{ cat: 'Fairy tales', depth: 1, skip: SKIP + '|characters|tropes|films|operas|ballets|adaptations|collections|writers|scholars|motifs|types|jack tales|recurrent elements|works about|works based|one thousand|illustrators' }],
+  'fairy-tale-titles': [{ cat: 'Fairy tales', depth: 1, skip: SKIP + '|characters|tropes|films|operas|ballets|adaptations|collections|writers|scholars|motifs|types|recurrent elements|works about|works based|illustrators' }],
   'nursery-rhymes': [{ cat: 'English nursery rhymes' }, { cat: 'Nursery rhymes', depth: 2, skip: SKIP + '|collections|writers|characters|television|films|albums|songs|books' }],
   'aesop-fables': [{ cat: "Aesop's Fables" }],
   'norse-mythology': ['Norse gods', 'Æsir', 'Vanir', 'Jötnar', 'Creatures in Norse mythology', 'Norse goddesses'].map((cat) => ({ cat })),
@@ -192,7 +192,7 @@ export const OFF = {
   'legendary-heroes': '^(Hero\'s journey|Labours of Hercules|Tower of Hercules|Colonel Tomb|Nine Worthies|Hermes Trismegistus)$|^(Apollo|David)$',
   'japanese-folklore': '^(Huli jing|Elekid)$|^(Touhou Project|Weasel)$',
   'holiday-folklore-figures': '^(Robin Hood)$',
-  'kinds-bears': '^(Maisy Mouse|Adil Akyuz|Mr\\.? Haney)$|^(Fuwa|Ursa Major)$',
+  'kinds-bears': '^(Maisy Mouse|Adil Akyuz|Mr\\.? Haney)$|^(Fuwa|Ursa Major|Miga, Quatchi, Sumi and Mukmuk)$',
   'egyptian-gods': '^Ancient Egyptian deities$',
   'greek-heroes': '^Lives of Jason and Medea$|^(Ganymede|Hyacinth)$',
   'shrek-chars': 'Former Lives$',
@@ -208,7 +208,9 @@ export const OFF = {
   // index pages of the Hunger Games wiki, and Ripred, who is from Gregor the Overlander
   'chars-hunger-games': '^(District \\d+ .*|Career Tribute|Capitol families|Escort|Mentor|Rebels|The Government of Panem|The Newcomers|Tribute|Victor|Squad 451|Avox|Morphlings|Female morphling|Male morphling|(First|Second) \\w+ (child|son)|The Snows. cook|Ripred)$',
   // films, rides and things that came in with the novels' and ghost stories' categories
-  'books-scary': '^(Pirates of the Caribbean.*|Flying Dutchman|Der fliegende Holländer.*|De Vliegende Hollander|Flying Dutch|Pandora and the Flying Dutchman|SpongeBob.*|Castaways of the Flying Dutchman|Death Came Through a Phantom Ship|Audition|Lifeforce|Pulse|Nosferatu|Bram Stoker.s Dracula|Eyes Without a Face|Witchfinder General|One Missed Call|Cemetery Man|Berlin Syndrome|Muppets Haunted Mansion|The Haunted Mansion|Haunted Mansion Holiday|Phantom Manor|Mystic Manor|Hatbox Ghost|Grim Grinning Ghosts|Bats Day in the Fun Park|Davy Jones|Ichabod Crane|Old Dutch Church of Sleepy Hollow|Jack-o.-lantern|Jack O.The Lantern|Don Juan|Don Juanism|Dybbuk box|Tarot|Pepper.s ghost|Magical creatures in Harry Potter|Battle of White Plains|Woodside Store|Morris Ranch, Texas|The Penguin Podcast|The NoSleep Podcast|Pseudopod|Works based on the Amityville haunting|Ouvertüre.*|Mashup novel|Being Human novels|Twilight)$',
+  'books-scary': '^(Pirates of the Caribbean.*|Flying Dutchman|Der fliegende Holländer.*|De Vliegende Hollander|Flying Dutch|Pandora and the Flying Dutchman|SpongeBob.*|Castaways of the Flying Dutchman|Death Came Through a Phantom Ship|Audition|Lifeforce|Pulse|Nosferatu|Bram Stoker.s Dracula|Eyes Without a Face|Witchfinder General|One Missed Call|Cemetery Man|Berlin Syndrome|Muppets Haunted Mansion|The Haunted Mansion|Haunted Mansion Holiday|Phantom Manor|Mystic Manor|Hatbox Ghost|Grim Grinning Ghosts|Bats Day in the Fun Park|Davy Jones|Ichabod Crane|Old Dutch Church of Sleepy Hollow|Jack-o.-lantern|Jack O.The Lantern|Don Juan|Don Juanism|Dybbuk box|Tarot|Pepper.s ghost|Magical creatures in Harry Potter|Battle of White Plains|Woodside Store|Morris Ranch, Texas|The Penguin Podcast|The NoSleep Podcast|Pseudopod|Works based on the Amityville haunting|Ouvertüre.*|Mashup novel|Being Human novels|Twilight)$' +
+    // novels the categories file under ghosts or horror that nobody would call scary
+    '|^(Wuthering Heights|The Hunchback of Notre-Dame|Never Let Me Go|The Lovely Bones|Northanger Abbey|The BFG|The Glass Hotel|Shoeless Joe|Galápagos|Xeelee Sequence|Dirk Gently.s Holistic Detective Agency|Zuleika Dobson|Swamplandia!|The Alchemist|Dead Souls|Comical History of the States and Empires of the Moon|The Blazing World|Foe|Saving Fish from Drowning|Dona Flor and Her Two Husbands|Ghostwritten|Grief Is the Thing with Feathers|The Andromeda Strain)$',
 };
 
 // other names (redirects, Wikidata aliases) checked by hand and found to be someone or something else; regex on the name

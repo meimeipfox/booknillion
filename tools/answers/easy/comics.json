@@ -2176,6 +2176,14 @@
    {
     "t": "Silver Samurai",
     "a": []
+   },
+   {
+    "t": "Namor",
+    "a": [
+     "Namor the Sub-Mariner",
+     "Sub-Mariner"
+    ],
+    "w": 0.1
    }
   ]
  },
