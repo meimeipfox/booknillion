@@ -38,7 +38,7 @@ export const HARVEST = {
     { cat: 'Unseen characters', host: 'peanuts.fandom.com' }],
   'hogwarts-staff': [{ cat: 'Professors', host: 'harrypotter.fandom.com' }, { cat: 'Hogwarts Headmasters and Headmistresses', host: 'harrypotter.fandom.com' },
     { cat: 'Hogwarts employees', host: 'harrypotter.fandom.com', depth: 1, skip: 'unidentified|images' }],
-  'hp-objects': [{ cat: 'Magical objects', host: 'harrypotter.fandom.com' }],
+  'hp-objects': [{ cat: 'Magical objects', host: 'harrypotter.fandom.com', depth: 1, skip: SKIP }],
   'hp-places': [{ cat: 'Hogwarts locations', host: 'harrypotter.fandom.com' }, { cat: 'Wizarding locations', host: 'harrypotter.fandom.com' }],
   'hp-creatures': [{ cat: 'Beasts', host: 'harrypotter.fandom.com', depth: 1, skip: SKIP + '|individual' }, { cat: 'Beings', host: 'harrypotter.fandom.com', depth: 1, skip: SKIP + '|individual' }],
 
@@ -65,7 +65,7 @@ export const HARVEST = {
   'wizards-witches': [{ cat: 'Fictional wizards', depth: 1, skip: SKIP }, { cat: 'Fictional witches', depth: 1, skip: SKIP }],
   'vampires': [{ cat: 'Fictional vampires', depth: 1, skip: SKIP }],
   'detectives': ['Fictional private investigators', 'Fictional amateur detectives', 'Fictional police detectives', 'Fictional detectives'].map((cat) => ({ cat })),
-  'dogs': [{ cat: 'Fictional dogs', depth: 1, skip: SKIP }],
+  'dogs': [{ cat: 'Fictional dogs', depth: 2, skip: SKIP + '|films|television|video|novels|books|comics' }],
   'monsters': [{ cat: 'Fictional monsters', depth: 1, skip: SKIP }],
   'kinds-ghosts': [{ cat: 'Fictional ghosts' }],
   'kinds-robots': [{ cat: 'Fictional robots', depth: 1, skip: SKIP }, { cat: 'Fictional androids' }],
@@ -84,18 +84,24 @@ export const HARVEST = {
   'batman-villains': [{ cat: 'Villains', host: 'batman.fandom.com' }],
   'spiderman-villains': [{ cat: 'Villains', host: 'spiderman.fandom.com' }],
   'superhero-teams': [{ cat: 'Marvel Comics superhero teams' }, { cat: 'DC Comics superhero teams' }],
-  'comic-places': [{ cat: 'DC Comics locations', depth: 1, skip: SKIP }, { cat: 'Marvel Comics locations', depth: 1, skip: SKIP }],
+  'comic-places': [{ cat: 'DC Comics locations', depth: 1, skip: SKIP }, { cat: 'Marvel Comics locations', depth: 1, skip: SKIP },
+    { cat: 'Fictional locations in comics', depth: 1, skip: SKIP }, { cat: 'DC Comics planets' }, { cat: 'Marvel Comics dimensions' }].map((s) => ({ ...s,
+    drop: 'Cinematic Universe|Animated Movie Universe|\\((comic book|[^)]*graphic novel series|novel|film|TV series)\\)$|^Earth X$|^Marvel (Mangaverse|1602)$|^(Days of Future Past|House of M|Age of Apocalypse|Abadazad|Ninja High School|Apartment 3-G|Bloom County|DC One Million)$' })),
   'manga-series': [{ cat: 'Shōnen manga' }, { cat: 'Shōjo manga' }, { cat: 'Seinen manga' }, { cat: 'Josei manga' }],
   'superhero-movies': [{ cat: 'Films based on Marvel Comics', depth: 1, skip: SKIP + '|soundtrack|cast' }, { cat: 'Films based on DC Comics', depth: 1, skip: SKIP + '|soundtrack|cast' }],
 
   /* ---- daily: Disney (the Disney wiki, minus the brands Disney bought) ---- */
   'disney-princesses': [{ cat: 'Disney Princess characters' }, { cat: 'Princesses', host: 'disney.fandom.com', minus: NOT_DISNEY }],
   'disney-heroes': [{ cat: 'Princes', host: 'disney.fandom.com', minus: NOT_DISNEY }],
-  'disney-songs': [{ cat: 'Disney songs', depth: 1, skip: SKIP + '|albums|soundtracks|singers' }],
+  // the Disney wiki's songs from the animated films ("Married Life" from Up isn't in Wikipedia's Disney songs), not the remakes' new songs
+  'disney-songs': [{ cat: 'Disney songs', depth: 1, skip: SKIP + '|albums|soundtracks|singers' },
+    ...['Songs in the Disney animated features canon', 'Pixar songs', 'A Goofy Movie songs', 'The Nightmare Before Christmas songs', 'The Tigger Movie songs',
+      'Winnie the Pooh (film) songs', "Piglet's Big Movie songs", "Pooh's Grand Adventure: The Search for Christopher Robin songs"]
+      .map((cat) => ({ cat, host: 'disney.fandom.com', depth: 1, skip: SKIP, minus: ['Songs introduced in remakes', 'Non-Disney songs'] }))],
 
   /* ---- daily: tales, rhymes and myths ---- */
   'fairy-tale-titles': [{ cat: 'Fairy tales', depth: 1, skip: SKIP + '|characters|tropes|films|operas|ballets|adaptations|collections|writers|scholars|motifs|types' }],
-  'nursery-rhymes': [{ cat: 'English nursery rhymes' }, { cat: 'Nursery rhymes', depth: 1, skip: SKIP + '|collections|writers|characters' }],
+  'nursery-rhymes': [{ cat: 'English nursery rhymes' }, { cat: 'Nursery rhymes', depth: 2, skip: SKIP + '|collections|writers|characters|television|films|albums|songs|books' }],
   'aesop-fables': [{ cat: "Aesop's Fables" }],
   'norse-mythology': ['Norse gods', 'Æsir', 'Vanir', 'Jötnar', 'Creatures in Norse mythology', 'Norse goddesses'].map((cat) => ({ cat })),
   'egyptian-gods': [{ cat: 'Egyptian gods' }, { cat: 'Egyptian goddesses' }, { cat: 'Egyptian deities' }],
@@ -108,11 +114,11 @@ export const HARVEST = {
 
   /* ---- Sequel Pack ---- */
   'chars-austen': [{ cat: 'Jane Austen characters', depth: 1, skip: SKIP }],
-  'chars-dickens': [{ cat: 'Charles Dickens characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'dickens.fandom.com', depth: 1, skip: SKIP }],
+  'chars-dickens': [{ cat: 'Charles Dickens characters', depth: 2, skip: SKIP }, { cat: 'Characters', host: 'dickens.fandom.com', depth: 1, skip: SKIP }],
   'chars-shakespeare': [{ cat: 'Shakespearean characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'shakespeare.fandom.com', depth: 1, skip: SKIP }],
   'chars-discworld': [{ cat: 'Discworld characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'discworld.fandom.com', depth: 1, skip: SKIP }],
   'chars-christie': [{ cat: 'Agatha Christie characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'agathachristie.fandom.com', depth: 1, skip: SKIP }],
-  'picture-books': [{ cat: 'Picture books' }, { cat: 'American picture books' }, { cat: 'British picture books' }],
+  'picture-books': [{ cat: 'Picture books', depth: 1, skip: SKIP + '|illustrators|authors|awards|publishers' }, { cat: 'American picture books' }, { cat: 'British picture books' }],
   'got-places': [{ cat: 'Locations', host: 'iceandfire.fandom.com' }, { cat: 'Castles', host: 'iceandfire.fandom.com' }, { cat: 'Cities', host: 'iceandfire.fandom.com' }],
   'bond-characters': [{ cat: 'Bond girls' }, { cat: 'Allies', host: 'jamesbond.fandom.com' }],
   'superman-villains': [{ cat: 'Villains', host: 'superman.fandom.com', depth: 1, skip: SKIP }],
@@ -124,11 +130,13 @@ export const HARVEST = {
   'christmas-stories': [{ cat: 'Christmas novels' }, { cat: 'Christmas short stories' }, { cat: "Christmas children's books" }],
   'kinds-ships': [{ cat: 'Fictional ships', depth: 1, skip: SKIP }, { cat: 'Fictional spacecraft', depth: 1, skip: SKIP }, { cat: 'Star Wars spacecraft' }],
   'kinds-places': ['Fictional countries', 'Fictional kingdoms', 'Fictional continents', 'Fictional islands', 'Fictional city-states'].map((cat) => ({ cat, depth: 1, skip: SKIP })),
-  'kinds-spies': [{ cat: 'Fictional spies', depth: 1, skip: SKIP }],
+  'kinds-spies': [{ cat: 'Fictional spies', depth: 2, skip: SKIP + '|films|television|novels|books|video' }],
+  'sidekicks': [{ cat: 'Sidekicks', host: 'dc.fandom.com' }],
+  'dystopian-books': [{ cat: 'Dystopian novels', depth: 1, skip: SKIP + '|authors|films|television' }],
   'roman-gods': [{ cat: 'Roman gods' }, { cat: 'Roman goddesses' }, { cat: 'Roman deities' }],
   'cryptids': [{ cat: 'Cryptids', depth: 1, skip: SKIP + '|cryptozoologists|hoaxes' }, { cat: 'Lake monsters' }, { cat: 'Sea monsters' }],
   'arabian-nights': [{ cat: 'One Thousand and One Nights characters' }, { cat: 'One Thousand and One Nights', depth: 1, skip: SKIP + '|films|adaptations|translators' }],
-  'legendary-heroes': [{ cat: 'Heroes in mythology and legend', depth: 1, skip: SKIP + '|greek' }],
+  'legendary-heroes': [{ cat: 'Heroes in mythology and legend', depth: 2, skip: SKIP + '|greek|films|television|video|novels|comics|albums|songs' }],
   'mythical-places': [{ cat: 'Mythological places', depth: 1, skip: SKIP }],
   'trojan-war': [{ cat: 'Characters in the Iliad' }, { cat: 'People of the Trojan War' }, { cat: 'Achaean Leaders' }, { cat: 'Trojans' }],
   'japanese-folklore': [{ cat: 'Yōkai', depth: 1, skip: SKIP }, { cat: 'Japanese legendary creatures' }],
@@ -193,7 +201,7 @@ export const HUMAN = 'Q5';
 export const WORK = new Set(['Q11424', 'Q202866', 'Q24869', 'Q506240', 'Q24862', 'Q24856', 'Q482994', 'Q208569', 'Q7366', 'Q134556', 'Q105543609',
   'Q5398426', 'Q581714', 'Q63952888', 'Q15416', 'Q21191270', 'Q7889', 'Q7058673', 'Q215380', 'Q2088357', 'Q4830453', 'Q43229', 'Q2743', 'Q1344', 'Q3305213', 'Q196600']);
 export const PEOPLE_OK = new Set(['japanese-folklore', 'arabian-nights', 'legendary-heroes', 'holiday-folklore-figures', 'christmas-characters', 'king-arthur', 'trojan-war', 'greek-heroes']);
-export const WORKS_OK = new Set(['books-scary', 'books-kids-series', 'picture-books', 'christmas-stories', 'fairy-tale-titles', 'nursery-rhymes', 'aesop-fables',
+export const WORKS_OK = new Set(['dystopian-books', 'books-scary', 'books-kids-series', 'picture-books', 'christmas-stories', 'fairy-tale-titles', 'nursery-rhymes', 'aesop-fables',
   'disney-songs', 'manga-series', 'comic-strips', 'superhero-movies', 'famous-graphic-novels', 'european-comics']);
 
 // a Wikidata label that isn't what anyone calls the character (the item behind "Miss Trunchbull" is labelled "Madame Legourdin"):

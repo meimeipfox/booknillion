@@ -2623,6 +2623,137 @@
    {
     "t": "Tippy-Toe",
     "a": []
+   },
+   {
+    "t": "Cassandra Cain",
+    "a": [
+     "Cassandra Cain Batgirl",
+     "Orphan"
+    ]
+   },
+   {
+    "t": "Duke Thomas",
+    "a": [
+     "The Signal"
+    ]
+   },
+   {
+    "t": "Falcon (comics)",
+    "a": [
+     "Falcon",
+     "Sam Wilson"
+    ]
+   },
+   {
+    "t": "Wong (Marvel Comics)",
+    "a": [
+     "Wong"
+    ]
+   },
+   {
+    "t": "Lockheed (character)",
+    "a": [
+     "Lockheed"
+    ]
+   },
+   {
+    "t": "Lockjaw (character)",
+    "a": [
+     "Lockjaw"
+    ]
+   },
+   {
+    "t": "Etta Candy",
+    "a": []
+   },
+   {
+    "t": "Fantasio",
+    "a": []
+   },
+   {
+    "t": "Rantanplan",
+    "a": []
+   },
+   {
+    "t": "Woozy Winks",
+    "a": []
+   },
+   {
+    "t": "Doiby Dickles",
+    "a": []
+   },
+   {
+    "t": "Wing (DC Comics)",
+    "a": [
+     "Wing"
+    ]
+   },
+   {
+    "t": "Snapper Carr",
+    "a": []
+   },
+   {
+    "t": "Beppo the Super-Monkey",
+    "a": [
+     "Beppo"
+    ]
+   },
+   {
+    "t": "Streaky the Supercat",
+    "a": [
+     "Streaky"
+    ]
+   },
+   {
+    "t": "Comet the Super-Horse",
+    "a": [
+     "Comet"
+    ]
+   },
+   {
+    "t": "Nightwing",
+    "a": []
+   },
+   {
+    "t": "Red Hood",
+    "a": []
+   },
+   {
+    "t": "Arsenal (DC Comics)",
+    "a": [
+     "Arsenal"
+    ]
+   },
+   {
+    "t": "Mia Dearden",
+    "a": [
+     "Speedy (Mia Dearden)"
+    ]
+   },
+   {
+    "t": "Harley Quinn",
+    "a": [
+     "Harleen Quinzel"
+    ],
+    "w": 0.3
+   },
+   {
+    "t": "Rocket Raccoon",
+    "a": [
+     "Rocket"
+    ],
+    "w": 0.1
+   },
+   {
+    "t": "Hit-Girl",
+    "a": [
+     "Hit Girl"
+    ],
+    "w": 0.3
+   },
+   {
+    "t": "Spoiler (comics)",
+    "a": []
    }
   ]
  },
@@ -4733,6 +4864,245 @@
    {
     "t": "Mimicry",
     "a": []
+   },
+   {
+    "t": "Regeneration (biology)",
+    "a": [
+     "Regeneration",
+     "Regenerating"
+    ],
+    "w": 0.2
+   },
+   {
+    "t": "Mind control",
+    "a": [
+     "Mind controlling",
+     "Controlling minds"
+    ]
+   },
+   {
+    "t": "Cryokinesis",
+    "a": [
+     "Ice powers",
+     "Ice control",
+     "Freezing",
+     "Ice manipulation"
+    ]
+   },
+   {
+    "t": "Electrokinesis",
+    "a": [
+     "Electricity control",
+     "Lightning powers",
+     "Electric powers",
+     "Electricity manipulation"
+    ]
+   },
+   {
+    "t": "Weather control",
+    "a": [
+     "Weather manipulation",
+     "Controlling the weather",
+     "Weather powers"
+    ]
+   },
+   {
+    "t": "Aerokinesis",
+    "a": [
+     "Wind control",
+     "Air control",
+     "Air manipulation"
+    ]
+   },
+   {
+    "t": "Invulnerability",
+    "a": [
+     "Invincibility",
+     "Indestructibility",
+     "Bulletproof"
+    ]
+   },
+   {
+    "t": "Superintelligence",
+    "a": [
+     "Super intelligence",
+     "Super genius"
+    ]
+   },
+   {
+    "t": "Heat vision",
+    "a": [
+     "Laser eyes",
+     "Laser vision",
+     "Eye beams",
+     "Optic blasts"
+    ]
+   },
+   {
+    "t": "Hypnosis",
+    "a": [
+     "Hypnotism",
+     "Hypnotizing"
+    ],
+    "w": 0.3
+   },
+   {
+    "t": "Eidetic memory",
+    "a": [
+     "Photographic memory",
+     "Perfect memory"
+    ],
+    "w": 0.5
+   },
+   {
+    "t": "Spider-sense",
+    "a": [
+     "Spidey sense",
+     "Spider sense",
+     "Danger sense"
+    ]
+   },
+   {
+    "t": "Necromancy",
+    "a": [
+     "Raising the dead",
+     "Resurrection"
+    ],
+    "w": 0.3
+   },
+   {
+    "t": "Spirit possession",
+    "a": [
+     "Possession",
+     "Body possession"
+    ],
+    "w": 0.3
+   },
+   {
+    "t": "Empathy",
+    "a": [
+     "Empath",
+     "Empathic powers"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Elasticity (physics)",
+    "a": [
+     "Elasticity",
+     "Stretching",
+     "Stretchiness",
+     "Super stretching"
+    ],
+    "w": 0.2
+   },
+   {
+    "t": "Technopathy",
+    "a": [
+     "Technology control",
+     "Machine control"
+    ]
+   },
+   {
+    "t": "Reality warping",
+    "a": [
+     "Reality manipulation",
+     "Reality bending"
+    ]
+   },
+   {
+    "t": "Photokinesis",
+    "a": [
+     "Light manipulation",
+     "Light control"
+    ]
+   },
+   {
+    "t": "Geokinesis",
+    "a": [
+     "Earth control",
+     "Earth manipulation",
+     "Earthbending"
+    ]
+   },
+   {
+    "t": "Magnetokinesis",
+    "a": [
+     "Magnetism",
+     "Magnetic powers",
+     "Magnetism control",
+     "Magnetic manipulation"
+    ]
+   },
+   {
+    "t": "Self-replication",
+    "a": [
+     "Duplication",
+     "Cloning yourself",
+     "Self-duplication"
+    ],
+    "w": 0.3
+   },
+   {
+    "t": "Chronokinesis",
+    "a": [
+     "Time manipulation",
+     "Time control",
+     "Stopping time",
+     "Freezing time"
+    ]
+   },
+   {
+    "t": "Superhuman senses",
+    "a": [
+     "Super senses",
+     "Enhanced senses",
+     "Super hearing",
+     "Super smell"
+    ]
+   },
+   {
+    "t": "Wall-crawling",
+    "a": [
+     "Wall crawling",
+     "Climbing walls",
+     "Wallcrawling"
+    ]
+   },
+   {
+    "t": "Mind reading",
+    "a": [
+     "Reading minds"
+    ]
+   },
+   {
+    "t": "Energy projection",
+    "a": [
+     "Energy blasts",
+     "Energy beams"
+    ]
+   },
+   {
+    "t": "Sonic scream",
+    "a": [
+     "Super scream",
+     "Sonic cry",
+     "Canary Cry"
+    ]
+   },
+   {
+    "t": "Water breathing",
+    "a": [
+     "Breathing underwater",
+     "Underwater breathing"
+    ]
+   },
+   {
+    "t": "Super breath",
+    "a": [
+     "Freeze breath",
+     "Ice breath"
+    ]
    }
   ]
  },
