@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Ezoic (its setup: consent scripts first, then the header script, at the top of <head> on every page).
+       Ezoic's consent message is the one cookie question in the UK, the EU and nearby; js/consent.js passes its answer
+       to Google Analytics. Full-screen (vignette) ads are off, so a fall is never interrupted. -->
+  <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
+  <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
+  <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
+  <script>window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || []; ezstandalone.cmd.push(function () { ezstandalone.config({ disableInterstitial: true }); });</script>
+  <script src="//ezoicanalytics.com/analytics.js"></script>
   <!-- Consent Mode v2: analytics and ad cookies start off in the EEA, UK and Switzerland until the player accepts
-       (js/consent.js shows the banner); on elsewhere. A saved choice is applied before the Google tag loads. -->
+       (Ezoic's consent message asks, and js/consent.js passes the answer on); on elsewhere. A saved choice is applied before the Google tag loads. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -115,6 +123,6 @@
     <nav aria-label="Site"><a href="about.html">About</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html" aria-current="page">Terms</a><a href="#" data-consent-open>Cookies</a></nav>
     <small>© 2026 Bookillion · Made by two people who love books</small>
   </footer>
-  <script src="js/consent.js?v=1" defer></script>
+  <script src="js/consent.js?v=2" defer></script>
 </body>
 </html>

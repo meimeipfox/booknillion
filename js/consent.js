@@ -1,7 +1,9 @@
 // Cookie consent for Google Analytics (Google Consent Mode v2).
 // The defaults are set in each page's <head> before the Google tag loads: denied in the EEA, UK and Switzerland,
-// granted elsewhere. This file shows the banner, saves the player's choice and passes it to Google.
-// Anything with [data-consent-open] reopens the banner so the choice can be changed at any time.
+// granted elsewhere. Where Ezoic's consent message runs (the UK, the EU and nearby), its answer decides Google
+// Analytics too, read through the standard TCF API, so players are asked once. If Ezoic's message hasn't loaded
+// after a few seconds, our own banner asks instead, as before.
+// Anything with [data-consent-open] reopens the choice (Ezoic's message, or our banner) at any time.
 (function () {
   var KEY = 'bookillion.consent';
   var gtag = window.gtag || function () { (window.dataLayer = window.dataLayer || []).push(arguments); };
@@ -60,7 +62,40 @@
     return banner;
   }
 
-  function open() {
+  // Ezoic's consent message (TCF v2). Analytics counts a visit only with consent to storing information on the
+  // device (purpose 1) and to measuring content (purpose 8), as on Herdict; the ad signals follow the ad purposes.
+  var cmpRuns = false;
+  function fromCmp(data, ok) {
+    if (!ok || !data || !data.gdprApplies) return;
+    cmpRuns = true;
+    if (banner) banner.hidden = true;
+    if (data.eventStatus !== 'tcloaded' && data.eventStatus !== 'useractioncomplete') return;
+    var c = (data.purpose && data.purpose.consents) || {};
+    var g = function (yes) { return yes ? 'granted' : 'denied'; };
+    var analytics = !!(c[1] && c[8]);
+    gtag('consent', 'update', {
+      analytics_storage: g(analytics), ad_storage: g(c[1]), ad_user_data: g(c[1] && c[7]), ad_personalization: g(c[3] && c[4])
+    });
+    try { localStorage.setItem(KEY, analytics ? 'granted' : 'denied'); } catch (e) { /* this visit only */ }
+    if (!analytics) {
+      // said no (or changed their mind): take away the cookies Analytics already set
+      document.cookie.split(';').forEach(function (ck) {
+        var name = ck.split('=')[0].trim();
+        if (/^_ga/.test(name)) ['', '; domain=.' + location.hostname].forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      });
+    }
+  }
+  (function listen(tries) {
+    if (typeof window.__tcfapi === 'function') { try { window.__tcfapi('addEventListener', 2, fromCmp); } catch (e) {} }
+    else if (tries < 40) setTimeout(function () { listen(tries + 1); }, 100);
+  })(0);
+
+  function open(ev) {
+    if (cmpRuns && window.ezCMP && typeof window.ezCMP.generateCMPFromPrivacyCenter === 'function') {
+      try { window.ezCMP.generateCMPFromPrivacyCenter(ev); return; } catch (e) { /* fall back to our banner */ }
+    }
     // close any open modal first, or its backdrop would cover the banner
     var dl = document.querySelectorAll('dialog[open]');
     for (var i = 0; i < dl.length; i++) dl[i].close();
@@ -71,15 +106,18 @@
   window.bkConsent = { open: open };
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-consent-open]');
-    if (t) { e.preventDefault(); open(); return; }
+    if (t) { e.preventDefault(); open(e); return; }
     // starting a fall without choosing: step aside so it doesn't cover the answer box (nothing is saved,
     // so the default stays and we ask again next visit)
     if (banner && !banner.hidden && e.target.closest && e.target.closest('#startBtn, #sequelBtn')) banner.hidden = true;
   });
 
   function init() {
-    var c = saved();
-    if (c !== 'granted' && c !== 'denied' && inEurope()) { build().hidden = false; }
+    // give Ezoic's message a few seconds to load; only without it does our own banner ask
+    setTimeout(function () {
+      var c = saved();
+      if (!cmpRuns && c !== 'granted' && c !== 'denied' && inEurope()) { build().hidden = false; }
+    }, 4000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
