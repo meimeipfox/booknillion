@@ -1435,6 +1435,22 @@
    {
     "t": "Agamemnon",
     "a": []
+   },
+   {
+    "t": "Psyche (mythology)",
+    "a": [
+     "Psyche"
+    ]
+   },
+   {
+    "t": "Electra",
+    "a": []
+   },
+   {
+    "t": "Hippolytus of Athens",
+    "a": [
+     "Hippolytus"
+    ]
    }
   ]
  },
@@ -3239,6 +3255,51 @@
    },
    {
     "t": "Hecuba",
+    "a": []
+   },
+   {
+    "t": "Aphrodite",
+    "a": []
+   },
+   {
+    "t": "Athena",
+    "a": [
+     "Athene",
+     "Pallas Athena"
+    ]
+   },
+   {
+    "t": "Hera",
+    "a": []
+   },
+   {
+    "t": "Zeus",
+    "a": []
+   },
+   {
+    "t": "Apollo",
+    "a": []
+   },
+   {
+    "t": "Poseidon",
+    "a": []
+   },
+   {
+    "t": "Eris (mythology)",
+    "a": [
+     "Eris"
+    ]
+   },
+   {
+    "t": "Ares",
+    "a": []
+   },
+   {
+    "t": "Peleus",
+    "a": []
+   },
+   {
+    "t": "Hermes",
     "a": []
    },
    {

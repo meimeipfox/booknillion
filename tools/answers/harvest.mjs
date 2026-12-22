@@ -101,7 +101,7 @@ export const HARVEST = {
       .map((cat) => ({ cat, host: 'disney.fandom.com', depth: 1, skip: SKIP, minus: ['Songs introduced in remakes', 'Non-Disney songs'] }))],
 
   /* ---- daily: tales, rhymes and myths ---- */
-  'fairy-tale-titles': [{ cat: 'Fairy tales', depth: 1, skip: SKIP + '|characters|tropes|films|operas|ballets|adaptations|collections|writers|scholars|motifs|types' }],
+  'fairy-tale-titles': [{ cat: 'Fairy tales', depth: 1, skip: SKIP + '|characters|tropes|films|operas|ballets|adaptations|collections|writers|scholars|motifs|types|jack tales|recurrent elements|works about|works based|one thousand|illustrators' }],
   'nursery-rhymes': [{ cat: 'English nursery rhymes' }, { cat: 'Nursery rhymes', depth: 2, skip: SKIP + '|collections|writers|characters|television|films|albums|songs|books' }],
   'aesop-fables': [{ cat: "Aesop's Fables" }],
   'norse-mythology': ['Norse gods', 'Æsir', 'Vanir', 'Jötnar', 'Creatures in Norse mythology', 'Norse goddesses'].map((cat) => ({ cat })),
@@ -110,7 +110,9 @@ export const HARVEST = {
   'greek-monsters': [{ cat: 'Greek legendary creatures' }, { cat: 'Monsters in Greek mythology', depth: 1, skip: SKIP + '|films|albums|songs|television|works|popular culture|video|novels|comics' }],
   'mythical-creatures': [{ cat: 'Mythological hybrids' }, { cat: 'Legendary creatures', depth: 1, skip: SKIP + '|in popular culture|films|games|lists' }],
   'holiday-folklore-figures': [{ cat: 'Christmas characters', drop: 'church|parish|cathedral|chapel' }, { cat: 'Holiday characters' }, { cat: 'Folklore characters', depth: 1, skip: SKIP }],
-  'books-scary': [{ cat: 'Horror short stories' }, { cat: 'Ghost stories', depth: 1, skip: SKIP }, { cat: 'Horror novels', depth: 1, skip: SKIP + '|by country|by writer|novelists' }],
+  // not the Flying Dutchman's operas and cartoons, the Haunted Mansion's rides, or the films made from the novels
+  'books-scary': [{ cat: 'Horror short stories' }, { cat: 'Ghost stories', depth: 1, skip: SKIP + '|don juan|flying dutchman|haunted mansion|sleepy hollow|narrator' },
+    { cat: 'Horror novels', depth: 1, skip: SKIP + '|by country|by writer|novelists|films based' }],
   'books-kids-series': [{ cat: "Children's book series" }, { cat: 'Young adult novel series' }],
 
   /* ---- Sequel Pack ---- */
@@ -130,7 +132,9 @@ export const HARVEST = {
   'archie-characters': [{ cat: 'Archie Comics characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'riverdale.fandom.com', depth: 1, skip: SKIP }],
   'christmas-stories': [{ cat: 'Christmas novels' }, { cat: 'Christmas short stories' }, { cat: "Christmas children's books" }],
   'kinds-ships': [{ cat: 'Fictional ships', depth: 1, skip: SKIP }, { cat: 'Fictional spacecraft', depth: 1, skip: SKIP }, { cat: 'Star Wars spacecraft' }],
-  'kinds-places': ['Fictional countries', 'Fictional kingdoms', 'Fictional continents', 'Fictional islands', 'Fictional city-states'].map((cat) => ({ cat, depth: 1, skip: SKIP })),
+  // not the emperors, the "characters from fictional countries", the kings of Atlantis or the works set there
+  'kinds-places': ['Fictional countries', 'Fictional kingdoms', 'Fictional continents', 'Fictional islands', 'Fictional city-states'].map((cat) => ({ cat, depth: 1,
+    skip: SKIP + '|emperors|empresses|characters|works set|galactic empires|^atlantis$|adventure island|fantasy island|gilligan' })),
   'kinds-spies': [{ cat: 'Fictional spies', depth: 1, skip: SKIP }],
   'sidekicks': [{ cat: 'Sidekicks', host: 'dc.fandom.com', drop: '^(Flash|Magog)\\b' }],
   'dystopian-books': [{ cat: 'Dystopian novels' }],   // not its subcategories: they hold each book's world ("Ministries in Nineteen Eighty-Four")
@@ -159,7 +163,7 @@ export const OFF = {
   'detectives': '^(Clayface|Paladin)$',
   'chars-oz': '^(Santa Claus|Jack Frost|Saint Nicholas|Mrs\\.? Claus|Kris Kringle)$',
   'chars-christie': ' - |^(CL|CX|GF|MR|RT|XVB) \\d+$|^Murder by the Book$|^(Arsène Lupin|Arsene Lupin|Sherlock Holmes|Dr\\.? Watson|Father Brown|Lord Peter Wimsey)$',
-  'chars-shakespeare': '^(Wisdom of Hamlet)$| Characters$| Plot$| - ',
+  'chars-shakespeare': '^(Wisdom of Hamlet)$| Characters$| Plot$| - |Plot Overview$|Great Lines Page|^(Fairy Queen|Faerie Queene|Leir of Britain|Page)$',
   'got-places': '^Strongholds$',
   'bond-characters': '^Bond girls?$',
   'pirates': '^(Conan the Barbarian|Princess Zelda|Link|Ganon|Mario)$',
@@ -169,13 +173,17 @@ export const OFF = {
   'marvel-villains': '^Nomad$',
   'archie-characters': '^(Sonic|Doctor Eggman|Shadow the Hedgehog|Knuckles|Miles "Tails" Prower|Tails|Amy Rose|Mega Man|Dr\\.? Wily|Cream the Rabbit|Rouge the Bat|Silver the Hedgehog|Blaze the Cat|Metal Sonic|Big the Cat|Espio|Vector the Crocodile|Charmy Bee)',
   'disney-songs': '^(DuckTales Theme|Countdown to Fun!?|Bohemian Rhapsody|Can\'t Help Falling in Love|I Knew It, I Knew You)$',
-  'fairy-tale-titles': '^(Literary fairy tale|Atlantis of the Sands)$|Psychiatric Study|^Schneewittchen - |^(The Graveyard Book|Hans Christian Andersen|Brothers Grimm|Charles Perrault|One Thousand and One Nights)$',
+  'fairy-tale-titles': '^(Literary fairy tale|Atlantis of the Sands)$|Psychiatric Study|^Schneewittchen - |^(The Graveyard Book|Hans Christian Andersen|Brothers Grimm|Charles Perrault|One Thousand and One Nights)$' +
+    // ideas about fairy tales, not tales: tropes, books about them, theme parks, and the "Jack" of nursery rhymes and sayings
+    '|^(Fairy tale|Romance|Rule of three|Shapeshifting|Disney Princess|Disneyland|Ever After High|Iram of the Pillars|Incantation|Golden apple|Feminine beauty ideal|Enchanted forest|Happy ending|Magic in fiction|On Fairy-Stories|Magic carpet|Once upon a time|Seven-league boots|Wish|Princess and dragon|Cloak of invisibility|Witch|The Uses of Enchantment|Origin of the Snow White tale|Iona and Peter Opie|German Fairy Tale Route|Fairy tale parody|Fairytale fantasy|Fairytale Forest|Anti-fairy tale|Rash promise|Someday|Epic Laws of Folk Narrative|Golden Treasure|Everyone on the Moon Is Essential Personnel|The Brocks of Cambridge|Encyclopedia of Fairy Tales|Timeless Stories of El Salvador|Folklore, legends and myths in Dombey and Son|Classic Myths|Gossip from the Forest|Migratory Legends|Australian Fairy Tale Society|Honeycomb|Grimms. Fairy Tales|Jack Frost|Jack and Jill|Little Jack Horner|Jack Sprat|Jack Be Nimble|This Is the House That Jack Built|Jack Robinson|Jack of all trades|Spring-heeled Jack|Jack in the Green|Jack O.The Lantern|Jack of Fables|Jack)$|^Fairy Tales Told for Children|^New Fairy Tales|Thousand Nights|Mille et Une Nuits|mille nuits|One Hundred and One Nights',
   'kinds-ghosts': '^(Grigori Rasputin|Ghost of David Bowie|Ghost of Pablo Picasso)$|^(Luke Skywalker|Qui-Gon Jinn|Obi-Wan Kenobi|Jor-El|Oliver Queen|Spike|Starscream|Pat Butcher|Roxy Mitchell|Brook|Éponine|Elongated Man|Ichigo Kurosaki|Man in Black|Jack Torrance|Chucky|Princess Leia|Dick Hallorann|Darth Vader|Freddy Krueger|Ghost Rider|Obi-Wan Kenobi|Yoda|Anakin Skywalker)$',
   'kinds-robots': '^(Human Torch|Dutch Schaefer)$',
   'kinds-pigs': '^(Big Bad Wolf|Ganon)$',
   'kinds-rabbits': '^Jessica Rabbit$',
   'kinds-magic-objects': '^(Cordyline fruticosa|Biblical clothing|Cross necklace|Mirrors in Mesoamerican culture|Chinese numismatic charm)$|^(Star of David|Evil eye|Swastika|Noah\'s Ark|Tower of Babel)$',
-  'kinds-places': '^(Princess Irulan|Kahless)$|^(Paul Atreides)$',
+  'kinds-places': '^(Princess Irulan|Kahless)$|^(Paul Atreides)$' +
+    // rulers, peoples and things of a fictional country rather than the country
+    '|^(Ghanima Atreides|Black Adam|Dormammu|Elric of Melniboné|Invincible|Kitana|Lelouch Lamperouge|Liu Kang|Maestro|Omni-Man|Padishah Emperor|The Presence|Shalla-Bal|Shao Kahn|Tin Woodman|Orichalcum|Decepticon|Galactic Empire|Combine|Political geography of Nineteen Eighty-Four|Mileena|Davros|Lilandra Neramani|J.son|Deathbird|Hoshi Sato|Londo Mollari|Serpentor|Edelgard von Hresvelg|Kain|Emerald Empress|Nunnally Lamperouge|Lucius Tiberius|Geppetto|Zaladane|Emperor Belos|Kuzco|Emperor Kuzco|Duke of Denver|Duke of Omnium|Kiritsubo Consort|Arawn Death-Lord|David Innes|Childlike Empress|Ling Yao|Haroun El Poussah|Sigmar|Commodus|Butterworth Stavely|Kaidou|Dagobert IX|Salvador Corrino|Roderick Corrino|Jane Crocker|Anirul|Elora Danan|Island Lady|Mammon|Malebolgia|Tolkien.s legendarium|Rohan, Middle-earth|Null Island|Evil empire|Hall of Records|Candle Cove|Dominion|Covenant|Ori|Goa.uld Empire|Armada|Central 47|Dagonaut|Mestor|Leucippe|Cleito|Azaes|Evenor|Ampheres|Euaemon|Autochthon|Diaprepes|Elasippus|Mneseus|Eumelus)$',
   'kinds-spies': '^(Sherlock Holmes|Dr\\.? Watson|Hercule Poirot)$',
   'greek-monsters': '^(Venus|Unico|Sphinx tiling|Villa Solitaria|Tritón y Sirena)$|^(Moloch|Great Sphinx of Giza|Orion|Minos|Labyrinth|Lamassu|Lorelei|Krull|Drag Me to Hell|Scoob!|The Lamb Lies Down on Broadway|Sinbad.*|Ouroboros|Sagittarius|Laestrygonians)$',
   'mythical-creatures': '^(Yakub|Ravana)$',
@@ -184,16 +192,42 @@ export const OFF = {
   'legendary-heroes': '^(Hero\'s journey|Labours of Hercules|Tower of Hercules|Colonel Tomb|Nine Worthies|Hermes Trismegistus)$|^(Apollo|David)$',
   'japanese-folklore': '^(Huli jing|Elekid)$|^(Touhou Project|Weasel)$',
   'holiday-folklore-figures': '^(Robin Hood)$',
-  'kinds-bears': '^(Maisy Mouse|Adil Akyuz|Mr\\.? Haney)$',
+  'kinds-bears': '^(Maisy Mouse|Adil Akyuz|Mr\\.? Haney)$|^(Fuwa|Ursa Major)$',
   'egyptian-gods': '^Ancient Egyptian deities$',
-  'greek-heroes': '^Lives of Jason and Medea$',
+  'greek-heroes': '^Lives of Jason and Medea$|^(Ganymede|Hyacinth)$',
   'shrek-chars': 'Former Lives$',
   'aesop-fables': '^Labyrinth of Versailles$',
   'hp-creatures': '^(Jacob\'s American relatives|Veela hair|Horklump juice)$',
   'mythical-places': '^(Angel|Pelléas et Mélisande|Hyperborean maidens|Sigurd)$| - The .*Musical$|^Epic - ',
   'nursery-rhymes': '^(Mots d|Tommy Thumb|John, the Lord Chamberlain)',
   'king-arthur': '^(Matthew|Mark) \\d+$',
+  // the Disney wiki's "Princes": its villains and the princes of other studios' shows aren't heroes
+  'disney-heroes': '^(Scar|Mor.du|Prince John|Hans|Hans. Brothers|Amin Damoola|Baliyo|Classic Loki|Boastful Loki|Loki Laufeyson|Migs, Luna, and Skylar|Majinuni and Hafifu|Baasho|Glordon|Surak|Henry Mills|Prince Henry Mills|Dave Barbarian|King Agnarr|Prince Achmed|Prince Phobos|King Leopold|The Wicked King|Sab Than|Prince Uncouthma|Nico di Angelo|Tyson Monroe|Borg|Gargon|Garsiv|Tus)$',
+  'trojan-war': '^(Achaeans|Troad|Aeolus|Ganymede)$',
+  'christmas-stories': '^(The Corrections|Looking for Alaska)$',
+  // index pages of the Hunger Games wiki, and Ripred, who is from Gregor the Overlander
+  'chars-hunger-games': '^(District \\d+ .*|Career Tribute|Capitol families|Escort|Mentor|Rebels|The Government of Panem|The Newcomers|Tribute|Victor|Squad 451|Avox|Morphlings|Female morphling|Male morphling|(First|Second) \\w+ (child|son)|The Snows. cook|Ripred)$',
+  // films, rides and things that came in with the novels' and ghost stories' categories
+  'books-scary': '^(Pirates of the Caribbean.*|Flying Dutchman|Der fliegende Holländer.*|De Vliegende Hollander|Flying Dutch|Pandora and the Flying Dutchman|SpongeBob.*|Castaways of the Flying Dutchman|Death Came Through a Phantom Ship|Audition|Lifeforce|Pulse|Nosferatu|Bram Stoker.s Dracula|Eyes Without a Face|Witchfinder General|One Missed Call|Cemetery Man|Berlin Syndrome|Muppets Haunted Mansion|The Haunted Mansion|Haunted Mansion Holiday|Phantom Manor|Mystic Manor|Hatbox Ghost|Grim Grinning Ghosts|Bats Day in the Fun Park|Davy Jones|Ichabod Crane|Old Dutch Church of Sleepy Hollow|Jack-o.-lantern|Jack O.The Lantern|Don Juan|Don Juanism|Dybbuk box|Tarot|Pepper.s ghost|Magical creatures in Harry Potter|Battle of White Plains|Woodside Store|Morris Ranch, Texas|The Penguin Podcast|The NoSleep Podcast|Pseudopod|Works based on the Amityville haunting|Ouvertüre.*|Mashup novel|Being Human novels|Twilight)$',
 };
+
+// other names (redirects, Wikidata aliases) checked by hand and found to be someone or something else; regex on the name
+export const NOT_ALIAS = {
+  'xmen-characters': '^(Kang|Kamala Kang|Destiny|Pandemic|Caldecott County, Mississippi|Cody Robbins|Banshee|Shepard|Prudence|Prudence Leighton|Serpent Crown|Captain Barracuda|Dragonrider|Muramasa Blade|Punch dimension|New Xavier School|Xavier Protocols|Grey Genome|Way of X|Uncanny Spider-Man|Norton McCoy|Edna McCoy|Vera Cantor|Thawing Out|Absolute Zero|Crimson Gem of Cyttorak|No Stopping Now|The Juggernaut Bitch!*|Sadie Sinclair|Generation Hope|Omega Gang|Soulsword|Soul dagger|Souldagger|Shortpack|Abergylid|Mystic Marvel|Innocence Lost|The Killing Dream|Target X|Megan Kinney|Debbie Kinney|Dinosaur Man|Moira Engine|Moira Kinross|Lady xorn|Jacob Gavin Jr\\.?|Sniktbub|Lt\\. Ethan Warren|Wolverine.s (Costumes|Skeleton)|Cyclops.s Visor)$',
+  'batman-villains': '^(Martha Wayne|Actors to portray the Penguin|Bibliography of Riddler|Batman vs\\.? Ra.s al Ghul|Scarecrow in the DC Comics Animated Universe|Harley Quinn and Power Girl|Joker the villian|Joker villian)$',
+  'kinds-bears': '^(Tiger Lily|The Wise Old Goat|Bill Badger|Darkest Peru|Uncle Pastuzo|When Paddington Met the Queen|Paddington Hits the Jackpot|Please Look After This Bear|Jellystone Park|Swift Heart Rabbit|Brave Heart Lion|Forest of Feelings|Care-a-lot|Care Bears Live|Carrock|Beornings|Grimbeorn|Winnie Sanders|Hein Blöd|Penny|Nev|Kazooie|Mascots of the 2008 Summer Olympics|Good-luck dolls|Beijing 2008 mascots|Jingjing|Beibei|Yingying|Nini|Fu Wa|Chinese fuwa|Hotfoot Teddy|Barnaby|Jeremy the Bear|Hosuni|Bear)$',
+  'kinds-places': '^(Sub Diego|Thierna Na Oge|Tuatha De Danann|Venturia|Homo Magi|Seven Kingdoms|Atlanteans|The Atlantis Chronicles|Kline River|Zorba|Prince Zorba|Alexander Flynn|Gert Hauptmann|Magic belt|Powder of Life|White Gorilla Cult|Kanga|Mayor McCheese|Hamburglar|Birdie the Early Bird|Fry Kids|Fryguy|McNugget Buddies|Captain Crook|Grimace|Ronald McDonald|Officer Big Mac|Imrahil|Steward Kings|Stewards? of Gondor|The Legend of El Dorado|El Rey Dorado)$',
+  'chars-hunger-games': '^(local|Wedding Dress|Mockingjay Uniform|Gloss Ritchson|Lieutenant|I volunteer as tribute|Fossa)$',
+  'chars-shakespeare': '^(Statue of Juliet|Club di Giulietta|Juliet Club|Su casa|Britain|Page|Shylocking|Prospero.s speech|Our revels now are ended|Horatioism|Falstaffian|Fairy|Duke of Milan|Henry Plantagenet|A pound of flesh|If you prick us.*|Witch)$',
+  'fairy-tale-titles': '^(Evil Stepsisters|Evil Step Sisters|Dame Gothel|Sleeping spell|Sleeping curse|Sleeping princess|Eternal sleep|Beast|Magic beans|Trail of breadcrumbs|History of the Little Red Riding Hood tale|Liisa and the Prince|Saglana Salchak|LRRH|Kiss me, and I.ll turn into a beautiful prince\\.?|The Frg Princess|Gagliuso|Costantino Fortunato|Anne, my sister Anne, do you see anybody coming\\?|The Elves|Ali Baba vs\\.? the Forty Thieves|Ali Baba defeats the Forty Thieves)$',
+  'books-scary': '^(Carfax Abbey|Horror of Dracula|Dracula 2025|Victor Moritz|Little Maria|Fritz|Frankenstein 1931|Before the Play|After the Play|Horace Derwent|Stuart Ullman|Lorraine Massey|Chris Hargensen|Tommy Ross|Norma Watson|Black Prom|Flu Buddy|The Plague|The Dreams|The Betrayal|Project Blue|The Monster in the Closet|The Hollow|Phalanx|Breckinridge Scott|Battle of yonkers|Enemies in World War Z|Redeker Plan|Belvedere, Ohio|Théâtre des Vampires|Ivy Pearson|Abstinence porn|Spazm|Allied Mastercomputer|Gorrister|Nimdok|Adaptive Manipu.*)$',
+  'christmas-stories': '^(Martha Cratchit|Mrs\\.? Fezziwig|Fred Honeywell|Fred|Max the Dog|Mensch on the Bench|Christa Pitts|The Lumistella Company|Gorston Hall|Kilter|Forest of Burzee|The Great Ak|Burzee|James Ryder|Verruca gnome|Banjo Lilywhite|Four and Twenty Blackbirds|Greenshaw.s Folly|The Under Dog|The Dream|Diary of a Wimpy Kid|Gabriel Conroy|Kate Morkan|Julia Morkan|Gretta Conroy|Freddy Malins|Molly Ivors|Bartell D.Arcy|Greta Conroy|Mary Jane M.*|Alaska Young|The Worst Kids in the World)$',
+};
+NOT_ALIAS['greek-heroes'] = NOT_ALIAS['trojan-war'] = '^(Hylaeus and Rhoecus|Rheacus|Hylaeus and Rheacus|Hylaeus and rhaecus|Diana and the Golden Apples|Letters of Bellerophon|Bellerophontic letter|Diomedes. necessity|Diomedean choice|Asklepieion of Trikke|Discrete Telemachus|Telemachus and the suitors|Adventures of Telemachus|The order of the kadmos|Cadmeians|Cadmean|Kadmeians|Hektor.s death|Quarrelman|Eperitus|Ulysses. Bow|Girdle Of Hippolyta|Achilles lover|HERCULEAN|Glory of Hera|Father of songs?|Orphean|Myth of Orpheus|Mythology Perseus|Perseus and Pegasus)$';
+
+// other names that are never a name, on any prompt: a fan wiki's pages about an answer ("Wolverine in other media",
+// "Alternate versions of Storm"), its comic issues ("Harley Quinn - Rebirth") and lists ("Bibliography of Riddler")
+export const ALIAS_JUNK = / - |\bin other media$|^alternat(e|ive) versions? of |^fictional history of |^bibliography of |^actors (who|to) portray|^untitled .* film$/i;
 
 // a crawled Wikipedia page that Wikidata knows as a real person, or as a film, album, show or game, is a neighbour of the
 // category, not an answer (Ranulph Fiennes in "One Thousand and One Nights", "Drag Me to Hell" in "Monsters in Greek

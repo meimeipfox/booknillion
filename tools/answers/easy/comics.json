@@ -817,13 +817,16 @@
     "t": "Joker (character)",
     "a": [
      "Joker",
-     "The Joker"
+     "The Joker",
+     "Arthur Fleck",
+     "Mr. J"
     ]
    },
    {
     "t": "Harley Quinn",
     "a": [
-     "Harleen Quinzel"
+     "Harleen Quinzel",
+     "Harley"
     ]
    },
    {
@@ -858,7 +861,8 @@
     "t": "Poison Ivy (character)",
     "a": [
      "Poison Ivy",
-     "Pamela Isley"
+     "Pamela Isley",
+     "Ivy"
     ]
    },
    {
@@ -891,11 +895,16 @@
    },
    {
     "t": "Talia al Ghul",
-    "a": []
+    "a": [
+     "Talia"
+    ]
    },
    {
     "t": "Killer Croc",
-    "a": []
+    "a": [
+     "Waylon Jones",
+     "Croc"
+    ]
    },
    {
     "t": "Mad Hatter (DC Comics)",
@@ -906,7 +915,9 @@
    },
    {
     "t": "Clayface",
-    "a": []
+    "a": [
+     "Basil Karlo"
+    ]
    },
    {
     "t": "Hugo Strange",
@@ -946,7 +957,8 @@
     "t": "Ventriloquist (character)",
     "a": [
      "Ventriloquist",
-     "Scarface"
+     "Scarface",
+     "Arnold Wesker"
     ]
    },
    {
@@ -1024,6 +1036,19 @@
    {
     "t": "Mutant Leader",
     "a": []
+   },
+   {
+    "t": "Azrael (DC Comics)",
+    "a": [
+     "Azrael",
+     "Jean-Paul Valley"
+    ]
+   },
+   {
+    "t": "Joker's Daughter",
+    "a": [
+     "Duela Dent"
+    ]
    }
   ]
  },
@@ -1776,7 +1801,9 @@
     "t": "Wolverine (character)",
     "a": [
      "Wolverine",
-     "Logan"
+     "Logan",
+     "Old Man Logan",
+     "James Howlett"
     ]
    },
    {
@@ -1808,9 +1835,17 @@
     ]
    },
    {
+    "t": "Mystique (character)",
+    "a": [
+     "Mystique",
+     "Raven Darkholme"
+    ]
+   },
+   {
     "t": "Rogue (Marvel Comics)",
     "a": [
-     "Rogue"
+     "Rogue",
+     "Anna Marie"
     ]
    },
    {
@@ -1823,31 +1858,43 @@
    {
     "t": "Gambit (Marvel Comics)",
     "a": [
-     "Gambit"
+     "Gambit",
+     "Remy LeBeau"
+    ]
+   },
+   {
+    "t": "Deadpool",
+    "a": [
+     "Wade Wilson"
     ]
    },
    {
     "t": "Nightcrawler (character)",
     "a": [
-     "Nightcrawler"
+     "Nightcrawler",
+     "Kurt Wagner"
     ]
    },
    {
     "t": "Colossus (character)",
     "a": [
-     "Colossus"
+     "Colossus",
+     "Piotr Rasputin",
+     "Peter Rasputin"
     ]
    },
    {
     "t": "Iceman (Marvel Comics)",
     "a": [
-     "Iceman"
+     "Iceman",
+     "Bobby Drake"
     ]
    },
    {
     "t": "Kitty Pryde",
     "a": [
-     "Shadowcat"
+     "Shadowcat",
+     "Kitty Pride"
     ]
    },
    {
@@ -1871,13 +1918,8 @@
    {
     "t": "Magneto (Marvel Comics)",
     "a": [
-     "Magneto"
-    ]
-   },
-   {
-    "t": "Mystique (Marvel Comics)",
-    "a": [
-     "Mystique"
+     "Magneto",
+     "Erik Lehnsherr"
     ]
    },
    {
@@ -1890,6 +1932,13 @@
     "t": "Juggernaut (character)",
     "a": [
      "Juggernaut"
+    ]
+   },
+   {
+    "t": "Banshee (character)",
+    "a": [
+     "Banshee",
+     "Sean Cassidy"
     ]
    },
    {
@@ -1913,7 +1962,9 @@
    {
     "t": "Quicksilver (Marvel Comics)",
     "a": [
-     "Quicksilver"
+     "Quicksilver",
+     "Pietro Maximoff",
+     "Peter Maximoff"
     ]
    },
    {
@@ -1960,12 +2011,6 @@
     "t": "Forge (Marvel Comics)",
     "a": [
      "Forge"
-    ]
-   },
-   {
-    "t": "Banshee (Sean Cassidy)",
-    "a": [
-     "Banshee"
     ]
    },
    {
@@ -2083,7 +2128,53 @@
     "a": []
    },
    {
-    "t": "Deadpool",
+    "t": "Warpath (character)",
+    "a": [
+     "Warpath",
+     "James Proudstar"
+    ]
+   },
+   {
+    "t": "Magma (character)",
+    "a": [
+     "Magma",
+     "Amara Aquilla"
+    ]
+   },
+   {
+    "t": "Husk (comics)",
+    "a": [
+     "Husk"
+    ]
+   },
+   {
+    "t": "Chamber (character)",
+    "a": [
+     "Chamber"
+    ]
+   },
+   {
+    "t": "Rockslide (character)",
+    "a": [
+     "Rockslide"
+    ]
+   },
+   {
+    "t": "Nate Grey",
+    "a": [
+     "X-Man"
+    ]
+   },
+   {
+    "t": "Stryfe",
+    "a": []
+   },
+   {
+    "t": "Shadow King",
+    "a": []
+   },
+   {
+    "t": "Silver Samurai",
     "a": []
    }
   ]

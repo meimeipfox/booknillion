@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { wikidataByTitle, sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, pageviewsSteady, find, entities, wbsearch, resolveTitles, otherNames } from './lib.mjs';
 import { PROMPTS, DESC } from './spec.mjs';
-import { harvest, JUNK as NOT_ANSWER, FICTIONAL_ONLY, OFF, RENAME, HUMAN, WORK, PEOPLE_OK, WORKS_OK } from './harvest.mjs';
+import { harvest, JUNK as NOT_ANSWER, ALIAS_JUNK, NOT_ALIAS, FICTIONAL_ONLY, OFF, RENAME, HUMAN, WORK, PEOPLE_OK, WORKS_OK } from './harvest.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const OUT = path.join(ROOT, 'data/answers');
@@ -201,7 +201,7 @@ function sameName(name, alias) {
   return at.length > 0 && at.every((w) => nt.has(w));                                                         // its own words
 }
 async function addOtherNames(p, es) {
-  const mine = es.filter((e) => e.picked && e.article && !e.redirectViews && !e.fragment);
+  const mine = es.filter((e) => e.picked && e.article && !e.redirectViews && !e.fragment && !e.borrowed);
   if (!mine.length) return;
   const got = await otherNames(mine.map((e) => e.article));
   const names = new Set(es.map((e) => norm(e.name)));
@@ -281,12 +281,14 @@ async function build(p) {
     for (const it of plan.items) {
       const r = rt.get(it.t);
       if (!r || r.missing) { (p.dropped ||= []).push(it.t); continue; }
-      const name = it.t.replace(/\s*\([^)]*\)\s*$/, '').trim();
+      // n: the shown name, when the answer has no page of its own and borrows one for its views (a minor character -> the book)
+      const name = it.n || it.t.replace(/\s*\([^)]*\)\s*$/, '').trim();
       // a redirect counts its own views, not its target's: "Ursula" -> "The Little Mermaid#Characters", "Copper" -> the film
-      es.push({ picked: true, qid: null, name, title: it.t, target: r.to, fragment: r.fragment, article: r.to !== it.t ? it.t : r.to, redirectViews: r.to !== it.t, w: +it.w || 1, sl: 0, author: '', aliases: (it.a || []).filter((x) => typeof x === 'string') });
+      es.push({ picked: true, qid: null, name, title: it.t, target: r.to, fragment: r.fragment, article: r.to !== it.t ? it.t : r.to, redirectViews: r.to !== it.t, w: +it.w || 1, sl: 0, author: '', aliases: (it.a || []).filter((x) => typeof x === 'string'), borrowed: !!it.n });
     }
     // two names for one thing ("Count Dracula" next to a plain redirect to it): the redirect becomes an alias of the item that is that page
-    { const main = new Map(es.filter((e) => e.title === e.target).map((e) => [e.target, e]));
+    // (an answer that borrows a page isn't that page: Mr. McGregor borrowing "The Tale of Peter Rabbit" doesn't absorb Mrs. Rabbit)
+    { const main = new Map(es.filter((e) => e.title === e.target && !e.borrowed).map((e) => [e.target, e]));
       es = es.filter((e) => { const m = main.get(e.target); if (!m || m === e || e.fragment) return true; m.aliases.push(e.name, ...e.aliases); return false; }); }
   }
   if (plan.book && !plan.fixed) {
@@ -409,7 +411,7 @@ async function build(p) {
   es = es.filter((e) => e.pop >= minPop || (e.ol && e.ol.readers >= 300)).sort((x, y) => y.pop - x.pop).slice(0, 6000);
   if (!es.length) return { p, es, skipped: 'no answers' };
 
-  const kind = p.src.type === 'chars' || p.src.type === 'inst' && p.src.fiction ? 'char' : ['people', 'genreAuth'].includes(p.src.type) || p.src.people ? 'person' : 'book';
+  const kind = p.src.type === 'chars' || p.src.chars || p.src.type === 'inst' && p.src.fiction ? 'char' : ['people', 'genreAuth'].includes(p.src.type) || p.src.people ? 'person' : 'book';
   const top = es.length > 300 ? 22 : es.length > 60 ? 28 : es.length > 15 ? 34 : 40;
   // WHY="Hopper" node tools/answers/build.mjs disney-villains  — how one answer's rarity was worked out
   if (process.env.WHY) for (const e of es) if (norm(e.name) === norm(process.env.WHY))
@@ -422,7 +424,11 @@ async function build(p) {
   const deep = pct.length >= 60 ? Math.max(3, Math.ceil(pct.length * 0.03)) : 0;
   for (let i = 0; i < pct.length - deep; i++) pct[i] = Math.max(pct[i], (0.35 * top) / (i + 1));
   for (let i = Math.max(0, pct.length - deep); i < pct.length; i++) pct[i] = Math.min(pct[i], 0.009);
-  es.forEach((e, i) => { e.pct = pct[i]; e.keys = aliasesFor(e, kind); });
+  // other names that aren't names: "Wolverine in other media", "Harley Quinn - Rebirth"; and ones checked by hand and found
+  // to be someone else ("Banshee" on Siryn's page, "Kang" on Kamala Khan's)
+  const notAlias = NOT_ALIAS[p.id] ? new RegExp(NOT_ALIAS[p.id], 'i') : null;
+  const aliasOk = (e, k) => norm(k.replace(/^#/, '')) === norm(e.name) || !(ALIAS_JUNK.test(k) || (notAlias && notAlias.test(k.replace(/^#/, ''))));
+  es.forEach((e, i) => { e.pct = pct[i]; e.keys = aliasesFor(e, kind).filter((k) => aliasOk(e, k)); });
   // one book under two names ("1984" next to "Nineteen Eighty-Four"): an answer whose name is another, better-known answer's alias is dropped
   { const seen = new Map(); for (const e of es) for (const k of e.keys) { const n = norm(k.replace(/^#/, '')); if (!k.startsWith('#') && n && !seen.has(n)) seen.set(n, e); }
     es = es.filter((e) => { const o = seen.get(norm(e.name)); return !o || o === e || o.pct < e.pct; }); }

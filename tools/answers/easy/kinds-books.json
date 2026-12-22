@@ -456,7 +456,8 @@
    {
     "t": "Po (Kung Fu Panda)",
     "a": [
-     "Po"
+     "Po",
+     "Kung Fu Panda"
     ]
    },
    {
@@ -469,6 +470,21 @@
     "t": "Corduroy (book)",
     "a": [
      "Corduroy"
+    ]
+   },
+   {
+    "t": "Masha and the Bear",
+    "a": [
+     "The Bear",
+     "Misha"
+    ]
+   },
+   {
+    "t": "Berenstain Bears",
+    "a": [
+     "The Berenstain Bears",
+     "Berenstein Bears",
+     "Berenstain Bear"
     ]
    },
    {
@@ -494,13 +510,36 @@
    {
     "t": "Iorek Byrnison",
     "a": [
-     "Iorek"
+     "Iorek",
+     "Lorek Byrnison"
     ]
    },
    {
     "t": "Bear in the Big Blue House",
     "a": [
      "Bear"
+    ]
+   },
+   {
+    "t": "Adventures of the Gummi Bears",
+    "a": [
+     "Gummi Bears",
+     "Gummy Bears"
+    ]
+   },
+   {
+    "t": "We Bare Bears",
+    "a": [
+     "Grizzly",
+     "Panda",
+     "Ice Bear"
+    ]
+   },
+   {
+    "t": "Freddy Fazbear",
+    "a": [
+     "Freddy",
+     "Five Nights at Freddy's"
     ]
    },
    {
@@ -549,6 +588,12 @@
     "t": "Pudsey Bear",
     "a": [
      "Pudsey"
+    ]
+   },
+   {
+    "t": "Bernard (TV series)",
+    "a": [
+     "Bernard"
     ]
    }
   ]
