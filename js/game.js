@@ -215,7 +215,7 @@
     fall: null, introT: 0, surpriseShown: false, zone: -1,
   };
   const cam = { x: 0, y: 0 };
-  let W = 0, H = 0, U = 4, Wu = 0, Hu = 0, dpr = 1;
+  let W = 0, H = 0, U = 4, Wu = 0, Hu = 0, dpr = 1, OX = 0;   // OX: the canvas's left edge on screen
   const bg = $('#bg'), fg = $('#fg');
   const bctx = bg.getContext('2d'), fctx = fg.getContext('2d');
   let rEff = 1, rPulse = 0, bufKey = '';
@@ -225,7 +225,9 @@
   const fly = { x: -60, y: -40, a: 0 };            // the blue butterfly that leads Alice to the looking-glass (sequel)
 
   function resize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    // the canvas's own box: the whole window, or the centre column on wide screens with ads (css)
+    const box = fg.getBoundingClientRect();
+    W = Math.round(box.width) || innerWidth; H = Math.round(box.height) || innerHeight; OX = box.left; dpr = Math.min(2, devicePixelRatio || 1);
     U = Math.max(2.4, Math.min(H / 180, W / 110));
     Wu = W / U; Hu = H / U;
     cam.x = -Wu / 2;
@@ -1105,7 +1107,7 @@
   function floater(text, color) {
     const d = document.createElement('div');
     d.className = 'floater'; d.textContent = text; d.style.color = color;
-    d.style.left = (alice.x - cam.x) * U + 'px'; d.style.top = (alice.y - cam.y) * U - 60 + 'px';
+    d.style.left = OX + (alice.x - cam.x) * U + 'px'; d.style.top = (alice.y - cam.y) * U - 60 + 'px';
     document.body.appendChild(d); d.addEventListener('animationend', () => d.remove());
   }
   function expressFor(state, t) {
@@ -1459,7 +1461,7 @@
     const ez = window.ezstandalone;
     if (ez && ez.cmd) ez.cmd.push(() => { try { ez.setEzoicAnchorAd && ez.setEzoicAnchorAd(false); ez.destroyAll && ez.destroyAll(); } catch (e) {} });
     for (const el of document.querySelectorAll('.side-ad')) el.remove();
-    checkAnchor();
+    checkAnchor(); resize();   // back to the full-width meadow
   }
 
   function init() {

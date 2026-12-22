@@ -696,13 +696,7 @@ body.playing #tools .extra { display: none; }
 .hintBtn .bk { width: 16px; height: auto; margin-left: 6px; vertical-align: -4px; image-rendering: pixelated; }
 
 /* ---- Ezoic ads (as on Herdict). Sequel Pack owners see none (html.ad-free) and keep the full layout. ----
-   Wide screens: the side ads (160px) sit in the empty meadow beside the game, so the corner buttons move in
-   to leave at least 220px clear on each side. Under 1280px nothing changes. */
-@media (min-width: 1280px) {
-  html:not(.ad-free) { --side: max(220px, calc((100vw - 1600px) / 2)); }
-  html:not(.ad-free) #menuBtn { left: calc(14px + var(--side)); }
-  html:not(.ad-free) #tools { right: calc(14px + var(--side)); }
-}
+   The meadow keeps the full screen; Ezoic places its own formats around it. */
 .side-ad { display: none; }
 @media (min-width: 1280px) and (min-height: 700px) {
   html:not(.ad-free) .side-ad {
@@ -725,3 +719,4 @@ body.playing #tools .extra { display: none; }
 }
 /* phones that place the start buttons from the top: if the anchor ad would cover them, they sit just above it */
 .startBottom.lift { top: auto !important; bottom: calc(max(4vh, 18px) + var(--anchor, 0px)) !important; }
+}
