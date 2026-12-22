@@ -310,6 +310,18 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("on"), 2800);
   }
 
+  // A big pop-up for a purchase (a Book pack: the book and +N; the Sequel Pack: the butterfly and + SEQUEL).
+  // It goes inside an open dialog when there is one, so the shop doesn't cover it.
+  function buyPop(icon, text) {
+    const el = document.createElement('div');
+    el.className = 'buyPop'; el.setAttribute('role', 'status');
+    el.innerHTML = `<img src="assets/${icon}.png" alt=""><b></b>`;
+    el.querySelector('b').textContent = text;
+    (document.querySelector('dialog[open]') || document.body).append(el);
+    el.addEventListener('animationend', () => el.remove());
+    setTimeout(() => el.remove(), 3000);
+  }
+
   /* ------------------------------------------------------------ flow */
   function refreshStart() {
     const done = store.days[G.day];
@@ -397,6 +409,7 @@
           ownedSequel = true; goAdFree();
           paintShop('Thank you! The Sequel Pack is yours for life: a new sequel every day.');
           showShop();
+          buyPop('butterfly', '+ SEQUEL');
           return;
         }
         if (d.missing) break;
@@ -457,6 +470,7 @@
           if (window.BK_ACCOUNT && window.BK_ACCOUNT.refreshWallet) window.BK_ACCOUNT.refreshWallet();
           paintPacks(`Thank you! ${n0(d.pack)} Books are on your account. You now have ${n0(d.books)}.`);
           showShop();
+          if (d.pack > 0) buyPop('book', '+' + n0(d.pack));
           return;
         }
         if (d.missing || r.status === 401) break;
