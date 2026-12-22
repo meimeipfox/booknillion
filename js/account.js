@@ -364,8 +364,7 @@
     else if (!S.user.nickname) foot = '<div class="boardFoot"><button type="button" class="link" data-acct-open>PICK A NICKNAME TO APPEAR HERE</button></div>';
     else if (b.mine && !b.top.some((t) => t.me)) foot = `<ol class="board"><li class="me"><span class="bRank">${b.mine.rank}</span><span class="bName">${esc(b.mine.nickname)}</span><span class="bMi">${fmt(b.mine.miles)} mi</span></li></ol>`;
     else if (!b.mine) foot = '<p class="dlgNote small">Play today\u2019s fall to get on the board.</p>';
-    el.innerHTML = (rows ? `<ol class="board" id="boardList">${rows}</ol>` : `<p class="dlgNote">${S.scope === 'friends' ? 'None of your friends have fallen today yet.' : 'Nobody has fallen today yet. Be the first!'}</p>`)
-      + (b.total > b.top.length ? `<p class="dlgNote small">${fmt(b.total)} players today</p>` : '') + foot;
+    el.innerHTML = (rows ? `<ol class="board" id="boardList">${rows}</ol>` : `<p class="dlgNote">${S.scope === 'friends' ? 'None of your friends have fallen today yet.' : 'Nobody has fallen today yet. Be the first!'}</p>`) + foot;
     // past the top 10 the list scrolls: it's exactly 10 rows tall, and opens on your own row if you're further down
     const list = $('#boardList'), li = list ? list.children : [];
     // (measured once the dialog is laid out; until then, and if it can't be measured, the CSS cap of 10 rows holds)
