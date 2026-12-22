@@ -47,25 +47,13 @@ const ROUTES = {
   'GET /fall': fallPage,
   'GET /fall.png': fallImage,
   'GET /ads.txt': adsTxt,
+  'HEAD /ads.txt': adsTxt,
   // an invite link: the game with a "NAME sent you a friend request" preview (worker/og.js)
   'GET /invite': invitePage,
   'GET /invite.png': inviteImage,
 };
-// ads.txt: Ezoic's managed list (kept up to date by Ezoic), with our own lines (AdSense) always on top.
-// If Ezoic's list can't be fetched, our own file is served alone, so AdSense never drops out.
-const EZOIC_ADS_TXT = 'https://srv.adstxtmanager.com/19390/bookillion.com';
-async function adsTxt({ request, env }) {
-  const own = (await (await env.ASSETS.fetch(new URL('/ads.txt', request.url))).text()).trim();
-  let ezoic = '';
-  try {
-    const r = await fetch(EZOIC_ADS_TXT, { cf: { cacheTtl: 3600, cacheEverything: true } });
-    if (r.ok) ezoic = (await r.text()).trim();
-  } catch (e) { /* serve our own lines only */ }
-  const have = new Set(ezoic.split('\n').map((l) => l.trim().toLowerCase()));
-  const extra = own.split('\n').filter((l) => l.trim() && !have.has(l.trim().toLowerCase()));
-  const body = [ezoic, ...extra].filter(Boolean).join('\n') + '\n';
-  return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
-}
+// ads.txt is managed by Ezoic (Ads.txt Manager), which includes our AdSense line: send buyers there.
+function adsTxt() { return Response.redirect('https://srv.adstxtmanager.com/19390/bookillion.com', 301); }
 
 const NEEDS_DB = /^\/api\/(auth|me|results|hint|outfits|board|friends)\b/;
 
