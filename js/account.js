@@ -48,6 +48,8 @@
     const r = await api('/api/me?day=' + G().day());
     if (r.ok) {
       S.user = r.data.user; S.stats = r.data.stats || null;
+      // signed in, the guest wallet starts over: signing out later is like a new guest (7 starter Books, nothing spent)
+      if (S.user && guestHints().length) ls.set(GUEST_HINTS, []);
       // purchases follow the account to every device; signed out, this device's guest outfits
       if (G().setOwned) G().setOwned(S.user ? (r.data.owned || {}) : { outfits: guestOutfits() });
     }
@@ -134,7 +136,8 @@
   }
   const guestOutfits = () => ls.get(GUEST_OUTFITS, []).filter((id) => (window.BK_RULES.BOOKS.outfits[id] || 0) > 0);
   const guestHints = () => ls.get(GUEST_HINTS, []);
-  // what a guest has: the starter gift (every device gets it once, quietly) and their falls, less what they spent
+  // what a guest has: the starter gift and their falls not yet on an account, less what they spent as a guest.
+  // A signed-out account's Books stay on the account; the device starts fresh, like a new guest.
   function guestBooks() {
     const done = onAccount(), B = window.BK_RULES.BOOKS, O = B.outfits;
     const earned = (B.starter || 0) + playedKeys().filter((f) => !done.has(`${f.mode}:${f.day}`)).reduce((s, f) => s + guestFallBooks(f.mode, f.day, f.rec), 0);
@@ -228,7 +231,9 @@
     $('#acctRename').onclick = () => renderNickname(el, '', false);
     $('#acctOut').onclick = async () => {
       await api('/api/auth/logout', {});
-      S.user = null; S.stats = null; S.msg = 'Signed out. Your falls stay saved to your account.';
+      S.user = null; S.stats = null; S.msg = 'Signed out. Your falls and purchases stay saved to your account.';
+      if (G().setOwned) G().setOwned({ outfits: guestOutfits() });   // the Sequel Pack locks until you sign back in
+      renderWallet().catch(() => {});                                // and the account's Books leave with it
       try { if (window.google) google.accounts.id.disableAutoSelect(); } catch (e) { /* not loaded */ }
       renderAccount();
     };

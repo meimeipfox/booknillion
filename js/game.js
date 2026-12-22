@@ -337,11 +337,12 @@
     return sessionStorage.getItem('bookillion.shoptest') === '1';
   } catch (e) { return false; } })();
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  // A Sequel Pack bought on a signed-in account unlocks on every device (js/account.js fills this in from the server).
-  let ownedSequel = false;
+  // The Sequel Pack belongs to the signed-in account: it unlocks on every device you sign in on, and signing out
+  // locks it again until you sign back in (js/account.js fills this in from the server). Until the server answers,
+  // this browser's note of the last signed-in answer stands in, so owners don't flash locked on load.
+  let ownedSequel = (() => { try { return !!localStorage.getItem('bookillion.sequel'); } catch (e) { return false; } })();
   const ownedOutfits = new Set();     // outfits bought with Books on the signed-in account
-  // (this browser also remembers a purchase it made; older saves hold the day it was bought, which counts too)
-  const hasSequel = () => { if (SEQUEL_FREE || ownedSequel) return true; try { return !!localStorage.getItem('bookillion.sequel') || (isLocal && new URLSearchParams(location.search).get('sequel') === '1'); } catch (e) { return false; } };
+  const hasSequel = () => SEQUEL_FREE || ownedSequel || (isLocal && new URLSearchParams(location.search).get('sequel') === '1');
 
   // ---- buying the Sequel Pack: our server asks Tebex for a checkout page; back here, it asks Tebex whether it was paid
   const PENDING = 'bookillion.sequelPending';
@@ -1627,7 +1628,9 @@
       if ((R_.BOOKS.outfits[S.outfit] || 0) > 0 && !ownedOutfits.has(S.outfit)) S.setOutfit('classic');
       if (G.repaintOutfits) G.repaintOutfits();
       paintShop();
-      if (hasSequel()) { try { localStorage.setItem('bookillion.sequel', 'owned'); } catch (e) {} goAdFree(); }
+      try { if (ownedSequel) localStorage.setItem('bookillion.sequel', 'owned'); else localStorage.removeItem('bookillion.sequel'); } catch (e) {}
+      if (hasSequel()) goAdFree();
+      else if (had) document.documentElement.classList.remove('ad-free');   // signed out: ads come back from the next page load
       if (!had && hasSequel() && G.state === 'start') toast('\u2726 Your Sequel Pack is unlocked on this device');
     },
   };
