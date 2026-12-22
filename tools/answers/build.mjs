@@ -316,8 +316,8 @@ async function build(p) {
       if (h.check && (cv.get(h.check) || 0) > REAL && !have.has(norm(h.name)) && !fictional.has(h.check)) { (p.realWorld ||= []).push(h.name); continue; }
       if (charOnly && h.host === 'en.wikipedia.org' && !have.has(norm(h.name)) && charOnly.known.has(h.article) && !charOnly.fictional.has(h.article)) { (p.realWorld ||= []).push(h.name); continue; }
       const o = have.get(norm(h.name));
-      if (o) { o.aliases = [...new Set([...(o.aliases || []), ...h.aliases])]; if (h.len) o.fanLen = Math.max(o.fanLen || 0, h.len); continue; }
-      const e = { qid: null, name: h.name, article: h.article, sl: 0, author: '', aliases: h.aliases, harvested: h.host, fanLen: h.len || 0 };
+      if (o) { o.aliases = [...new Set([...(o.aliases || []), ...h.aliases])]; for (const a of h.aliases) (o.fetched ||= new Set()).add(norm(a)); if (h.len) o.fanLen = Math.max(o.fanLen || 0, h.len); continue; }
+      const e = { qid: null, name: h.name, article: h.article, sl: 0, author: '', aliases: h.aliases, fetched: new Set(h.aliases.map(norm)), harvested: h.host, fanLen: h.len || 0 };
       es.push(e); added++; for (const k of [h.name, ...h.aliases]) if (!have.has(norm(k))) have.set(norm(k), e);
     }
     if (added) p.harvested = added; }
@@ -334,9 +334,11 @@ async function build(p) {
   }
   es = [...byName.values()];
   // index pages, "unidentified" people, "X's grandmother": never an answer, whatever the source
-  // (a hand-picked answer was checked by a person: "2001: A Space Odyssey" and "11/22/63" are books, not junk)
-  es = es.filter((e) => e.picked || !NOT_ANSWER.test(e.name));
-  // a fetched other name never takes another answer's name ("Logi" is a spelling of Loki, and also Logi)
+  // (a hand-picked answer was checked by a person, and Wikidata says what each of its items is: "2001: A Space Odyssey"
+  // and "11/22/63" are books, not junk)
+  es = es.filter((e) => e.picked || e.qid || !NOT_ANSWER.test(e.name));
+  // a fetched other name (Wikipedia redirect, Wikidata alias) never takes another answer's name: "Logi" is a spelling of
+  // Loki and also Logi, and "Mockingjay" redirects to The Hunger Games but is a book of its own
   { const own = new Set(es.map((e) => norm(e.name)));
     for (const e of es) if (e.fetched) e.aliases = e.aliases.filter((a) => !(e.fetched.has(norm(a)) && own.has(norm(a)))); }
   // answers a person checked and found wrong for this prompt (Wikidata mislabels, internet fiction, thought experiments…)
