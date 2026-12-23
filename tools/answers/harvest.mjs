@@ -194,7 +194,7 @@ export const OFF = {
   'holiday-folklore-figures': '^(Robin Hood)$',
   'kinds-bears': '^(Maisy Mouse|Adil Akyuz|Mr\\.? Haney)$|^(Fuwa|Ursa Major|Miga, Quatchi, Sumi and Mukmuk)$',
   'egyptian-gods': '^Ancient Egyptian deities$',
-  'greek-heroes': '^Lives of Jason and Medea$|^(Ganymede|Hyacinth)$',
+  'greek-heroes': '^Lives of Jason and Medea$',
   'shrek-chars': 'Former Lives$',
   'aesop-fables': '^Labyrinth of Versailles$',
   'hp-creatures': '^(Jacob\'s American relatives|Veela hair|Horklump juice)$',

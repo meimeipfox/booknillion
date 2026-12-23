@@ -1451,6 +1451,787 @@
     "a": [
      "Hippolytus"
     ]
+   },
+   {
+    "t": "Pandora",
+    "a": []
+   },
+   {
+    "t": "Icarus",
+    "a": []
+   },
+   {
+    "t": "Helen of Troy",
+    "a": [
+     "Helen"
+    ]
+   },
+   {
+    "t": "Prometheus",
+    "a": []
+   },
+   {
+    "t": "Daedalus",
+    "a": []
+   },
+   {
+    "t": "Narcissus (mythology)",
+    "a": [
+     "Narcissus"
+    ]
+   },
+   {
+    "t": "Midas",
+    "a": [
+     "King Midas"
+    ]
+   },
+   {
+    "t": "Paris (mythology)",
+    "a": [
+     "Paris"
+    ]
+   },
+   {
+    "t": "Andromeda (mythology)",
+    "a": [
+     "Andromeda"
+    ]
+   },
+   {
+    "t": "Eurydice",
+    "a": []
+   },
+   {
+    "t": "Cassandra",
+    "a": []
+   },
+   {
+    "t": "Priam",
+    "a": [
+     "King Priam"
+    ]
+   },
+   {
+    "t": "Echo (mythology)",
+    "a": [
+     "Echo"
+    ]
+   },
+   {
+    "t": "Circe",
+    "a": []
+   },
+   {
+    "t": "Calypso (mythology)",
+    "a": [
+     "Calypso"
+    ]
+   },
+   {
+    "t": "Arachne",
+    "a": []
+   },
+   {
+    "t": "Sisyphus",
+    "a": []
+   },
+   {
+    "t": "Pygmalion (mythology)",
+    "a": [
+     "Pygmalion"
+    ]
+   },
+   {
+    "t": "Minos",
+    "a": [
+     "King Minos"
+    ]
+   },
+   {
+    "t": "Europa (consort of Zeus)",
+    "a": [
+     "Europa"
+    ]
+   },
+   {
+    "t": "Clytemnestra",
+    "a": []
+   },
+   {
+    "t": "Hecuba",
+    "a": []
+   },
+   {
+    "t": "Tantalus",
+    "a": []
+   },
+   {
+    "t": "Danaë",
+    "a": [
+     "Danae"
+    ]
+   },
+   {
+    "t": "Leda (mythology)",
+    "a": [
+     "Leda"
+    ]
+   },
+   {
+    "t": "Io (mythology)",
+    "a": [
+     "Io"
+    ]
+   },
+   {
+    "t": "Adonis",
+    "a": []
+   },
+   {
+    "t": "Niobe",
+    "a": []
+   },
+   {
+    "t": "Tiresias",
+    "a": [
+     "Teiresias"
+    ]
+   },
+   {
+    "t": "Jocasta",
+    "a": []
+   },
+   {
+    "t": "Aegeus",
+    "a": [
+     "King Aegeus"
+    ]
+   },
+   {
+    "t": "Nausicaa",
+    "a": []
+   },
+   {
+    "t": "Phaedra (mythology)",
+    "a": [
+     "Phaedra"
+    ]
+   },
+   {
+    "t": "Deianira",
+    "a": []
+   },
+   {
+    "t": "Semele",
+    "a": []
+   },
+   {
+    "t": "Alcmene",
+    "a": []
+   },
+   {
+    "t": "Hippomenes",
+    "a": []
+   },
+   {
+    "t": "Pasiphaë",
+    "a": [
+     "Pasiphae"
+    ]
+   },
+   {
+    "t": "Ganymede (mythology)",
+    "a": [
+     "Ganymede"
+    ]
+   },
+   {
+    "t": "Hyacinth (mythology)",
+    "a": [
+     "Hyacinth",
+     "Hyacinthus"
+    ]
+   },
+   {
+    "t": "Galatea (mythology)",
+    "a": [
+     "Galatea"
+    ]
+   },
+   {
+    "t": "Callisto (mythology)",
+    "a": [
+     "Callisto"
+    ]
+   },
+   {
+    "t": "Actaeon",
+    "a": []
+   },
+   {
+    "t": "Phaethon",
+    "a": []
+   },
+   {
+    "t": "Endymion (mythology)",
+    "a": [
+     "Endymion"
+    ]
+   },
+   {
+    "t": "Atreus",
+    "a": []
+   },
+   {
+    "t": "Laocoön",
+    "a": [
+     "Laocoon"
+    ]
+   },
+   {
+    "t": "Briseis",
+    "a": []
+   },
+   {
+    "t": "Polyxena",
+    "a": []
+   },
+   {
+    "t": "Troilus",
+    "a": []
+   },
+   {
+    "t": "Aegisthus",
+    "a": []
+   },
+   {
+    "t": "Helenus (son of Priam)",
+    "a": [
+     "Helenus"
+    ]
+   },
+   {
+    "t": "Ixion",
+    "a": []
+   },
+   {
+    "t": "Marsyas",
+    "a": []
+   },
+   {
+    "t": "Baucis and Philemon",
+    "a": [
+     "Baucis",
+     "Philemon"
+    ]
+   },
+   {
+    "t": "Hero and Leander",
+    "a": [
+     "Leander"
+    ]
+   },
+   {
+    "t": "Dido",
+    "a": []
+   },
+   {
+    "t": "Zeus",
+    "a": []
+   },
+   {
+    "t": "Hera",
+    "a": []
+   },
+   {
+    "t": "Poseidon",
+    "a": []
+   },
+   {
+    "t": "Hades",
+    "a": []
+   },
+   {
+    "t": "Athena",
+    "a": [
+     "Athene",
+     "Pallas Athena"
+    ]
+   },
+   {
+    "t": "Apollo",
+    "a": []
+   },
+   {
+    "t": "Artemis",
+    "a": []
+   },
+   {
+    "t": "Ares",
+    "a": []
+   },
+   {
+    "t": "Aphrodite",
+    "a": []
+   },
+   {
+    "t": "Hermes",
+    "a": []
+   },
+   {
+    "t": "Hephaestus",
+    "a": [
+     "Hephaistos"
+    ]
+   },
+   {
+    "t": "Demeter",
+    "a": []
+   },
+   {
+    "t": "Dionysus",
+    "a": [
+     "Dionysos"
+    ]
+   },
+   {
+    "t": "Hestia",
+    "a": []
+   },
+   {
+    "t": "Persephone",
+    "a": [
+     "Kore"
+    ]
+   },
+   {
+    "t": "Eros",
+    "a": []
+   },
+   {
+    "t": "Nike (mythology)",
+    "a": [
+     "Nike"
+    ]
+   },
+   {
+    "t": "Hecate",
+    "a": [
+     "Hekate"
+    ]
+   },
+   {
+    "t": "Pan (god)",
+    "a": [
+     "Pan"
+    ]
+   },
+   {
+    "t": "Gaia",
+    "a": [
+     "Gaea",
+     "Ge"
+    ]
+   },
+   {
+    "t": "Uranus (mythology)",
+    "a": [
+     "Uranus",
+     "Ouranos"
+    ]
+   },
+   {
+    "t": "Cronus",
+    "a": [
+     "Kronos",
+     "Cronos"
+    ]
+   },
+   {
+    "t": "Rhea (mythology)",
+    "a": [
+     "Rhea"
+    ]
+   },
+   {
+    "t": "Helios",
+    "a": []
+   },
+   {
+    "t": "Selene",
+    "a": []
+   },
+   {
+    "t": "Eos",
+    "a": []
+   },
+   {
+    "t": "Iris (mythology)",
+    "a": [
+     "Iris"
+    ]
+   },
+   {
+    "t": "Nemesis (mythology)",
+    "a": [
+     "Nemesis"
+    ]
+   },
+   {
+    "t": "Hypnos",
+    "a": []
+   },
+   {
+    "t": "Thanatos",
+    "a": []
+   },
+   {
+    "t": "Nyx",
+    "a": []
+   },
+   {
+    "t": "Tyche",
+    "a": []
+   },
+   {
+    "t": "Morpheus",
+    "a": []
+   },
+   {
+    "t": "Asclepius",
+    "a": [
+     "Asklepios"
+    ]
+   },
+   {
+    "t": "Hebe (mythology)",
+    "a": [
+     "Hebe"
+    ]
+   },
+   {
+    "t": "Eris (mythology)",
+    "a": [
+     "Eris"
+    ]
+   },
+   {
+    "t": "Leto",
+    "a": []
+   },
+   {
+    "t": "Themis",
+    "a": []
+   },
+   {
+    "t": "Triton (mythology)",
+    "a": [
+     "Triton"
+    ]
+   },
+   {
+    "t": "Atlas (mythology)",
+    "a": [
+     "Atlas"
+    ]
+   },
+   {
+    "t": "Oceanus",
+    "a": [
+     "Okeanos"
+    ]
+   },
+   {
+    "t": "Hyperion (Titan)",
+    "a": [
+     "Hyperion"
+    ]
+   },
+   {
+    "t": "Mnemosyne",
+    "a": []
+   },
+   {
+    "t": "Aeolus (son of Hippotes)",
+    "a": [
+     "Aeolus"
+    ]
+   },
+   {
+    "t": "Boreas (god)",
+    "a": [
+     "Boreas"
+    ]
+   },
+   {
+    "t": "Harmonia",
+    "a": []
+   },
+   {
+    "t": "Phobos (mythology)",
+    "a": [
+     "Phobos"
+    ]
+   },
+   {
+    "t": "Deimos (deity)",
+    "a": [
+     "Deimos"
+    ]
+   },
+   {
+    "t": "Nereus",
+    "a": []
+   },
+   {
+    "t": "Proteus",
+    "a": []
+   },
+   {
+    "t": "Tethys (mythology)",
+    "a": [
+     "Tethys"
+    ]
+   },
+   {
+    "t": "Metis (mythology)",
+    "a": [
+     "Metis"
+    ]
+   },
+   {
+    "t": "Chaos (cosmogony)",
+    "a": [
+     "Chaos"
+    ]
+   },
+   {
+    "t": "Erebus",
+    "a": []
+   },
+   {
+    "t": "Ananke",
+    "a": []
+   },
+   {
+    "t": "Priapus",
+    "a": []
+   },
+   {
+    "t": "Zephyrus",
+    "a": [
+     "Zephyr"
+    ]
+   },
+   {
+    "t": "Amphitrite",
+    "a": []
+   },
+   {
+    "t": "Pontus (mythology)",
+    "a": [
+     "Pontus"
+    ]
+   },
+   {
+    "t": "Hemera",
+    "a": []
+   },
+   {
+    "t": "Aether (mythology)",
+    "a": [
+     "Aether"
+    ]
+   },
+   {
+    "t": "Eileithyia",
+    "a": []
+   },
+   {
+    "t": "Peitho",
+    "a": []
+   },
+   {
+    "t": "Plutus",
+    "a": []
+   },
+   {
+    "t": "Enyo",
+    "a": []
+   },
+   {
+    "t": "Kratos (mythology)",
+    "a": [
+     "Kratos"
+    ]
+   },
+   {
+    "t": "Epimetheus",
+    "a": []
+   },
+   {
+    "t": "Iapetus",
+    "a": []
+   },
+   {
+    "t": "Calliope",
+    "a": []
+   },
+   {
+    "t": "Clio",
+    "a": []
+   },
+   {
+    "t": "Medusa",
+    "a": []
+   },
+   {
+    "t": "Minotaur",
+    "a": []
+   },
+   {
+    "t": "Cerberus",
+    "a": [
+     "Kerberos"
+    ]
+   },
+   {
+    "t": "Lernaean Hydra",
+    "a": [
+     "Hydra"
+    ]
+   },
+   {
+    "t": "Cyclopes",
+    "a": [
+     "Cyclops"
+    ]
+   },
+   {
+    "t": "Polyphemus",
+    "a": []
+   },
+   {
+    "t": "Pegasus",
+    "a": []
+   },
+   {
+    "t": "Chimera (mythology)",
+    "a": [
+     "Chimera",
+     "Chimaera"
+    ]
+   },
+   {
+    "t": "Sphinx",
+    "a": []
+   },
+   {
+    "t": "Centaur",
+    "a": [
+     "Centaurs"
+    ]
+   },
+   {
+    "t": "Siren (mythology)",
+    "a": [
+     "Siren",
+     "Sirens"
+    ]
+   },
+   {
+    "t": "Harpy",
+    "a": [
+     "Harpies"
+    ]
+   },
+   {
+    "t": "Gorgon",
+    "a": [
+     "Gorgons"
+    ]
+   },
+   {
+    "t": "Scylla",
+    "a": []
+   },
+   {
+    "t": "Charybdis",
+    "a": []
+   },
+   {
+    "t": "Typhon",
+    "a": []
+   },
+   {
+    "t": "Echidna (mythology)",
+    "a": [
+     "Echidna"
+    ]
+   },
+   {
+    "t": "Nemean lion",
+    "a": []
+   },
+   {
+    "t": "Griffin",
+    "a": [
+     "Gryphon",
+     "Griffon"
+    ]
+   },
+   {
+    "t": "Satyr",
+    "a": [
+     "Satyrs"
+    ]
+   },
+   {
+    "t": "Stheno",
+    "a": []
+   },
+   {
+    "t": "Euryale (Gorgon)",
+    "a": [
+     "Euryale"
+    ]
+   },
+   {
+    "t": "Ladon (mythology)",
+    "a": [
+     "Ladon"
+    ]
+   },
+   {
+    "t": "Orthrus",
+    "a": [
+     "Orthos"
+    ]
+   },
+   {
+    "t": "Calydonian boar",
+    "a": []
+   },
+   {
+    "t": "Erymanthian boar",
+    "a": []
+   },
+   {
+    "t": "Stymphalian birds",
+    "a": []
+   },
+   {
+    "t": "Cretan Bull",
+    "a": []
+   },
+   {
+    "t": "Ceryneian Hind",
+    "a": []
+   },
+   {
+    "t": "Mares of Diomedes",
+    "a": []
    }
   ]
  },

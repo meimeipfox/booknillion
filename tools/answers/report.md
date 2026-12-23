@@ -804,14 +804,13 @@ Ra 18.9 · Osiris 17.3 · Isis 14.9 · Horus 14.9 · Set 10.8 · Anubis 8.1 · T
 …rarest: Customs of ancient Egypt 0.060 · Shehbui 0.059 · Peteese and Pihor 2.7e-10 · Hery-maat 9.2e-11 · Goat of Mendes 6.0e-11 · Apt 3.8e-12 · Sebeg 8.5e-13 · Netjer-duai 1.7e-22
 
 ## Name a hero or heroine from Greek mythology  `greek-heroes` (level undefined)
-Harvested: 181 more answers from categories and fan wikis (tools/answers/harvest.mjs).
-Other names: 31 spellings from Wikipedia redirects and Wikidata aliases.
-224 answers. Most common → rarest (share %):
+Harvested: 174 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+Other names: 420 spellings from Wikipedia redirects and Wikidata aliases.
+376 answers. Most common → rarest (share %):
 
-Heracles 28.0 · Perseus 12.0 · Theseus 8.8 · Odysseus 8.3 · Achilles 7.0 · Jason 5.1 · Orpheus 3.5 · Ajax the Great 2.7 · Hector 2.3 · Aeneas 2.3 · Atalanta 2.2 · Bellerophon 2.0 · Telemachus 1.8 · Castor and Pollux 1.5 · Patroclus 1.4 · Cadmus 1.1 · Diomedes 1.1 · Oedipus 0.95 · Peleus 0.92 · Penelope 0.55 · Meleager 0.48 · Ariadne 0.45 · Asclepius 0.43 · Iphigenia 0.41 · Achilles and Patroclus 0.40
+Heracles 22.0 · Odysseus 14.3 · Achilles 10.3 · Perseus 6.2 · Theseus 6.1 · Jason 3.5 · Orpheus 3.4 · Telemachus 2.4 · Ajax the Great 2.1 · Hector 2.0 · Aeneas 2.0 · Bellerophon 1.8 · Castor and Pollux 1.5 · Atalanta 1.5 · Patroclus 1.3 · Oedipus 1.2 · Penelope 0.98 · Cadmus 0.97 · Agamemnon 0.75 · Diomedes 0.70 · Helen of Troy 0.69 · Medea 0.68 · Peleus 0.64 · Prometheus 0.58 · Ariadne 0.56
 
-…rarest: Hippalcimus 0.045 · Epistrophus 0.0000057 · Podarkes 0.0000051 · Semachos 0.0000043 · Teuthis 0.0000043 · Amyrus 0.0000038 · Autolycus 0.0000032 · Eurybatus 0.0000027
-
+…rarest: Hippalcimus 5.7e-10 · Epistrophus 4.9e-10 · Podarkes 4.1e-10 · Semachos 3.2e-10 · Teuthis 3.2e-10 · Amyrus 2.6e-10 · Autolycus 1.9e-10 · Eurybatus 1.5e-10
 ## Name a monster or creature from Greek mythology  `greek-monsters` (level undefined)
 Not on Wikipedia (dropped): Caucasian eagle
 Harvested: 183 more answers from categories and fan wikis (tools/answers/harvest.mjs).
