@@ -518,8 +518,13 @@
         else { S.msg = 'Sign in to add your friend.'; openDlg('accountDlg'); renderAccount(); }
       }, 900);
     } else {
-      // quietly check whether this browser is signed in (no Google script needed)
-      config().then((c) => { if (c.accounts) refreshMe(); });
+      // quietly check whether this browser is signed in (no Google script needed), and send any fall that didn't
+      // reach the account (a network or server error when it ended): the server skips falls it already has
+      config().then(async (c) => {
+        if (!c.accounts) return;
+        await refreshMe();
+        if (S.user && playedKeys().some(({ mode, day }) => !onAccount().has(`${mode}:${day}`))) { await importLocal(); await refreshMe(); renderWallet().catch(() => {}); }
+      });
     }
   }
 
