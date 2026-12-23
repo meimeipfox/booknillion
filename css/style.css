@@ -433,7 +433,7 @@ body.playing #tools .extra { display: none; }
 /* ---------------- hint: on the prompt card */
 .hintRow { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 8px; }
 .hintBtn { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; font-family: var(--label); font-size: 12px; letter-spacing: .2em;
-  color: var(--cream); background: var(--plum); border: 2px solid var(--ink); box-shadow: 2px 2px 0 rgba(0,0,0,.25); cursor: pointer; }
+  color: var(--cream); background: var(--plum); border: 2px solid var(--ink); box-shadow: 2px 2px 0 rgba(0,0,0,.25); cursor: pointer; white-space: nowrap; }
 .hintBtn:hover, .hintBtn:focus-visible { background: var(--plum2); outline: none; }
 .hintBtn:disabled { opacity: .6; cursor: default; }
 .hintBtn i { width: 18px; height: 18px; color: var(--gold); }

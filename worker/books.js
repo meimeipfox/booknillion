@@ -100,8 +100,8 @@ export async function buyHint({ request, env }) {
   const refuse = async (cost) => {
     const books = await balance(env, u.id), freeLeft = Math.max(0, B.freeHints - await hintsUsed(env, u.id, day));
     return cost > shown
-      ? fail('price_changed', 409, { cost, books, freeLeft, message: `This hint costs ${books1(cost)}.` })
-      : fail('not_enough_books', 402, { cost, books, freeLeft, message: `A hint costs ${books1(cost)}, and you have ${books}.` });
+      ? fail('price_changed', 409, { cost, books, freeLeft, message: `This reveal costs ${books1(cost)}.` })
+      : fail('not_enough_books', 402, { cost, books, freeLeft, message: `A reveal costs ${books1(cost)}, and you have ${books}.` });
   };
 
   // a free one: recorded only while fewer than B.freeHints are recorded for the day, all in one statement

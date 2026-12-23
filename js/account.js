@@ -448,7 +448,7 @@
       const cost = window.BK_RULES.BOOKS.hint, ref = `${mode}:${day}:${p}`;
       if (guestHints().includes(ref)) return { ok: true, cost: 0, books: guestBooks() };
       const have = guestBooks();
-      if (have < cost) return { ok: false, msg: `A hint costs ${books1(cost)}, and you have ${fmt(have)}. Every fall earns more!` + (cfg.accounts ? ` <button type="button" class="link" data-acct-open>SIGN IN</button> for ${fmt(window.BK_RULES.BOOKS.welcome)} free Books.` : '') };
+      if (have < cost) return { ok: false, msg: `A reveal costs ${books1(cost)}, and you have ${fmt(have)}. Every fall earns more!` + (cfg.accounts ? ` <button type="button" class="link" data-acct-open>SIGN IN</button> for ${fmt(window.BK_RULES.BOOKS.welcome)} free Books.` : '') };
       ls.set(GUEST_HINTS, [...guestHints(), ref]);
       return { ok: true, cost, books: guestBooks() };
     }
@@ -456,16 +456,16 @@
     if (r.ok) { S.user.books = r.data.books; return { ok: true, cost: r.data.cost, books: r.data.books }; }
     if (r.status === 401) {
       S.user = null;
-      return { ok: false, msg: 'You were signed out. <button type="button" class="link" data-acct-open>SIGN IN</button> again to use your hints.' };
+      return { ok: false, msg: 'You were signed out. <button type="button" class="link" data-acct-open>SIGN IN</button> again to use your reveals.' };
     }
     const d = r.data || {};
     const quote = Number.isInteger(d.cost) ? { cost: d.cost, books: d.books, freeLeft: d.freeLeft || 0 } : null;
     if (quote) S.user.books = d.books;
     if (d.error === 'price_changed')
-      return { ok: false, quote, msg: `No free hints left today: this one costs ${books1(d.cost)} (you have ${fmt(d.books)}). Nothing was taken.` };
+      return { ok: false, quote, msg: `No free reveals left today: this one costs ${books1(d.cost)} (you have ${fmt(d.books)}). Nothing was taken.` };
     if (d.error === 'not_enough_books')
-      return { ok: false, quote, msg: `A hint costs ${books1(d.cost)}, and you have ${fmt(d.books)}. Nothing was taken. Every fall earns more!` };
-    return { ok: false, msg: esc(nicePlease(d, 'The hint couldn\u2019t load. Nothing was taken. Try again.')) };
+      return { ok: false, quote, msg: `A reveal costs ${books1(d.cost)}, and you have ${fmt(d.books)}. Nothing was taken. Every fall earns more!` };
+    return { ok: false, msg: esc(nicePlease(d, 'The reveal couldn\u2019t load. Nothing was taken. Try again.')) };
   }
 
   // Shop purchases need an account. Resolves true when signed in; otherwise opens the sign-in screen.
@@ -517,6 +517,6 @@
     }
   }
 
-  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, guestBooks: () => { try { return guestBooks(); } catch (e) { return 0; } }, guestBooksFor: (m, d) => { try { return guestBooksFor(m, d); } catch (e) { return 0; } }, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The hint couldn\u2019t load. Nothing was taken. Try again.' })), hintQuote: (...a) => hintQuote(...a).catch(() => null), refreshWallet: () => renderWallet().catch(() => {}) };
+  window.BK_ACCOUNT = { onFall: (...a) => { onFall(...a).catch(() => {}); }, signedIn: () => !!S.user, guestBooks: () => { try { return guestBooks(); } catch (e) { return 0; } }, guestBooksFor: (m, d) => { try { return guestBooksFor(m, d); } catch (e) { return 0; } }, needSignIn: (why) => needSignIn(why).catch(() => false), buyOutfit: (id) => buyOutfit(id).catch(() => ({ ok: false, msg: 'That didn\u2019t work. Please try again.' })), hint: (...a) => hint(...a).catch(() => ({ ok: false, msg: 'The reveal couldn\u2019t load. Nothing was taken. Try again.' })), hintQuote: (...a) => hintQuote(...a).catch(() => null), refreshWallet: () => renderWallet().catch(() => {}) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();

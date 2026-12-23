@@ -550,13 +550,13 @@
     const p = G.prompts[G.i], on = !!G.hints[G.i], btn = $('#hintBtn'), txt = $('#hintText');
     btn.hidden = on; btn.disabled = false;
     let lbl;
-    const price = (n) => `HINT \u00b7 ${n}<img class="bk" src="assets/book.png" alt=" Book${n === 1 ? '' : 's'}">`;
-    if (!signedIn()) { const left = freeHintsLeft(); lbl = left > 0 ? `HINT \u00b7 ${left} FREE` : price(R_.BOOKS.hint); }
-    else if (!hintQuote) lbl = 'HINT';                         // price not known yet: only a free hint can be given
-    else lbl = hintQuote.cost === 0 ? `HINT \u00b7 ${hintQuote.freeLeft} FREE` : price(hintQuote.cost);
+    const price = (n) => `REVEAL \u00b7 ${n}<img class="bk" src="assets/book.png" alt=" Book${n === 1 ? '' : 's'}">`;
+    if (!signedIn()) { const left = freeHintsLeft(); lbl = left > 0 ? `REVEAL \u00b7 ${left} FREE` : price(R_.BOOKS.hint); }
+    else if (!hintQuote) lbl = 'REVEAL';                         // price not known yet: only a free hint can be given
+    else lbl = hintQuote.cost === 0 ? `REVEAL \u00b7 ${hintQuote.freeLeft} FREE` : price(hintQuote.cost);
     $('#hintLbl').innerHTML = lbl;
     txt.hidden = !on && !msg;
-    if (on) txt.innerHTML = `<b>${esc(R_.hintAnswer(p.list, p.q))}</b><small>a hinted answer falls like a Dormouse</small>`;
+    if (on) txt.innerHTML = '<small>a revealed answer falls like a Dormouse</small>';   // the answer itself is already in the box
     else if (msg) txt.innerHTML = msg;
   }
   async function useHint() {
@@ -568,10 +568,10 @@
     // the most the server may take is the price the button shows (0 when it shows no price)
     const shown = signedIn() && hintQuote ? hintQuote.cost : 0;
     if (shown > 0 && hintQuote.books < shown)
-      return paintHint(`A hint costs ${shown === 1 ? '1 Book' : shown + ' Books'}, and you have ${fmt(hintQuote.books)}. Every fall earns more!`);
+      return paintHint(`A reveal costs ${shown === 1 ? '1 Book' : shown + ' Books'}, and you have ${fmt(hintQuote.books)}. Every fall earns more!`);
     btn.disabled = true; $('#hintLbl').textContent = '\u2026';
     const free = !signedIn() && freeHintsLeft() > 0;
-    const r = window.BK_ACCOUNT ? await window.BK_ACCOUNT.hint(G.mode, G.day, p.id, free, shown) : { ok: free, msg: 'You\u2019ve used today\u2019s free hint.' };
+    const r = window.BK_ACCOUNT ? await window.BK_ACCOUNT.hint(G.mode, G.day, p.id, free, shown) : { ok: free, msg: 'You\u2019ve used today\u2019s free reveal.' };
     if (G.state !== 'prompt' || G.i !== i) return;               // time ran out meanwhile
     if (!r.ok) { if (r.quote) hintQuote = r.quote; paintHint(r.msg); btn.disabled = false; return; }
     G.hints[i] = true; noteHint(p.id);
@@ -681,7 +681,7 @@
     $('#rAnswer').textContent = e.tier.id === 'timeout' ? 'no answer' : `\u201c${e.name}\u201d`;
     // Books this answer earns (signed-in players collect them when the fall is saved; a hinted answer earns a Dormouse's)
     const bk = window.BK_ACCOUNT && window.BK_ACCOUNT.signedIn() ? R_.BOOKS.tier[e.tier.id] || 0 : 0;
-    $('#rPts').innerHTML = `<b>+${e.tier.pts} PTS</b> \u00b7 fell ${fmt(e.tier.mi)} mi${e.hint ? ' \u00b7 \ud83d\udca1 hint' : ''}`
+    $('#rPts').innerHTML = `<b>+${e.tier.pts} PTS</b> \u00b7 fell ${fmt(e.tier.mi)} mi${e.hint ? ' \u00b7 \ud83d\udca1 revealed' : ''}`
       + (bk ? `<span class="rBooks"><img class="bkInline" src="assets/book.png" alt="">+${bk} Books</span>` : '');
     $('#rQuote').textContent = e.tier.quote;
     $('#rPct').textContent = e.pct != null ? pctText(e.pct, e.src) : '';
