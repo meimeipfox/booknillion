@@ -53,9 +53,8 @@
       // signed in, the guest wallet starts over: signing out later is like a new guest (7 starter Books, nothing spent)
       if (S.user && guestHints().length) ls.set(GUEST_HINTS, []);
       // purchases follow the account to every device; signed out, this device's guest outfits
-      // purchases follow the account to every device. Signed out, no paid outfit is worn: a guest's list lives on
-      // this device and could be edited (outfits bought as a guest before this go to the account at sign-in)
-      if (G().setOwned) G().setOwned(S.user ? (r.data.owned || {}) : { outfits: [] });
+      // purchases follow the account to every device; signed out, this device's guest outfits
+      if (G().setOwned) G().setOwned(S.user ? (r.data.owned || {}) : { outfits: guestOutfits() });
     }
     else if (S.user === undefined) S.user = null;
     return S.user;
@@ -239,7 +238,7 @@
     $('#acctOut').onclick = async () => {
       await api('/api/auth/logout', {});
       S.user = null; S.stats = null; S.msg = 'Signed out. Your falls and purchases stay saved to your account.';
-      if (G().setOwned) G().setOwned({ outfits: [] });   // the Sequel Pack and paid outfits lock until you sign back in
+      if (G().setOwned) G().setOwned({ outfits: guestOutfits() });   // the Sequel Pack and the account's outfits lock until you sign back in
       renderWallet().catch(() => {});                                // and the account's Books leave with it
       try { if (window.google) google.accounts.id.disableAutoSelect(); } catch (e) { /* not loaded */ }
       renderAccount();
@@ -420,12 +419,13 @@
     const cfg = await config();
     if (cfg.accounts) await refreshMe();
     if (!S.user) {
-      // paid outfits belong to an account, where the server keeps the Books: a guest's Books live on this device,
-      // where anyone could change them. Signing in brings the guest's falls (and their Books) along.
-      S.msg = cfg.accounts ? 'Sign in to buy outfits. The Books you earned as a guest come with you.'
-        : 'Accounts are coming soon. You\u2019ll be able to buy outfits once they open.';
-      openDlg('accountDlg'); renderAccount();
-      return { ok: false, msg: 'Sign in to buy outfits.' };
+      // no sign-in needed: a guest spends the Books earned on this device; signing in later moves the outfit to the account
+      const price = window.BK_RULES.BOOKS.outfits[id] || 0, have = guestBooks();
+      if (price <= 0) return { ok: false, msg: '' };
+      if (have < price) return { ok: false, msg: `You need ${fmt(price - have)} more Books. Every fall earns more!` };
+      ls.set(GUEST_OUTFITS, [...new Set([...guestOutfits(), id])]);
+      renderWallet();
+      return { ok: true };
     }
     const r = await api('/api/outfits/buy', { id });
     if (r.ok) { S.user.books = r.data.books; renderWallet(); return { ok: true }; }
