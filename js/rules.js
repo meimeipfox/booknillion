@@ -118,12 +118,16 @@
   // A hint is generous (a hinted answer only falls like a Dormouse anyway): the most common answer with just two
   // letters missing, "The Jungle Book" → "The Ju_gle Bo_k". An answer the question already names ("…like The
   // Tortoise and the Hare") is skipped, so the hint shows a different one.
-  function hintAnswer(list, q) {
+  // the hint's answer in full ("The Jungle Book"): the game types it into the answer box for the player
+  function hintName(list, q) {
     const inQ = (a) => q && normTitle(q).includes(normTitle(a.name.replace(/\s+[\u2014-]\s+.*$/, '')));
     const pool = list.filter((a) => !inQ(a));
     const top = (pool.length ? pool : list).reduce((b, a) => (!b || a.pct > b.pct ? a : b), null);
-    if (!top) return '';
-    const name = top.name.replace(/\s+[\u2014-]\s+.*$/, '');          // drop an "— Author" tail
+    return top ? top.name.replace(/\s+[\u2014-]\s+.*$/, '') : '';   // drop an "— Author" tail
+  }
+  function hintAnswer(list, q) {
+    const name = hintName(list, q);
+    if (!name) return '';
     const chars = [...name];
     // letters that can go: not the first of a word, so every word still starts the right way
     const can = chars.map((c, i) => (/[\p{L}\p{N}]/u.test(c) && i > 0 && /[\p{L}\p{N}]/u.test(chars[i - 1]) ? i : -1)).filter((i) => i >= 0);
@@ -174,5 +178,5 @@
   // how rare a book off the list counts as, by its Open Library reading logs (a % that falls in a tier)
   const offListPct = (logs) => (logs >= 1000 ? 0.7 : logs >= 200 ? 0.2 : logs >= 20 ? 0.05 : 0.01);
 
-  root.BK_RULES = { OPEN, normTitle, openFits, offListPct, NEW_DAY, BOOKS, booksFor, hintAnswer, capHinted, TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, parseList };
+  root.BK_RULES = { OPEN, normTitle, openFits, offListPct, NEW_DAY, BOOKS, booksFor, hintAnswer, hintName, capHinted, TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, parseList };
 })(typeof window !== 'undefined' ? window : globalThis);

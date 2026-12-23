@@ -579,7 +579,8 @@
     paintHint();
     if (r.cost) toast(`\u2212${r.cost} BOOK${r.cost === 1 ? '' : 'S'} \u00b7 ${fmt(r.books)} LEFT`);
     refreshHintQuote();
-    $('#answer').focus();
+    // the hinted answer goes straight into the answer box, ready to SUBMIT
+    if (!inp.disabled) { clearPending(); inp.value = R_.hintName(p.list, p.q); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   }
 
   function startPrompt() {
@@ -685,7 +686,7 @@
     $('#rQuote').textContent = e.tier.quote;
     $('#rPct').textContent = e.pct != null ? pctText(e.pct, e.src) : '';
     $('#nextBtn').innerHTML = G.i + 1 >= G.prompts.length ? 'LAND <i class="spade" aria-hidden="true"></i>' : 'KEEP FALLING <i class="spade" aria-hidden="true"></i>';
-    show($('#result'), true);
+    show($('#result'), true); liftResult();
     if (e.tier.id !== 'timeout') SND.arp(TIERS.indexOf(e.tier));
     setHUD();
     setTimeout(() => $('#nextBtn').focus(), 50);
@@ -1483,11 +1484,23 @@
   function checkAnchor() {
     // (plus a gap, so nothing sits right on the ad's edge)
     const root = document.documentElement.style;
-    const h = document.documentElement.classList.contains('ad-free') ? 0 : anchorHeight(), px = (h ? h + 14 : 0) + 'px';
+    // (28px clears the little collapse tab Ezoic puts on top of its anchor ad)
+    const h = document.documentElement.classList.contains('ad-free') ? 0 : anchorHeight(), px = (h ? h + 28 : 0) + 'px';
     if (root.getPropertyValue('--anchor') !== px) root.setProperty('--anchor', px);
     // phones that place the start buttons from the top: lift them above the ad if it would cover them
     const sb = document.querySelector('.startBottom');
     if (sb) { sb.classList.remove('lift'); if (parseInt(px, 10) && sb.getBoundingClientRect().bottom > innerHeight - parseInt(px, 10) - 8) sb.classList.add('lift'); }
+    liftResult();
+  }
+  // the result card (KEEP FALLING): if its bottom would reach the ad, move it up just enough (never off the top)
+  function liftResult() {
+    const card = $('#result');
+    if (!card || card.hidden) return;
+    const was = parseFloat(card.style.marginTop) || 0, a = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--anchor'), 10) || 0;
+    const r = card.getBoundingClientRect(), over = r.bottom - was - (innerHeight - a);   // (measured as if not lifted)
+    const lift = a && over > 0 ? Math.min(over, Math.max(0, r.top - was - 8)) : 0;
+    const m = lift ? -Math.ceil(lift) + 'px' : '';
+    if (card.style.marginTop !== m) card.style.marginTop = m;
   }
   // Sequel Pack owners get no ads, from the moment it's theirs (not just from the next visit)
   function goAdFree() {
