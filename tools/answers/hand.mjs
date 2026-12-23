@@ -17,7 +17,7 @@ export const HAND = {
       N('Nightwing', 'Nightwing', ['Dick Grayson']), T('Kid Flash'), T('Superboy'), N('Roy Harper', 'Roy Harper (character)', ['Arsenal', 'Red Arrow', 'Speedy']),
       T('Terry McGinnis', ['Batman Beyond']), N('Hal Jordan', 'Hal Jordan', ['Green Lantern Hal Jordan']),
     ],
-    boost: { 'Robin': 5, 'Nightwing': 2, 'Supergirl': 2, 'Cyborg': 2, 'Batgirl': 2, 'Shazam': 2, 'Green Arrow': 2, 'Martian Manhunter': 1.5 },
+    boost: { 'Wonder Woman': 1.35, 'Green Lantern': 10, 'Flash': 2, 'Aquaman': 1.5, 'Blue Beetle': 40, 'Starfire': 40, 'Kid Flash': 15, 'Raven': 3, 'Beast Boy': 3, 'Robin': 2.5, 'Nightwing': 2, 'Supergirl': 2, 'Cyborg': 2, 'Batgirl': 2, 'Shazam': 2, 'Green Arrow': 2, 'Martian Manhunter': 1.5 },
   },
   'chars-tolkien': {
     add: [T('Balrog', ['Balrogs']), T('Uruk-hai', ['Uruk hai', 'Uruks']), N('Ents', 'Ent', ['Ent']), N('Orcs', 'Orc (Middle-earth)', ['Orc'])],
@@ -31,16 +31,16 @@ export const HAND = {
       N('The Gingerbread Man', 'The Gingerbread Man', ['Gingerbread Man']), N('The Three Wise Men', 'Biblical Magi', ['Three Wise Men', 'Wise Men', 'Magi', 'Three Kings']),
       T('Saint Lucy', ['Lucia', 'Santa Lucia', 'St. Lucy', 'St Lucy']), T('Frau Holle', ['Mother Holle']),
     ],
-    boost: { 'Tooth Fairy': 4, 'Easter Bunny': 4, 'Leprechaun': 4, 'Rudolph the Red-Nosed Reindeer': 4, 'Cupid': 2, 'Mrs. Claus': 2, 'Bogeyman': 1.5 },
+    boost: { 'Santa Claus': 6, 'Tooth Fairy': 2, 'Easter Bunny': 4, 'Leprechaun': 4, 'Rudolph the Red-Nosed Reindeer': 4, 'Cupid': 2, 'Mrs. Claus': 2, 'Bogeyman': 1.5 },
   },
   'manga-characters': {
     add: [
-      T('Kyojuro Rengoku', ['Rengoku']), T('Muzan Kibutsuji', ['Muzan']), T('Roy Mustang', ['Mustang']), T('Hisoka Morow', ['Hisoka']), T('Kurapika'),
+      T('Kyojuro Rengoku', ['Rengoku']), T('Muzan Kibutsuji', ['Muzan']), T('Roy Mustang', ['Mustang']), N('Hisoka', 'List of Hunter × Hunter characters', ['Hisoka Morow', 'Hisoka Morrow'], 0.05), T('Kurapika'),
       T('Rukia Kuchiki', ['Rukia']), T('Sōsuke Aizen', ['Aizen', 'Sosuke Aizen']), T('Sesshomaru'), T('Ranma Saotome', ['Ranma']),
       N('Black Jack', 'Black Jack (manga)'), N('Conan Edogawa', 'Conan Edogawa', ['Detective Conan']), T('Arsène Lupin III', ['Lupin III', 'Lupin']),
       T('Kenshiro'), N('Griffith', 'Griffith (Berserk)'), T('Dio Brando', ['Dio']), T('Giorno Giovanna', ['Giorno']), T('Josuke Higashikata', ['Josuke']),
-      T('Erza Scarlet', ['Erza']), T('Shoyo Hinata', ['Hinata Shoyo']), T('Tobio Kageyama', ['Kageyama']), T('Senku Ishigami', ['Senku']),
-      N('Thorfinn', 'Thorfinn (Vinland Saga)'), N('Mob', 'Shigeo Kageyama', ['Shigeo Kageyama']), N('Kaneda', 'Shōtarō Kaneda', ['Shotaro Kaneda']),
+      T('Erza Scarlet', ['Erza']), T('Shoyo Hinata', ['Hinata Shoyo']), N('Tobio Kageyama', 'List of Haikyu!! characters', ['Kageyama'], 0.05), T('Senku Ishigami', ['Senku']),
+      N('Thorfinn', 'Thorfinn (Vinland Saga)'), N('Mob', 'Shigeo Kageyama', ['Shigeo Kageyama']), N('Kaneda', 'Shotaro Kaneda', ['Shotaro Kaneda', 'Shōtarō Kaneda']),
       T('Tetsuo Shima', ['Tetsuo']), T('Franky (One Piece)', ['Franky']), T('Brook (One Piece)', ['Brook']), T('Jinbe'),
       N('Whitebeard', 'Edward Newgate', ['Edward Newgate']), N('Blackbeard', 'Marshall D. Teach', ['Marshall D. Teach']), T('Buggy (One Piece)', ['Buggy', 'Buggy the Clown']),
       T('Boa Hancock'), T('Trafalgar D. Water Law', ['Trafalgar Law', 'Law']), T('Tsunade'), T('Madara Uchiha', ['Madara']), T('Obito Uchiha', ['Obito', 'Tobi']),
@@ -50,7 +50,7 @@ export const HAND = {
       T('Gintoki Sakata', ['Gintoki']), T('Mitsuri Kanroji', ['Mitsuri']), T('Shinobu Kocho', ['Shinobu']), T('Giyu Tomioka', ['Giyu']), T('Tengen Uzui', ['Tengen']),
       T('Nobara Kugisaki', ['Nobara']), T('Toji Fushiguro', ['Toji']), T('Suguru Geto', ['Geto']), T('Maki Zenin', ['Maki']), T('Yuta Okkotsu', ['Yuta']),
       T('Erwin Smith', ['Erwin']), T('Reiner Braun', ['Reiner']), T('Annie Leonhart', ['Annie']), T('Historia Reiss', ['Historia', 'Krista Lenz']),
-      T('Hange Zoë', ['Hange', 'Hanji']), T('Zeke Yeager', ['Zeke']),
+      N('Hange Zoë', 'List of Attack on Titan characters', ['Hange', 'Hanji', 'Hange Zoe'], 0.5), T('Zeke Yeager', ['Zeke']),
     ],
     boost: { 'Goku': 6, 'Monkey D. Luffy': 2, 'Light Yagami': 3, 'L': 2, 'Eren Yeager': 3, 'Levi Ackerman': 3, 'Tanjiro Kamado': 3, 'Satoru Gojo': 3, 'Izuku Midoriya': 3,
       'Sailor Moon': 3, 'Ichigo Kurosaki': 2, 'Edward Elric': 3, 'Doraemon': 2 },
@@ -59,18 +59,18 @@ export const HAND = {
     add: [
       T('Winnie-the-Pooh', ['Pooh', 'Pooh Bear', 'Winnie the Pooh'], 3), T('Tigger', [], 2), N('Piglet', 'Piglet (Winnie-the-Pooh)', [], 2), T('Eeyore', [], 2),
       N('Kanga', 'Kanga (Winnie-the-Pooh)', ['Kanga and Roo']), N('Roo', 'Roo (Winnie-the-Pooh)'), N('Owl', 'Owl (Winnie-the-Pooh)'), N('Rabbit', 'Rabbit (Winnie-the-Pooh)'),
-      N('Templeton', "Charlotte's Web", ['Templeton the Rat'], 0.03), T('Aslan', [], 2), T('Reepicheep'), T('Lassie'), N('Old Yeller', 'Old Yeller (novel)'),
+      N('Templeton', "Charlotte's Web", ['Templeton the Rat'], 0.03), T('Aslan', [], 2), T('Reepicheep'), T('Lassie'), N('Old Yeller', 'Old Yeller', [], 0.5),
       N('Bambi', 'Bambi, a Life in the Woods', [], 0.5), N('Fantastic Mr Fox', 'Fantastic Mr Fox', ['Mr Fox', 'Mr. Fox', 'Fantastic Mr. Fox']),
       N('Ratty', 'Ratty', ['Water Rat', 'Rat']), N('Mr. Toad', 'Mr. Toad', ['Toad']), T('The Tiger Who Came to Tea', ['Tiger Who Came to Tea']),
       N('The Pigeon', "Don't Let the Pigeon Drive the Bus!", ['Pigeon']), N('Elephant and Piggie', 'Elephant and Piggie', ['Gerald', 'Piggie', 'Gerald and Piggie']),
-      N('Olivia', 'Olivia (book)', ['Olivia the pig']), N('Franklin', 'Franklin (book series)', ['Franklin the Turtle']),
+      N('Olivia', 'Olivia (book)', ['Olivia the pig']), N('Franklin', 'Franklin (TV series)', ['Franklin the Turtle'], 0.3),
       N('Little Nutbrown Hare', 'Guess How Much I Love You', ['Big Nutbrown Hare', 'Nutbrown Hare'], 0.5), N('Brown Bear', 'Brown Bear, Brown Bear, What Do You See?', [], 0.5),
-      T('Stellaluna'), N('Zog', 'Zog (book)'), T('Tacky the Penguin'), T('The Cat in the Hat', ['Cat in the Hat']), T('Horton the Elephant', ['Horton']),
+      T('Stellaluna'), T('The Cat in the Hat', ['Cat in the Hat']), T('Horton the Elephant', ['Horton']),
       N('The Three Little Pigs', 'The Three Little Pigs', ['Three Little Pigs']), T('Hank the Cowdog'), T('Bunnicula'), N('Mrs. Frisby', 'Mrs. Frisby', ['Mrs. Brisby', 'Mrs Brisby']),
-      T("Mr. Popper's Penguins", ["Mr Popper's Penguins"]), T('Harry the Dirty Dog'), T('Make Way for Ducklings'), N('Mog', 'Mog the Forgetful Cat', ['Mog the cat']),
+      T("Mr. Popper's Penguins", ["Mr Popper's Penguins"]), T('Harry the Dirty Dog'), T('Make Way for Ducklings'),
       N('The Wild Things', 'Where the Wild Things Are', ['Wild Things'], 0.3),
     ],
-    boost: { 'Clifford the Big Red Dog': 6, 'Charlotte A. Cavatica': 6, 'Wilbur': 4, 'Frog and Toad': 3, 'Corduroy': 2, 'Babe': 2 },
+    boost: { 'Winnie-the-Pooh': 150, 'Tigger': 30, 'Piglet': 25, 'Eeyore': 25, 'Aslan': 30, 'Bambi': 4, 'Peter Rabbit': 0.6, 'Clifford the Big Red Dog': 6, 'Charlotte A. Cavatica': 6, 'Wilbur': 15, 'Frog and Toad': 3, 'Corduroy': 2, 'Babe': 2 },
   },
   'chars-seuss': {
     add: [
@@ -89,13 +89,13 @@ export const HAND = {
       N('Wocket', "There's a Wocket in My Pocket!", [], 0.2), N('Mayzie', 'Horton Hatches the Egg', ['Mayzie the bird', 'Mayzie Lazybird'], 0.3),
       N('Thing 1', 'The Cat in the Hat', ['Thing One'], 0.3), N('Thing 2', 'The Cat in the Hat', ['Thing Two'], 0.3), N('Cindy Lou Who', 'Cindy Lou Who'),
     ],
-    boost: { 'The Cat in the Hat': 6, 'Grinch': 1 },
+    boost: { 'The Cat in the Hat': 900, 'Grinch': 1.5, 'The Lorax': 0.4, 'Thing 1': 4, 'Thing 2': 4, 'Cindy Lou Who': 4 },
   },
   'shrek-chars': {
     add: [N('Rapunzel', 'Shrek the Third', [], 0.02), N('Sleeping Beauty', 'Shrek the Third', [], 0.02), N('Ogres', 'Shrek!', ['Ogre'], 0.02)],
   },
   'japanese-folklore': {
-    add: [N('Japanese dragon', 'Japanese dragon', ['Ryu', 'Ryū', 'Tatsu']), T('Raijin', ['Raiden']), N('Fūjin', 'Fūjin', ['Fujin']), T('Hyakume'), T('Dorotabō', ['Dorotabo']), T('Kawauso')],
+    add: [N('Bake-danuki', 'Bake-danuki', ['Tanuki']), N('Japanese dragon', 'Japanese dragon', ['Ryu', 'Ryū', 'Tatsu']), T('Raijin', ['Raiden']), N('Fūjin', 'Fūjin', ['Fujin']), T('Hyakume'), T('Dorotabō', ['Dorotabo']), T('Kawauso')],
     boost: { 'Yūrei': 6, 'Onryō': 3, 'Kodama': 3, 'Baku': 2, 'Shinigami': 2 },
   },
   'comic-strips': {
@@ -125,6 +125,8 @@ export const HAND = {
         ['Frederica Vernon', 'Lady Susan'], ['Charlotte Heywood', 'Sanditon'], ['Sidney Parker', 'Sanditon'], ['Tom Parker', 'Sanditon'], ['Lady Denham', 'Sanditon'],
         ['Emma Watson', 'The Watsons']].map(([n, t, a]) => N(n, t, a || [], 0.01)),
     ],
+    boost: { 'Jane Bennet': 500, 'Lydia Bennet': 440, 'Mrs Bennet': 30000, 'Mr Bennet': 6, 'Charles Bingley': 3.5, 'Mary Bennet': 12000, 'Catherine Bennet': 10000,
+      'Caroline Bingley': 15000, 'Charlotte Lucas': 15000, 'Georgiana Darcy': 10000 },   // no pages of their own: these set their popularity
   },
   'kinds-ships': {
     add: [
@@ -154,6 +156,10 @@ export const HAND = {
     boost: { 'Kraken': 5, 'Wendigo': 4, 'Thunderbird': 2, 'Skinwalker': 2, 'Jackalope': 2, 'Megalodon': 2 },
   },
   'scifi-books': {
+    add: [N('Nineteen Eighty-Four', 'Nineteen Eighty-Four', ['1984', 'Nineteen Eighty Four', 'Nineteen-Eighty Four']),
+      N('Frankenstein, or, The Modern Prometheus', 'Frankenstein', ['Frankenstein']),
+      N("The Hitchhiker's Guide to the Galaxy", "The Hitchhiker's Guide to the Galaxy", ["Hitchhiker's Guide", "Hitchhikers Guide to the Galaxy"]),
+      N('Project Hail Mary', 'Project Hail Mary', ['Hail Mary'])],
     boost: { 'Nineteen Eighty-Four': 8, 'Dune': 8, 'Frankenstein, or, The Modern Prometheus': 6, 'Brave New World': 4, 'Fahrenheit 451': 5, 'The War of the Worlds': 3,
       'The Time Machine': 4, "The Hitchhiker's Guide to the Galaxy": 8, "Ender's Game": 4, 'Foundation': 4, 'I, Robot': 3, 'The Martian': 4, 'Ready Player One': 3,
       'Sunrise on the Reaping': 0.08, 'The Ballad of Songbirds and Snakes': 0.15, 'Mockingjay': 0.5, 'Catching Fire': 0.5, 'The Feeling of Power': 0.1,

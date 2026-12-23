@@ -23,6 +23,8 @@
     //   at: per pose, the spot it hangs around, [column, row] in sprite pixels (a hat: head centre column, head top row)
     //   float: how it drifts there: 'hat' bobs above the spot, 'side' tumbles beside it (a present just out of reach)
     { id: 'chocolatier', name: 'The Chocolatier', note: 'Top hat, golden cane, velvet coat', props: [{ id: 'hat', at: { twirl: [30, 9], sit: [24.5, 2] } }] },
+    // Alice re-dressed as Anne of Green Gables (tools/sprites/anne.py): red braids, grey dress, freckles. Her little hat and her suitcase fly off in a fall.
+    { id: 'anne', name: 'Anne of Green Gables', note: 'Red braids, grey dress, a little hat', props: [{ id: 'hat', at: { twirl: [21, 14], sit: [25, 1] } }, { id: 'case', float: 'side', at: { twirl: [34, 39] } }] },
   ];
   const outfitImgs = {};
   for (const o of OUTFITS) {

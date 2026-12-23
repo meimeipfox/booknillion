@@ -160,7 +160,7 @@ const STOP = new Set(['the', 'mr', 'mrs', 'miss', 'ms', 'dr', 'sir', 'lady', 'lo
 
 function aliasesFor(e, kind) {
   const out = new Set([e.name]);
-  for (const al of e.aliases) if (al.length >= 3 && al.length <= 80 && !/^\d+$/.test(al) && !/[()]/.test(al)) out.add(al);
+  for (const al of e.aliases) if (al.length >= 3 && al.length <= 80 && (!/^\d+$/.test(al) || (e.forced && e.forced.has(norm(al)))) && !/[()]/.test(al)) out.add(al);   // "1984" only when set by hand
   const sub = e.name.split(/:\s| \u2013 | \u2014 | - /)[0]; if (sub.length >= 4) out.add(sub);
   if (kind === 'person' || kind === 'char') {
     const toks = e.name.replace(/\s*\(.*\)\s*$/, '').split(/\s+/);
@@ -351,6 +351,7 @@ async function build(p) {
     if (!o) { byName.set(k, e); continue; }
     const keep = (o.qid && !e.qid) ? o : (e.qid && !o.qid) ? e : (e.sl > o.sl ? e : o), other = keep === o ? e : o;
     if (other.ol && (!keep.ol || other.ol.readers > keep.ol.readers)) keep.ol = other.ol;
+    if (other.forced) { keep.forced = new Set([...(keep.forced || []), ...other.forced]); keep.aliases = [...new Set([...(keep.aliases || []), ...other.aliases])]; keep.picked = true; }   // a hand edit's other names survive the merge
     byName.set(k, keep);
   }
   es = [...byName.values()];
@@ -361,7 +362,7 @@ async function build(p) {
   // a fetched other name (Wikipedia redirect, Wikidata alias) never takes another answer's name: "Logi" is a spelling of
   // Loki and also Logi, and "Mockingjay" redirects to The Hunger Games but is a book of its own
   { const own = new Set(es.map((e) => norm(e.name)));
-    for (const e of es) if (e.fetched) e.aliases = e.aliases.filter((a) => !(e.fetched.has(norm(a)) && own.has(norm(a)))); }
+    for (const e of es) if (e.fetched) e.aliases = e.aliases.filter((a) => !(e.fetched.has(norm(a)) && own.has(norm(a)) && !(e.forced && e.forced.has(norm(a))))); }   // unless set by hand
   // answers a person checked and found wrong for this prompt (Wikidata mislabels, internet fiction, thought experiments…)
   if (OFF[p.id]) { const re = new RegExp(OFF[p.id], 'i'); es = es.filter((e) => !re.test(e.name) && !re.test(e.name.replace(/\s*:\s*/g, ' - '))); }   // a colon is written out as " - "
   const drop = new Set((p.src.exclude || []).map(norm));
@@ -434,7 +435,7 @@ async function build(p) {
   const kind = p.src.type === 'chars' || p.src.chars || p.src.type === 'inst' && p.src.fiction ? 'char' : ['people', 'genreAuth'].includes(p.src.type) || p.src.people ? 'person' : 'book';
   const top = es.length > 300 ? 22 : es.length > 60 ? 28 : es.length > 15 ? 34 : 40;
   // WHY="Hopper" node tools/answers/build.mjs disney-villains  — how one answer's rarity was worked out
-  if (process.env.WHY) for (const e of es) if (norm(e.name) === norm(process.env.WHY))
+  if (process.env.WHY) for (const e of es) if (process.env.WHY.split('|').some((w) => norm(w) === norm(e.name)))   // several: WHY="A|B"
     console.log(`  WHY ${e.name}: article=${e.article} views=${Math.round(e.pv)} fanLen=${e.fanLen || 0} harvested=${e.harvested || 'no'} pop=${Math.round(e.pop)} rank=${es.indexOf(e) + 1}/${es.length}`);
   const pct = shares(es.map((e) => e.pop), top);
   // A floor under the long tail: answers to "name a…" prompts roughly follow Zipf's law (the 10th answer is given about
