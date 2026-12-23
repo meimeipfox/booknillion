@@ -53,7 +53,7 @@ export async function currentUser(request, env) {
   const token = readCookie(request, COOKIE);
   if (!token) return null;
   const row = await env.DB.prepare(
-    `SELECT u.id, u.nickname, u.friend_code, u.email, u.created_at, u.books FROM sessions s JOIN users u ON u.id = s.user_id
+    `SELECT u.id, u.nickname, u.friend_code, u.email, u.created_at, u.books, u.nickname_changed_at FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.token_hash = ? AND s.expires_at > ?`).bind(await sha256(token), now()).first();
   return row || null;
 }

@@ -28,7 +28,12 @@ async function stats(env, userId, today) {
   return { falls: rows.length, best, streak, recent: rows.slice(0, 14) };
 }
 
-const publicUser = (u) => ({ nickname: u.nickname, code: u.friend_code, since: u.created_at, books: u.books || 0 });
+// A nickname can change once every 7 days; choosing the first one doesn't count.
+export const RENAME_EVERY = 7 * 24 * 60 * 60 * 1000;
+const nextRename = (u) => (u.nickname && u.nickname_changed_at ? u.nickname_changed_at + RENAME_EVERY : 0);
+
+const publicUser = (u) => ({ nickname: u.nickname, code: u.friend_code, since: u.created_at, books: u.books || 0,
+  renameAt: nextRename(u) > now() ? nextRename(u) : 0 });
 
 const booksOf = async (env, id) => ((await env.DB.prepare('SELECT books FROM users WHERE id = ?').bind(id).first()) || {}).books || 0;
 
@@ -48,13 +53,22 @@ export async function setNickname({ request, env }) {
   const { nickname } = await readJson(request);
   const problem = nicknameProblem(nickname);
   if (problem) return fail('bad_nickname', 400, { message: problem });
+  if (u.nickname === nickname) return json({ ok: true, nickname, renameAt: nextRename(u) > now() ? nextRename(u) : 0 });
+  const wait = nextRename(u) - now();
+  if (wait > 0) {
+    const days = Math.ceil(wait / 86400000);
+    return fail('rename_wait', 429, { message: `You can change your nickname once every 7 days. Try again in ${days === 1 ? '1 day' : days + ' days'}.`, renameAt: nextRename(u) });
+  }
+  const at = u.nickname ? now() : null;   // the first pick starts no cooldown
   try {
-    await env.DB.prepare('UPDATE users SET nickname = ? WHERE id = ?').bind(nickname, u.id).run();
+    const r = await env.DB.prepare('UPDATE users SET nickname = ?, nickname_changed_at = COALESCE(?, nickname_changed_at) WHERE id = ? AND (nickname IS NULL OR nickname_changed_at IS NULL OR nickname_changed_at <= ?)')
+      .bind(nickname, at, u.id, now() - RENAME_EVERY).run();
+    if (!r.meta.changes) return fail('rename_wait', 429, { message: 'You can change your nickname once every 7 days.' });
   } catch (e) {
     if (/UNIQUE/i.test(String(e))) return fail('taken', 409, { message: 'That name is taken' });
     throw e;
   }
-  return json({ ok: true, nickname });
+  return json({ ok: true, nickname, renameAt: at ? at + RENAME_EVERY : 0 });
 }
 
 async function saveFall(env, request, userId, mode, day, answers) {

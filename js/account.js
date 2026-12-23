@@ -29,6 +29,8 @@
     try { data = await r.json(); } catch (e) { /* not JSON */ }
     return { ok: r.ok, status: r.status, data };
   }
+  const renameWait = (ms) => { const d = Math.ceil(ms / 86400000);
+    return `You can change your nickname once every 7 days. Next change in ${d === 1 ? '1 day' : d + ' days'}.`; };
   const nicePlease = (d, fallback) => (d && d.message) || fallback || 'Something went wrong. Please try again.';
 
   function openDlg(id) {
@@ -229,7 +231,11 @@
         <button type="button" class="link" id="acctOut">SIGN OUT</button>
         <button type="button" class="link danger" id="acctDelete">DELETE ACCOUNT</button>
       </div>`;
-    $('#acctRename').onclick = () => renderNickname(el, '', false);
+    $('#acctRename').onclick = () => {
+      const left = (S.user.renameAt || 0) - Date.now();
+      if (left > 0) { S.msg = renameWait(left); renderAccount(); return; }
+      renderNickname(el, '', false);
+    };
     $('#acctOut').onclick = async () => {
       await api('/api/auth/logout', {});
       S.user = null; S.stats = null; S.msg = 'Signed out. Your falls and purchases stay saved to your account.';
@@ -247,7 +253,7 @@
         <p class="acctLede">${first ? 'Welcome! ' : ''}Pick a nickname. It\u2019s what other players see on the leaderboard and in friend lists.</p>
         <input id="nickInput" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. MadHatter42"
           value="${esc((S.user && S.user.nickname) || '')}" aria-label="Nickname" pattern="[A-Za-z0-9_]{3,16}">
-        <p class="dlgNote small">3\u201316 letters, numbers or _. Please keep it friendly.</p>
+        <p class="dlgNote small">3\u201316 letters, numbers or _. Please keep it friendly.${first ? ' You can change it later, once every 7 days.' : ' After this you can\u2019t change it again for 7 days.'}</p>
         <p class="acctMsg" id="nickMsg" role="status">${esc(msg ? S.msg : '')}</p>
         <div class="acctBtns">
           <button class="big small" type="submit">SAVE</button>
@@ -260,7 +266,7 @@
       e.preventDefault();
       const r = await api('/api/me/nickname', { nickname: input.value.trim() });
       if (!r.ok) { $('#nickMsg').textContent = nicePlease(r.data); return; }
-      S.user.nickname = r.data.nickname; S.msg = '';
+      S.user.nickname = r.data.nickname; S.user.renameAt = r.data.renameAt || 0; S.msg = '';
       renderAccount();
       useInvite();
     };

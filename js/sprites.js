@@ -25,6 +25,9 @@
     { id: 'chocolatier', name: 'The Chocolatier', note: 'Top hat, golden cane, velvet coat', props: [{ id: 'hat', at: { twirl: [30, 9], sit: [24.5, 2] } }] },
     // Alice re-dressed as Anne of Green Gables (tools/sprites/anne.py): red braids, grey dress, freckles. Her little hat and her suitcase fly off in a fall.
     { id: 'anne', name: 'Anne of Green Gables', note: 'Red braids, grey dress, a little hat', props: [{ id: 'hat', at: { twirl: [21, 14], sit: [25, 1] } }, { id: 'case', float: 'side', at: { twirl: [34, 39] } }] },
+    // Alice dressed for the ball (tools/sprites/cinderella.py): hair up in a bun, a blue ball gown, glass slippers. One comes off in a fall
+    // and tumbles beside her bare foot; sitting at the bottom, it floats by that foot. Walking, she has both on.
+    { id: 'cinderella', name: 'Cinderella', note: 'Blue ball gown, glass slippers', props: [{ id: 'slipper', float: 'side', at: { twirl: [4, 70], sit: [2, 42] } }] },
   ];
   const outfitImgs = {};
   for (const o of OUTFITS) {
