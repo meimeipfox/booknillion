@@ -303,7 +303,7 @@
     const one = Math.round(100 / pct);
     return `about 1 in ${fmt(one)} readers said this`;
   }
-  let toastTimer = 0;
+  let toastTimer = 0, blushOn = false;
   function toast(text) {
     const el = $('#zoneToast');
     el.textContent = text; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
@@ -560,7 +560,10 @@
     else if (msg) txt.innerHTML = msg;
   }
   async function useHint() {
-    if (G.state !== 'prompt' || G.hints[G.i]) return;
+    if (G.state !== 'prompt') return;
+    const inp = $('#answer');
+    if (!inp.disabled) inp.focus();           // straight to the answer box (in the tap itself, so phones open the keyboard)
+    if (G.hints[G.i]) return;
     const i = G.i, p = G.prompts[i], btn = $('#hintBtn');
     // the most the server may take is the price the button shows (0 when it shows no price)
     const shown = signedIn() && hintQuote ? hintQuote.cost : 0;
@@ -586,7 +589,7 @@
     $('#pText').textContent = p.q;
     $('#pMsg').textContent = '';
     const inp = $('#answer'); inp.value = ''; inp.disabled = false;
-    $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'DRINK ME';
+    $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'SUBMIT';
     paintHint(); refreshHintQuote();
     show($('#hud'), true); show($('#promptCard'), true); show($('#answerBar'), true); show($('#result'), false);
     setHUD();
@@ -622,14 +625,14 @@
         + '<small class="fixHow">press enter again to confirm \u00b7 or edit</small>';
       SND.beep(330, 0.08);
       const inp = $('#answer'); inp.disabled = false; inp.value = res.suggest; inp.classList.add('suggested'); inp.focus();
-      $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'DRINK ME';
+      $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'SUBMIT';
       return;
     }
     $('#pMsg').innerHTML = '\u201cWho\u2026 are\u2026 YOU?\u201d \u2014 the Caterpillar has never heard of that. Try another!';
     SND.beep(180, 0.2, 'sawtooth', 0.03);
     face.over = 'worried'; face.until = performance.now() / 1000 + 1.8; tilt.v += 9; shake = 4;
     const inp = $('#answer'); inp.disabled = false; inp.value = ''; inp.focus();
-    $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'DRINK ME';
+    $('#drinkBtn').disabled = false; $('#drinkBtn').textContent = 'SUBMIT';
     const bar = $('#answerBar'); bar.classList.remove('shake'); void bar.offsetWidth; bar.classList.add('shake');
   }
 
@@ -1273,6 +1276,9 @@
       $('#hintBtn').classList.toggle('nudge', G.timeLeft <= 5 && !G.hints[G.i]);   // stuck? the hint wobbles for the last 5 seconds
       if (G.timeLeft <= 0) submit(true);
     }
+    // the last 5 seconds: a faint red blush at the sides of the screen (no sound)
+    const late = G.state === 'prompt' && !G.checking && G.timeLeft <= 5;
+    if (late !== blushOn) { blushOn = late; $('#blush').classList.toggle('on', late); }
 
     // zone & pixel dimension
     const zi = W_.zoneAtY(cam.y + Hu * 0.5);
@@ -1452,7 +1458,7 @@
   // ---- Ezoic ads (as on Herdict) ----
   // The anchor ad along the bottom: its height goes into --anchor, and the answer box, start buttons and end card
   // sit just above it (css). Measured every 1.5 s, since the ad arrives (and changes size) whenever Ezoic likes.
-  const OURS = '#start, #end, #hud, #answerBar, #result, #tools, #menuBtn, #ckBanner, #err, #surprise, dialog, canvas, .screen, .card, .floater';
+  const OURS = '#start, #end, #hud, #answerBar, #result, #tools, #menuBtn, #ckBanner, #err, #surprise, #vignette, #blush, #zoneToast, dialog, canvas, .screen, .card, .floater, .buyPop';
   function anchorHeight() {
     let top = innerHeight;
     for (const x of [0.3, 0.5, 0.7].map((f) => innerWidth * f)) {
@@ -1463,10 +1469,21 @@
         top = Math.min(top, r.top);
       }
     }
-    return Math.ceil(innerHeight - top);
+    // tablets: the ad may not be hit at those three points (a narrower ad, or one that ignores taps), so also look
+    // for a fixed box pinned along the bottom among the page's top-level elements
+    for (const el of document.body.children) {
+      if (el.matches(OURS) || el.matches('script, style, link, noscript')) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.width < 250 || r.height < 30 || r.height > 250 || r.bottom < innerHeight - 4 || r.top >= innerHeight) continue;
+      const cs = getComputedStyle(el);
+      if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.visibility !== 'hidden' && cs.display !== 'none') top = Math.min(top, r.top);
+    }
+    return Math.max(0, Math.ceil(innerHeight - top));
   }
   function checkAnchor() {
-    const root = document.documentElement.style, px = (document.documentElement.classList.contains('ad-free') ? 0 : anchorHeight()) + 'px';
+    // (plus a gap, so nothing sits right on the ad's edge)
+    const root = document.documentElement.style;
+    const h = document.documentElement.classList.contains('ad-free') ? 0 : anchorHeight(), px = (h ? h + 14 : 0) + 'px';
     if (root.getPropertyValue('--anchor') !== px) root.setProperty('--anchor', px);
     // phones that place the start buttons from the top: lift them above the ad if it would cover them
     const sb = document.querySelector('.startBottom');

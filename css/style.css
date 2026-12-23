@@ -781,3 +781,37 @@ body.playing #tools .extra { display: none; }
   .boardCol .bMi { font-size: clamp(13px, 4vw, 18px); }
   .boardCol .dlgNote.small { font-size: clamp(13px, 3.8vw, 16px); }
 }
+
+/* The watch: a gold pocket-watch case, a cream face with 12 hour marks, and a ring that runs down with the time
+   (teal, then red for the last 5 seconds). */
+.watch { --c: var(--teal); width: 74px; height: 74px; border: none; background: var(--gold);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 -4px 0 #b88a22, inset 0 3px 0 #ffe08a, 4px 4px 0 3px rgba(0,0,0,.4); }
+.watch::before { inset: 6px; border: 2px solid var(--ink);
+  background:
+    radial-gradient(circle, #f5ead6 0 56%, var(--ink) 57% 60%, transparent 61%),
+    repeating-conic-gradient(from -2deg, rgba(42,26,36,.6) 0 4deg, transparent 4deg 30deg),
+    conic-gradient(var(--c) calc(var(--p) * 360deg), #d9c9a8 0); }
+.watch::after { top: -13px; width: 12px; height: 9px; background: var(--gold); border: 3px solid var(--ink); border-bottom: none; box-shadow: inset 0 3px 0 #ffe08a; }
+.watch span { font-family: var(--px); font-size: 30px; line-height: 1; color: var(--ink); }
+.watch.late { --c: var(--rose); background: var(--gold); }
+.watch.late span { color: #b3263a; }
+@media (max-width: 600px) {
+  .watch { width: 58px; height: 58px; }
+  .watch::before { inset: 5px; }
+  .watch span { font-size: 24px; }
+}
+
+/* the last 5 seconds: a faint red blush along the sides of the screen (js/game.js; no sound) */
+#blush { position: fixed; inset: 0; z-index: 11; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: linear-gradient(90deg, rgba(217,69,95,.34), rgba(217,69,95,0) 16%, rgba(217,69,95,0) 84%, rgba(217,69,95,.34)); }
+#blush.on { opacity: 1; animation: blush 1s ease-in-out infinite alternate; }
+@keyframes blush { from { opacity: .55; } to { opacity: 1; } }
+@media (max-width: 600px) {
+  #blush { background: linear-gradient(90deg, rgba(217,69,95,.34), rgba(217,69,95,0) 22%, rgba(217,69,95,0) 78%, rgba(217,69,95,.34)); }
+}
+@media (prefers-reduced-motion: reduce) { #blush.on { animation: none; } }
+
+/* SUBMIT: green like the meadow's grass */
+.drink { background: #88bd66; color: var(--ink); }
+.drink:hover { background: #9ccf78; }
+.drink::before { display: none; }   /* (the bottle cork belonged to DRINK ME) */
