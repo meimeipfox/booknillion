@@ -106,7 +106,7 @@
     starter: 7,           // a quiet gift, once, for every player (a guest's on their device, an account's on the server)
     freeHints: 3,         // free hints a day when signed in…
     freeHintsGuest: 1,    // …and when not
-    outfits: { classic: 0, christmas: 0, gothic: 500, chocolatier: 600, anne: 600, cinderella: 600, queen: 1200 },   // Alice's outfits, bought once with Books
+    outfits: { classic: 0, christmas: 0, gothic: 500, chocolatier: 600, anne: 600, cinderella: 1000, queen: 1200 },   // Alice's outfits, bought once with Books
   };
   // tierIds: the fall's seven tier ids; streak: the daily streak including this fall
   function booksFor(tierIds, mode, streak) {
