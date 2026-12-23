@@ -461,6 +461,11 @@ body.playing #tools .extra { display: none; }
 .outfit.wrapped small { color: var(--gold); opacity: 1; font-family: var(--label); font-size: 10px; letter-spacing: .1em; white-space: nowrap; }
 .outfit.wrapped.opening img { animation: giftShake .62s linear; }
 .outfit.wrapped.opening small { visibility: hidden; }
+.outfit.wrapped small.until { color: var(--cream, #f5ead6); opacity: .7; font-size: 9px; margin-top: -2px; }
+/* missed (never opened, the season's over): a grey, still present */
+.outfit.wrapped.missed { border-color: rgba(245,234,214,.3); background: rgba(0,0,0,.18); cursor: default; }
+.outfit.wrapped.missed img { animation: none; filter: grayscale(1) brightness(.75); }
+.outfit.wrapped.missed small { color: rgba(245,234,214,.6); }
 .outfit.unwrapped img { animation: pop .5s ease-out; }
 .outfit.unwrapped { animation: giftGlow 1.2s ease-out; }
 @keyframes giftWobble { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-6deg); } 82% { transform: rotate(5deg); } 88% { transform: rotate(-3deg); } 94% { transform: rotate(2deg); } }

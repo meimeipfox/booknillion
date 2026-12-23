@@ -488,7 +488,7 @@
   function pauseFall() {
     if (G.state === 'start' || G.state === 'end' || (G.state === 'intro' && !G.answers.length)) return;
     const p = { day: G.day, mode: G.mode, i: G.i, miles: G.miles, score: G.score, hints: G.hints, surpriseShown: G.surpriseShown,
-      timeLeft: G.state === 'prompt' ? Math.max(1, G.timeLeft) : 25,
+      timeLeft: G.state === 'prompt' ? Math.max(0, G.timeLeft - (G.checking || !G.clock ? 0 : (Date.now() - G.clock) / 1000)) : 25,
       answers: G.answers.map((a) => ({ ...a, tier: a.tier.id })) };
     try { localStorage.setItem(PAUSED + G.mode, JSON.stringify(p)); } catch (e) { /* private mode */ }
   }
@@ -502,7 +502,7 @@
     alice.a = 1; alice.x = 0; alice.y = W_.yOf(G.miles);
     if (G.answers.length > G.i) { showResult(); cam.y = alice.y - 0.26 * Hu; }       // left while falling or on the result card
     else if (G.i >= G.prompts.length) { finish(); cam.y = alice.y - 0.2 * Hu; }
-    else { startPrompt(); G.timeLeft = p.timeLeft; cam.y = alice.y - 0.6 * Hu; }       // the watch keeps the time that was left
+    else { startPrompt(); G.timeLeft = p.timeLeft; G.clock = Date.now(); cam.y = alice.y - 0.6 * Hu; }   // the watch keeps the time that was left (none: it times out)
     G.zone = W_.zoneAtY(cam.y + Hu * 0.5);
     toast('\u2014 PICKING UP WHERE YOU LEFT OFF \u2014');
   }
@@ -585,7 +585,7 @@
 
   function startPrompt() {
     const p = G.prompts[G.i];
-    G.state = 'prompt'; G.timeLeft = 25; G.checking = false; G.lastTick = 25; clearPending();
+    G.state = 'prompt'; G.timeLeft = 25; G.checking = false; G.lastTick = 25; G.clock = Date.now(); clearPending();
     $('#pKicker').textContent = `PROMPT ${G.i + 1} OF ${G.prompts.length}`;
     $('#pText').textContent = p.q;
     $('#pMsg').textContent = '';
@@ -1267,8 +1267,11 @@
     $('#scoreVal').textContent = fmt(G.scoreShown);
 
     // timer
+    // on the wall clock, not the frame clock: a hidden tab gets no frames, so switching tabs (or apps) to look an
+    // answer up used to freeze the watch. Now the time away is taken off the moment the page is back.
+    const nowMs = Date.now(), wall = G.clock ? (nowMs - G.clock) / 1000 : dt; G.clock = nowMs;
     if (G.state === 'prompt' && !G.checking) {
-      G.timeLeft = Math.max(0, G.timeLeft - dt);
+      G.timeLeft = Math.max(0, G.timeLeft - wall);
       const s = Math.ceil(G.timeLeft);
       if (s !== G.lastTick) {
         G.lastTick = s;
@@ -1576,13 +1579,24 @@
       $('#wardMsg').textContent = msg || '';
       for (const o of S.outfits) {
         // a gift-wrapped outfit (Christmas): a present until it's tapped, then it unwraps and it's theirs for free
+        if (S.isWrapped(o.id) && S.giftOver(o.id)) {   // never opened, and the season's over: missed
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'outfit wrapped missed';
+          b.setAttribute('aria-label', `${o.name}: this present could be opened until 5 January`);
+          const img = S.outfitWrap[o.id][0].cloneNode(); img.alt = '';
+          b.append(img);
+          b.insertAdjacentHTML('beforeend', `<b>${o.name}</b><small>ENDED JAN 5</small>`);
+          b.onclick = () => paintOutfits(`The Christmas present could be opened until 5 January.`);
+          grid.append(b);
+          continue;
+        }
         if (S.isWrapped(o.id)) {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'outfit wrapped';
-          b.setAttribute('aria-label', `A present: ${o.name}. Tap to open it, it's free`);
+          b.setAttribute('aria-label', `A present: ${o.name}. Tap to open it, it's free until 5 January`);
           const img = S.outfitWrap[o.id][0].cloneNode(); img.alt = '';
           b.append(img);
-          b.insertAdjacentHTML('beforeend', `<b>${o.name}</b><small>TAP TO OPEN</small>`);
+          b.insertAdjacentHTML('beforeend', `<b>${o.name}</b><small>TAP TO OPEN</small><small class="until">UNTIL JAN 5</small>`);
           b.onclick = () => {
             if (b.classList.contains('opening')) return;
             confirming = null; b.classList.add('opening');
@@ -1602,7 +1616,7 @@
         b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on));
         const img = S.outfitImgs[o.id].stand.cloneNode(); img.alt = '';
         b.append(img);
-        const tag = on ? 'WEARING' : mine ? (o.free ? 'FREE' : 'WEAR') : confirming === o.id ? `BUY \u00b7 ${fmt(price)}?`
+        const tag = on ? 'WEARING' : mine ? (o.free ? 'OBTAINED' : 'WEAR') : confirming === o.id ? `BUY \u00b7 ${fmt(price)}?`
           : `<img class="bkInline" src="assets/book.png" alt="">${fmt(price)}`;
         b.insertAdjacentHTML('beforeend', `<b>${o.name}</b><small>${tag}</small>`);
         b.setAttribute('aria-label', `${o.name}${mine ? '' : `, ${price} Books`}`);

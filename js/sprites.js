@@ -13,7 +13,8 @@
     // free for Christmas 2026 (price 0 in rules.js); sprites drawn by tools/sprites/christmas.py.
     // His Santa hat and the present both fly off when he falls; sitting, he's got the present back on his knees.
     // wrapped: in Cosmetics he's a wrapped present until it's tapped open (once, remembered on this device)
-    { id: 'christmas', name: 'Christmas Special 2026', note: 'Santa hat, curly shoes, a present', free: true, wrapped: true,
+    // until: the present can be opened until then (the end of 5 Jan 2027, midnight UTC like a new fall); opened ones are kept for good
+    { id: 'christmas', name: 'Christmas Special 2026', note: 'Santa hat, curly shoes, a present', free: true, wrapped: true, until: Date.UTC(2027, 0, 6),
       props: [{ id: 'hat', at: { twirl: [20, 10], sit: [24.5, 5] } }, { id: 'gift', float: 'side', at: { twirl: [34, 19] } }] },
     { id: 'queen', name: 'Queen of Hearts', note: 'Black hair, golden crown, red & white' },
     { id: 'gothic', name: 'Emerald & Gold', note: 'Green hair, black & gold dress' },
@@ -268,6 +269,8 @@
     outfitWrap,
     // a gift-wrapped outfit that hasn't been opened yet
     isWrapped,
+    // a gift-wrapped outfit whose time to open it is over (one already opened is still theirs)
+    giftOver: (id) => { const o = OUTFITS.find((x) => x.id === id); return !!(o && o.until && Date.now() >= o.until); },
     unwrap(id) {
       if (!unwrapped.includes(id)) unwrapped.push(id);
       try { localStorage.setItem(UKEY, JSON.stringify(unwrapped)); } catch (e) {}
