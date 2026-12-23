@@ -30,15 +30,15 @@
   for (const o of OUTFITS) {
     outfitImgs[o.id] = {};
     for (const p of POSES) {
-      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=36';
+      const im = new Image(); im.src = 'assets/alice-' + (o.id === 'classic' ? '' : o.id + '-') + p + '.png?v=37';
       outfitImgs[o.id][p] = im;
     }
   }
   const outfitProps = {};
-  for (const o of OUTFITS) outfitProps[o.id] = (o.props || []).map((p) => { const im = new Image(); im.src = 'assets/alice-' + o.id + '-' + p.id + '.png?v=36'; return { ...p, im }; });
+  for (const o of OUTFITS) outfitProps[o.id] = (o.props || []).map((p) => { const im = new Image(); im.src = 'assets/alice-' + o.id + '-' + p.id + '.png?v=37'; return { ...p, im }; });
   // the wrapped present (shut, then with its lid flying off) for outfits that come gift-wrapped
   const outfitWrap = {};
-  for (const o of OUTFITS) if (o.wrapped) outfitWrap[o.id] = ['present', 'present-open'].map((k) => { const im = new Image(); im.src = 'assets/alice-' + o.id + '-' + k + '.png?v=36'; return im; });
+  for (const o of OUTFITS) if (o.wrapped) outfitWrap[o.id] = ['present', 'present-open'].map((k) => { const im = new Image(); im.src = 'assets/alice-' + o.id + '-' + k + '.png?v=37'; return im; });
   const UKEY = 'bookillion.unwrapped';
   let unwrapped = [];
   try { unwrapped = JSON.parse(localStorage.getItem(UKEY) || '[]'); } catch (e) {}

@@ -271,7 +271,7 @@ def stand(walk=None):
     arm(s, (cx - 3.6, 24 + bob), (cx - 6.4, 28 + bob), (cx - 4.2, 31.5 + bob))
     arm(s, (cx + 3.6, 24 + bob), (cx + 7.2, 27.5 + bob), (cx + 6.4, 31 + bob))
     coat(s, cx, 21 + bob, 39 + bob)
-    head(s, cx, 15 + bob, 'grin', look=1)
+    head(s, cx, 15 + bob, 'grin', look=-1, flop=-1)   # looking the way Alice looks, hat tip trailing behind
     gx, gy = cx - 4, 28 + bob
     gift(s, gx, gy, 9, 8)
     # long green fingers curled over the sides of the box
