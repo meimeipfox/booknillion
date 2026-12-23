@@ -1270,7 +1270,14 @@
     if (G.state === 'prompt' && !G.checking) {
       G.timeLeft = Math.max(0, G.timeLeft - dt);
       const s = Math.ceil(G.timeLeft);
-      if (s !== G.lastTick) { G.lastTick = s; if (s <= 5 && s > 0) SND.beep(1200, 0.03, 'square', 0.025); }
+      if (s !== G.lastTick) {
+        G.lastTick = s;
+        if (s <= 5 && s > 0) {
+          SND.beep(1200, 0.03, 'square', 0.025);
+          // the red blush flashes once with each second of the countdown
+          const b = $('#blush'); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash');
+        }
+      }
       $('#timeVal').textContent = s;
       $('#watch').style.setProperty('--p', (G.timeLeft / 25).toFixed(3));
       $('#watch').classList.toggle('late', G.timeLeft <= 5);
@@ -1279,7 +1286,7 @@
     }
     // the last 5 seconds: a faint red blush at the sides of the screen (no sound)
     const late = G.state === 'prompt' && !G.checking && G.timeLeft <= 5;
-    if (late !== blushOn) { blushOn = late; $('#blush').classList.toggle('on', late); }
+    if (late !== blushOn) { blushOn = late; $('#blush').classList.toggle('on', late); if (!late) $('#blush').classList.remove('flash'); }
 
     // zone & pixel dimension
     const zi = W_.zoneAtY(cam.y + Hu * 0.5);

@@ -804,12 +804,13 @@ body.playing #tools .extra { display: none; }
 /* the last 5 seconds: a faint red blush along the sides of the screen (js/game.js; no sound) */
 #blush { position: fixed; inset: 0; z-index: 11; pointer-events: none; opacity: 0; transition: opacity .5s;
   background: linear-gradient(90deg, rgba(217,69,95,.34), rgba(217,69,95,0) 16%, rgba(217,69,95,0) 84%, rgba(217,69,95,.34)); }
-#blush.on { opacity: 1; animation: blush 1s ease-in-out infinite alternate; }
-@keyframes blush { from { opacity: .55; } to { opacity: 1; } }
+#blush.on { opacity: .25; }
+#blush.on.flash { animation: blush 1s ease-out; }   /* restarted by js/game.js on every second of the last 5 */
+@keyframes blush { 0% { opacity: .25; } 12% { opacity: 1; } 100% { opacity: .25; } }
 @media (max-width: 600px) {
   #blush { background: linear-gradient(90deg, rgba(217,69,95,.34), rgba(217,69,95,0) 22%, rgba(217,69,95,0) 78%, rgba(217,69,95,.34)); }
 }
-@media (prefers-reduced-motion: reduce) { #blush.on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #blush.on, #blush.on.flash { animation: none; opacity: .7; } }
 
 /* SUBMIT: green like the meadow's grass */
 .drink { background: #88bd66; color: var(--ink); }
