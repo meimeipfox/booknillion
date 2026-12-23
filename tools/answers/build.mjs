@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { wikidataByTitle, sparql, pageviewsBatch, openLibrary, openLibraryAuthor, pool, pageviewsSteady, find, entities, wbsearch, resolveTitles, otherNames } from './lib.mjs';
 import { PROMPTS, DESC } from './spec.mjs';
+import { HAND } from './hand.mjs';
 import { harvest, JUNK as NOT_ANSWER, ALIAS_JUNK, NOT_ALIAS, FICTIONAL_ONLY, OFF, RENAME, HUMAN, WORK, PEOPLE_OK, WORKS_OK } from './harvest.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -323,6 +324,24 @@ async function build(p) {
       es.push(e); added++; for (const k of [h.name, ...h.aliases]) if (!have.has(norm(k))) have.set(norm(k), e);
     }
     if (added) p.harvested = added; }
+  // hand edits (tools/answers/hand.mjs): answers and other names a person added; their other names always point here
+  if (HAND[p.id] && HAND[p.id].add) {
+    const items = HAND[p.id].add, rt = await resolveTitles(items.map((it) => it.t));
+    const have = new Map(); for (const e of es) if (!have.has(norm(e.name))) have.set(norm(e.name), e);
+    for (const it of items) {
+      const name = it.n || it.t.replace(/\s*\([^)]*\)\s*$/, '').trim(), a = (it.a || []).filter((x) => typeof x === 'string');
+      let e = have.get(norm(name));
+      if (!e) {
+        const r = rt.get(it.t);
+        if (!r || r.missing) { (p.dropped ||= []).push(it.t); continue; }
+        e = { picked: true, qid: null, name, title: it.t, target: r.to, article: r.to !== it.t ? it.t : r.to, redirectViews: r.to !== it.t, w: +it.w || 1, sl: 0, author: '', aliases: [], borrowed: !!it.n };
+        es.push(e); have.set(norm(name), e); (p.handAdded ||= []).push(name);
+      } else if (it.w) e.w = +it.w;
+      e.picked = true;
+      e.aliases = [...new Set([...(e.aliases || []), ...a])];
+      e.forced = new Set([...(e.forced || []), ...a.map(norm)]);
+    }
+  }
   // after the harvest, so a fetched name can't swallow a harvested answer ("Logi" is a Wikidata alias of Loki, and also Logi)
   await addOtherNames(p, es);
   // one entry per name: keep the best-known item when two share a title (Wikidata first, Open Library fills gaps)
@@ -407,6 +426,7 @@ async function build(p) {
     const readers = e.ol ? e.ol.readers : 0;
     e.pop = e.pv + readers * 40 + (plan.byWorks !== undefined ? 0 : e.sl * 30) + 1;
   }
+  { const b = (HAND[p.id] || {}).boost; if (b) for (const e of es) if (b[e.name]) e.pop *= b[e.name]; }   // hand-set: how well known (tools/answers/hand.mjs)
   const minPop = plan.minPop || 0;
   es = es.filter((e) => e.pop >= minPop || (e.ol && e.ol.readers >= 300)).sort((x, y) => y.pop - x.pop).slice(0, 6000);
   if (!es.length) return { p, es, skipped: 'no answers' };
@@ -437,9 +457,12 @@ async function build(p) {
   for (const e of es) for (const k of e.keys) { const n = norm(k.replace(/^#/, '')); if (!n) continue; (owners.get(n) || owners.set(n, new Set()).get(n)).add(e); }
   // ...except a surname/first name where one owner is far better known ("Snape" -> Severus, not his parents)
   const winner = (n) => { const o = [...owners.get(n)].sort((x, y) => y.pct - x.pct); return o.length === 1 || o[0].pct >= 4 * o[1].pct ? o[0] : null; };
+  const forcedBy = new Map(); for (const e of es) for (const n of e.forced || []) forcedBy.set(n, e);   // hand-set other names (hand.mjs)
   for (const e of es) {
     const own = norm(e.name);
-    e.keys = [...new Set(e.keys.filter((k) => { const n = norm(k.replace(/^#/, '')); if (!n) return false; if (n === own || owners.get(n).size === 1) return true;
+    e.keys = [...new Set(e.keys.filter((k) => { const n = norm(k.replace(/^#/, '')); if (!n) return false;
+      if (forcedBy.has(n) && n !== own) return forcedBy.get(n) === e;
+      if (n === own || owners.get(n).size === 1) return true;
       return k.startsWith('#') && ![...owners.get(n)].some((o) => norm(o.name) === n) && winner(n) === e; }).map((k) => k.replace(/^#/, '')))]
       .filter((k, i, arr) => arr.findIndex((x) => norm(x) === norm(k)) === i);
     e.keys.sort((x, y) => (norm(x) === own ? -1 : norm(y) === own ? 1 : 0));

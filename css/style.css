@@ -732,6 +732,11 @@ body.playing #tools .extra { display: none; }
 }
 /* phones that place the start buttons from the top: if the anchor ad would cover them, they sit just above it */
 .startBottom.lift { top: auto !important; bottom: calc(max(4vh, 18px) + var(--anchor, 0px)) !important; }
+/* ...and when not lifted they hang from the top only. The anchor rule above sets a bottom too, which squeezed the
+   box between the two: the play button (overflow: hidden, so it may shrink) collapsed and HOW TO PLAY / SEQUEL PACK
+   slid up over it. The rows never shrink below their content either. */
+@media (max-width: 600px) and (min-height: 600px) { .startBottom:not(.lift) { bottom: auto; } }
+@media (max-width: 600px) { .startBottom > *, .startMeta > * { min-height: max-content; } }
 
 /* purchase pop-up: the book and +N, or the butterfly and + SEQUEL (js/game.js buyPop) */
 .buyPop { position: fixed; left: 50%; top: 45%; z-index: 100; display: flex; align-items: center; gap: 14px; pointer-events: none; white-space: nowrap;
