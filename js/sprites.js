@@ -45,7 +45,13 @@
   const OKEY = 'bookillion.outfit';
   let outfit = 'classic';
   const isWrapped = (id) => { const o = OUTFITS.find((x) => x.id === id); return !!(o && o.wrapped && !unwrapped.includes(id)); };
-  try { const saved = localStorage.getItem(OKEY); if (outfitImgs[saved] && !isWrapped(saved)) outfit = saved; } catch (e) {}
+  // A paid outfit isn't put on from this device's memory alone: it waits (pending) until the server says the
+  // account owns it (game.js setOwned). Free ones go straight on.
+  let pending = null;
+  try {
+    const saved = localStorage.getItem(OKEY), price = (window.BK_RULES && window.BK_RULES.BOOKS.outfits[saved]) || 0;
+    if (outfitImgs[saved] && !isWrapped(saved)) { if (price > 0) pending = saved; else outfit = saved; }
+  } catch (e) {}
   const aliceImgs = outfitImgs[outfit];
 
   /* ---- emote bubbles: how Alice is feeling, without touching her face */
@@ -277,8 +283,11 @@
       if (!unwrapped.includes(id)) unwrapped.push(id);
       try { localStorage.setItem(UKEY, JSON.stringify(unwrapped)); } catch (e) {}
     },
+    // the paid outfit last worn on this device, waiting for the server to confirm it's owned (taken once)
+    takePending() { const p = pending; pending = null; return p; },
     setOutfit(id) {
       if (!outfitImgs[id] || isWrapped(id)) return;
+      pending = null;
       outfit = id; this.alice = outfitImgs[id];
       try { localStorage.setItem(OKEY, id); } catch (e) {}
     },

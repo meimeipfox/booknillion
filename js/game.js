@@ -1663,7 +1663,7 @@
   // ?shot=play|result|end|surprise&miles=1234 — jump to a state (for screenshots)
   async function debugShot() {
     const q = new URLSearchParams(location.search);
-    if (q.get('outfit')) window.SPRITES.setOutfit(q.get('outfit'));
+    if (q.get('outfit') && isLocal) window.SPRITES.setOutfit(q.get('outfit'));   // screenshots: on this computer only
     const shot = q.get('shot'); if (!shot) return;
     if (shot === 'sequel') {   // ?shot=sequel&sequel=1[&it=2.6 to hold the intro at that moment]
       show($('#start'), false); await begin('sequel');
@@ -1716,6 +1716,9 @@
       // wearing an outfit this account doesn't own (e.g. signed out): back to Classic
       const S = window.SPRITES;
       if ((R_.BOOKS.outfits[S.outfit] || 0) > 0 && !ownedOutfits.has(S.outfit)) S.setOutfit('classic');
+      // the paid outfit worn last time on this device: back on, now the server says it's theirs
+      const was = S.takePending && S.takePending();
+      if (was && ownedOutfits.has(was)) S.setOutfit(was);
       if (G.repaintOutfits) G.repaintOutfits();
       paintShop();
       try { if (ownedSequel) localStorage.setItem('bookillion.sequel', 'owned'); else localStorage.removeItem('bookillion.sequel'); } catch (e) {}
