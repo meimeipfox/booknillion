@@ -124,6 +124,7 @@ def redress(s, hair=None, top_bun=None, eyes=None):
     for (x, y), p in list(s.px.items()):   # odd pixels left on the dress (olive at the sleeve ends): dress
         if y > top and y <= max(hem.get(x + d, -1) for d in (-1, 0, 1)) and p[3] and not (is_blue(p) or is_white(p) or is_skin(p) or is_hair(p) or is_dark(p)):
             if any((x + dx, y + dy) in dress for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): s.set(x, y, gown(lum(p))); dress.add((x, y))
+    texture(s, dress)
     # 5. the petticoat: under each column of the gown, a white ruffle (two rows, the upper one scalloped)
     cols = {}
     for (x, y) in dress: cols[x] = max(cols.get(x, -1), y)
@@ -134,6 +135,31 @@ def redress(s, hair=None, top_bun=None, eyes=None):
     for x, y, c in shoes: s.set(x, y, c)
     for x, y, c in shoes:   # a glint on each slipper: its topmost light glass
         if c == GLASS['mid'] and s.get(x, y - 1)[:3] + (255,) not in (GLASS['mid'], GLASS['out']): s.set(x, y, GLASS['light'])
+
+
+def texture(s, dress):
+    """the gown's fabric: soft folds fanning out from the waist down the skirt, a darker edge where the skirt turns
+    away and a sheen on the bodice (no sparkles: at this size they read as polka dots)"""
+    import math
+    tone = lambda p: 40 + 200 * max(0.0, min(1.0, (p[0] - 84) / 122))          # back from gown() to a light level
+    rows = {}
+    for (x, y) in dress: rows.setdefault(y, []).append(x)
+    top = min(rows)
+    span = lambda y: (min(rows[y]), max(rows[y])) if y in rows else (0, -1)
+    body = [y for y in range(top + 3, top + 14) if y in rows]
+    waist = min(body, key=lambda y: span(y)[1] - span(y)[0]) if body else top + 6
+    cx = (span(waist)[0] + span(waist)[1]) / 2
+    for (x, y) in dress:
+        p = s.get(x, y)
+        if not is_blue(p): continue
+        L = tone(p)
+        if y > waist:
+            u = (x + 0.5 - cx) / (y - waist + 4)                                  # folds fan out down the skirt
+            L += 26 * math.sin(u * 9.5) - 6
+            if any(not s.get(x + dx, y)[3] or (x + dx, y) not in dress for dx in (-1, 1)): L -= 22   # the edge turns away
+            elif x > cx + (span(y)[1] - cx) * 0.6: L -= 10                       # light from the left: the right side in shade
+        elif x < cx: L += 12                                                     # a sheen down the left of the bodice
+        s.set(x, y, gown(L))
 
 
 def round_bun(s, bx, by, br=3.3):
