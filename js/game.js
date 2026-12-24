@@ -1310,10 +1310,13 @@
   const PIV = 0.55;                               // Alice's pivot: her hips, 55% down the sprite
   function standY() { return -(53 * (1 - PIV) * spx()) / U; }
 
-  let playingCls = null, endedCls = null;
+  let playingCls = null, endedCls = null, homeCls = null;
   function render(t) {
     const playing = G.state !== 'start' && G.state !== 'end', ended = G.state === 'end';
     if (playing !== playingCls) { playingCls = playing; document.body.classList.toggle('playing', playing); }
+    // the home screen scrolls down to "What is Bookillion?"; anywhere else the page is locked at the top
+    const home = G.state === 'start';
+    if (home !== homeCls) { homeCls = home; document.documentElement.classList.toggle('home', home); if (!home) window.scrollTo(0, 0); }
     if (ended !== endedCls) { endedCls = ended; document.body.classList.toggle('ended', ended); }   // phones hide the side buttons here too
     const shx = (rnd() - 0.5) * shake, shy = (rnd() - 0.5) * shake;
     const camR = { x: cam.x + shx / U, y: cam.y + shy / U };

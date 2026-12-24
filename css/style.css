@@ -826,3 +826,33 @@ body.playing #tools .extra { display: none; }
 .drink { background: #88bd66; color: var(--ink); }
 .drink:hover { background: #9ccf78; }
 .drink::before { display: none; }   /* (the bottle cork belonged to DRINK ME) */
+
+
+/* home screen only (html.home): the page scrolls, and one scroll down "What is Bookillion?" slides up over
+   the meadow. Everything else on the page is position: fixed, so only this section takes up room. */
+html.home { height: auto; overflow-x: hidden; overflow-y: auto; }
+html.home body { height: auto; min-height: 100%; overflow: visible; }
+.homeAbout { display: none; }
+html.home .homeAbout {
+  display: block; position: relative; z-index: 35; margin-top: 100vh; margin-top: 100svh;
+  background: linear-gradient(#2f1b3a, var(--plum) 320px); border-top: 3px solid var(--gold);
+  color: var(--cream); font-family: var(--body); font-size: 21px; line-height: 1.35;
+}
+.homeAboutIn { max-width: 680px; margin: 0 auto; padding: 40px 20px 56px; }
+.homeAbout h2 { font-family: var(--label); font-weight: 400; font-size: 18px; letter-spacing: .12em; color: var(--gold); margin: 36px 0 12px; }
+.homeAbout h2:first-child { margin-top: 0; }
+.homeAbout h3 { font-family: var(--label); font-weight: 400; font-size: 14px; letter-spacing: .06em; color: var(--cream); margin: 20px 0 4px; }
+.homeAbout p { margin: 0 0 12px; }
+.homeAbout strong { color: var(--gold); font-weight: 400; }
+.homeAbout a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+.homeAbout a:hover { color: var(--gold); }
+.homeSteps { margin: 0 0 12px; padding-left: 24px; }
+.homeSteps li { margin-bottom: 8px; }
+.homeAboutLinks { margin-top: 32px; }
+.homeAboutCopy { font-size: 17px; opacity: .7; }
+@media (max-width: 560px) {
+  .homeAboutIn { padding: 28px 16px 44px; }
+  html.home .homeAbout { font-size: 19px; }
+  .homeAbout h2 { font-size: 15px; }
+  .homeAbout h3 { font-size: 13px; }
+}
