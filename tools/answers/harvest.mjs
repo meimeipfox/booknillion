@@ -89,6 +89,10 @@ export const HARVEST = {
     { cat: 'Fictional locations in comics', depth: 1, skip: SKIP }, { cat: 'DC Comics planets' }, { cat: 'Marvel Comics dimensions' }].map((s) => ({ ...s,
     drop: 'Cinematic Universe|Animated Movie Universe|\\((comic book|[^)]*graphic novel series|novel|film|TV series)\\)$|^Earth X$|^Marvel (Mangaverse|1602)$|^(Days of Future Past|House of M|Age of Apocalypse|Abadazad|Ninja High School|Apartment 3-G|Bloom County|DC One Million)$' })),
   'manga-series': [{ cat: 'Shōnen manga' }, { cat: 'Shōjo manga' }, { cat: 'Seinen manga' }, { cat: 'Josei manga' }],
+  // the long tail: every anime/manga character with its own article, and the ones that redirect into a list page (Zeke, Kisame…)
+  'manga-characters': [{ cat: 'Male characters in anime and manga' }, { cat: 'Female characters in anime and manga' },
+    { cat: 'Anime and manga character redirects' }].map((s) => ({ ...s,
+    drop: '^(Kessoku Band|School Announcer|The Red Person|Frieren the Slayer|Chihiro \\(Spirited Away\\)|Stussy|Nagato \\(Naruto\\)|Lupin III \\(character\\))' })),
   'superhero-movies': [{ cat: 'Films based on Marvel Comics', depth: 1, skip: SKIP + '|soundtrack|cast' }, { cat: 'Films based on DC Comics', depth: 1, skip: SKIP + '|soundtrack|cast' }],
 
   /* ---- daily: Disney (the Disney wiki, minus the brands Disney bought) ---- */
@@ -155,7 +159,7 @@ export const FICTIONAL_ONLY = new Set(['chars-harry-potter', 'chars-seuss', 'cha
   'detectives', 'dogs', 'monsters', 'kinds-ghosts', 'kinds-robots', 'kinds-bears', 'kinds-horses', 'kinds-pigs', 'kinds-rabbits', 'kinds-mice',
   'kinds-book-villains', 'marvel-heroes', 'dc-heroes', 'marvel-villains', 'superhero-teams', 'comic-places', 'disney-princesses', 'disney-heroes',
   'chars-austen', 'chars-dickens', 'chars-shakespeare', 'chars-discworld', 'chars-christie', 'bond-characters', 'xmen-characters',
-  'european-comics', 'archie-characters', 'kinds-ships', 'kinds-places', 'kinds-spies']);
+  'european-comics', 'archie-characters', 'kinds-ships', 'kinds-places', 'kinds-spies', 'manga-characters']);
 
 // answers checked by hand and found wrong for one prompt, whatever source brought them in (regex on the name):
 // a category drags in its neighbours (Ranulph Fiennes wrote about Arabia, L. Frank Baum also wrote Santa Claus)

@@ -947,7 +947,7 @@ window.PROMPTS = [
  },
  {
   "id": "manga-characters",
-  "q": "Name a manga or anime character from a manga",
+  "q": "Name an anime or manga character",
   "pool": "daily",
   "cat": "manga"
  },

@@ -50,9 +50,16 @@
    * played never change. */
   const NEW_DAY = 3;                       // 21 Dec 2026, from 00:00 UTC
   const decks = new Map();
+  // From EASY_SEQUEL_DAY the Sequel Pack is easier: these niche prompts leave its deck (a new deck starts that day,
+  // so the Sequel days before it replay exactly as they were played).
+  const EASY_SEQUEL_DAY = 6;               // 24 Dec 2026, from 00:00 UTC
+  const HARD_SEQUEL = new Set(['chars-austen', 'chars-discworld', 'got-places', 'bond-characters', 'superman-villains',
+    'european-comics', 'archie-characters', 'famous-graphic-novels', 'trojan-war', 'japanese-folklore', 'myth-names-in-space']);
   function deckDay(prompts, which, day) {
-    const live = prompts.filter((p) => p.pool === which && (p.since || NEW_DAY) <= day);
-    const start = live.reduce((m, p) => Math.max(m, p.since || NEW_DAY), NEW_DAY), n = day - start;
+    const easy = which === 'sequel' && day >= EASY_SEQUEL_DAY;
+    const from = easy ? EASY_SEQUEL_DAY : NEW_DAY;
+    const live = prompts.filter((p) => p.pool === which && (p.since || NEW_DAY) <= day && !(easy && HARD_SEQUEL.has(p.id)));
+    const start = live.reduce((m, p) => Math.max(m, p.since || NEW_DAY), from), n = day - start;
     const pool = live.sort((a, b) => (a.id < b.id ? -1 : 1));
     if (pool.length < 7) return [];
     const key = which + ':' + pool.map((p) => p.id).join(',');

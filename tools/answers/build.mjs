@@ -336,7 +336,13 @@ async function build(p) {
         if (!r || r.missing) { (p.dropped ||= []).push(it.t); continue; }
         e = { picked: true, qid: null, name, title: it.t, target: r.to, article: r.to !== it.t ? it.t : r.to, redirectViews: r.to !== it.t, w: +it.w || 1, sl: 0, author: '', aliases: [], borrowed: !!it.n };
         es.push(e); have.set(norm(name), e); (p.handAdded ||= []).push(name);
-      } else if (it.w) e.w = +it.w;
+      } else {
+        // a crawled page with the same name: the hand item wins, with its own page for the views (the crawl can bring a
+        // renamed page with no views yet: "Totoro (My Neighbor Totoro)" next to "Totoro")
+        const r = e.harvested && rt.get(it.t);
+        if (r && !r.missing) Object.assign(e, { harvested: undefined, fanLen: 0, title: it.t, target: r.to, article: r.to !== it.t ? it.t : r.to, redirectViews: r.to !== it.t, w: +it.w || 1, borrowed: !!it.n });
+        else if (it.w) e.w = +it.w;
+      }
       e.picked = true;
       e.aliases = [...new Set([...(e.aliases || []), ...a])];
       e.forced = new Set([...(e.forced || []), ...a.map(norm)]);
