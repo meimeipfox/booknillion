@@ -50,15 +50,26 @@
    * played never change. */
   const NEW_DAY = 3;                       // 21 Dec 2026, from 00:00 UTC
   const decks = new Map();
-  // From EASY_SEQUEL_DAY the Sequel Pack is easier: these niche prompts leave its deck (a new deck starts that day,
-  // so the Sequel days before it replay exactly as they were played).
-  const EASY_SEQUEL_DAY = 6;               // 24 Dec 2026, from 00:00 UTC
-  const HARD_SEQUEL = new Set(['chars-austen', 'chars-discworld', 'got-places', 'bond-characters', 'superman-villains',
-    'european-comics', 'archie-characters', 'famous-graphic-novels', 'trojan-war', 'japanese-folklore', 'myth-names-in-space']);
+  // From SEQUEL_SWAP_DAY the Sequel Pack asks the same kind of question as the daily fall (characters, villains and
+  // favourites from well-known stories) instead of wide-open topics: the open topics leave it, and some daily prompts move
+  // into it (they leave the daily deck a day later, so the daily already being played that day stays the same).
+  // Each change starts a new deck on its day, so earlier days replay exactly as they were played.
+  const SEQUEL_SWAP_DAY = 6;               // 24 Dec 2026, from 00:00 UTC
+  const SEQUEL_OUT = new Set(['chars-discworld', 'got-places', 'european-comics', 'archie-characters', 'famous-graphic-novels',
+    'trojan-war', 'japanese-folklore', 'myth-names-in-space', 'fantasy-books', 'scifi-books', 'dystopian-books', 'mystery-books',
+    'picture-books', 'comic-strips', 'kinds-places', 'mythical-places', 'kinds-fictional-food', 'books-colour-title',
+    'books-number-title', 'books-animal-title', 'fictional-fairies', 'kinds-ships']);
+  const TO_SEQUEL = new Set(['hp-places', 'hp-objects', 'chars-narnia', 'chars-peter-pan', 'chars-percy-jackson', 'disney-sidekicks',
+    'disney-heroes', 'spiderman-villains', 'tmnt-characters', 'peanuts-characters', 'superhero-teams', 'kinds-pigs', 'kinds-mice',
+    'kinds-horses', 'norse-mythology', 'egyptian-gods', 'vampires', 'kinds-ghosts', 'twilight-chars', 'kinds-robots', 'aesop-fables']);
+  function inDeck(p, which, day) {
+    if ((p.since || NEW_DAY) > day) return false;
+    if (which === 'sequel') return day >= SEQUEL_SWAP_DAY ? (p.pool === 'sequel' && !SEQUEL_OUT.has(p.id)) || TO_SEQUEL.has(p.id) : p.pool === 'sequel';
+    return p.pool === 'daily' && !(day > SEQUEL_SWAP_DAY && TO_SEQUEL.has(p.id));
+  }
   function deckDay(prompts, which, day) {
-    const easy = which === 'sequel' && day >= EASY_SEQUEL_DAY;
-    const from = easy ? EASY_SEQUEL_DAY : NEW_DAY;
-    const live = prompts.filter((p) => p.pool === which && (p.since || NEW_DAY) <= day && !(easy && HARD_SEQUEL.has(p.id)));
+    const from = which === 'sequel' ? (day >= SEQUEL_SWAP_DAY ? SEQUEL_SWAP_DAY : NEW_DAY) : (day > SEQUEL_SWAP_DAY ? SEQUEL_SWAP_DAY + 1 : NEW_DAY);
+    const live = prompts.filter((p) => inDeck(p, which, day));
     const start = live.reduce((m, p) => Math.max(m, p.since || NEW_DAY), from), n = day - start;
     const pool = live.sort((a, b) => (a.id < b.id ? -1 : 1));
     if (pool.length < 7) return [];
