@@ -67,6 +67,15 @@
     if (which === 'sequel') return day >= SEQUEL_SWAP_DAY ? (p.pool === 'sequel' && !SEQUEL_OUT.has(p.id)) || TO_SEQUEL.has(p.id) : p.pool === 'sequel';
     return p.pool === 'daily' && !(day > SEQUEL_SWAP_DAY && TO_SEQUEL.has(p.id));
   }
+  // id → the last day before `until` it was played on, in either mode
+  const played = new Map();
+  function lastPlayed(prompts, until) {
+    if (played.has(until)) return played.get(until);
+    const m = new Map();
+    for (let day = 1; day < until; day++) for (const mode of ['daily', 'sequel']) for (const p of promptsFor(prompts, mode, day)) m.set(p.id, day);
+    played.set(until, m);
+    return m;
+  }
   function deckDay(prompts, which, day) {
     const from = which === 'sequel' ? (day >= SEQUEL_SWAP_DAY ? SEQUEL_SWAP_DAY : NEW_DAY) : (day > SEQUEL_SWAP_DAY ? SEQUEL_SWAP_DAY + 1 : NEW_DAY);
     const live = prompts.filter((p) => inDeck(p, which, day));
@@ -82,6 +91,14 @@
         // a new round: what was played in the last half-round waits until the end, so nothing comes back too soon
         const recent = new Set(d.seq.slice(-Math.floor(pool.length / 2)).map((p) => p.id));
         d.left = [...order.filter((p) => !recent.has(p.id)), ...order.filter((p) => recent.has(p.id))];
+        // a deck that starts after the first one: what was played longest ago (on any earlier day, daily or Sequel) comes
+        // first and never-played prompts before everything, give or take a day so the same prompts don't always meet
+        if (start > NEW_DAY) {
+          const last = new Map(lastPlayed(prompts, start));
+          d.seq.forEach((p, i) => last.set(p.id, start + Math.floor(i / 7)));
+          d.left = order.map((p) => [p, last.has(p.id) ? last.get(p.id) + r() : -1e9 + r()])
+            .sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+        }
         d.cycle++;
       }
       const day = d.seq.slice(d.seq.length - (d.seq.length % 7));               // this day's prompts so far
