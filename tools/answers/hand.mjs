@@ -1,3 +1,4 @@
+import { REVIEW } from './review.mjs';
 // Hand edits on top of the built lists (tools/answers/build.mjs), for any prompt, whatever its source:
 //   add:   answers to add, or other names for answers already there: { t: Wikipedia title, n: shown name (when the
 //          page is about something bigger, e.g. the book a minor character is in), a: [other names], w: weight }.
@@ -206,3 +207,9 @@ export const HAND = {
       'I Have No Mouth, and I Must Scream': 0.4, 'All Tomorrows': 0.3 },
   },
 };
+
+for (const [id, r] of Object.entries(REVIEW)) {   // tools/answers/review.mjs
+  const h = (HAND[id] ||= {});
+  if (r.add) h.add = [...(h.add || []), ...r.add];
+  if (r.boost) h.boost = { ...(h.boost || {}), ...r.boost };
+}

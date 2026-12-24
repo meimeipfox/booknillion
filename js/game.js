@@ -1693,6 +1693,8 @@
   }
 
   window.addEventListener('error', (e) => {
+    // only our own scripts: ad/consent scripts from other domains report a bare "Script error." with line 0
+    if (!e.filename || !e.filename.startsWith(location.origin) || !e.lineno) return;
     const d = document.getElementById('err'); if (d) { d.hidden = false; d.textContent += e.message + ' @' + e.lineno + '\n'; }
   });
   // what js/account.js needs from the game
