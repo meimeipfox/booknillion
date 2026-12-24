@@ -86,7 +86,7 @@ export async function submitResult({ request, env }) {
   const u = await requireUser(request, env);
   const { mode, day, answers } = await readJson(request);
   const today = serverDay(RULES);
-  if (!Number.isInteger(day) || day < today - 1 || day > today + 1) return fail('bad_day');
+  if (!Number.isInteger(day) || day < today - 1 || day > today) return fail('bad_day');
   const s = await saveFall(env, request, u.id, mode, day, answers);
   if (!s.saved) {                                    // already had a fall that day: report the one that counts
     const kept = await env.DB.prepare('SELECT miles, score FROM results WHERE user_id = ? AND mode = ? AND day = ?').bind(u.id, mode, day).first();
@@ -105,7 +105,7 @@ export async function importResults({ request, env }) {
   let saved = 0, skipped = 0, earned = 0;
   const list = results.slice(0, 120).sort((a, b) => ((a && a.day) || 0) - ((b && b.day) || 0)); // oldest first, so streak bonuses add up
   for (const r of list) {
-    if (!r || !Number.isInteger(r.day) || r.day > today + 1) { skipped++; continue; }
+    if (!r || !Number.isInteger(r.day) || r.day > today) { skipped++; continue; }
     try { const s = await saveFall(env, request, u.id, r.mode, r.day, r.answers); if (s.saved) { saved++; earned += s.earned; } else skipped++; }
     catch (e) { if (e instanceof HttpError) skipped++; else throw e; }
   }

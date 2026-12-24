@@ -24,6 +24,7 @@ const ROUTES = {
   'POST /api/books/checkout': booksCheckout,
   'GET /api/books/status': booksStatus,
   'GET /api/config': config,
+  'GET /api/now': () => json({ now: Date.now() }),   // the game takes the day from this, not the device's clock
   'POST /api/auth/google': googleSignIn,
   'POST /api/auth/dev': devSignIn,
   'POST /api/auth/logout': signOut,

@@ -10,7 +10,7 @@ export async function played({ request, env }) {
   const { mode, day, step } = await readJson(request, 1024);
   const today = serverDay(RULES);
   if (mode !== 'daily' && mode !== 'sequel') return fail('bad_mode');
-  if (!Number.isInteger(day) || day < today - 1 || day > today + 1) return fail('bad_day');
+  if (!Number.isInteger(day) || day < today - 1 || day > today) return fail('bad_day');
   if (step !== 'start' && step !== 'finish') return fail('bad_step');
   const col = step === 'start' ? 'starts' : 'finishes';
   try {

@@ -30,7 +30,8 @@ export function randomToken(bytes = 32) {
   return btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-// Today's day number by the server's clock (UTC). Players use their local date, so allow one day either side.
+// Today's day number by the server's clock (UTC). The game takes its day from the same clock (GET /api/now), so
+// nothing after today is accepted; yesterday still is, for a fall started just before midnight.
 export function serverDay(rules) {
   const d = new Date();
   return rules.dayFromDate(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());

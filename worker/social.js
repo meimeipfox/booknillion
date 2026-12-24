@@ -23,7 +23,7 @@ export async function board({ request, env }) {
   const day = parseInt(q.get('day'), 10), scope = q.get('scope') === 'friends' ? 'friends' : 'world';
   const mode = q.get('mode') === 'sequel' ? 'sequel' : 'daily';   // the daily fall's board, or the Sequel's
   const today = serverDay(RULES);
-  if (!Number.isInteger(day) || day < 1 || day > today + 1) return fail('bad_day');
+  if (!Number.isInteger(day) || day < 1 || day > today) return fail('bad_day');
   const me = await currentUser(request, env);
   if (scope === 'friends' && !me) return fail('signed_out', 401);
 

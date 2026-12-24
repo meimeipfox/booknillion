@@ -61,7 +61,7 @@ const hintsUsed = async (env, userId, day) =>
 async function badHint(request, env, mode, day, p) {
   const today = serverDay(RULES);
   if (mode !== 'daily' && mode !== 'sequel') return fail('bad_mode');
-  if (!Number.isInteger(day) || day < today - 1 || day > today + 1) return fail('bad_day');
+  if (!Number.isInteger(day) || day < today - 1 || day > today) return fail('bad_day');
   if (p !== undefined && !RULES.promptsFor(await prompts(env, request), mode, day).some((x) => x.id === p)) return fail('wrong_prompt');
   return null;
 }

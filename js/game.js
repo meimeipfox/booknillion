@@ -159,13 +159,24 @@
 
   /* ------------------------------------------------------------ daily */
   // A new fall starts for everyone at the same moment: midnight UTC (the server counts days the same way).
+  // ...by the server's clock, not the device's: setting a phone's date ahead mustn't open tomorrow's fall early.
+  // The gap to the server's clock is remembered, so a visit starts on the right day before /api/now answers.
+  const CLOCK = 'bookillion.clock';
+  let clockSkew = (() => { try { return Number(localStorage.getItem(CLOCK)) || 0; } catch (e) { return 0; } })();
+  const serverNow = () => Date.now() + clockSkew;
+  const clockSync = (async () => {
+    try {
+      const t0 = Date.now(), r = await fetch('/api/now', { cache: 'no-store' }), { now } = await r.json(), t1 = Date.now();
+      if (Number.isFinite(now)) { clockSkew = Math.round(now - (t0 + t1) / 2); try { localStorage.setItem(CLOCK, String(clockSkew)); } catch (e) { /* private mode */ } }
+    } catch (e) { /* offline: the device's clock it is, and the server still refuses any day after today */ }
+  })();
   function dayNo(d) {
-    d = d || new Date();
+    d = d || new Date(serverNow());
     return R_.dayFromDate(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
   }
   // time left until the next fall, as "03:24:10"
   function untilNext() {
-    const now = new Date(), next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+    const now = new Date(serverNow()), next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
     const s = Math.max(0, Math.ceil((next - now) / 1000)), two = (n) => String(n).padStart(2, '0');
     return `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
   }
@@ -509,6 +520,8 @@
   let starting = false;
   async function begin(mode) {
     if (starting) return;
+    starting = true; await clockSync; starting = false;
+    if (dayNo() !== G.day) { location.reload(); return; }   // the server's clock says it's another day: load that one
     if (mode === 'sequel' && !hasSequel()) { document.getElementById('shopBtn').click(); return; }
     SND.beep(880, 0.1);
     if (results(mode)[G.day]) { G.mode = mode; W_.SCENE_TOP.room = mode === 'sequel'; return showStoredEnd(); }
