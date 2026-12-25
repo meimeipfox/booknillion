@@ -1262,6 +1262,4752 @@
    {
     "t": "Palkia",
     "a": []
+   },
+   {
+    "t": "Typhlosion",
+    "a": []
+   },
+   {
+    "t": "Zoroark",
+    "a": []
+   },
+   {
+    "t": "Victini",
+    "a": []
+   },
+   {
+    "t": "Pachirisu",
+    "a": []
+   },
+   {
+    "t": "Voltorb",
+    "a": []
+   },
+   {
+    "t": "Blaziken",
+    "a": []
+   },
+   {
+    "t": "Mawile",
+    "a": []
+   },
+   {
+    "t": "Tinkaton",
+    "a": []
+   },
+   {
+    "t": "Gholdengo",
+    "a": []
+   },
+   {
+    "t": "Meltan",
+    "a": []
+   },
+   {
+    "t": "Chandelure",
+    "a": []
+   },
+   {
+    "t": "Smeargle",
+    "a": []
+   },
+   {
+    "t": "Heracross",
+    "a": []
+   },
+   {
+    "t": "Hydreigon",
+    "a": []
+   },
+   {
+    "t": "Flygon",
+    "a": []
+   },
+   {
+    "t": "Delibird",
+    "a": []
+   },
+   {
+    "t": "Starmie",
+    "a": []
+   },
+   {
+    "t": "Weezing",
+    "a": []
+   },
+   {
+    "t": "Shedinja",
+    "a": []
+   },
+   {
+    "t": "Wooloo",
+    "a": []
+   },
+   {
+    "t": "Klefki",
+    "a": []
+   },
+   {
+    "t": "Malamar",
+    "a": []
+   },
+   {
+    "t": "Charmeleon",
+    "a": []
+   },
+   {
+    "t": "Parasect",
+    "a": []
+   },
+   {
+    "t": "Talonflame",
+    "a": []
+   },
+   {
+    "t": "Kleavor",
+    "a": []
+   },
+   {
+    "t": "Pecharunt",
+    "a": []
+   },
+   {
+    "t": "Koraidon",
+    "a": []
+   },
+   {
+    "t": "Wartortle",
+    "a": []
+   },
+   {
+    "t": "Zarude",
+    "a": []
+   },
+   {
+    "t": "Lopunny",
+    "a": []
+   },
+   {
+    "t": "Ivysaur",
+    "a": []
+   },
+   {
+    "t": "Entei",
+    "a": []
+   },
+   {
+    "t": "Nuzleaf",
+    "a": []
+   },
+   {
+    "t": "Terapagos",
+    "a": []
+   },
+   {
+    "t": "Suicune",
+    "a": []
+   },
+   {
+    "t": "Deoxys",
+    "a": []
+   },
+   {
+    "t": "Meowscarada",
+    "a": []
+   },
+   {
+    "t": "Marowak",
+    "a": []
+   },
+   {
+    "t": "Tangrowth",
+    "a": []
+   },
+   {
+    "t": "Passimian",
+    "a": []
+   },
+   {
+    "t": "Miraidon",
+    "a": []
+   },
+   {
+    "t": "Golduck",
+    "a": []
+   },
+   {
+    "t": "Necrozma",
+    "a": []
+   },
+   {
+    "t": "Persian (Pokémon)",
+    "a": [
+     "Persian"
+    ]
+   },
+   {
+    "t": "Munchlax",
+    "a": []
+   },
+   {
+    "t": "Mandibuzz",
+    "a": []
+   },
+   {
+    "t": "Cetoddle",
+    "a": []
+   },
+   {
+    "t": "Dewgong",
+    "a": []
+   },
+   {
+    "t": "Kadabra",
+    "a": []
+   },
+   {
+    "t": "Incineroar",
+    "a": []
+   },
+   {
+    "t": "Dragonair (Pokémon)",
+    "a": [
+     "Dragonair"
+    ]
+   },
+   {
+    "t": "Wynaut",
+    "a": []
+   },
+   {
+    "t": "Brionne",
+    "a": []
+   },
+   {
+    "t": "Skeledirge",
+    "a": []
+   },
+   {
+    "t": "Aron",
+    "a": []
+   },
+   {
+    "t": "Dratini",
+    "a": []
+   },
+   {
+    "t": "Kyurem",
+    "a": []
+   },
+   {
+    "t": "Reshiram",
+    "a": []
+   },
+   {
+    "t": "Quagsire",
+    "a": []
+   },
+   {
+    "t": "Zygarde",
+    "a": []
+   },
+   {
+    "t": "Alakazam (Pokémon)",
+    "a": [
+     "Alakazam"
+    ]
+   },
+   {
+    "t": "Darkrai",
+    "a": []
+   },
+   {
+    "t": "Absol",
+    "a": []
+   },
+   {
+    "t": "Xerneas",
+    "a": []
+   },
+   {
+    "t": "Crocalor",
+    "a": []
+   },
+   {
+    "t": "Darumaka",
+    "a": []
+   },
+   {
+    "t": "Oshawott",
+    "a": []
+   },
+   {
+    "t": "Poltchageist",
+    "a": []
+   },
+   {
+    "t": "Metapod",
+    "a": []
+   },
+   {
+    "t": "Hoopa (Pokémon)",
+    "a": [
+     "Hoopa"
+    ]
+   },
+   {
+    "t": "Cramorant",
+    "a": []
+   },
+   {
+    "t": "Wigglytuff",
+    "a": []
+   },
+   {
+    "t": "Electrode (Pokémon)",
+    "a": [
+     "Electrode"
+    ]
+   },
+   {
+    "t": "Slowbro",
+    "a": []
+   },
+   {
+    "t": "Zekrom",
+    "a": []
+   },
+   {
+    "t": "Cetitan",
+    "a": []
+   },
+   {
+    "t": "Zorua",
+    "a": []
+   },
+   {
+    "t": "Smoochum",
+    "a": []
+   },
+   {
+    "t": "Toedscool",
+    "a": []
+   },
+   {
+    "t": "Inteleon",
+    "a": []
+   },
+   {
+    "t": "Greedent",
+    "a": []
+   },
+   {
+    "t": "Igglybuff",
+    "a": []
+   },
+   {
+    "t": "Kirlia",
+    "a": []
+   },
+   {
+    "t": "Turtwig",
+    "a": []
+   },
+   {
+    "t": "Slowking",
+    "a": []
+   },
+   {
+    "t": "Ogerpon",
+    "a": []
+   },
+   {
+    "t": "Rotom",
+    "a": []
+   },
+   {
+    "t": "Shaymin",
+    "a": []
+   },
+   {
+    "t": "Sawk",
+    "a": []
+   },
+   {
+    "t": "Yveltal",
+    "a": []
+   },
+   {
+    "t": "Clodsire",
+    "a": []
+   },
+   {
+    "t": "Glaceon",
+    "a": []
+   },
+   {
+    "t": "Weedle",
+    "a": []
+   },
+   {
+    "t": "Ralts",
+    "a": []
+   },
+   {
+    "t": "Klang",
+    "a": []
+   },
+   {
+    "t": "Cinderace",
+    "a": []
+   },
+   {
+    "t": "Baltoy",
+    "a": []
+   },
+   {
+    "t": "Regigigas",
+    "a": []
+   },
+   {
+    "t": "Melmetal",
+    "a": []
+   },
+   {
+    "t": "Zamazenta",
+    "a": []
+   },
+   {
+    "t": "Paras (Pokémon)",
+    "a": [
+     "Paras"
+    ]
+   },
+   {
+    "t": "Solgaleo",
+    "a": []
+   },
+   {
+    "t": "Nidoking",
+    "a": []
+   },
+   {
+    "t": "Chansey",
+    "a": []
+   },
+   {
+    "t": "Chimchar",
+    "a": []
+   },
+   {
+    "t": "Gible",
+    "a": []
+   },
+   {
+    "t": "Lunala",
+    "a": []
+   },
+   {
+    "t": "Bonsly",
+    "a": []
+   },
+   {
+    "t": "Leafeon",
+    "a": []
+   },
+   {
+    "t": "Diancie",
+    "a": []
+   },
+   {
+    "t": "Carbink",
+    "a": []
+   },
+   {
+    "t": "Regirock",
+    "a": []
+   },
+   {
+    "t": "Froslass",
+    "a": []
+   },
+   {
+    "t": "Genesect",
+    "a": []
+   },
+   {
+    "t": "Regieleki",
+    "a": []
+   },
+   {
+    "t": "Drizzile",
+    "a": []
+   },
+   {
+    "t": "Beedrill",
+    "a": []
+   },
+   {
+    "t": "Manaphy",
+    "a": []
+   },
+   {
+    "t": "Latias",
+    "a": []
+   },
+   {
+    "t": "Pheromosa",
+    "a": []
+   },
+   {
+    "t": "Gimmighoul",
+    "a": []
+   },
+   {
+    "t": "Snubbull",
+    "a": []
+   },
+   {
+    "t": "Chespin",
+    "a": []
+   },
+   {
+    "t": "Muk (Pokémon)",
+    "a": [
+     "Muk"
+    ]
+   },
+   {
+    "t": "Claydol",
+    "a": []
+   },
+   {
+    "t": "Froakie",
+    "a": []
+   },
+   {
+    "t": "Gabite",
+    "a": []
+   },
+   {
+    "t": "Riolu",
+    "a": []
+   },
+   {
+    "t": "Spearow",
+    "a": []
+   },
+   {
+    "t": "Whiscash",
+    "a": []
+   },
+   {
+    "t": "Registeel",
+    "a": []
+   },
+   {
+    "t": "Tepig",
+    "a": []
+   },
+   {
+    "t": "Archeops",
+    "a": []
+   },
+   {
+    "t": "Bramblin",
+    "a": []
+   },
+   {
+    "t": "Sinistcha",
+    "a": []
+   },
+   {
+    "t": "Minun",
+    "a": []
+   },
+   {
+    "t": "Emolga",
+    "a": []
+   },
+   {
+    "t": "Braixen",
+    "a": []
+   },
+   {
+    "t": "Diglett",
+    "a": []
+   },
+   {
+    "t": "Abra (Pokémon)",
+    "a": [
+     "Abra"
+    ]
+   },
+   {
+    "t": "Jangmo-o",
+    "a": []
+   },
+   {
+    "t": "Mime Jr.",
+    "a": [
+     "Mime Jr"
+    ]
+   },
+   {
+    "t": "Golisopod",
+    "a": []
+   },
+   {
+    "t": "Vileplume",
+    "a": []
+   },
+   {
+    "t": "Latios",
+    "a": []
+   },
+   {
+    "t": "Type: Null",
+    "a": [
+     "Type Null"
+    ]
+   },
+   {
+    "t": "Infernape",
+    "a": []
+   },
+   {
+    "t": "Tentacool",
+    "a": []
+   },
+   {
+    "t": "Staryu",
+    "a": []
+   },
+   {
+    "t": "Sandshrew",
+    "a": []
+   },
+   {
+    "t": "Sneasel",
+    "a": []
+   },
+   {
+    "t": "Brambleghast",
+    "a": []
+   },
+   {
+    "t": "Hypno",
+    "a": []
+   },
+   {
+    "t": "Bayleef",
+    "a": []
+   },
+   {
+    "t": "Roselia",
+    "a": []
+   },
+   {
+    "t": "Luxray",
+    "a": []
+   },
+   {
+    "t": "Aegislash",
+    "a": []
+   },
+   {
+    "t": "Keldeo",
+    "a": []
+   },
+   {
+    "t": "Fennekin",
+    "a": []
+   },
+   {
+    "t": "Magearna",
+    "a": []
+   },
+   {
+    "t": "Raikou (Pokémon)",
+    "a": [
+     "Raikou"
+    ]
+   },
+   {
+    "t": "Torterra",
+    "a": []
+   },
+   {
+    "t": "Cosmog",
+    "a": []
+   },
+   {
+    "t": "Arctozolt",
+    "a": []
+   },
+   {
+    "t": "Shiftry",
+    "a": []
+   },
+   {
+    "t": "Corviknight",
+    "a": []
+   },
+   {
+    "t": "Duraludon",
+    "a": []
+   },
+   {
+    "t": "Tinkatink",
+    "a": []
+   },
+   {
+    "t": "Omanyte",
+    "a": []
+   },
+   {
+    "t": "Empoleon",
+    "a": []
+   },
+   {
+    "t": "Croagunk",
+    "a": []
+   },
+   {
+    "t": "Weavile",
+    "a": []
+   },
+   {
+    "t": "Sawsbuck",
+    "a": []
+   },
+   {
+    "t": "Misdreavus",
+    "a": []
+   },
+   {
+    "t": "Volcanion",
+    "a": []
+   },
+   {
+    "t": "Sceptile",
+    "a": []
+   },
+   {
+    "t": "Poochyena",
+    "a": []
+   },
+   {
+    "t": "Dusknoir",
+    "a": []
+   },
+   {
+    "t": "Magnemite",
+    "a": []
+   },
+   {
+    "t": "Decidueye",
+    "a": []
+   },
+   {
+    "t": "Komala",
+    "a": []
+   },
+   {
+    "t": "Tapu Koko",
+    "a": []
+   },
+   {
+    "t": "Okidogi",
+    "a": []
+   },
+   {
+    "t": "Ariados",
+    "a": []
+   },
+   {
+    "t": "Dubwool",
+    "a": []
+   },
+   {
+    "t": "Surskit",
+    "a": []
+   },
+   {
+    "t": "Regice",
+    "a": []
+   },
+   {
+    "t": "Azelf",
+    "a": []
+   },
+   {
+    "t": "Scolipede",
+    "a": []
+   },
+   {
+    "t": "Darmanitan",
+    "a": []
+   },
+   {
+    "t": "Centiskorch",
+    "a": []
+   },
+   {
+    "t": "Porygon2",
+    "a": []
+   },
+   {
+    "t": "Grovyle",
+    "a": []
+   },
+   {
+    "t": "Altaria (Pokémon)",
+    "a": [
+     "Altaria"
+    ]
+   },
+   {
+    "t": "Larvesta",
+    "a": []
+   },
+   {
+    "t": "Combusken",
+    "a": []
+   },
+   {
+    "t": "Thundurus",
+    "a": []
+   },
+   {
+    "t": "Dracozolt",
+    "a": []
+   },
+   {
+    "t": "Wiglett",
+    "a": []
+   },
+   {
+    "t": "Meganium",
+    "a": []
+   },
+   {
+    "t": "Xatu",
+    "a": []
+   },
+   {
+    "t": "Salamence",
+    "a": []
+   },
+   {
+    "t": "Litwick",
+    "a": []
+   },
+   {
+    "t": "Arctovish",
+    "a": []
+   },
+   {
+    "t": "Mabosstiff",
+    "a": []
+   },
+   {
+    "t": "Spheal",
+    "a": []
+   },
+   {
+    "t": "Ponyta",
+    "a": []
+   },
+   {
+    "t": "Mareep",
+    "a": []
+   },
+   {
+    "t": "Meloetta",
+    "a": []
+   },
+   {
+    "t": "Grafaiai",
+    "a": []
+   },
+   {
+    "t": "Shellder",
+    "a": []
+   },
+   {
+    "t": "Lickitung",
+    "a": []
+   },
+   {
+    "t": "Munna",
+    "a": []
+   },
+   {
+    "t": "Perrserker",
+    "a": []
+   },
+   {
+    "t": "Tinkatuff",
+    "a": []
+   },
+   {
+    "t": "Growlithe",
+    "a": []
+   },
+   {
+    "t": "Seel (Pokémon)",
+    "a": [
+     "Seel"
+    ]
+   },
+   {
+    "t": "Granbull",
+    "a": []
+   },
+   {
+    "t": "Uxie",
+    "a": []
+   },
+   {
+    "t": "Axew",
+    "a": []
+   },
+   {
+    "t": "Inkay",
+    "a": []
+   },
+   {
+    "t": "Coalossal",
+    "a": []
+   },
+   {
+    "t": "Great Tusk",
+    "a": []
+   },
+   {
+    "t": "Rhydon",
+    "a": []
+   },
+   {
+    "t": "Noctowl",
+    "a": []
+   },
+   {
+    "t": "Ampharos",
+    "a": []
+   },
+   {
+    "t": "Carvanha",
+    "a": []
+   },
+   {
+    "t": "Electivire",
+    "a": []
+   },
+   {
+    "t": "Emboar",
+    "a": []
+   },
+   {
+    "t": "Klink",
+    "a": []
+   },
+   {
+    "t": "Bewear",
+    "a": []
+   },
+   {
+    "t": "Nihilego",
+    "a": []
+   },
+   {
+    "t": "Fezandipiti",
+    "a": []
+   },
+   {
+    "t": "Pidgeotto",
+    "a": []
+   },
+   {
+    "t": "Nidoran♂",
+    "a": [
+     "Nidoran M",
+     "Nidoran male"
+    ]
+   },
+   {
+    "t": "Poliwag",
+    "a": []
+   },
+   {
+    "t": "Tangela",
+    "a": []
+   },
+   {
+    "t": "Kabuto (Pokémon)",
+    "a": [
+     "Kabuto"
+    ]
+   },
+   {
+    "t": "Hoothoot",
+    "a": []
+   },
+   {
+    "t": "Vibrava",
+    "a": []
+   },
+   {
+    "t": "Armaldo",
+    "a": []
+   },
+   {
+    "t": "Audino",
+    "a": []
+   },
+   {
+    "t": "Deerling",
+    "a": []
+   },
+   {
+    "t": "Espurr",
+    "a": []
+   },
+   {
+    "t": "Raboot",
+    "a": []
+   },
+   {
+    "t": "Regidrago",
+    "a": []
+   },
+   {
+    "t": "Golem (Pokémon)",
+    "a": [
+     "Golem"
+    ]
+   },
+   {
+    "t": "Rapidash",
+    "a": []
+   },
+   {
+    "t": "Krabby",
+    "a": []
+   },
+   {
+    "t": "Furret",
+    "a": []
+   },
+   {
+    "t": "Natu",
+    "a": []
+   },
+   {
+    "t": "Beheeyem",
+    "a": []
+   },
+   {
+    "t": "Wishiwashi",
+    "a": []
+   },
+   {
+    "t": "Floragato",
+    "a": []
+   },
+   {
+    "t": "Iron Crown (Pokémon)",
+    "a": [
+     "Iron Crown"
+    ]
+   },
+   {
+    "t": "Spinarak",
+    "a": []
+   },
+   {
+    "t": "Gligar",
+    "a": []
+   },
+   {
+    "t": "Marshadow",
+    "a": []
+   },
+   {
+    "t": "Kubfu",
+    "a": []
+   },
+   {
+    "t": "Kakuna (Pokémon)",
+    "a": [
+     "Kakuna"
+    ]
+   },
+   {
+    "t": "Raticate",
+    "a": []
+   },
+   {
+    "t": "Clefable",
+    "a": []
+   },
+   {
+    "t": "Bellsprout",
+    "a": []
+   },
+   {
+    "t": "Exeggutor",
+    "a": []
+   },
+   {
+    "t": "Floette",
+    "a": []
+   },
+   {
+    "t": "Sandslash",
+    "a": []
+   },
+   {
+    "t": "Venomoth",
+    "a": []
+   },
+   {
+    "t": "Shuckle (Pokémon)",
+    "a": [
+     "Shuckle"
+    ]
+   },
+   {
+    "t": "Kingdra",
+    "a": []
+   },
+   {
+    "t": "Budew",
+    "a": []
+   },
+   {
+    "t": "Amoonguss",
+    "a": []
+   },
+   {
+    "t": "Pancham",
+    "a": []
+   },
+   {
+    "t": "Calyrex",
+    "a": []
+   },
+   {
+    "t": "Stantler",
+    "a": []
+   },
+   {
+    "t": "Elekid",
+    "a": []
+   },
+   {
+    "t": "Trapinch",
+    "a": []
+   },
+   {
+    "t": "Metagross",
+    "a": []
+   },
+   {
+    "t": "Combee",
+    "a": []
+   },
+   {
+    "t": "Watchog",
+    "a": []
+   },
+   {
+    "t": "Lampent",
+    "a": []
+   },
+   {
+    "t": "Chesnaught",
+    "a": []
+   },
+   {
+    "t": "Pidgeot",
+    "a": []
+   },
+   {
+    "t": "Nidoran♀",
+    "a": [
+     "Nidoran F",
+     "Nidoran female"
+    ]
+   },
+   {
+    "t": "Mankey",
+    "a": []
+   },
+   {
+    "t": "Magneton (Pokémon)",
+    "a": [
+     "Magneton"
+    ]
+   },
+   {
+    "t": "Kabutops",
+    "a": []
+   },
+   {
+    "t": "Forretress",
+    "a": []
+   },
+   {
+    "t": "Sharpedo",
+    "a": []
+   },
+   {
+    "t": "Bastiodon",
+    "a": []
+   },
+   {
+    "t": "Dugtrio",
+    "a": []
+   },
+   {
+    "t": "Machop",
+    "a": []
+   },
+   {
+    "t": "Tentacruel",
+    "a": []
+   },
+   {
+    "t": "Sentret",
+    "a": []
+   },
+   {
+    "t": "Bellossom",
+    "a": []
+   },
+   {
+    "t": "Aipom",
+    "a": []
+   },
+   {
+    "t": "Yanma",
+    "a": []
+   },
+   {
+    "t": "Shinx",
+    "a": []
+   },
+   {
+    "t": "Urshifu",
+    "a": []
+   },
+   {
+    "t": "Grimer",
+    "a": []
+   },
+   {
+    "t": "Rhyhorn",
+    "a": []
+   },
+   {
+    "t": "Goldeen",
+    "a": []
+   },
+   {
+    "t": "Feraligatr",
+    "a": []
+   },
+   {
+    "t": "Donphan",
+    "a": []
+   },
+   {
+    "t": "Magby",
+    "a": []
+   },
+   {
+    "t": "Ninjask",
+    "a": []
+   },
+   {
+    "t": "Sealeo",
+    "a": []
+   },
+   {
+    "t": "Relicanth",
+    "a": []
+   },
+   {
+    "t": "Starly",
+    "a": []
+   },
+   {
+    "t": "Tornadus",
+    "a": []
+   },
+   {
+    "t": "Skrelp",
+    "a": []
+   },
+   {
+    "t": "Walking Wake",
+    "a": []
+   },
+   {
+    "t": "Nidoqueen",
+    "a": []
+   },
+   {
+    "t": "Kingler",
+    "a": []
+   },
+   {
+    "t": "Shellos",
+    "a": []
+   },
+   {
+    "t": "Gastrodon",
+    "a": []
+   },
+   {
+    "t": "Carnivine",
+    "a": []
+   },
+   {
+    "t": "Phione",
+    "a": []
+   },
+   {
+    "t": "Braviary",
+    "a": []
+   },
+   {
+    "t": "Quilladin",
+    "a": []
+   },
+   {
+    "t": "Lycanroc",
+    "a": []
+   },
+   {
+    "t": "Applin",
+    "a": []
+   },
+   {
+    "t": "Toxel",
+    "a": []
+   },
+   {
+    "t": "Mr. Rime",
+    "a": [
+     "Mr Rime"
+    ]
+   },
+   {
+    "t": "Venonat",
+    "a": []
+   },
+   {
+    "t": "Dunsparce",
+    "a": []
+   },
+   {
+    "t": "Octillery",
+    "a": []
+   },
+   {
+    "t": "Tyrogue",
+    "a": []
+   },
+   {
+    "t": "Nincada",
+    "a": []
+   },
+   {
+    "t": "Azurill",
+    "a": []
+   },
+   {
+    "t": "Chatot (Pokémon)",
+    "a": [
+     "Chatot"
+    ]
+   },
+   {
+    "t": "Joltik",
+    "a": []
+   },
+   {
+    "t": "Cosmoem",
+    "a": []
+   },
+   {
+    "t": "Dracovish",
+    "a": []
+   },
+   {
+    "t": "Enamorus",
+    "a": []
+   },
+   {
+    "t": "Wo-Chien",
+    "a": []
+   },
+   {
+    "t": "Golbat",
+    "a": []
+   },
+   {
+    "t": "Poliwhirl",
+    "a": []
+   },
+   {
+    "t": "Plusle",
+    "a": []
+   },
+   {
+    "t": "Gorebyss",
+    "a": []
+   },
+   {
+    "t": "Cranidos",
+    "a": []
+   },
+   {
+    "t": "Chingling",
+    "a": []
+   },
+   {
+    "t": "Lumineon",
+    "a": []
+   },
+   {
+    "t": "Mesprit",
+    "a": []
+   },
+   {
+    "t": "Galvantula",
+    "a": []
+   },
+   {
+    "t": "Primarina",
+    "a": []
+   },
+   {
+    "t": "Impidimp",
+    "a": []
+   },
+   {
+    "t": "Fidough",
+    "a": []
+   },
+   {
+    "t": "Roaring Moon",
+    "a": []
+   },
+   {
+    "t": "Munkidori",
+    "a": []
+   },
+   {
+    "t": "Cleffa",
+    "a": []
+   },
+   {
+    "t": "Skarmory",
+    "a": []
+   },
+   {
+    "t": "Miltank",
+    "a": []
+   },
+   {
+    "t": "Larvitar",
+    "a": []
+   },
+   {
+    "t": "Sableye",
+    "a": []
+   },
+   {
+    "t": "Aggron",
+    "a": []
+   },
+   {
+    "t": "Castform",
+    "a": []
+   },
+   {
+    "t": "Monferno",
+    "a": []
+   },
+   {
+    "t": "Volcarona",
+    "a": []
+   },
+   {
+    "t": "Fletchinder",
+    "a": []
+   },
+   {
+    "t": "Vivillon",
+    "a": []
+   },
+   {
+    "t": "Goodra",
+    "a": []
+   },
+   {
+    "t": "Zeraora",
+    "a": []
+   },
+   {
+    "t": "Dragapult",
+    "a": []
+   },
+   {
+    "t": "Toedscruel",
+    "a": []
+   },
+   {
+    "t": "Scream Tail",
+    "a": []
+   },
+   {
+    "t": "Poliwrath",
+    "a": []
+   },
+   {
+    "t": "Horsea (Pokémon)",
+    "a": [
+     "Horsea"
+    ]
+   },
+   {
+    "t": "Ursaring",
+    "a": []
+   },
+   {
+    "t": "Houndour",
+    "a": []
+   },
+   {
+    "t": "Duskull",
+    "a": []
+   },
+   {
+    "t": "Mamoswine",
+    "a": []
+   },
+   {
+    "t": "Heatran",
+    "a": []
+   },
+   {
+    "t": "Cobalion",
+    "a": []
+   },
+   {
+    "t": "Delphox",
+    "a": []
+   },
+   {
+    "t": "Tyrantrum",
+    "a": []
+   },
+   {
+    "t": "Comfey",
+    "a": []
+   },
+   {
+    "t": "Buzzwole",
+    "a": []
+   },
+   {
+    "t": "Celesteela",
+    "a": []
+   },
+   {
+    "t": "Drednaw",
+    "a": []
+   },
+   {
+    "t": "Yamper",
+    "a": []
+   },
+   {
+    "t": "Snom (Pokémon)",
+    "a": [
+     "Snom"
+    ]
+   },
+   {
+    "t": "Iron Bundle",
+    "a": []
+   },
+   {
+    "t": "Baxcalibur",
+    "a": []
+   },
+   {
+    "t": "Gouging Fire",
+    "a": []
+   },
+   {
+    "t": "Victreebel",
+    "a": []
+   },
+   {
+    "t": "Doduo",
+    "a": []
+   },
+   {
+    "t": "Omastar",
+    "a": []
+   },
+   {
+    "t": "Phanpy",
+    "a": []
+   },
+   {
+    "t": "Mightyena",
+    "a": []
+   },
+   {
+    "t": "Lombre",
+    "a": []
+   },
+   {
+    "t": "Kecleon",
+    "a": []
+   },
+   {
+    "t": "Togekiss",
+    "a": []
+   },
+   {
+    "t": "Gliscor",
+    "a": []
+   },
+   {
+    "t": "Gallade",
+    "a": []
+   },
+   {
+    "t": "Servine",
+    "a": []
+   },
+   {
+    "t": "Sandile",
+    "a": []
+   },
+   {
+    "t": "Haxorus",
+    "a": []
+   },
+   {
+    "t": "Hydrapple",
+    "a": []
+   },
+   {
+    "t": "Seaking",
+    "a": []
+   },
+   {
+    "t": "Togetic",
+    "a": []
+   },
+   {
+    "t": "Corsola",
+    "a": []
+   },
+   {
+    "t": "Zigzagoon",
+    "a": []
+   },
+   {
+    "t": "Breloom",
+    "a": []
+   },
+   {
+    "t": "Anorith",
+    "a": []
+   },
+   {
+    "t": "Snorunt",
+    "a": []
+   },
+   {
+    "t": "Rampardos",
+    "a": []
+   },
+   {
+    "t": "Porygon-Z",
+    "a": []
+   },
+   {
+    "t": "Gothitelle",
+    "a": []
+   },
+   {
+    "t": "Frogadier",
+    "a": []
+   },
+   {
+    "t": "Blacephalon",
+    "a": []
+   },
+   {
+    "t": "Nickit",
+    "a": []
+   },
+   {
+    "t": "Lechonk",
+    "a": []
+   },
+   {
+    "t": "Pawmi",
+    "a": []
+   },
+   {
+    "t": "Wugtrio",
+    "a": []
+   },
+   {
+    "t": "Farigiraf",
+    "a": []
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Fearow",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Nidorina",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Nidorino",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Oddish",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Gloom",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Primeape",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Machoke",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Weepinbell",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Graveler",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [
+     "Farfetchd"
+    ],
+    "n": "Farfetch’d",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Dodrio",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Cloyster",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Drowzee",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Exeggcute",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation I Pokémon",
+    "a": [],
+    "n": "Seadra",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Quilava",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Croconaw",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Ledyba",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Ledian",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Crobat",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Chinchou",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Lanturn",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Flaaffy",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Azumarill",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Politoed",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Hoppip",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Skiploom",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Jumpluff",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Sunkern",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Sunflora",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Murkrow",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Unown",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Girafarig",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Pineco",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Qwilfish",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Teddiursa",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Slugma",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Magcargo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Swinub",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Piloswine",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Remoraid",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Mantine",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Houndoom",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Hitmontop",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Blissey",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation II Pokémon",
+    "a": [],
+    "n": "Pupitar",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Marshtomp",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Swampert",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Linoone",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Wurmple",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Silcoon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Beautifly",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Cascoon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Dustox",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Lotad",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Ludicolo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Seedot",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Taillow",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Swellow",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Wingull",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Pelipper",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Masquerain",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Shroomish",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Slakoth",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Vigoroth",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Slaking",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Whismur",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Loudred",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Exploud",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Makuhita",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Hariyama",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Nosepass",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Skitty",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Delcatty",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Lairon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Meditite",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Medicham",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Electrike",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Manectric",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Illumise",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Gulpin",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Swalot",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Wailmer",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Wailord",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Numel",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Camerupt",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Torkoal",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Spoink",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Grumpig",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Spinda",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Cacnea",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Cacturne",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Swablu",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Zangoose",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Seviper",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Lunatone",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Solrock",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Barboach",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Corphish",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Crawdaunt",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Lileep",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Cradily",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Feebas",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Milotic",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Shuppet",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Banette",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Dusclops",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Tropius",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Chimecho",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Glalie",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Walrein",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Clamperl",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Huntail",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Luvdisc",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Bagon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Shelgon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Beldum",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Metang",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Grotle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Prinplup",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Staravia",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Staraptor",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Bibarel",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Kricketot",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Kricketune",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Luxio",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Roserade",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Shieldon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Burmy",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Wormadam",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Mothim",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Vespiquen",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Buizel",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Floatzel",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Cherubi",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Cherrim",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Ambipom",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Drifloon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Drifblim",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Buneary",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Mismagius",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Honchkrow",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Glameow",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Purugly",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Stunky",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Skuntank",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Bronzor",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Bronzong",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Happiny",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Spiritomb",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Hippopotas",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Hippowdon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Skorupi",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Drapion",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Toxicroak",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Finneon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Mantyke",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Snover",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Abomasnow",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Magnezone",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Lickilicky",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Rhyperior",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Magmortar",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Yanmega",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Probopass",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IV Pokémon",
+    "a": [],
+    "n": "Cresselia",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Snivy",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Serperior",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Pignite",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Dewott",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Samurott",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Patrat",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Lillipup",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Herdier",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Stoutland",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Purrloin",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Liepard",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Pansage",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Simisage",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Pansear",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Simisear",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Panpour",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Simipour",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Musharna",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Pidove",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Tranquill",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Unfezant",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Blitzle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Zebstrika",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Roggenrola",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Boldore",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Gigalith",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Woobat",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Swoobat",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Drilbur",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Excadrill",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Timburr",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Gurdurr",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Conkeldurr",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Tympole",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Palpitoad",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Seismitoad",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Throh",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Sewaddle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Swadloon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Leavanny",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Venipede",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Whirlipede",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Cottonee",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Whimsicott",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Petilil",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Lilligant",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Basculin",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Krokorok",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Krookodile",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Maractus",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Dwebble",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Crustle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Scraggy",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Scrafty",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Sigilyph",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Yamask",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Cofagrigus",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Tirtouga",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Carracosta",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Archen",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Trubbish",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Garbodor",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Minccino",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Cinccino",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Gothita",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Gothorita",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Solosis",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Duosion",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Reuniclus",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Ducklett",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Swanna",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Vanillite",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Vanillish",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Vanilluxe",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Karrablast",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Escavalier",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Foongus",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Frillish",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Jellicent",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Alomomola",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Ferroseed",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Ferrothorn",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Klinklang",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Tynamo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Eelektrik",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Eelektross",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Elgyem",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Fraxure",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Cubchoo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Beartic",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Cryogonal",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Shelmet",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Accelgor",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Stunfisk",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Mienfoo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Mienshao",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Druddigon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Golett",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Golurk",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Pawniard",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Bisharp",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Bouffalant",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Rufflet",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Vullaby",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Heatmor",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Durant",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Deino",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Zweilous",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Terrakion",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Virizion",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation V Pokémon",
+    "a": [],
+    "n": "Landorus",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Bunnelby",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Diggersby",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Fletchling",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Scatterbug",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Spewpa",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Litleo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Pyroar",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [
+     "Flabebe"
+    ],
+    "n": "Flabébé",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Florges",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Skiddo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Gogoat",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Pangoro",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Furfrou",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Meowstic",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Honedge",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Doublade",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Spritzee",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Aromatisse",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Swirlix",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Slurpuff",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Binacle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Barbaracle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Dragalge",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Clauncher",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Clawitzer",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Helioptile",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Heliolisk",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Tyrunt",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Amaura",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Aurorus",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Hawlucha",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Dedenne",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Goomy",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Sliggoo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Phantump",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Trevenant",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Pumpkaboo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Gourgeist",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Bergmite",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Avalugg",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Noibat",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VI Pokémon",
+    "a": [],
+    "n": "Noivern",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Dartrix",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Torracat",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Pikipek",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Trumbeak",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Toucannon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Yungoos",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Gumshoos",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Grubbin",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Charjabug",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Vikavolt",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Crabrawler",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Crabominable",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Oricorio",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Cutiefly",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Ribombee",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Rockruff",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Mareanie",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Toxapex",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Mudbray",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Mudsdale",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Dewpider",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Araquanid",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Fomantis",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Lurantis",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Morelull",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Shiinotic",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Salandit",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Salazzle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Stufful",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Bounsweet",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Steenee",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Tsareena",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Oranguru",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Wimpod",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Sandygast",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Palossand",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Pyukumuku",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Silvally",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Minior",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Turtonator",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Togedemaru",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Bruxish",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Drampa",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Dhelmise",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Hakamo-o",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Kommo-o",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Tapu Lele",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Tapu Bulu",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Tapu Fini",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Xurkitree",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Kartana",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Guzzlord",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Poipole",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Naganadel",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VII Pokémon",
+    "a": [],
+    "n": "Stakataka",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Thwackey",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Rillaboom",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Skwovet",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Rookidee",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Corvisquire",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Blipbug",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Dottler",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Orbeetle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Thievul",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Gossifleur",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Eldegoss",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Chewtle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Boltund",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Rolycoly",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Carkol",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Flapple",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Appletun",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Silicobra",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Sandaconda",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Arrokuda",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Barraskewda",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Toxtricity",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Sizzlipede",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Clobbopus",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Grapploct",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Sinistea",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Polteageist",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Hatenna",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Hattrem",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Hatterene",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Morgrem",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Grimmsnarl",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Obstagoon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Cursola",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [
+     "Sirfetchd"
+    ],
+    "n": "Sirfetch’d",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Runerigus",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Milcery",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Alcremie",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Falinks",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Pincurchin",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Frosmoth",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Stonjourner",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Eiscue",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Indeedee",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Morpeko",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Cufant",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Copperajah",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Dreepy",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Drakloak",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Glastrier",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Spectrier",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Wyrdeer",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Ursaluna",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Basculegion",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Sneasler",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation VIII Pokémon",
+    "a": [],
+    "n": "Overqwil",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Quaxwell",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Quaquaval",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Oinkologne",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Tarountula",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Spidops",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Nymble",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Lokix",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Pawmo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Pawmot",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Tandemaus",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Maushold",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Dachsbun",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Smoliv",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Dolliv",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Arboliva",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Squawkabilly",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Nacli",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Naclstack",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Garganacl",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Charcadet",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Armarouge",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Ceruledge",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Tadbulb",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Bellibolt",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Wattrel",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Kilowattrel",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Maschiff",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Shroodle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Klawf",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Capsakid",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Scovillain",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Rellor",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Rabsca",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Flittle",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Espathra",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Bombirdier",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Finizen",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Palafin",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Varoom",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Revavroom",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Cyclizar",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Orthworm",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Glimmet",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Glimmora",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Greavard",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Houndstone",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Flamigo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Veluza",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Dondozo",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Tatsugiri",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Annihilape",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Dudunsparce",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Kingambit",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Brute Bonnet",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Flutter Mane",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Slither Wing",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Sandy Shocks",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Iron Treads",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Iron Hands",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Iron Jugulis",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Iron Moth",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Iron Thorns",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Frigibax",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Arctibax",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Chien-Pao",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Ting-Lu",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Chi-Yu",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Iron Valiant",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Iron Leaves",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Dipplin",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Archaludon",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Raging Bolt",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation IX Pokémon",
+    "a": [],
+    "n": "Iron Boulder",
+    "w": 0.01
+   },
+   {
+    "t": "List of generation III Pokémon",
+    "a": [],
+    "n": "Volbeat",
+    "w": 0.01
    }
   ]
  },
