@@ -1733,6 +1733,30 @@
       if (rec) { rec.books = n; save(); }
       if (G.state === 'end' && G.mode === mode && G.day === day) paintEndBooks();
     },
+    // falls the account finished on another device (or before this device's storage was cleared): kept here as if
+    // played here, so the start screen offers to see them instead of a fresh fall the server would refuse to save
+    setPlayed: async (rows) => {
+      let added = false;
+      for (const r of rows) {
+        if ((r.mode !== 'daily' && r.mode !== 'sequel') || r.day !== G.day || results(r.mode)[r.day]) continue;
+        if (G.state !== 'start' && G.state !== 'end' && G.mode === r.mode) continue;   // playing it right now: leave it be
+        const prompts = promptsFor(r.mode, r.day);
+        try { await ensureLists(prompts); } catch (e) { continue; }
+        const answers = prompts.map((p, i) => {
+          const a = (r.answers || [])[i] || {};
+          if (!a.name) return { q: p.q, name: '\u2014', pct: null, src: null, tier: TIMEOUT.id };
+          const hit = p.list.find((x) => x.name === a.name), pct = hit ? hit.pct : null;
+          let t = pct == null ? TIERS[0] : tierFor(pct);
+          if (a.h) t = R_.capHinted(t);
+          return { q: p.q, name: a.name, pct, src: 'crowd', tier: t.id, ...(a.h ? { hint: true } : {}) };
+        });
+        results(r.mode)[r.day] = { miles: r.miles, score: r.score, answers, fromAccount: true };
+        if (r.mode === 'daily') { store.best = Math.max(store.best || 0, r.miles); if ((store.lastDay || 0) < r.day) { store.streak = store.lastDay === r.day - 1 ? (store.streak || 0) + 1 : 1; store.lastDay = r.day; } }
+        try { localStorage.removeItem(PAUSED + r.mode); } catch (e) { /* private mode */ }
+        added = true;
+      }
+      if (added) { save(); if (G.state === 'start') refreshStart(); }
+    },
     setOwned: (o) => {
       const had = hasSequel();
       ownedSequel = !!(o && (o.sequel === true || (Array.isArray(o.sequel) && o.sequel.length)));

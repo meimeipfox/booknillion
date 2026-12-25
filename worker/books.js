@@ -91,7 +91,7 @@ export async function buyHint({ request, env }) {
   const bad = await badHint(request, env, mode, day, p);
   if (bad) return bad;
   if (await env.DB.prepare('SELECT 1 FROM results WHERE user_id = ? AND mode = ? AND day = ?').bind(u.id, mode, day).first())
-    return fail('already_played', 409, { message: 'You\u2019ve already played this fall.' });
+    return fail('already_played', 409, { message: 'You already finished this fall on your account (maybe on another device), so reveals are off for it. Go back to the menu to see your result.' });
   const shown = Number.isInteger(maxCost) && maxCost > 0 ? maxCost : 0;
 
   const ref = `${mode}:${day}:${p}`;

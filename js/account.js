@@ -53,8 +53,8 @@
       // signed in, the guest wallet starts over: signing out later is like a new guest (7 starter Books, nothing spent)
       if (S.user && guestHints().length) ls.set(GUEST_HINTS, []);
       // purchases follow the account to every device; signed out, this device's guest outfits
-      // purchases follow the account to every device; signed out, this device's guest outfits
       if (G().setOwned) G().setOwned(S.user ? (r.data.owned || {}) : { outfits: guestOutfits() });
+      if (S.user && r.data.played && r.data.played.length && G().setPlayed) G().setPlayed(r.data.played);
     }
     else if (S.user === undefined) S.user = null;
     return S.user;

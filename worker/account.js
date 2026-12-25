@@ -43,7 +43,10 @@ export async function me({ request, env }) {
   if (!u) return json({ user: null });
   if (await grantStarter(env, u.id)) u.books = (u.books || 0) + RULES.BOOKS.starter;
   const day = parseInt(new URL(request.url).searchParams.get('day'), 10);
-  return json({ user: publicUser(u), stats: await stats(env, u.id, day), owned: await owned(env, u.id) });
+  // the day's falls this account already finished (on any device), so another device shows them instead of a fresh fall
+  const played = Number.isInteger(day) ? ((await env.DB.prepare('SELECT mode, day, miles, score, answers FROM results WHERE user_id = ? AND day = ?')
+    .bind(u.id, day).all()).results || []).map((r) => ({ ...r, answers: JSON.parse(r.answers) })) : [];
+  return json({ user: publicUser(u), stats: await stats(env, u.id, day), owned: await owned(env, u.id), played });
 }
 
 // POST /api/me/nickname { nickname }
