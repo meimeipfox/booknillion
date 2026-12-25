@@ -28,12 +28,15 @@
     }
     return prev[b.length];
   }
+  // a title in front of a name doesn't have to match: "Mrs Sprout" finds Professor Sprout, "Tumnus" finds Mr. Tumnus
+  const TITLE = /^(mr|mrs|ms|miss|mister|madam|madame|mme|professor|prof|dr|doctor|sir|dame|lady|lord|captain|capt|king|queen|prince|princess|uncle|aunt|auntie|headmaster|headmistress|inspector|detective|general|count|countess|baron|baroness|duke|duchess) (?!of )(?=\S{3})/;
+  const untitled = (n) => n.replace(TITLE, '');
   const tol = (n) => (n <= 4 ? 0 : n <= 8 ? 1 : n <= 14 ? 2 : 3);
   const close = (n, k) => n === k || lev(n, k) <= tol(Math.min(n.length, k.length)) ||
     (k.length >= 5 && n.startsWith(k + ' ')) || (n.length >= 8 && n.split(' ').length >= 2 && k.startsWith(n + ' '));
 
   // Answer lists are built offline (tools/answers/build.mjs) and loaded only for the prompts being played.
-  const ANS_V = '7';
+  const ANS_V = '8';
   const loading = {};
   function loadList(p) {
     if (p.list) return Promise.resolve();
@@ -44,7 +47,9 @@
         const raw = (window.BK_ANSWERS || {})[p.id] || '';
         p.list = raw.split(';').map((e) => e.trim()).filter(Boolean).map((e) => {
           const i = e.lastIndexOf(':'), names = e.slice(0, i).split('|');
-          return { name: names[0], pct: parseFloat(e.slice(i + 1)), keys: names.map(norm) };
+          const keys = names.map(norm);
+          for (const k of keys.slice()) { const u = untitled(k); if (u !== k && !keys.includes(u)) keys.push(u); }
+          return { name: names[0], pct: parseFloat(e.slice(i + 1)), keys };
         });
         ok();
       };
@@ -99,6 +104,8 @@
     const tries = [norm(raw)];
     const noBy = tries[0].replace(/ by .*$/, '');
     if (noBy !== tries[0] && noBy.length > 1) tries.push(noBy);
+    const bare = untitled(tries[0]);
+    if (bare !== tries[0]) tries.push(bare);
     for (const n of tries) for (const a of p.list) if (a.keys.includes(n)) return a;
     for (const n of tries) {
       let best = null, bd = 999;
