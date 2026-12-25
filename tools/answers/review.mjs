@@ -616,9 +616,28 @@ const MORE = {
       N('Fantasia', 'Fantasia (1940 film)', ['The Sorcerer\'s Apprentice']), T('Make Mine Music', ['Peter and the Wolf']), T('Melody Time', ['Johnny Appleseed', 'Pecos Bill']), T('Frozen II', ['Frozen 2'], 0.5),
       T('The Tigger Movie', [], 0.3), T('Return to Never Land', [], 0.3), T('The Jungle Book 2', [], 0.3), T('Bambi II', ['Bambi 2'], 0.3), N("Mickey's Christmas Carol", "Mickey's Christmas Carol", [], 0.5)],
   },
+  // (25 Dec, later) famous answers ranked far too low, and the same character twice under film or regnal names
+  'alice-characters+': {
+    add: [N('Mad Hatter', 'Hatter (Alice\'s Adventures in Wonderland)', ['Tarrant Hightopp', 'Hatter', 'The Hatter']), N('Cheshire Cat', 'Cheshire Cat', ['Chessur']),
+      N('March Hare', 'March Hare', ['Thackery Earwicket', 'Thackery']), N('Red Queen', 'Red Queen (Through the Looking-Glass)', ['Iracebeth']),
+      N('White Queen', 'White Queen (Through the Looking-Glass)', ['Mirana']), N('Tweedledum and Tweedledee', 'Tweedledum and Tweedledee', ['Tweedledee and Tweedledum', 'Tweedledee', 'Tweedledum', 'Tweedles'])],
+    off: '^(Tarrant Hightopp|Chessur|Thackery Earwicket|Iracebeth|White Queen \\(Mirana\\)|Tweedledee and Tweedledum)$',
+    boost: { 'Humpty Dumpty': 0.25, 'Queen of Hearts': 2, 'Alice': 3, 'Jabberwocky': 0.6 },
+  },
+  'chars-dahl+': {
+    boost: { 'The BFG': 60, 'Oompa Loompas': 15, 'Sophie': 5, 'James Henry Trotter': 6, 'Mr Twit': 2, 'Mrs. Twit': 2, 'Jenny  Honey': 3, 'Grandpa Joe': 2,
+      'Lavender': 0.01, 'Earthworm': 0.02, 'Roly-Poly Bird': 0.15, 'Muggle-Wump': 0.15, 'Marvin Prune': 0.03, 'Fifinella': 0.03, 'Grandma': 0.2, 'Danny': 0.1, 'Tilda Wormwood': 0.05, 'Pamela': 0.1 },
+  },
+  'chars-sherlock+': { off: '^(Viscount Tewkesbury|William James Moriarty|Albert James Moriarty|Louis James Moriarty|Mary Russell|Charles Fitzsimmons|Louisa Carmichael)$' },
+  'greek-monsters+': { boost: { 'Pegasus': 1, 'Medusa': 2, 'Minotaur': 1.5, 'Cerberus': 1.3 } },
+  'marvel-villains+': { off: '^(Nightcrawler|Punisher|Ghost Rider|Moon Knight|Magik|Hawkeye|Sith|Thunderbolts)$' },
+  'chars-narnia+': { boost: { 'Mr. Beaver': 30, 'Mrs. Beaver': 15, "Ramandu's daughter": 0.2, 'Seven Great Lords of Narnia': 0.2, 'Green Mist': 0.1, 'Dryad': 0.3, 'Minotaur': 0.3, 'Centaur': 0.3 } },
+  'got-chars+': { off: '^(Daenerys I Targaryen|Robert I Baratheon|Joffrey I Baratheon)$' },
+  'christmas-characters+': { boost: { 'Buddy': 40, 'Scott Calvin': 30, 'The Nutcracker': 3, 'Hermey': 6, 'Gingerbread man': 3, 'Clara': 1.5, 'Grinch': 3, 'Ebenezer Scrooge': 2.5, 'Santa Claus\'s reindeer': 0.5, 'Max': 20, 'Companions of Saint Nicholas': 0.2 } },
+  'hp-objects+': { off: '^(The Hogwarts Diary|Hogwarts Pensieve|Hogwarts Tapestry)$', boost: { 'Hand of Glory': 0.2 } },
 };
-for (const [id, r] of Object.entries(MORE)) {
-  const o = (REVIEW[id] ||= {});
+for (const [key, r] of Object.entries(MORE)) {
+  const id = key.replace(/\+$/, ''), o = (REVIEW[id] ||= {});
   if (r.add) o.add = [...(o.add || []), ...r.add];
   if (r.boost) o.boost = { ...(o.boost || {}), ...r.boost };
   if (r.off) o.off = o.off ? `${o.off}|${r.off}` : r.off;

@@ -2,13 +2,13 @@
 
 Generated 2026-12-25. 232 prompts in the pool.
 
-## Name a character, tale or magical thing from the Arabian Nights  `arabian-nights` (level undefined)
-Not on Wikipedia (dropped): Prince Ahmed and the Fairy Paribanou; Qamar al-Zaman and Budur; Tale of the Envious and the Envied; The Story of the Three Calenders, Sons of Kings, and of Five Ladies of Baghdad; The Merchant and the Jinni; The Tale of the Porter and the Three Ladies of Baghdad; The Barber's Tale
-Harvested: 37 more answers from categories and fan wikis (tools/answers/harvest.mjs).
-Other names: 11 spellings from Wikipedia redirects and Wikidata aliases.
-Fan-wiki pages left out as real-world things: Abd al-Malik ibn Marwan; Abu al-Aswad ad-Du'ali; Abu Nuwas; Abu Yusuf; Adi ibn Zayd; Al-Asmaʿi; Baybars; Durayd ibn al-Simma; Al-Fath ibn Khaqan; Al-Hadi; Al-Hajjaj ibn Yusuf; Hatim al-Tai; Hisham ibn Abd al-Malik; Al-Hurqah; Ibrahim al-Mawsili; Ibrahim ibn al-Mahdi; Ishaq al-Mawsili; Khalid al-Qasri; Al-Khansa'; Khosrow II; Ma'n ibn Za'ida al-Shaybani; Al-Mahdi; Al-Ma'mun; Mu'awiya I; Al-Mu'tadid; Musa ibn Nusayr; Al-Mustansir I; Al-Mutawakkil; Roderic; Shaddad; Shirin; Sulayman ibn Abd al-Malik; Umar ibn Abd al-Aziz; Al-Walid II; Yahya ibn Khalid; Al-Zahir bi-Amr Allah; Zubaidah bint Ja'far; Ginny Fiennes; Ranulph Fiennes; George Hedges … (45)
-33 answers. Most common → rarest (share %):
+## Name a Christmas story character  `christmas-characters` (level undefined)
+Not on Wikipedia (dropped): The Grinch (character); Stick Man (book)
+Harvested: 137 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+Other names: 26 spellings from Wikipedia redirects and Wikidata aliases.
+Fan-wiki pages left out as real-world things: Dominick the Donkey; Hardrock, Coco and Joe; Little Jack Horner; The Little Troll Prince; Mr. Hankey, the Christmas Poo; Robbie the Reindeer; Suzy Snowflake; Frosty's Winter Wonderland; Rise of the Guardians; Rise of the Guardians: The Video Game; The Santa Clause 3: The Escape Clause; The Grimm Who Stole Christmas; Fraternal Order of Real Bearded Santas; Google Santa Tracker; Santa Camp; Sir Christèmas; UPIXO in Action: Mission in Snowdriftland
+102 answers. Most common → rarest (share %):
 
-Aladdin 34.0 · Sinbad the Sailor 16.0 · Scheherazade 10.7 · Badroulbadour 6.4 · Harun al-Rashid 6.1 · Jinn 4.3 · Ali Baba 3.7 · Dunyazad 3.5 · Roc 3.2 · Open sesame 3.2 · Morgiana 2.5 · Old Man of the Sea 1.2 · Flying carpet 0.85 · Shahryar 0.79 · Aladdin's lamp 0.74 · The Fisherman and the Jinni 0.70 · The Ebony Horse 0.66 · Falak 0.63 · The Three Apples 0.59 · Dandan 0.57 · Ahmed and Paribanou 0.54 · The Sisters Envious of Their Cadette 0.52 · Hassan of Basra 0.50 · Ja'far ibn Yahya 0.48 · Abu al-Husn and His Slave-Girl Tawaddud 0.46
+Santa Claus 28.0 · Grinch 17.4 · Ebenezer Scrooge 12.9 · Rudolph the Red-Nosed Reindeer 5.2 · Mrs. Claus 4.0 · Buddy 2.8 · The Nutcracker 2.0 · Kevin McCallister 1.4 · Frosty the Snowman 1.2 · Krampus 1.2 · Scott Calvin 1.0 · Jacob Marley 0.97 · Tiny Tim 0.97 · Ghost of Christmas Past 0.91 · Bob Cratchit 0.88 · Jack Frost 0.85 · Christmas elf 0.70 · Jack Skellington 0.70 · Sally 0.66 · Gingerbread man 0.65 · Ghost of Christmas Present 0.65 · Ghost of Christmas Yet to Come 0.65 · Cindy Lou Who 0.59 · Santa Claus's reindeer 0.58 · Befana 0.52
 
-…rarest: Abou Hassan 0.44 · The City of Brass 0.42 · The Hunchback's Tale 0.41 · The Sleeper and the Waker 0.40 · Masrur 0.38 · Cassim 0.34 · Mahyār the Jeweller 0.33 · Anas el-Wugood 0.32
+…rarest: Harry and Marv 0.10 · Chilly 0.10 · Gizmo 0.10 · Good King Wenceslas 0.100 · John McClane 6.0e-8 · The Little Drummer Boy 5.6e-8 · Zuzu Bailey 4.2e-8 · Susan Walker 3.1e-8
