@@ -87,7 +87,7 @@
     detectives: ['detectives'], 'chars-sherlock': ['detectives'], 'chars-christie': ['detectives'],
     'kinds-spies': ['spies'], 'bond-characters': ['spies'], 'disney-sidekicks': ['sidekicks'],
     'peanuts-characters': ['comic-strips'], 'comic-animals': ['comic-strips'],
-    'starwars-chars': ['space'], 'startrek-chars': ['space'], 'kinds-aliens': ['space'], 'kinds-dinosaurs': ['creatures'],
+    'starwars-chars': ['space'], 'mcu-films': ['superhero', 'adaptations'], 'startrek-chars': ['space'], 'kinds-aliens': ['space'], 'kinds-dinosaurs': ['creatures'],
     'fairytale-villains': ['villains', 'fairytale'], 'mad-scientists': ['villains'], 'magic-spells': ['magic'], 'kinds-giants': ['creatures'],
     'shakespeare-plays': ['shakespeare'], 'chars-shakespeare': ['shakespeare'],
   };
@@ -226,8 +226,8 @@
          sequel: ['chars-narnia', 'chars-peter-pan', 'peanuts-characters', 'arabian-nights', 'kinds-robots', 'egyptian-gods', 'kinds-horses'] },
     // 26 and 27 Dec: brand-new prompts (tools/answers/easy/new-dec26.json), none like anything asked before; daily and Sequel share
     // no topic, and answers that fit two lists of one day were taken out of one of them
-    8: { daily: ['pixar-chars', 'pokemon', 'simpsons-chars', 'kinds-ducks', 'scooby-doo', 'kinds-owls', 'kinds-cars'],
-         sequel: ['ghibli', 'mad-scientists', 'kinds-snakes', 'mr-men', 'magic-spells', 'startrek-chars', 'kinds-frogs'] },
+    8: { daily: ['pixar-chars', 'pokemon', 'simpsons-chars', 'stranger-things-chars', 'scooby-doo', 'mario-chars', 'kinds-cars'],
+         sequel: ['ghibli', 'mad-scientists', 'kinds-snakes', 'friends-chars', 'magic-spells', 'mcu-films', 'kinds-frogs'] },
     9: { daily: ['starwars-chars', 'spongebob-chars', 'looney-tunes', 'muppets', 'kinds-lions', 'kinds-elephants', 'kinds-aliens'],
          sequel: ['kinds-wolves', 'kinds-foxes', 'kinds-apes', 'kinds-dinosaurs', 'kinds-giants', 'fairytale-villains', 'thomas-chars'] },
   };

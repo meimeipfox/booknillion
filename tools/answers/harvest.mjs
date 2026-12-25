@@ -151,13 +151,17 @@ export const HARVEST = {
   'trojan-war': [{ cat: 'Characters in the Iliad' }, { cat: 'People of the Trojan War' }, { cat: 'Achaean Leaders' }, { cat: 'Trojans' }],
   'japanese-folklore': [{ cat: 'Yōkai', depth: 1, skip: SKIP }, { cat: 'Japanese legendary creatures' }],
   /* ---- new prompts for 26-27 Dec (easy/new-dec26.json) ---- */
-  'pixar-chars': [{ cat: 'Pixar characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'pixar.fandom.com', skip: SKIP }],
+  'friends-chars': [{ cat: 'Friends (1994 TV series) characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'friends.fandom.com', depth: 1, skip: SKIP }],
+  'mcu-films': [{ cat: 'Marvel Cinematic Universe films', depth: 0, skip: SKIP }],
+  'stranger-things-chars': [{ cat: 'Stranger Things characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'strangerthings.fandom.com', depth: 1, skip: SKIP }],
+  'mario-chars': [{ cat: 'Mario (franchise) characters', depth: 1, skip: SKIP }, { cat: 'Mario franchise characters', depth: 1, skip: SKIP }],
+  'pixar-chars': [{ cat: 'Pixar characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'pixar.fandom.com', depth: 1, skip: SKIP }],
   'starwars-chars': [{ cat: 'Star Wars characters', depth: 1, skip: SKIP }],
   'pokemon': [{ cat: 'Pokémon species', depth: 0, skip: SKIP }],
   'simpsons-chars': [{ cat: 'The Simpsons characters', depth: 1, skip: SKIP }, { cat: 'Recurring characters', host: 'simpsons.fandom.com', skip: SKIP }],
-  'spongebob-chars': [{ cat: 'SpongeBob SquarePants characters', depth: 1, skip: SKIP }, { cat: 'Recurring characters', host: 'spongebob.fandom.com', skip: SKIP }],
+  'spongebob-chars': [{ cat: 'SpongeBob SquarePants characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'spongebob.fandom.com', depth: 1, skip: SKIP }],
   'looney-tunes': [{ cat: 'Looney Tunes characters', depth: 1, skip: SKIP }, { cat: 'Merrie Melodies characters', depth: 0, skip: SKIP }],
-  'scooby-doo': [{ cat: 'Scooby-Doo characters', depth: 1, skip: SKIP }, { cat: 'Main characters', host: 'scoobydoo.fandom.com', skip: SKIP }],
+  'scooby-doo': [{ cat: 'Scooby-Doo characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'scoobydoo.fandom.com', depth: 1, skip: SKIP }, { cat: 'Villains', host: 'scoobydoo.fandom.com', skip: SKIP }],
   'muppets': [{ cat: 'The Muppets characters', depth: 1, skip: SKIP }, { cat: 'Sesame Street characters', depth: 1, skip: SKIP }, { cat: 'Fraggle Rock characters', depth: 0, skip: SKIP }],
   'kinds-ducks': [{ cat: 'Fictional ducks', depth: 1, skip: SKIP }],
   'kinds-lions': [{ cat: 'Fictional lions', depth: 1, skip: SKIP }],
@@ -190,7 +194,7 @@ export const FICTIONAL_ONLY = new Set(['chars-harry-potter', 'chars-seuss', 'cha
   'kinds-book-villains', 'marvel-heroes', 'dc-heroes', 'marvel-villains', 'superhero-teams', 'comic-places', 'disney-princesses', 'disney-heroes',
   'chars-austen', 'chars-dickens', 'chars-shakespeare', 'chars-discworld', 'chars-christie', 'bond-characters', 'xmen-characters',
   'european-comics', 'archie-characters', 'pixar-chars', 'starwars-chars', 'simpsons-chars', 'spongebob-chars', 'looney-tunes', 'scooby-doo', 'muppets',
-  'kinds-ducks', 'kinds-lions', 'kinds-elephants', 'kinds-owls', 'kinds-aliens', 'mad-scientists', 'kinds-foxes', 'kinds-frogs', 'kinds-apes', 'thomas-chars', 'startrek-chars', 'mr-men', 'kinds-ships', 'kinds-places', 'kinds-spies', 'manga-characters']);
+  'kinds-ducks', 'kinds-lions', 'kinds-elephants', 'kinds-owls', 'kinds-aliens', 'mad-scientists', 'kinds-foxes', 'kinds-frogs', 'kinds-apes', 'thomas-chars', 'startrek-chars', 'mr-men', 'stranger-things-chars', 'mario-chars', 'friends-chars', 'kinds-ships', 'kinds-places', 'kinds-spies', 'manga-characters']);
 
 // answers checked by hand and found wrong for one prompt, whatever source brought them in (regex on the name):
 // a category drags in its neighbours (Ranulph Fiennes wrote about Arabia, L. Frank Baum also wrote Santa Claus)
@@ -280,7 +284,7 @@ export const WORK = new Set(['Q11424', 'Q202866', 'Q24869', 'Q506240', 'Q24862',
   'Q5398426', 'Q581714', 'Q63952888', 'Q15416', 'Q21191270', 'Q7889', 'Q7058673', 'Q215380', 'Q2088357', 'Q4830453', 'Q43229', 'Q2743', 'Q1344', 'Q3305213', 'Q196600']);
 export const PEOPLE_OK = new Set(['japanese-folklore', 'legendary-heroes', 'holiday-folklore-figures', 'christmas-characters', 'king-arthur', 'trojan-war', 'greek-heroes']);
 export const WORKS_OK = new Set(['dystopian-books', 'books-scary', 'books-kids-series', 'picture-books', 'christmas-stories', 'fairy-tale-titles', 'nursery-rhymes', 'aesop-fables',
-  'disney-songs', 'manga-series', 'comic-strips', 'superhero-movies', 'famous-graphic-novels', 'european-comics', 'ghibli', 'kinds-cars', 'magic-spells']);
+  'disney-songs', 'manga-series', 'comic-strips', 'superhero-movies', 'famous-graphic-novels', 'european-comics', 'ghibli', 'kinds-cars', 'magic-spells', 'mcu-films']);
 
 // a Wikidata label that isn't what anyone calls the character (the item behind "Miss Trunchbull" is labelled "Madame Legourdin"):
 // [new name, ...aliases]

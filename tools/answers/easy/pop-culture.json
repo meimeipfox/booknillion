@@ -1,0 +1,1198 @@
+[
+ {
+  "id": "stranger-things-chars",
+  "q": "Name a Stranger Things character",
+  "cat": "tv",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Eleven (Stranger Things)",
+    "a": [
+     "Eleven",
+     "El",
+     "Jane Hopper",
+     "011"
+    ]
+   },
+   {
+    "t": "Mike Wheeler",
+    "a": [
+     "Mike"
+    ]
+   },
+   {
+    "t": "Dustin Henderson",
+    "a": [
+     "Dustin"
+    ]
+   },
+   {
+    "t": "Lucas Sinclair",
+    "a": [
+     "Lucas"
+    ]
+   },
+   {
+    "t": "Will Byers",
+    "a": [
+     "Will"
+    ]
+   },
+   {
+    "t": "Jim Hopper",
+    "a": [
+     "Hopper",
+     "Chief Hopper",
+     "Jim Hopper"
+    ]
+   },
+   {
+    "t": "Joyce Byers",
+    "a": [
+     "Joyce"
+    ]
+   },
+   {
+    "t": "Steve Harrington",
+    "a": [
+     "Steve"
+    ]
+   },
+   {
+    "t": "Nancy Wheeler",
+    "a": [
+     "Nancy"
+    ]
+   },
+   {
+    "t": "Max Mayfield",
+    "a": [
+     "Max",
+     "Maxine Mayfield"
+    ]
+   },
+   {
+    "t": "Jonathan Byers",
+    "a": [
+     "Jonathan"
+    ]
+   },
+   {
+    "t": "Robin Buckley",
+    "a": [
+     "Robin"
+    ]
+   },
+   {
+    "t": "Eddie Munson",
+    "a": [
+     "Eddie"
+    ]
+   },
+   {
+    "t": "Billy Hargrove",
+    "a": [
+     "Billy"
+    ]
+   },
+   {
+    "t": "Barb (Stranger Things)",
+    "a": [
+     "Barb",
+     "Barbara Holland"
+    ]
+   },
+   {
+    "t": "Vecna",
+    "a": [
+     "Henry Creel",
+     "One",
+     "001"
+    ]
+   },
+   {
+    "t": "Demogorgon (Stranger Things)",
+    "a": [
+     "Demogorgon",
+     "The Demogorgon"
+    ]
+   },
+   {
+    "t": "Mind Flayer (Stranger Things)",
+    "a": [
+     "Mind Flayer",
+     "The Mind Flayer"
+    ]
+   },
+   {
+    "t": "Erica Sinclair",
+    "a": [
+     "Erica"
+    ]
+   },
+   {
+    "t": "Martin Brenner",
+    "a": [
+     "Dr. Brenner",
+     "Brenner",
+     "Papa"
+    ]
+   },
+   {
+    "t": "Murray Bauman",
+    "a": [
+     "Murray"
+    ]
+   },
+   {
+    "t": "Bob Newby",
+    "a": [
+     "Bob",
+     "Bob Newby"
+    ]
+   },
+   {
+    "t": "Argyle (Stranger Things)",
+    "a": [
+     "Argyle"
+    ]
+   },
+   {
+    "t": "Karen Wheeler",
+    "a": []
+   },
+   {
+    "t": "Holly Wheeler",
+    "a": []
+   },
+   {
+    "t": "Ted Wheeler",
+    "a": []
+   },
+   {
+    "t": "Kali (Stranger Things)",
+    "a": [
+     "Kali",
+     "Eight",
+     "008"
+    ]
+   },
+   {
+    "t": "Suzie (Stranger Things)",
+    "a": [
+     "Suzie"
+    ]
+   },
+   {
+    "t": "Alexei (Stranger Things)",
+    "a": [
+     "Alexei"
+    ]
+   },
+   {
+    "t": "Dmitri Antonov",
+    "a": [
+     "Enzo"
+    ]
+   },
+   {
+    "t": "Sam Owens (Stranger Things)",
+    "a": [
+     "Dr. Owens",
+     "Sam Owens"
+    ]
+   },
+   {
+    "t": "Chrissy Cunningham",
+    "a": [
+     "Chrissy"
+    ]
+   },
+   {
+    "t": "Jason Carver",
+    "a": []
+   },
+   {
+    "t": "Benny Hammond",
+    "a": [
+     "Benny"
+    ]
+   },
+   {
+    "t": "Mr. Clarke (Stranger Things)",
+    "a": [
+     "Mr. Clarke",
+     "Scott Clarke"
+    ]
+   },
+   {
+    "t": "Dart (Stranger Things)",
+    "a": [
+     "Dart",
+     "D'Artagnan"
+    ]
+   },
+   {
+    "t": "Heather Holloway",
+    "a": []
+   },
+   {
+    "t": "Tommy H.",
+    "a": []
+   },
+   {
+    "t": "Carol (Stranger Things)",
+    "a": []
+   },
+   {
+    "t": "Larry Kline",
+    "a": [
+     "Mayor Kline"
+    ]
+   },
+   {
+    "t": "Victor Creel",
+    "a": []
+   },
+   {
+    "t": "Angela (Stranger Things)",
+    "a": []
+   },
+   {
+    "t": "Yuri Ismaylov",
+    "a": [
+     "Yuri"
+    ]
+   },
+   {
+    "t": "Demodogs",
+    "a": [
+     "Demodog"
+    ]
+   },
+   {
+    "t": "Upside Down (Stranger Things)",
+    "a": []
+   },
+   {
+    "t": "Lt. Colonel Jack Sullivan",
+    "a": [
+     "Jack Sullivan",
+     "Sullivan"
+    ]
+   },
+   {
+    "t": "Derek Turnbow",
+    "a": []
+   },
+   {
+    "t": "Wayne Munson",
+    "a": []
+   },
+   {
+    "t": "Patrick McKinney",
+    "a": []
+   },
+   {
+    "t": "Fred Benson (Stranger Things)",
+    "a": []
+   },
+   {
+    "t": "Mrs. Henderson",
+    "a": [
+     "Claudia Henderson"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mario-chars",
+  "q": "Name a Super Mario character",
+  "cat": "games",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Mario",
+    "a": [
+     "Super Mario"
+    ]
+   },
+   {
+    "t": "Luigi",
+    "a": []
+   },
+   {
+    "t": "Princess Peach",
+    "a": [
+     "Peach"
+    ]
+   },
+   {
+    "t": "Bowser",
+    "a": [
+     "King Koopa"
+    ]
+   },
+   {
+    "t": "Yoshi",
+    "a": []
+   },
+   {
+    "t": "Toad (Nintendo)",
+    "a": [
+     "Toad"
+    ]
+   },
+   {
+    "t": "Wario",
+    "a": []
+   },
+   {
+    "t": "Waluigi",
+    "a": []
+   },
+   {
+    "t": "Donkey Kong",
+    "a": [
+     "DK"
+    ]
+   },
+   {
+    "t": "Princess Daisy",
+    "a": [
+     "Daisy"
+    ]
+   },
+   {
+    "t": "Rosalina (character)",
+    "a": [
+     "Rosalina"
+    ]
+   },
+   {
+    "t": "Bowser Jr.",
+    "a": [
+     "Bowser Jr",
+     "Bowser Junior"
+    ]
+   },
+   {
+    "t": "Koopa Troopa",
+    "a": [
+     "Koopa",
+     "Koopas"
+    ]
+   },
+   {
+    "t": "Goomba",
+    "a": [
+     "Goombas"
+    ]
+   },
+   {
+    "t": "Boo (character)",
+    "a": [
+     "Boo",
+     "Boos",
+     "King Boo"
+    ]
+   },
+   {
+    "t": "Shy Guy",
+    "a": [
+     "Shy Guys"
+    ]
+   },
+   {
+    "t": "Diddy Kong",
+    "a": []
+   },
+   {
+    "t": "Toadette",
+    "a": []
+   },
+   {
+    "t": "Birdo",
+    "a": []
+   },
+   {
+    "t": "Lakitu",
+    "a": []
+   },
+   {
+    "t": "Koopalings",
+    "a": [
+     "Koopaling",
+     "Larry Koopa",
+     "Morton Koopa Jr.",
+     "Wendy O. Koopa",
+     "Iggy Koopa",
+     "Roy Koopa",
+     "Lemmy Koopa",
+     "Ludwig von Koopa"
+    ]
+   },
+   {
+    "t": "Kamek",
+    "a": [
+     "Magikoopa"
+    ]
+   },
+   {
+    "t": "Dry Bones",
+    "a": []
+   },
+   {
+    "t": "Piranha Plant",
+    "a": [
+     "Piranha Plants",
+     "Petey Piranha"
+    ]
+   },
+   {
+    "t": "Bob-omb",
+    "a": [
+     "Bob-ombs",
+     "Bob omb"
+    ]
+   },
+   {
+    "t": "Bullet Bill",
+    "a": [
+     "Bullet Bills"
+    ]
+   },
+   {
+    "t": "Chain Chomp",
+    "a": []
+   },
+   {
+    "t": "Hammer Bro",
+    "a": [
+     "Hammer Bros",
+     "Hammer Brothers"
+    ]
+   },
+   {
+    "t": "Wiggler (Mario)",
+    "a": [
+     "Wiggler"
+    ]
+   },
+   {
+    "t": "Thwomp",
+    "a": []
+   },
+   {
+    "t": "Blooper (Mario)",
+    "a": [
+     "Blooper"
+    ]
+   },
+   {
+    "t": "Cheep Cheep",
+    "a": []
+   },
+   {
+    "t": "Pauline (Mario)",
+    "a": [
+     "Pauline"
+    ]
+   },
+   {
+    "t": "Toadsworth",
+    "a": []
+   },
+   {
+    "t": "Captain Toad",
+    "a": []
+   },
+   {
+    "t": "Professor E. Gadd",
+    "a": [
+     "E. Gadd",
+     "Professor Elvin Gadd"
+    ]
+   },
+   {
+    "t": "Cappy (Mario)",
+    "a": [
+     "Cappy"
+    ]
+   },
+   {
+    "t": "Luma (Mario)",
+    "a": [
+     "Luma",
+     "Lumas"
+    ]
+   },
+   {
+    "t": "Nabbit",
+    "a": []
+   },
+   {
+    "t": "Paratroopa",
+    "a": [
+     "Koopa Paratroopa"
+    ]
+   },
+   {
+    "t": "Spiny (Mario)",
+    "a": [
+     "Spiny",
+     "Spinies"
+    ]
+   },
+   {
+    "t": "Fawful",
+    "a": []
+   },
+   {
+    "t": "Cackletta",
+    "a": []
+   },
+   {
+    "t": "Count Bleck",
+    "a": []
+   },
+   {
+    "t": "Dimentio",
+    "a": []
+   },
+   {
+    "t": "Geno (Super Mario RPG)",
+    "a": [
+     "Geno"
+    ]
+   },
+   {
+    "t": "Mallow (Super Mario RPG)",
+    "a": [
+     "Mallow"
+    ]
+   },
+   {
+    "t": "Smithy (Super Mario RPG)",
+    "a": [
+     "Smithy"
+    ]
+   },
+   {
+    "t": "Paper Mario",
+    "a": []
+   },
+   {
+    "t": "Pom Pom (Mario)",
+    "a": [
+     "Pom Pom"
+    ]
+   },
+   {
+    "t": "Boom Boom (Mario)",
+    "a": [
+     "Boom Boom"
+    ]
+   },
+   {
+    "t": "Petey Piranha",
+    "a": []
+   },
+   {
+    "t": "King Bob-omb",
+    "a": []
+   },
+   {
+    "t": "Tanooki Mario",
+    "a": []
+   },
+   {
+    "t": "Cranky Kong",
+    "a": []
+   },
+   {
+    "t": "Funky Kong",
+    "a": []
+   },
+   {
+    "t": "Dixie Kong",
+    "a": []
+   },
+   {
+    "t": "Nabbit (Mario)",
+    "a": []
+   },
+   {
+    "t": "Prince Peasley",
+    "a": []
+   },
+   {
+    "t": "Mona (Wario)",
+    "a": []
+   },
+   {
+    "t": "Bowsette",
+    "a": []
+   },
+   {
+    "t": "Tatanga",
+    "a": []
+   },
+   {
+    "t": "Wart (Mario)",
+    "a": [
+     "Wart"
+    ]
+   },
+   {
+    "t": "Mouser (Mario)",
+    "a": []
+   },
+   {
+    "t": "Foreman Spike",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "friends-chars",
+  "q": "Name a character from Friends",
+  "cat": "tv",
+  "level": 2,
+  "since": 8,
+  "items": [
+   {
+    "t": "Rachel Green",
+    "a": [
+     "Rachel"
+    ]
+   },
+   {
+    "t": "Ross Geller",
+    "a": [
+     "Ross"
+    ]
+   },
+   {
+    "t": "Monica Geller",
+    "a": [
+     "Monica"
+    ]
+   },
+   {
+    "t": "Chandler Bing",
+    "a": [
+     "Chandler"
+    ]
+   },
+   {
+    "t": "Joey Tribbiani",
+    "a": [
+     "Joey"
+    ]
+   },
+   {
+    "t": "Phoebe Buffay",
+    "a": [
+     "Phoebe"
+    ]
+   },
+   {
+    "t": "Gunther (Friends)",
+    "a": [
+     "Gunther"
+    ]
+   },
+   {
+    "t": "Janice Litman-Goralnik",
+    "a": [
+     "Janice"
+    ]
+   },
+   {
+    "t": "Mike Hannigan",
+    "a": [
+     "Mike"
+    ]
+   },
+   {
+    "t": "Ben Geller",
+    "a": [
+     "Ben"
+    ]
+   },
+   {
+    "t": "Emma Geller-Green",
+    "a": [
+     "Emma"
+    ]
+   },
+   {
+    "t": "Carol Willick",
+    "a": [
+     "Carol"
+    ]
+   },
+   {
+    "t": "Susan Bunch",
+    "a": [
+     "Susan"
+    ]
+   },
+   {
+    "t": "Richard Burke (Friends)",
+    "a": [
+     "Richard",
+     "Dr. Richard Burke"
+    ]
+   },
+   {
+    "t": "Emily Waltham",
+    "a": [
+     "Emily"
+    ]
+   },
+   {
+    "t": "Ursula Buffay",
+    "a": [
+     "Ursula"
+    ]
+   },
+   {
+    "t": "Frank Buffay Jr.",
+    "a": [
+     "Frank Jr.",
+     "Frank Buffay"
+    ]
+   },
+   {
+    "t": "Jack Geller",
+    "a": [
+     "Jack"
+    ]
+   },
+   {
+    "t": "Judy Geller",
+    "a": [
+     "Judy"
+    ]
+   },
+   {
+    "t": "Mr. Heckles",
+    "a": [
+     "Heckles"
+    ]
+   },
+   {
+    "t": "Tag Jones",
+    "a": [
+     "Tag"
+    ]
+   },
+   {
+    "t": "Paolo (Friends)",
+    "a": [
+     "Paolo"
+    ]
+   },
+   {
+    "t": "Julie (Friends)",
+    "a": [
+     "Julie"
+    ]
+   },
+   {
+    "t": "Mona (Friends)",
+    "a": [
+     "Mona"
+    ]
+   },
+   {
+    "t": "Charlie Wheeler",
+    "a": [
+     "Charlie"
+    ]
+   },
+   {
+    "t": "Kathy (Friends)",
+    "a": [
+     "Kathy"
+    ]
+   },
+   {
+    "t": "Joshua Burgin",
+    "a": [
+     "Joshua"
+    ]
+   },
+   {
+    "t": "Pete Becker",
+    "a": [
+     "Pete"
+    ]
+   },
+   {
+    "t": "Gary (Friends)",
+    "a": [
+     "Gary"
+    ]
+   },
+   {
+    "t": "David (Friends)",
+    "a": [
+     "David",
+     "Scientist Guy"
+    ]
+   },
+   {
+    "t": "Ugly Naked Guy",
+    "a": []
+   },
+   {
+    "t": "Marcel (Friends)",
+    "a": [
+     "Marcel"
+    ]
+   },
+   {
+    "t": "Estelle Leonard",
+    "a": [
+     "Estelle"
+    ]
+   },
+   {
+    "t": "Erica (Friends)",
+    "a": [
+     "Erica"
+    ]
+   },
+   {
+    "t": "Fun Bobby",
+    "a": []
+   },
+   {
+    "t": "Eddie Menuek",
+    "a": [
+     "Eddie"
+    ]
+   },
+   {
+    "t": "Mrs. Bing",
+    "a": [
+     "Nora Tyler Bing",
+     "Nora Bing"
+    ]
+   },
+   {
+    "t": "Helena Handbasket",
+    "a": [
+     "Charles Bing"
+    ]
+   },
+   {
+    "t": "Leonard Green",
+    "a": [
+     "Dr. Green"
+    ]
+   },
+   {
+    "t": "Amy Green",
+    "a": [
+     "Amy"
+    ]
+   },
+   {
+    "t": "Jill Green",
+    "a": [
+     "Jill"
+    ]
+   },
+   {
+    "t": "Elizabeth Stevens",
+    "a": [
+     "Elizabeth"
+    ]
+   },
+   {
+    "t": "Paul Stevens",
+    "a": [
+     "Paul"
+    ]
+   },
+   {
+    "t": "Barry Farber",
+    "a": [
+     "Barry"
+    ]
+   },
+   {
+    "t": "Alice Knight",
+    "a": [
+     "Alice"
+    ]
+   },
+   {
+    "t": "Frank Buffay Sr.",
+    "a": []
+   },
+   {
+    "t": "Kip (Friends)",
+    "a": []
+   },
+   {
+    "t": "Hugsy",
+    "a": [
+     "Hugsy the penguin"
+    ]
+   },
+   {
+    "t": "The Chick and the Duck",
+    "a": [
+     "Chick and Duck",
+     "The Chick",
+     "The Duck"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mcu-films",
+  "q": "Name a Marvel Cinematic Universe film",
+  "cat": "movies",
+  "level": 2,
+  "since": 8,
+  "items": [
+   {
+    "t": "Avengers: Endgame",
+    "a": [
+     "Endgame"
+    ]
+   },
+   {
+    "t": "Avengers: Infinity War",
+    "a": [
+     "Infinity War"
+    ]
+   },
+   {
+    "t": "The Avengers (2012 film)",
+    "a": [
+     "The Avengers",
+     "Avengers"
+    ]
+   },
+   {
+    "t": "Iron Man (2008 film)",
+    "a": [
+     "Iron Man"
+    ]
+   },
+   {
+    "t": "Black Panther (film)",
+    "a": [
+     "Black Panther"
+    ]
+   },
+   {
+    "t": "Spider-Man: No Way Home",
+    "a": [
+     "No Way Home"
+    ]
+   },
+   {
+    "t": "Guardians of the Galaxy (film)",
+    "a": [
+     "Guardians of the Galaxy"
+    ]
+   },
+   {
+    "t": "Captain America: Civil War",
+    "a": [
+     "Civil War"
+    ]
+   },
+   {
+    "t": "Thor: Ragnarok",
+    "a": [
+     "Ragnarok"
+    ]
+   },
+   {
+    "t": "Captain Marvel (film)",
+    "a": [
+     "Captain Marvel"
+    ]
+   },
+   {
+    "t": "Doctor Strange (2016 film)",
+    "a": [
+     "Doctor Strange"
+    ]
+   },
+   {
+    "t": "Avengers: Age of Ultron",
+    "a": [
+     "Age of Ultron"
+    ]
+   },
+   {
+    "t": "Captain America: The Winter Soldier",
+    "a": [
+     "The Winter Soldier",
+     "Winter Soldier"
+    ]
+   },
+   {
+    "t": "Captain America: The First Avenger",
+    "a": [
+     "The First Avenger"
+    ]
+   },
+   {
+    "t": "Spider-Man: Homecoming",
+    "a": [
+     "Homecoming"
+    ]
+   },
+   {
+    "t": "Spider-Man: Far From Home",
+    "a": [
+     "Far From Home"
+    ]
+   },
+   {
+    "t": "Iron Man 2",
+    "a": []
+   },
+   {
+    "t": "Iron Man 3",
+    "a": []
+   },
+   {
+    "t": "Thor (film)",
+    "a": [
+     "Thor"
+    ]
+   },
+   {
+    "t": "Thor: The Dark World",
+    "a": [
+     "The Dark World"
+    ]
+   },
+   {
+    "t": "Thor: Love and Thunder",
+    "a": [
+     "Love and Thunder"
+    ]
+   },
+   {
+    "t": "Ant-Man (film)",
+    "a": [
+     "Ant-Man"
+    ]
+   },
+   {
+    "t": "Ant-Man and the Wasp",
+    "a": []
+   },
+   {
+    "t": "Ant-Man and the Wasp: Quantumania",
+    "a": [
+     "Quantumania"
+    ]
+   },
+   {
+    "t": "Guardians of the Galaxy Vol. 2",
+    "a": [
+     "Guardians 2"
+    ]
+   },
+   {
+    "t": "Guardians of the Galaxy Vol. 3",
+    "a": [
+     "Guardians 3"
+    ]
+   },
+   {
+    "t": "Black Widow (2021 film)",
+    "a": [
+     "Black Widow"
+    ]
+   },
+   {
+    "t": "Shang-Chi and the Legend of the Ten Rings",
+    "a": [
+     "Shang-Chi"
+    ]
+   },
+   {
+    "t": "Eternals (film)",
+    "a": [
+     "Eternals"
+    ]
+   },
+   {
+    "t": "Doctor Strange in the Multiverse of Madness",
+    "a": [
+     "Multiverse of Madness"
+    ]
+   },
+   {
+    "t": "Black Panther: Wakanda Forever",
+    "a": [
+     "Wakanda Forever"
+    ]
+   },
+   {
+    "t": "The Marvels",
+    "a": []
+   },
+   {
+    "t": "Deadpool & Wolverine",
+    "a": [
+     "Deadpool and Wolverine"
+    ]
+   },
+   {
+    "t": "Captain America: Brave New World",
+    "a": [
+     "Brave New World"
+    ]
+   },
+   {
+    "t": "Thunderbolts*",
+    "a": [
+     "Thunderbolts"
+    ]
+   },
+   {
+    "t": "The Fantastic Four: First Steps",
+    "a": [
+     "Fantastic Four",
+     "First Steps"
+    ]
+   },
+   {
+    "t": "The Incredible Hulk (film)",
+    "a": [
+     "The Incredible Hulk"
+    ]
+   },
+   {
+    "t": "Spider-Man: Brand New Day",
+    "a": [
+     "Brand New Day"
+    ]
+   },
+   {
+    "t": "Avengers: Doomsday",
+    "a": [
+     "Doomsday"
+    ]
+   }
+  ]
+ }
+]
