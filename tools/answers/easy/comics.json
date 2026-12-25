@@ -2362,7 +2362,8 @@
     "a": [
      "Falcon",
      "Sam Wilson"
-    ]
+    ],
+    "n": "Sam Wilson"
    },
    {
     "t": "Bucky Barnes",
@@ -2482,36 +2483,43 @@
     "t": "Iceman (Marvel Comics)",
     "a": [
      "Iceman",
-     "Bobby Drake"
-    ]
+     "Bobby Drake",
+     "Robert Drake"
+    ],
+    "n": "Bobby Drake"
    },
    {
     "t": "Blade (character)",
     "a": [
      "Blade",
      "Eric Brooks"
-    ]
+    ],
+    "n": "Eric Brooks"
    },
    {
     "t": "War Machine",
     "a": [
      "James Rhodes",
-     "Rhodey"
-    ]
+     "Rhodey",
+     "James Rhodey Rhodes"
+    ],
+    "n": "James Rhodes"
    },
    {
     "t": "Nightcrawler (character)",
     "a": [
      "Nightcrawler",
      "Kurt Wagner"
-    ]
+    ],
+    "n": "Kurt Wagner"
    },
    {
     "t": "Atom (Ray Palmer)",
     "a": [
      "Atom",
      "Ray Palmer"
-    ]
+    ],
+    "n": "Ray Palmer"
    },
    {
     "t": "Wolverine (character)",
@@ -2519,7 +2527,8 @@
      "Wolverine",
      "Logan",
      "James Howlett"
-    ]
+    ],
+    "n": "Logan"
    },
    {
     "t": "Laura Kinney",

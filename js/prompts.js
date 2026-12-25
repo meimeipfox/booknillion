@@ -734,6 +734,11 @@ window.PROMPTS = [
   "level": 2
  },
  {
+  "id": "book-series",
+  "q": "Name a book series",
+  "level": 1
+ },
+ {
   "id": "fairy-tales",
   "q": "Name a fairy tale",
   "level": 1
