@@ -87,6 +87,8 @@
     detectives: ['detectives'], 'chars-sherlock': ['detectives'], 'chars-christie': ['detectives'],
     'kinds-spies': ['spies'], 'bond-characters': ['spies'], 'disney-sidekicks': ['sidekicks'],
     'peanuts-characters': ['comic-strips'], 'comic-animals': ['comic-strips'],
+    'starwars-chars': ['space'], 'startrek-chars': ['space'], 'kinds-aliens': ['space'], 'kinds-dinosaurs': ['creatures'],
+    'fairytale-villains': ['villains', 'fairytale'], 'mad-scientists': ['villains'], 'magic-spells': ['magic'], 'kinds-giants': ['creatures'],
     'shakespeare-plays': ['shakespeare'], 'chars-shakespeare': ['shakespeare'],
   };
   const themesOf = (p) => [...new Set([p.cat, ...(CAT_THEMES[p.cat] || []), ...(ID_THEMES[p.id] || [])])];
@@ -99,6 +101,8 @@
   function inDeck(p, which, day) {
     if ((p.since || NEW_DAY) > day) return false;
     if (day >= EASY_DAY && HARD.has(p.id)) return false;
+    // from SEQUEL_APART_DAY the Sequel may take any prompt not in today's daily deck that no daily fall ever asked (see jointDay)
+    if (which === 'sequel' && day >= SEQUEL_APART_DAY) return ((p.pool === 'sequel' && !SEQUEL_OUT.has(p.id)) || TO_SEQUEL.has(p.id) || p.pool === 'daily');
     if (which === 'sequel') return day >= SEQUEL_SWAP_DAY ? (p.pool === 'sequel' && !SEQUEL_OUT.has(p.id)) || TO_SEQUEL.has(p.id) : p.pool === 'sequel';
     return p.pool === 'daily' && !(day > SEQUEL_SWAP_DAY && TO_SEQUEL.has(p.id));
   }
@@ -166,17 +170,24 @@
     const start = [...live.daily, ...live.sequel].reduce((m, p) => Math.max(m, p.since || NEW_DAY), EASY_DAY);
     const key = start + ':' + live.daily.map((p) => p.id).join(',') + '|' + live.sequel.map((p) => p.id).join(',');
     let J = joints.get(key);
-    if (!J) { J = { days: [], last: new Map(lastPlayed(prompts, start)) }; joints.set(key, J); }
+    if (!J) {
+      J = { days: [], last: new Map(lastPlayed(prompts, start)), dailyEver: new Set(), lastTopic: new Map() };
+      for (let d = 1; d < start; d++) for (const p of promptsFor(prompts, 'daily', d)) J.dailyEver.add(topic(p.id));
+      for (const [id, d] of J.last) J.lastTopic.set(topic(id), Math.max(J.lastTopic.get(topic(id)) || 0, d));
+      joints.set(key, J);
+    }
     const yesterdayOf = (which, dayNo) => (dayNo - 1 >= start ? J.days[dayNo - 1 - start][which] : promptsFor(prompts, which, dayNo - 1));
     while (J.days.length <= day - start) {
       const dayNo = start + J.days.length, today = { daily: [], sequel: [] };
       // a day picked by hand (FIXED) is what was played: the deal after it counts those, not what it would have dealt
       for (const which of ['daily', 'sequel']) {
         const ids = FIXED[dayNo] && FIXED[dayNo][which], ps = ids ? ids.map((id) => prompts.find((p) => p.id === id)).filter(Boolean) : [];
-        if (ps.length === 7) { today[which] = ps; ps.forEach((p) => J.last.set(p.id, dayNo)); }
+        if (ps.length === 7) { today[which] = ps; ps.forEach((p) => { J.last.set(p.id, dayNo); J.lastTopic.set(topic(p.id), dayNo); if (which === 'daily') J.dailyEver.add(topic(p.id)); }); }
       }
+      const apart = dayNo >= SEQUEL_APART_DAY;
       const r = rng(start * 131 + dayNo * 7717 + 303), jitter = new Map(prompts.map((p) => [p.id, r() * 1.5]));
-      const wait = (p) => (J.last.has(p.id) ? J.last.get(p.id) : -1e9) + jitter.get(p.id);
+      const lastOf = (p) => (apart ? J.lastTopic.get(topic(p.id)) : J.last.get(p.id));
+      const wait = (p) => (lastOf(p) !== undefined ? lastOf(p) : -1e9) + jitter.get(p.id);
       for (let i = 0; i < 14; i++) {
         const which = i % 2 ? 'daily' : 'sequel', mine = today[which], pool = live[which];
         if (mine.length >= 7) continue;                                   // picked by hand
@@ -190,12 +201,18 @@
         // overdue: waited twice its turn (a busy topic can't hold it back longer than that)
         const due = (p) => J.last.has(p.id) && dayNo - J.last.get(p.id) > 2 * pool.length / 7;
         const wishes = [[c1, due], [c1, c2, c3, c4], [c1, c2, c4, c3h], [c1, c2, c3], [c1, c3], [c1, c2], [c1], []];
+        // from SEQUEL_APART_DAY the Sequel never takes a topic that was ever in a daily fall, nor one asked today in either mode;
+        // and the longest-waiting topic goes first, so nothing comes back while something else has waited longer
+        const allowed = (p) => !apart || (!(which === 'sequel' && J.dailyEver.has(topic(p.id)))
+          && ![...today.daily, ...today.sequel].some((q) => topic(q.id) === topic(p.id)));
         let best = null;
-        for (const w of wishes) {
-          for (const p of pool) if (!ids.has(p.id) && w.every((c) => c(p)) && (!best || wait(p) < wait(best))) best = p;
+        for (const w of apart ? [[c1, c2], [c1], []] : wishes) {
+          for (const p of pool) if (!ids.has(p.id) && allowed(p) && w.every((c) => c(p)) && (!best || wait(p) < wait(best))) best = p;
           if (best) break;
         }
-        mine.push(best); J.last.set(best.id, dayNo);
+        if (!best) for (const p of pool) if (!ids.has(p.id) && (!best || wait(p) < wait(best))) best = p;   // nothing allowed is left
+        mine.push(best); J.last.set(best.id, dayNo); J.lastTopic.set(topic(best.id), dayNo);
+        if (which === 'daily') J.dailyEver.add(topic(best.id));
       }
       J.days.push(today);
     }
@@ -207,7 +224,21 @@
     // Christmas Day: none asked before, nor close to anything asked before; easy to start, with deep cuts to find
     7: { daily: ['alice-characters', 'chars-dahl', 'hogwarts-staff', 'chars-sherlock', 'greek-monsters', 'marvel-villains', 'disney-book-films'],
          sequel: ['chars-narnia', 'chars-peter-pan', 'peanuts-characters', 'arabian-nights', 'kinds-robots', 'egyptian-gods', 'kinds-horses'] },
+    // 26 and 27 Dec: brand-new prompts (tools/answers/easy/new-dec26.json), none like anything asked before; daily and Sequel share
+    // no topic, and answers that fit two lists of one day were taken out of one of them
+    8: { daily: ['pixar-chars', 'pokemon', 'simpsons-chars', 'kinds-ducks', 'scooby-doo', 'kinds-owls', 'kinds-cars'],
+         sequel: ['ghibli', 'mad-scientists', 'kinds-snakes', 'mr-men', 'magic-spells', 'startrek-chars', 'kinds-frogs'] },
+    9: { daily: ['starwars-chars', 'spongebob-chars', 'looney-tunes', 'muppets', 'kinds-lions', 'kinds-elephants', 'kinds-aliens'],
+         sequel: ['kinds-wolves', 'kinds-foxes', 'kinds-apes', 'kinds-dinosaurs', 'kinds-giants', 'fairytale-villains', 'thomas-chars'] },
   };
+  // From SEQUEL_APART_DAY: Sequel players have played the daily fall too, so the Sequel never asks anything that was ever in
+  // a daily fall; and the same topic under another prompt counts as asked (Game of Thrones places, then its characters).
+  const SEQUEL_APART_DAY = 10;
+  const SAME = [['got-chars', 'got-places', 'chars-asoiaf'], ['alice-characters', 'chars-alice'], ['cats', 'fictional-cats'], ['dogs', 'fictional-dogs'],
+    ['twilight-chars', 'chars-twilight'], ['fairy-tale-titles', 'fairy-tales'], ['famous-graphic-novels', 'graphic-novels'], ['books-scary', 'horror-books'],
+    ['disney-book-films', 'book-to-animated'], ['hp-objects', 'kinds-magic-objects'], ['chars-sherlock', 'detectives'], ['greek-monsters', 'mythical-creatures', 'monsters']];
+  const topicOf = new Map(SAME.flatMap((g) => g.map((id) => [id, g[0]])));
+  const topic = (id) => topicOf.get(id) || id;
   const promptsFor = (prompts, mode, day) => {
     const fixed = FIXED[day] && FIXED[day][mode === 'sequel' ? 'sequel' : 'daily'];
     if (fixed) { const ps = fixed.map((id) => prompts.find((p) => p.id === id)).filter(Boolean); if (ps.length === 7) return ps; }

@@ -298,7 +298,7 @@ for (const p of PROMPTS) if (KEEP[p.id]) [p.pool, p.cat] = KEEP[p.id];
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
     for (const e of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))) {
       if (taken.has(e.id)) continue; taken.add(e.id);
-      PROMPTS.push({ id: e.id, q: e.q, pool: e.level === 2 ? 'sequel' : 'daily', cat: String(e.cat || 'misc').split('-')[0], src: { type: 'fixed', items: e.items } });
+      PROMPTS.push({ id: e.id, q: e.q, pool: e.level === 2 ? 'sequel' : 'daily', cat: String(e.cat || 'misc').split('-')[0], ...(e.since ? { since: e.since } : {}), src: { type: 'fixed', items: e.items } });
     }
   }
 }

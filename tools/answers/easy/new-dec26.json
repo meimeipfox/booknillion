@@ -1,0 +1,6835 @@
+[
+ {
+  "id": "pixar-chars",
+  "q": "Name a Pixar character",
+  "cat": "pixar",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Woody (Toy Story)",
+    "a": [
+     "Woody",
+     "Sheriff Woody"
+    ]
+   },
+   {
+    "t": "Buzz Lightyear",
+    "a": [
+     "Buzz"
+    ]
+   },
+   {
+    "t": "Jessie (Toy Story)",
+    "a": [
+     "Jessie"
+    ]
+   },
+   {
+    "t": "Mr. Potato Head",
+    "a": [
+     "Mr Potato Head",
+     "Potato Head"
+    ]
+   },
+   {
+    "t": "Rex (Toy Story)",
+    "a": [
+     "Rex"
+    ]
+   },
+   {
+    "t": "Hamm (Toy Story)",
+    "a": [
+     "Hamm"
+    ]
+   },
+   {
+    "t": "Slinky Dog",
+    "a": [
+     "Slinky"
+    ]
+   },
+   {
+    "t": "Bo Peep (Toy Story)",
+    "a": [
+     "Bo Peep"
+    ]
+   },
+   {
+    "t": "Lotso",
+    "a": [
+     "Lots-o'-Huggin' Bear",
+     "Lotso Bear"
+    ]
+   },
+   {
+    "t": "Forky",
+    "a": []
+   },
+   {
+    "t": "Andy Davis (Toy Story)",
+    "a": [
+     "Andy"
+    ]
+   },
+   {
+    "t": "Sid Phillips",
+    "a": [
+     "Sid"
+    ]
+   },
+   {
+    "t": "Bullseye (Toy Story)",
+    "a": [
+     "Bullseye"
+    ]
+   },
+   {
+    "t": "Nemo (Finding Nemo)",
+    "a": [
+     "Nemo"
+    ]
+   },
+   {
+    "t": "Dory (Finding Nemo)",
+    "a": [
+     "Dory"
+    ]
+   },
+   {
+    "t": "Marlin (Finding Nemo)",
+    "a": [
+     "Marlin"
+    ]
+   },
+   {
+    "t": "Crush (Finding Nemo)",
+    "a": [
+     "Crush"
+    ]
+   },
+   {
+    "t": "Bruce (Finding Nemo)",
+    "a": [
+     "Bruce the shark"
+    ]
+   },
+   {
+    "t": "Sulley",
+    "a": [
+     "James P. Sullivan",
+     "Sully"
+    ]
+   },
+   {
+    "t": "Mike Wazowski",
+    "a": [
+     "Mike"
+    ]
+   },
+   {
+    "t": "Boo (Monsters, Inc.)",
+    "a": [
+     "Boo"
+    ]
+   },
+   {
+    "t": "Randall Boggs",
+    "a": [
+     "Randall"
+    ]
+   },
+   {
+    "t": "Lightning McQueen",
+    "a": [
+     "McQueen"
+    ]
+   },
+   {
+    "t": "Mater (Cars)",
+    "a": [
+     "Tow Mater",
+     "Mater"
+    ]
+   },
+   {
+    "t": "Sally Carrera",
+    "a": [
+     "Sally"
+    ]
+   },
+   {
+    "t": "WALL-E (character)",
+    "a": [
+     "WALL-E",
+     "Wall-E",
+     "Walle"
+    ]
+   },
+   {
+    "t": "EVE (WALL-E)",
+    "a": [
+     "EVE"
+    ]
+   },
+   {
+    "t": "Carl Fredricksen",
+    "a": [
+     "Carl"
+    ]
+   },
+   {
+    "t": "Russell (Up)",
+    "a": [
+     "Russell"
+    ]
+   },
+   {
+    "t": "Dug (Up)",
+    "a": [
+     "Dug"
+    ]
+   },
+   {
+    "t": "Kevin (Up)",
+    "a": [
+     "Kevin the bird"
+    ]
+   },
+   {
+    "t": "Remy (Ratatouille)",
+    "a": [
+     "Remy"
+    ]
+   },
+   {
+    "t": "Alfredo Linguini",
+    "a": [
+     "Linguini"
+    ]
+   },
+   {
+    "t": "Anton Ego",
+    "a": [
+     "Ego"
+    ]
+   },
+   {
+    "t": "Mr. Incredible",
+    "a": [
+     "Bob Parr",
+     "Mr Incredible"
+    ]
+   },
+   {
+    "t": "Elastigirl",
+    "a": [
+     "Helen Parr",
+     "Mrs. Incredible"
+    ]
+   },
+   {
+    "t": "Violet Parr",
+    "a": [
+     "Violet"
+    ]
+   },
+   {
+    "t": "Dash Parr",
+    "a": [
+     "Dash"
+    ]
+   },
+   {
+    "t": "Jack-Jack Parr",
+    "a": [
+     "Jack-Jack",
+     "Jack Jack"
+    ]
+   },
+   {
+    "t": "Frozone",
+    "a": [
+     "Lucius Best"
+    ]
+   },
+   {
+    "t": "Edna Mode",
+    "a": [
+     "Edna"
+    ]
+   },
+   {
+    "t": "Syndrome (The Incredibles)",
+    "a": [
+     "Syndrome",
+     "Buddy Pine"
+    ]
+   },
+   {
+    "t": "Merida (Brave)",
+    "a": [
+     "Merida"
+    ]
+   },
+   {
+    "t": "Joy (Inside Out)",
+    "a": [
+     "Joy"
+    ]
+   },
+   {
+    "t": "Sadness (Inside Out)",
+    "a": [
+     "Sadness"
+    ]
+   },
+   {
+    "t": "Anger (Inside Out)",
+    "a": [
+     "Anger"
+    ]
+   },
+   {
+    "t": "Disgust (Inside Out)",
+    "a": [
+     "Disgust"
+    ]
+   },
+   {
+    "t": "Fear (Inside Out)",
+    "a": [
+     "Fear"
+    ]
+   },
+   {
+    "t": "Bing Bong",
+    "a": []
+   },
+   {
+    "t": "Anxiety (Inside Out)",
+    "a": [
+     "Anxiety"
+    ]
+   },
+   {
+    "t": "Riley Andersen",
+    "a": [
+     "Riley"
+    ]
+   },
+   {
+    "t": "Miguel Rivera (Coco)",
+    "a": [
+     "Miguel"
+    ]
+   },
+   {
+    "t": "Héctor (Coco)",
+    "a": [
+     "Hector"
+    ]
+   },
+   {
+    "t": "Ernesto de la Cruz",
+    "a": []
+   },
+   {
+    "t": "Flik",
+    "a": []
+   },
+   {
+    "t": "Hopper (A Bug's Life)",
+    "a": [
+     "Hopper"
+    ]
+   },
+   {
+    "t": "Luca (character)",
+    "a": [
+     "Luca",
+     "Luca Paguro"
+    ]
+   },
+   {
+    "t": "Mei Lee",
+    "a": [
+     "Mei"
+    ]
+   },
+   {
+    "t": "Joe Gardner (Soul)",
+    "a": [
+     "Joe Gardner"
+    ]
+   },
+   {
+    "t": "22 (Soul)",
+    "a": [
+     "22"
+    ]
+   },
+   {
+    "t": "Ian Lightfoot",
+    "a": [
+     "Ian"
+    ]
+   },
+   {
+    "t": "Ember Lumen",
+    "a": [
+     "Ember"
+    ]
+   },
+   {
+    "t": "Arlo (The Good Dinosaur)",
+    "a": [
+     "Arlo"
+    ]
+   },
+   {
+    "t": "Zurg",
+    "a": [
+     "Emperor Zurg"
+    ]
+   },
+   {
+    "t": "Aliens (Toy Story)",
+    "a": [
+     "Little Green Men",
+     "Squeeze Toy Aliens",
+     "The Claw"
+    ]
+   },
+   {
+    "t": "Hank (Finding Dory)",
+    "a": [
+     "Hank"
+    ]
+   },
+   {
+    "t": "Doc Hudson",
+    "a": []
+   },
+   {
+    "t": "Roz (Monsters, Inc.)",
+    "a": [
+     "Roz"
+    ]
+   },
+   {
+    "t": "Celia Mae",
+    "a": [
+     "Celia"
+    ]
+   },
+   {
+    "t": "Gill (Finding Nemo)",
+    "a": [
+     "Gill"
+    ]
+   },
+   {
+    "t": "Squirt (Finding Nemo)",
+    "a": [
+     "Squirt"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "starwars-chars",
+  "q": "Name a Star Wars character",
+  "cat": "starwars",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Luke Skywalker",
+    "a": [
+     "Luke"
+    ]
+   },
+   {
+    "t": "Darth Vader",
+    "a": [
+     "Vader",
+     "Anakin Skywalker",
+     "Anakin"
+    ]
+   },
+   {
+    "t": "Princess Leia",
+    "a": [
+     "Leia",
+     "Leia Organa"
+    ]
+   },
+   {
+    "t": "Han Solo",
+    "a": [
+     "Han"
+    ]
+   },
+   {
+    "t": "Chewbacca",
+    "a": [
+     "Chewie"
+    ]
+   },
+   {
+    "t": "Yoda",
+    "a": []
+   },
+   {
+    "t": "Obi-Wan Kenobi",
+    "a": [
+     "Obi-Wan",
+     "Obi Wan",
+     "Ben Kenobi"
+    ]
+   },
+   {
+    "t": "R2-D2",
+    "a": [
+     "R2",
+     "Artoo"
+    ]
+   },
+   {
+    "t": "C-3PO",
+    "a": [
+     "C3PO",
+     "Threepio"
+    ]
+   },
+   {
+    "t": "Emperor Palpatine",
+    "a": [
+     "Palpatine",
+     "Darth Sidious",
+     "The Emperor"
+    ]
+   },
+   {
+    "t": "Boba Fett",
+    "a": []
+   },
+   {
+    "t": "Jabba the Hutt",
+    "a": [
+     "Jabba"
+    ]
+   },
+   {
+    "t": "Lando Calrissian",
+    "a": [
+     "Lando"
+    ]
+   },
+   {
+    "t": "Padmé Amidala",
+    "a": [
+     "Padme",
+     "Padmé",
+     "Queen Amidala"
+    ]
+   },
+   {
+    "t": "Qui-Gon Jinn",
+    "a": [
+     "Qui-Gon"
+    ]
+   },
+   {
+    "t": "Darth Maul",
+    "a": [
+     "Maul"
+    ]
+   },
+   {
+    "t": "Jar Jar Binks",
+    "a": [
+     "Jar Jar"
+    ]
+   },
+   {
+    "t": "Mace Windu",
+    "a": []
+   },
+   {
+    "t": "Count Dooku",
+    "a": [
+     "Dooku"
+    ]
+   },
+   {
+    "t": "General Grievous",
+    "a": [
+     "Grievous"
+    ]
+   },
+   {
+    "t": "Kylo Ren",
+    "a": [
+     "Ben Solo"
+    ]
+   },
+   {
+    "t": "Rey (Star Wars)",
+    "a": [
+     "Rey"
+    ]
+   },
+   {
+    "t": "Finn (Star Wars)",
+    "a": [
+     "Finn"
+    ]
+   },
+   {
+    "t": "Poe Dameron",
+    "a": [
+     "Poe"
+    ]
+   },
+   {
+    "t": "BB-8",
+    "a": [
+     "BB8"
+    ]
+   },
+   {
+    "t": "Grogu",
+    "a": [
+     "Baby Yoda"
+    ]
+   },
+   {
+    "t": "The Mandalorian (character)",
+    "a": [
+     "Din Djarin",
+     "Mando",
+     "The Mandalorian"
+    ]
+   },
+   {
+    "t": "Ahsoka Tano",
+    "a": [
+     "Ahsoka"
+    ]
+   },
+   {
+    "t": "Jango Fett",
+    "a": []
+   },
+   {
+    "t": "Admiral Ackbar",
+    "a": [
+     "Ackbar"
+    ]
+   },
+   {
+    "t": "Wicket W. Warrick",
+    "a": [
+     "Wicket"
+    ]
+   },
+   {
+    "t": "Grand Moff Tarkin",
+    "a": [
+     "Tarkin"
+    ]
+   },
+   {
+    "t": "Supreme Leader Snoke",
+    "a": [
+     "Snoke"
+    ]
+   },
+   {
+    "t": "Captain Phasma",
+    "a": [
+     "Phasma"
+    ]
+   },
+   {
+    "t": "K-2SO",
+    "a": [
+     "K2SO"
+    ]
+   },
+   {
+    "t": "Jyn Erso",
+    "a": [
+     "Jyn"
+    ]
+   },
+   {
+    "t": "Cassian Andor",
+    "a": [
+     "Andor",
+     "Cassian"
+    ]
+   },
+   {
+    "t": "Greedo",
+    "a": []
+   },
+   {
+    "t": "Wedge Antilles",
+    "a": [
+     "Wedge"
+    ]
+   },
+   {
+    "t": "Bossk",
+    "a": []
+   },
+   {
+    "t": "Ezra Bridger",
+    "a": [
+     "Ezra"
+    ]
+   },
+   {
+    "t": "Grand Admiral Thrawn",
+    "a": [
+     "Thrawn"
+    ]
+   },
+   {
+    "t": "Kanan Jarrus",
+    "a": [
+     "Kanan"
+    ]
+   },
+   {
+    "t": "Hera Syndulla",
+    "a": [
+     "Hera"
+    ]
+   },
+   {
+    "t": "Rose Tico",
+    "a": []
+   },
+   {
+    "t": "Shmi Skywalker",
+    "a": [
+     "Shmi"
+    ]
+   },
+   {
+    "t": "Watto",
+    "a": []
+   },
+   {
+    "t": "Bo-Katan Kryze",
+    "a": [
+     "Bo-Katan"
+    ]
+   },
+   {
+    "t": "Cad Bane",
+    "a": []
+   },
+   {
+    "t": "Asajj Ventress",
+    "a": [
+     "Ventress"
+    ]
+   },
+   {
+    "t": "Darth Plagueis",
+    "a": [
+     "Plagueis"
+    ]
+   },
+   {
+    "t": "Ewok",
+    "a": [
+     "Ewoks"
+    ]
+   },
+   {
+    "t": "Stormtrooper (Star Wars)",
+    "a": [
+     "Stormtrooper",
+     "Stormtroopers"
+    ]
+   },
+   {
+    "t": "Porg",
+    "a": [
+     "Porgs"
+    ]
+   },
+   {
+    "t": "Maz Kanata",
+    "a": [
+     "Maz"
+    ]
+   },
+   {
+    "t": "Mon Mothma",
+    "a": []
+   },
+   {
+    "t": "Bail Organa",
+    "a": []
+   },
+   {
+    "t": "Owen Lars",
+    "a": [
+     "Uncle Owen"
+    ]
+   },
+   {
+    "t": "Nien Nunb",
+    "a": []
+   },
+   {
+    "t": "Rancor",
+    "a": []
+   },
+   {
+    "t": "Darth Revan",
+    "a": [
+     "Revan"
+    ]
+   },
+   {
+    "t": "Galen Erso",
+    "a": []
+   },
+   {
+    "t": "Saw Gerrera",
+    "a": []
+   },
+   {
+    "t": "Moff Gideon",
+    "a": [
+     "Gideon"
+    ]
+   },
+   {
+    "t": "Fennec Shand",
+    "a": [
+     "Fennec"
+    ]
+   },
+   {
+    "t": "Sabine Wren",
+    "a": [
+     "Sabine"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pokemon",
+  "q": "Name a Pokémon",
+  "cat": "games",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Pikachu",
+    "a": []
+   },
+   {
+    "t": "Charizard",
+    "a": []
+   },
+   {
+    "t": "Bulbasaur",
+    "a": []
+   },
+   {
+    "t": "Charmander",
+    "a": []
+   },
+   {
+    "t": "Squirtle",
+    "a": []
+   },
+   {
+    "t": "Jigglypuff",
+    "a": []
+   },
+   {
+    "t": "Mewtwo",
+    "a": []
+   },
+   {
+    "t": "Mew (Pokémon)",
+    "a": [
+     "Mew"
+    ]
+   },
+   {
+    "t": "Eevee",
+    "a": []
+   },
+   {
+    "t": "Snorlax",
+    "a": []
+   },
+   {
+    "t": "Psyduck",
+    "a": []
+   },
+   {
+    "t": "Meowth",
+    "a": []
+   },
+   {
+    "t": "Gengar",
+    "a": []
+   },
+   {
+    "t": "Lucario",
+    "a": []
+   },
+   {
+    "t": "Gyarados",
+    "a": []
+   },
+   {
+    "t": "Magikarp",
+    "a": []
+   },
+   {
+    "t": "Ditto (Pokémon)",
+    "a": [
+     "Ditto"
+    ]
+   },
+   {
+    "t": "Togepi",
+    "a": []
+   },
+   {
+    "t": "Greninja",
+    "a": []
+   },
+   {
+    "t": "Rayquaza",
+    "a": []
+   },
+   {
+    "t": "Lugia",
+    "a": []
+   },
+   {
+    "t": "Ho-Oh",
+    "a": [
+     "Ho Oh"
+    ]
+   },
+   {
+    "t": "Blastoise",
+    "a": []
+   },
+   {
+    "t": "Venusaur",
+    "a": []
+   },
+   {
+    "t": "Onix",
+    "a": []
+   },
+   {
+    "t": "Vulpix",
+    "a": []
+   },
+   {
+    "t": "Ninetales",
+    "a": []
+   },
+   {
+    "t": "Raichu",
+    "a": []
+   },
+   {
+    "t": "Arcanine",
+    "a": []
+   },
+   {
+    "t": "Dragonite",
+    "a": []
+   },
+   {
+    "t": "Lapras",
+    "a": []
+   },
+   {
+    "t": "Machamp",
+    "a": []
+   },
+   {
+    "t": "Mudkip",
+    "a": []
+   },
+   {
+    "t": "Piplup",
+    "a": []
+   },
+   {
+    "t": "Sylveon",
+    "a": []
+   },
+   {
+    "t": "Umbreon",
+    "a": []
+   },
+   {
+    "t": "Espeon",
+    "a": []
+   },
+   {
+    "t": "Vaporeon",
+    "a": []
+   },
+   {
+    "t": "Jolteon",
+    "a": []
+   },
+   {
+    "t": "Flareon",
+    "a": []
+   },
+   {
+    "t": "Gardevoir",
+    "a": []
+   },
+   {
+    "t": "Garchomp",
+    "a": []
+   },
+   {
+    "t": "Zubat",
+    "a": []
+   },
+   {
+    "t": "Geodude",
+    "a": []
+   },
+   {
+    "t": "Pidgey",
+    "a": []
+   },
+   {
+    "t": "Rattata",
+    "a": []
+   },
+   {
+    "t": "Caterpie",
+    "a": []
+   },
+   {
+    "t": "Butterfree",
+    "a": []
+   },
+   {
+    "t": "Slowpoke",
+    "a": []
+   },
+   {
+    "t": "Cubone",
+    "a": []
+   },
+   {
+    "t": "Mimikyu",
+    "a": []
+   },
+   {
+    "t": "Wobbuffet",
+    "a": []
+   },
+   {
+    "t": "Celebi",
+    "a": []
+   },
+   {
+    "t": "Jirachi",
+    "a": []
+   },
+   {
+    "t": "Arceus",
+    "a": []
+   },
+   {
+    "t": "Zapdos",
+    "a": []
+   },
+   {
+    "t": "Articuno",
+    "a": []
+   },
+   {
+    "t": "Moltres",
+    "a": []
+   },
+   {
+    "t": "Groudon",
+    "a": []
+   },
+   {
+    "t": "Kyogre",
+    "a": []
+   },
+   {
+    "t": "Torchic",
+    "a": []
+   },
+   {
+    "t": "Treecko",
+    "a": []
+   },
+   {
+    "t": "Chikorita",
+    "a": []
+   },
+   {
+    "t": "Cyndaquil",
+    "a": []
+   },
+   {
+    "t": "Totodile",
+    "a": []
+   },
+   {
+    "t": "Pichu",
+    "a": []
+   },
+   {
+    "t": "Clefairy",
+    "a": []
+   },
+   {
+    "t": "Gastly",
+    "a": []
+   },
+   {
+    "t": "Haunter",
+    "a": []
+   },
+   {
+    "t": "Koffing",
+    "a": []
+   },
+   {
+    "t": "Ekans",
+    "a": []
+   },
+   {
+    "t": "Arbok",
+    "a": []
+   },
+   {
+    "t": "Scyther",
+    "a": []
+   },
+   {
+    "t": "Pinsir",
+    "a": []
+   },
+   {
+    "t": "Tauros",
+    "a": []
+   },
+   {
+    "t": "Kangaskhan",
+    "a": []
+   },
+   {
+    "t": "Hitmonlee",
+    "a": []
+   },
+   {
+    "t": "Hitmonchan",
+    "a": []
+   },
+   {
+    "t": "Mr. Mime",
+    "a": [
+     "Mr Mime"
+    ]
+   },
+   {
+    "t": "Jynx",
+    "a": []
+   },
+   {
+    "t": "Electabuzz",
+    "a": []
+   },
+   {
+    "t": "Magmar",
+    "a": []
+   },
+   {
+    "t": "Porygon",
+    "a": []
+   },
+   {
+    "t": "Aerodactyl",
+    "a": []
+   },
+   {
+    "t": "Tyranitar",
+    "a": []
+   },
+   {
+    "t": "Scizor",
+    "a": []
+   },
+   {
+    "t": "Steelix",
+    "a": []
+   },
+   {
+    "t": "Wooper",
+    "a": []
+   },
+   {
+    "t": "Marill",
+    "a": []
+   },
+   {
+    "t": "Sudowoodo",
+    "a": []
+   },
+   {
+    "t": "Bidoof",
+    "a": []
+   },
+   {
+    "t": "Rowlet",
+    "a": []
+   },
+   {
+    "t": "Litten",
+    "a": []
+   },
+   {
+    "t": "Popplio",
+    "a": []
+   },
+   {
+    "t": "Grookey",
+    "a": []
+   },
+   {
+    "t": "Scorbunny",
+    "a": []
+   },
+   {
+    "t": "Sobble",
+    "a": []
+   },
+   {
+    "t": "Sprigatito",
+    "a": []
+   },
+   {
+    "t": "Fuecoco",
+    "a": []
+   },
+   {
+    "t": "Quaxly",
+    "a": []
+   },
+   {
+    "t": "Zacian",
+    "a": []
+   },
+   {
+    "t": "Eternatus",
+    "a": []
+   },
+   {
+    "t": "Giratina",
+    "a": []
+   },
+   {
+    "t": "Dialga",
+    "a": []
+   },
+   {
+    "t": "Palkia",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "simpsons-chars",
+  "q": "Name a character from The Simpsons",
+  "cat": "cartoons",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Homer Simpson",
+    "a": [
+     "Homer"
+    ]
+   },
+   {
+    "t": "Marge Simpson",
+    "a": [
+     "Marge"
+    ]
+   },
+   {
+    "t": "Bart Simpson",
+    "a": [
+     "Bart"
+    ]
+   },
+   {
+    "t": "Lisa Simpson",
+    "a": [
+     "Lisa"
+    ]
+   },
+   {
+    "t": "Maggie Simpson",
+    "a": [
+     "Maggie"
+    ]
+   },
+   {
+    "t": "Abraham Simpson",
+    "a": [
+     "Grampa Simpson",
+     "Grandpa Simpson",
+     "Abe Simpson"
+    ]
+   },
+   {
+    "t": "Ned Flanders",
+    "a": [
+     "Flanders"
+    ]
+   },
+   {
+    "t": "Mr. Burns",
+    "a": [
+     "Montgomery Burns",
+     "Mr Burns"
+    ]
+   },
+   {
+    "t": "Waylon Smithers",
+    "a": [
+     "Smithers"
+    ]
+   },
+   {
+    "t": "Moe Szyslak",
+    "a": [
+     "Moe"
+    ]
+   },
+   {
+    "t": "Barney Gumble",
+    "a": [
+     "Barney"
+    ]
+   },
+   {
+    "t": "Krusty the Clown",
+    "a": [
+     "Krusty"
+    ]
+   },
+   {
+    "t": "Sideshow Bob",
+    "a": []
+   },
+   {
+    "t": "Milhouse Van Houten",
+    "a": [
+     "Milhouse"
+    ]
+   },
+   {
+    "t": "Nelson Muntz",
+    "a": [
+     "Nelson"
+    ]
+   },
+   {
+    "t": "Ralph Wiggum",
+    "a": [
+     "Ralph"
+    ]
+   },
+   {
+    "t": "Chief Wiggum",
+    "a": [
+     "Clancy Wiggum"
+    ]
+   },
+   {
+    "t": "Apu Nahasapeemapetilon",
+    "a": [
+     "Apu"
+    ]
+   },
+   {
+    "t": "Principal Skinner",
+    "a": [
+     "Seymour Skinner",
+     "Skinner"
+    ]
+   },
+   {
+    "t": "Edna Krabappel",
+    "a": [
+     "Mrs. Krabappel"
+    ]
+   },
+   {
+    "t": "Groundskeeper Willie",
+    "a": [
+     "Willie"
+    ]
+   },
+   {
+    "t": "Comic Book Guy",
+    "a": []
+   },
+   {
+    "t": "Otto Mann",
+    "a": [
+     "Otto"
+    ]
+   },
+   {
+    "t": "Patty and Selma",
+    "a": [
+     "Patty Bouvier",
+     "Selma Bouvier",
+     "Patty",
+     "Selma"
+    ]
+   },
+   {
+    "t": "Dr. Hibbert",
+    "a": [
+     "Julius Hibbert"
+    ]
+   },
+   {
+    "t": "Lenny and Carl",
+    "a": [
+     "Lenny Leonard",
+     "Carl Carlson",
+     "Lenny",
+     "Carl"
+    ]
+   },
+   {
+    "t": "Professor Frink",
+    "a": [
+     "Frink"
+    ]
+   },
+   {
+    "t": "Mayor Quimby",
+    "a": [
+     "Quimby"
+    ]
+   },
+   {
+    "t": "Troy McClure",
+    "a": []
+   },
+   {
+    "t": "Itchy & Scratchy",
+    "a": [
+     "Itchy and Scratchy",
+     "Itchy",
+     "Scratchy"
+    ]
+   },
+   {
+    "t": "Santa's Little Helper",
+    "a": []
+   },
+   {
+    "t": "Snowball II",
+    "a": [
+     "Snowball"
+    ]
+   },
+   {
+    "t": "Martin Prince",
+    "a": []
+   },
+   {
+    "t": "Todd and Rod Flanders",
+    "a": [
+     "Rod Flanders",
+     "Todd Flanders"
+    ]
+   },
+   {
+    "t": "Hans Moleman",
+    "a": []
+   },
+   {
+    "t": "Kent Brockman",
+    "a": []
+   },
+   {
+    "t": "Mona Simpson (The Simpsons)",
+    "a": [
+     "Mona Simpson"
+    ]
+   },
+   {
+    "t": "Fat Tony",
+    "a": []
+   },
+   {
+    "t": "Duffman",
+    "a": []
+   },
+   {
+    "t": "Bumblebee Man",
+    "a": []
+   },
+   {
+    "t": "Reverend Lovejoy",
+    "a": [
+     "Lovejoy"
+    ]
+   },
+   {
+    "t": "Helen Lovejoy",
+    "a": []
+   },
+   {
+    "t": "Lionel Hutz",
+    "a": []
+   },
+   {
+    "t": "Dr. Nick",
+    "a": [
+     "Dr Nick Riviera"
+    ]
+   },
+   {
+    "t": "Sideshow Mel",
+    "a": []
+   },
+   {
+    "t": "Kang and Kodos",
+    "a": [
+     "Kang",
+     "Kodos"
+    ]
+   },
+   {
+    "t": "Gil Gunderson",
+    "a": [
+     "Gil"
+    ]
+   },
+   {
+    "t": "Cletus Spuckler",
+    "a": [
+     "Cletus"
+    ]
+   },
+   {
+    "t": "Disco Stu",
+    "a": []
+   },
+   {
+    "t": "Crazy Cat Lady",
+    "a": []
+   },
+   {
+    "t": "Superintendent Chalmers",
+    "a": [
+     "Chalmers"
+    ]
+   },
+   {
+    "t": "Jimbo Jones",
+    "a": []
+   },
+   {
+    "t": "Lunchlady Doris",
+    "a": []
+   },
+   {
+    "t": "Agnes Skinner",
+    "a": []
+   },
+   {
+    "t": "Rainier Wolfcastle",
+    "a": []
+   },
+   {
+    "t": "Sherri and Terri",
+    "a": []
+   },
+   {
+    "t": "Uter",
+    "a": []
+   },
+   {
+    "t": "Database (The Simpsons)",
+    "a": []
+   },
+   {
+    "t": "Herb Powell",
+    "a": []
+   },
+   {
+    "t": "Frank Grimes",
+    "a": [
+     "Grimey"
+    ]
+   },
+   {
+    "t": "Mr. Largo",
+    "a": [
+     "Dewey Largo"
+    ]
+   },
+   {
+    "t": "Blinky (The Simpsons)",
+    "a": [
+     "Blinky"
+    ]
+   },
+   {
+    "t": "Plopper",
+    "a": [
+     "Spider-Pig"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "spongebob-chars",
+  "q": "Name a SpongeBob SquarePants character",
+  "cat": "spongebob",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "SpongeBob SquarePants (character)",
+    "a": [
+     "SpongeBob",
+     "Spongebob"
+    ]
+   },
+   {
+    "t": "Patrick Star",
+    "a": [
+     "Patrick"
+    ]
+   },
+   {
+    "t": "Squidward Tentacles",
+    "a": [
+     "Squidward"
+    ]
+   },
+   {
+    "t": "Mr. Krabs",
+    "a": [
+     "Eugene Krabs",
+     "Mr Krabs"
+    ]
+   },
+   {
+    "t": "Sandy Cheeks",
+    "a": [
+     "Sandy"
+    ]
+   },
+   {
+    "t": "Plankton (SpongeBob SquarePants)",
+    "a": [
+     "Plankton",
+     "Sheldon J. Plankton"
+    ]
+   },
+   {
+    "t": "Gary the Snail",
+    "a": [
+     "Gary"
+    ]
+   },
+   {
+    "t": "Mrs. Puff",
+    "a": [
+     "Mrs Puff"
+    ]
+   },
+   {
+    "t": "Pearl Krabs",
+    "a": [
+     "Pearl"
+    ]
+   },
+   {
+    "t": "Karen (SpongeBob SquarePants)",
+    "a": [
+     "Karen"
+    ]
+   },
+   {
+    "t": "Larry the Lobster",
+    "a": [
+     "Larry"
+    ]
+   },
+   {
+    "t": "Mermaid Man and Barnacle Boy",
+    "a": [
+     "Mermaid Man",
+     "Barnacle Boy"
+    ]
+   },
+   {
+    "t": "The Flying Dutchman (SpongeBob SquarePants)",
+    "a": [
+     "Flying Dutchman"
+    ]
+   },
+   {
+    "t": "Squilliam Fancyson",
+    "a": [
+     "Squilliam"
+    ]
+   },
+   {
+    "t": "Patchy the Pirate",
+    "a": [
+     "Patchy"
+    ]
+   },
+   {
+    "t": "Potty the Parrot",
+    "a": [
+     "Potty"
+    ]
+   },
+   {
+    "t": "King Neptune (SpongeBob SquarePants)",
+    "a": [
+     "King Neptune",
+     "Neptune"
+    ]
+   },
+   {
+    "t": "Bubble Bass",
+    "a": []
+   },
+   {
+    "t": "Man Ray (SpongeBob SquarePants)",
+    "a": [
+     "Man Ray"
+    ]
+   },
+   {
+    "t": "Dirty Bubble",
+    "a": []
+   },
+   {
+    "t": "Mama Krabs",
+    "a": []
+   },
+   {
+    "t": "DoodleBob",
+    "a": []
+   },
+   {
+    "t": "Bubble Buddy",
+    "a": []
+   },
+   {
+    "t": "Mystery (SpongeBob SquarePants)",
+    "a": [
+     "Mystery the seahorse"
+    ]
+   },
+   {
+    "t": "Kevin C. Cucumber",
+    "a": []
+   },
+   {
+    "t": "Old Man Jenkins",
+    "a": []
+   },
+   {
+    "t": "Fred (SpongeBob SquarePants)",
+    "a": [
+     "Fred",
+     "My leg!"
+    ]
+   },
+   {
+    "t": "Nat Peterson",
+    "a": []
+   },
+   {
+    "t": "Purple Doctorfish",
+    "a": []
+   },
+   {
+    "t": "Painty the Pirate",
+    "a": []
+   },
+   {
+    "t": "French narrator (SpongeBob SquarePants)",
+    "a": [
+     "French Narrator",
+     "The Narrator"
+    ]
+   },
+   {
+    "t": "Rock (SpongeBob)",
+    "a": [
+     "Patrick's rock"
+    ]
+   },
+   {
+    "t": "Abrasive SpongeBob",
+    "a": []
+   },
+   {
+    "t": "Mr. Krabs' mother",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "looney-tunes",
+  "q": "Name a Looney Tunes character",
+  "cat": "looney",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Bugs Bunny",
+    "a": [
+     "Bugs"
+    ]
+   },
+   {
+    "t": "Daffy Duck",
+    "a": [
+     "Daffy"
+    ]
+   },
+   {
+    "t": "Porky Pig",
+    "a": [
+     "Porky"
+    ]
+   },
+   {
+    "t": "Tweety",
+    "a": [
+     "Tweety Bird",
+     "Tweety Pie"
+    ]
+   },
+   {
+    "t": "Sylvester the Cat",
+    "a": [
+     "Sylvester"
+    ]
+   },
+   {
+    "t": "Tasmanian Devil (Looney Tunes)",
+    "a": [
+     "Taz",
+     "Tasmanian Devil"
+    ]
+   },
+   {
+    "t": "Road Runner",
+    "a": [
+     "Roadrunner"
+    ]
+   },
+   {
+    "t": "Wile E. Coyote",
+    "a": [
+     "Wile E Coyote",
+     "Coyote"
+    ]
+   },
+   {
+    "t": "Elmer Fudd",
+    "a": [
+     "Elmer"
+    ]
+   },
+   {
+    "t": "Yosemite Sam",
+    "a": []
+   },
+   {
+    "t": "Foghorn Leghorn",
+    "a": []
+   },
+   {
+    "t": "Pepé Le Pew",
+    "a": [
+     "Pepe Le Pew"
+    ]
+   },
+   {
+    "t": "Speedy Gonzales",
+    "a": [
+     "Speedy"
+    ]
+   },
+   {
+    "t": "Marvin the Martian",
+    "a": [
+     "Marvin"
+    ]
+   },
+   {
+    "t": "Lola Bunny",
+    "a": [
+     "Lola"
+    ]
+   },
+   {
+    "t": "Granny (Looney Tunes)",
+    "a": [
+     "Granny"
+    ]
+   },
+   {
+    "t": "Gossamer (Looney Tunes)",
+    "a": [
+     "Gossamer"
+    ]
+   },
+   {
+    "t": "Michigan J. Frog",
+    "a": []
+   },
+   {
+    "t": "Petunia Pig",
+    "a": []
+   },
+   {
+    "t": "Henery Hawk",
+    "a": []
+   },
+   {
+    "t": "Barnyard Dawg",
+    "a": []
+   },
+   {
+    "t": "Ralph Wolf and Sam Sheepdog",
+    "a": [
+     "Ralph Wolf",
+     "Sam Sheepdog"
+    ]
+   },
+   {
+    "t": "Hector the Bulldog",
+    "a": []
+   },
+   {
+    "t": "Penelope Pussycat",
+    "a": []
+   },
+   {
+    "t": "Marc Antony and Pussyfoot",
+    "a": []
+   },
+   {
+    "t": "Slowpoke Rodriguez",
+    "a": []
+   },
+   {
+    "t": "Beaky Buzzard",
+    "a": []
+   },
+   {
+    "t": "Cecil Turtle",
+    "a": []
+   },
+   {
+    "t": "Hubie and Bertie",
+    "a": []
+   },
+   {
+    "t": "Claude Cat",
+    "a": []
+   },
+   {
+    "t": "The Three Bears (Looney Tunes)",
+    "a": []
+   },
+   {
+    "t": "Bosko",
+    "a": []
+   },
+   {
+    "t": "Instant Martians",
+    "a": []
+   },
+   {
+    "t": "K-9 (Looney Tunes)",
+    "a": [
+     "K-9"
+    ]
+   },
+   {
+    "t": "Witch Hazel (Looney Tunes)",
+    "a": [
+     "Witch Hazel"
+    ]
+   },
+   {
+    "t": "Miss Prissy",
+    "a": []
+   },
+   {
+    "t": "Bunny and Claude",
+    "a": []
+   },
+   {
+    "t": "Charlie Dog",
+    "a": []
+   },
+   {
+    "t": "Babbit and Catstello",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "scooby-doo",
+  "q": "Name a Scooby-Doo character",
+  "cat": "scooby",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Scooby-Doo (character)",
+    "a": [
+     "Scooby-Doo",
+     "Scooby",
+     "Scooby Doo"
+    ]
+   },
+   {
+    "t": "Shaggy Rogers",
+    "a": [
+     "Shaggy",
+     "Norville Rogers"
+    ]
+   },
+   {
+    "t": "Fred Jones (Scooby-Doo)",
+    "a": [
+     "Fred",
+     "Fred Jones"
+    ]
+   },
+   {
+    "t": "Daphne Blake",
+    "a": [
+     "Daphne"
+    ]
+   },
+   {
+    "t": "Velma Dinkley",
+    "a": [
+     "Velma"
+    ]
+   },
+   {
+    "t": "Scrappy-Doo",
+    "a": [
+     "Scrappy",
+     "Scrappy Doo"
+    ]
+   },
+   {
+    "t": "Scooby-Dum",
+    "a": []
+   },
+   {
+    "t": "Yabba-Doo",
+    "a": []
+   },
+   {
+    "t": "Mystery Machine",
+    "a": [
+     "The Mystery Machine"
+    ]
+   },
+   {
+    "t": "Flim-Flam",
+    "a": []
+   },
+   {
+    "t": "Vincent Van Ghoul",
+    "a": []
+   },
+   {
+    "t": "Red Herring (Scooby-Doo)",
+    "a": [
+     "Red Herring"
+    ]
+   },
+   {
+    "t": "Hex Girls",
+    "a": []
+   },
+   {
+    "t": "Mr. E (Scooby-Doo)",
+    "a": [
+     "Mr. E"
+    ]
+   },
+   {
+    "t": "Mamba Wamba",
+    "a": []
+   },
+   {
+    "t": "Miner Forty-Niner",
+    "a": []
+   },
+   {
+    "t": "Black Knight Ghost",
+    "a": []
+   },
+   {
+    "t": "Creeper (Scooby-Doo)",
+    "a": [
+     "The Creeper"
+    ]
+   },
+   {
+    "t": "Ghost Clown",
+    "a": []
+   },
+   {
+    "t": "Space Kook",
+    "a": []
+   },
+   {
+    "t": "Phantom Shadow",
+    "a": []
+   },
+   {
+    "t": "Captain Cutler",
+    "a": []
+   },
+   {
+    "t": "Charlie the Funland Robot",
+    "a": []
+   },
+   {
+    "t": "Spooky Space Kook",
+    "a": []
+   },
+   {
+    "t": "Professor Pericles",
+    "a": []
+   },
+   {
+    "t": "Mr. Hyde (Scooby-Doo)",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "muppets",
+  "q": "Name a Muppet or Sesame Street character",
+  "cat": "muppets",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Kermit the Frog",
+    "a": [
+     "Kermit"
+    ]
+   },
+   {
+    "t": "Miss Piggy",
+    "a": [
+     "Piggy"
+    ]
+   },
+   {
+    "t": "Fozzie Bear",
+    "a": [
+     "Fozzie"
+    ]
+   },
+   {
+    "t": "Gonzo (Muppet)",
+    "a": [
+     "Gonzo",
+     "The Great Gonzo"
+    ]
+   },
+   {
+    "t": "Animal (Muppet)",
+    "a": [
+     "Animal"
+    ]
+   },
+   {
+    "t": "Rowlf the Dog",
+    "a": [
+     "Rowlf"
+    ]
+   },
+   {
+    "t": "Swedish Chef",
+    "a": [
+     "The Swedish Chef"
+    ]
+   },
+   {
+    "t": "Beaker (Muppet)",
+    "a": [
+     "Beaker"
+    ]
+   },
+   {
+    "t": "Dr. Bunsen Honeydew",
+    "a": [
+     "Bunsen",
+     "Bunsen Honeydew"
+    ]
+   },
+   {
+    "t": "Statler and Waldorf",
+    "a": [
+     "Statler",
+     "Waldorf"
+    ]
+   },
+   {
+    "t": "Scooter (Muppet)",
+    "a": [
+     "Scooter"
+    ]
+   },
+   {
+    "t": "Rizzo the Rat",
+    "a": [
+     "Rizzo"
+    ]
+   },
+   {
+    "t": "Sam Eagle",
+    "a": []
+   },
+   {
+    "t": "Pepe the King Prawn",
+    "a": [
+     "Pepe"
+    ]
+   },
+   {
+    "t": "Camilla the Chicken",
+    "a": [
+     "Camilla"
+    ]
+   },
+   {
+    "t": "Dr. Teeth and The Electric Mayhem",
+    "a": [
+     "Dr. Teeth",
+     "Electric Mayhem",
+     "Floyd Pepper",
+     "Janice",
+     "Zoot"
+    ]
+   },
+   {
+    "t": "Walter (Muppet)",
+    "a": [
+     "Walter"
+    ]
+   },
+   {
+    "t": "Big Bird",
+    "a": []
+   },
+   {
+    "t": "Elmo",
+    "a": []
+   },
+   {
+    "t": "Cookie Monster",
+    "a": []
+   },
+   {
+    "t": "Oscar the Grouch",
+    "a": [
+     "Oscar"
+    ]
+   },
+   {
+    "t": "Bert and Ernie",
+    "a": [
+     "Bert",
+     "Ernie"
+    ]
+   },
+   {
+    "t": "Grover",
+    "a": []
+   },
+   {
+    "t": "Count von Count",
+    "a": [
+     "The Count",
+     "Count Von Count"
+    ]
+   },
+   {
+    "t": "Mr. Snuffleupagus",
+    "a": [
+     "Snuffleupagus",
+     "Snuffy"
+    ]
+   },
+   {
+    "t": "Abby Cadabby",
+    "a": [
+     "Abby"
+    ]
+   },
+   {
+    "t": "Zoe (Sesame Street)",
+    "a": [
+     "Zoe"
+    ]
+   },
+   {
+    "t": "Telly Monster",
+    "a": [
+     "Telly"
+    ]
+   },
+   {
+    "t": "Rosita (Sesame Street)",
+    "a": [
+     "Rosita"
+    ]
+   },
+   {
+    "t": "Prairie Dawn",
+    "a": []
+   },
+   {
+    "t": "Herry Monster",
+    "a": []
+   },
+   {
+    "t": "Baby Bear (Sesame Street)",
+    "a": [
+     "Baby Bear"
+    ]
+   },
+   {
+    "t": "Julia (Sesame Street)",
+    "a": [
+     "Julia"
+    ]
+   },
+   {
+    "t": "Slimey the Worm",
+    "a": [
+     "Slimey"
+    ]
+   },
+   {
+    "t": "Mr. Noodle",
+    "a": []
+   },
+   {
+    "t": "Guy Smiley",
+    "a": []
+   },
+   {
+    "t": "Lefty the Salesman",
+    "a": []
+   },
+   {
+    "t": "Bean Bunny",
+    "a": []
+   },
+   {
+    "t": "Lew Zealand",
+    "a": []
+   },
+   {
+    "t": "Uncle Deadly",
+    "a": []
+   },
+   {
+    "t": "Constantine (Muppet)",
+    "a": [
+     "Constantine"
+    ]
+   },
+   {
+    "t": "Robin the Frog",
+    "a": [
+     "Robin"
+    ]
+   },
+   {
+    "t": "Sweetums",
+    "a": []
+   },
+   {
+    "t": "Crazy Harry",
+    "a": []
+   },
+   {
+    "t": "Marvin Suggs",
+    "a": []
+   },
+   {
+    "t": "Gobo Fraggle",
+    "a": [
+     "Gobo"
+    ]
+   },
+   {
+    "t": "Red Fraggle",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kinds-ducks",
+  "q": "Name a fictional duck",
+  "cat": "animals",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Donald Duck",
+    "a": [
+     "Donald"
+    ]
+   },
+   {
+    "t": "Daisy Duck",
+    "a": [
+     "Daisy"
+    ]
+   },
+   {
+    "t": "Scrooge McDuck",
+    "a": [
+     "Uncle Scrooge",
+     "Scrooge"
+    ]
+   },
+   {
+    "t": "Huey, Dewey, and Louie",
+    "a": [
+     "Huey",
+     "Dewey",
+     "Louie",
+     "Huey Dewey and Louie"
+    ]
+   },
+   {
+    "t": "Jemima Puddle-Duck",
+    "a": [
+     "Jemima"
+    ]
+   },
+   {
+    "t": "Howard the Duck",
+    "a": [
+     "Howard"
+    ]
+   },
+   {
+    "t": "Darkwing Duck",
+    "a": []
+   },
+   {
+    "t": "Launchpad McQuack",
+    "a": [
+     "Launchpad"
+    ]
+   },
+   {
+    "t": "Ugly Duckling",
+    "a": [
+     "The Ugly Duckling"
+    ]
+   },
+   {
+    "t": "Count Duckula",
+    "a": [
+     "Duckula"
+    ]
+   },
+   {
+    "t": "Ludwig Von Drake",
+    "a": []
+   },
+   {
+    "t": "Gladstone Gander",
+    "a": []
+   },
+   {
+    "t": "Webby Vanderquack",
+    "a": [
+     "Webby"
+    ]
+   },
+   {
+    "t": "Duckworth",
+    "a": []
+   },
+   {
+    "t": "Gyro Gearloose",
+    "a": [
+     "Gyro"
+    ]
+   },
+   {
+    "t": "Ping (The Story About Ping)",
+    "a": [
+     "Ping"
+    ]
+   },
+   {
+    "t": "Make Way for Ducklings",
+    "a": [
+     "Mr and Mrs Mallard",
+     "Jack, Kack, Lack, Mack, Nack, Ouack, Pack and Quack"
+    ]
+   },
+   {
+    "t": "Orville (Duck)",
+    "a": [
+     "Orville"
+    ]
+   },
+   {
+    "t": "Plucky Duck",
+    "a": []
+   },
+   {
+    "t": "Aflac Duck",
+    "a": []
+   },
+   {
+    "t": "Ferdinand (Babe)",
+    "a": [
+     "Ferdinand"
+    ]
+   },
+   {
+    "t": "Duck (Duck, Death and the Tulip)",
+    "a": []
+   },
+   {
+    "t": "Quackers",
+    "a": []
+   },
+   {
+    "t": "Dumbbell (Donald Duck)",
+    "a": []
+   },
+   {
+    "t": "Fethry Duck",
+    "a": []
+   },
+   {
+    "t": "Ludwig von Drake",
+    "a": []
+   },
+   {
+    "t": "Dodo (Looney Tunes)",
+    "a": []
+   },
+   {
+    "t": "Wonder Duck",
+    "a": []
+   },
+   {
+    "t": "Duck (Duck Tales)",
+    "a": []
+   },
+   {
+    "t": "Petey (Nancy)",
+    "a": []
+   },
+   {
+    "t": "Duckman",
+    "a": []
+   },
+   {
+    "t": "Kwazii",
+    "a": []
+   },
+   {
+    "t": "Quack Pack",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kinds-lions",
+  "q": "Name a fictional lion",
+  "cat": "animals",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Simba",
+    "a": []
+   },
+   {
+    "t": "Mufasa",
+    "a": []
+   },
+   {
+    "t": "Scar (The Lion King)",
+    "a": [
+     "Scar"
+    ]
+   },
+   {
+    "t": "Nala (The Lion King)",
+    "a": [
+     "Nala"
+    ]
+   },
+   {
+    "t": "Aslan",
+    "a": []
+   },
+   {
+    "t": "Cowardly Lion",
+    "a": [
+     "The Cowardly Lion"
+    ]
+   },
+   {
+    "t": "Alex (Madagascar)",
+    "a": [
+     "Alex the Lion",
+     "Alex"
+    ]
+   },
+   {
+    "t": "Kimba the White Lion",
+    "a": [
+     "Kimba"
+    ]
+   },
+   {
+    "t": "Kiara (The Lion King)",
+    "a": [
+     "Kiara"
+    ]
+   },
+   {
+    "t": "Kovu",
+    "a": []
+   },
+   {
+    "t": "Sarabi",
+    "a": []
+   },
+   {
+    "t": "Zira (The Lion King)",
+    "a": [
+     "Zira"
+    ]
+   },
+   {
+    "t": "Prince John (Robin Hood)",
+    "a": [
+     "Prince John"
+    ]
+   },
+   {
+    "t": "Snagglepuss",
+    "a": []
+   },
+   {
+    "t": "Leo the Lion (MGM)",
+    "a": [
+     "Leo the Lion",
+     "MGM lion"
+    ]
+   },
+   {
+    "t": "Nemean lion",
+    "a": []
+   },
+   {
+    "t": "Elsa the lioness",
+    "a": [
+     "Elsa",
+     "Born Free"
+    ]
+   },
+   {
+    "t": "Gloria (Madagascar)",
+    "a": []
+   },
+   {
+    "t": "Lion-O",
+    "a": [
+     "Lion O"
+    ]
+   },
+   {
+    "t": "Androcles",
+    "a": [
+     "Androcles and the Lion"
+    ]
+   },
+   {
+    "t": "Lambert the Sheepish Lion",
+    "a": [
+     "Lambert"
+    ]
+   },
+   {
+    "t": "Lippy the Lion",
+    "a": []
+   },
+   {
+    "t": "The Lion and the Mouse",
+    "a": []
+   },
+   {
+    "t": "Bonkers (lion)",
+    "a": []
+   },
+   {
+    "t": "Kion",
+    "a": []
+   },
+   {
+    "t": "Leonardo (Lion)",
+    "a": []
+   },
+   {
+    "t": "Tantor",
+    "a": []
+   },
+   {
+    "t": "Zuba",
+    "a": []
+   },
+   {
+    "t": "Lion (Brave Heart Lion)",
+    "a": []
+   },
+   {
+    "t": "Hercules (Gerald Durrell)",
+    "a": []
+   },
+   {
+    "t": "Clarence the Cross-Eyed Lion",
+    "a": [
+     "Clarence"
+    ]
+   },
+   {
+    "t": "Lionel (Between the Lions)",
+    "a": []
+   },
+   {
+    "t": "King Leonidas (Lion)",
+    "a": []
+   },
+   {
+    "t": "Rajah (Aladdin)",
+    "a": []
+   },
+   {
+    "t": "Scar (Lion Guard)",
+    "a": []
+   },
+   {
+    "t": "Iorek Byrnison",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kinds-elephants",
+  "q": "Name a fictional elephant",
+  "cat": "animals",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Dumbo",
+    "a": []
+   },
+   {
+    "t": "Babar the Elephant",
+    "a": [
+     "Babar"
+    ]
+   },
+   {
+    "t": "Horton the Elephant",
+    "a": [
+     "Horton"
+    ]
+   },
+   {
+    "t": "Elmer the Patchwork Elephant",
+    "a": [
+     "Elmer"
+    ]
+   },
+   {
+    "t": "Heffalump",
+    "a": [
+     "Heffalumps"
+    ]
+   },
+   {
+    "t": "Colonel Hathi",
+    "a": [
+     "Hathi"
+    ]
+   },
+   {
+    "t": "Manny (Ice Age)",
+    "a": [
+     "Manny"
+    ]
+   },
+   {
+    "t": "Ellie (Ice Age)",
+    "a": [
+     "Ellie"
+    ]
+   },
+   {
+    "t": "Celeste (Babar)",
+    "a": [
+     "Celeste"
+    ]
+   },
+   {
+    "t": "Mrs. Jumbo",
+    "a": []
+   },
+   {
+    "t": "Jumbo",
+    "a": []
+   },
+   {
+    "t": "Tantor",
+    "a": []
+   },
+   {
+    "t": "Peanut (Pocoyo)",
+    "a": []
+   },
+   {
+    "t": "Gerald (Elephant and Piggie)",
+    "a": [
+     "Gerald",
+     "Elephant and Piggie"
+    ]
+   },
+   {
+    "t": "Phanpy",
+    "a": []
+   },
+   {
+    "t": "Donphan",
+    "a": []
+   },
+   {
+    "t": "Lumpy (Winnie-the-Pooh)",
+    "a": [
+     "Lumpy"
+    ]
+   },
+   {
+    "t": "Stuffy (Doc McStuffins)",
+    "a": []
+   },
+   {
+    "t": "George (Rainbow)",
+    "a": []
+   },
+   {
+    "t": "Peter Potamus",
+    "a": []
+   },
+   {
+    "t": "Mumfie",
+    "a": []
+   },
+   {
+    "t": "Packy the Elephant",
+    "a": []
+   },
+   {
+    "t": "Elephant (Just So Stories)",
+    "a": [
+     "The Elephant's Child",
+     "Elephant's Child"
+    ]
+   },
+   {
+    "t": "Shep (George of the Jungle)",
+    "a": [
+     "Shep"
+    ]
+   },
+   {
+    "t": "Mammoth (Ice Age)",
+    "a": []
+   },
+   {
+    "t": "Hortense (Babar)",
+    "a": []
+   },
+   {
+    "t": "Zephir",
+    "a": []
+   },
+   {
+    "t": "Rataxes",
+    "a": []
+   },
+   {
+    "t": "The Pink Elephants",
+    "a": [
+     "Pink Elephants on Parade",
+     "Pink elephants"
+    ]
+   },
+   {
+    "t": "Tusky",
+    "a": []
+   },
+   {
+    "t": "Ganesha",
+    "a": []
+   },
+   {
+    "t": "Bimbo (Elephant)",
+    "a": []
+   },
+   {
+    "t": "Edward the Elephant",
+    "a": []
+   },
+   {
+    "t": "Elephant Sees The Sea",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kinds-owls",
+  "q": "Name a fictional owl",
+  "cat": "animals",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Hedwig (Harry Potter)",
+    "a": [
+     "Hedwig"
+    ]
+   },
+   {
+    "t": "Owl (Winnie-the-Pooh)",
+    "a": [
+     "Owl"
+    ]
+   },
+   {
+    "t": "Archimedes (The Sword in the Stone)",
+    "a": [
+     "Archimedes"
+    ]
+   },
+   {
+    "t": "Errol (Harry Potter)",
+    "a": [
+     "Errol"
+    ]
+   },
+   {
+    "t": "Pigwidgeon",
+    "a": [
+     "Pig"
+    ]
+   },
+   {
+    "t": "Mr. Owl",
+    "a": [
+     "Mr Owl",
+     "Tootsie Pop owl"
+    ]
+   },
+   {
+    "t": "Old Brown",
+    "a": []
+   },
+   {
+    "t": "Hooty",
+    "a": []
+   },
+   {
+    "t": "Duo (Duolingo)",
+    "a": [
+     "Duo",
+     "Duolingo owl"
+    ]
+   },
+   {
+    "t": "Hoots the Owl",
+    "a": [
+     "Hoots"
+    ]
+   },
+   {
+    "t": "Owlowiscious",
+    "a": []
+   },
+   {
+    "t": "Soren (Guardians of Ga'Hoole)",
+    "a": [
+     "Soren"
+    ]
+   },
+   {
+    "t": "Guardians of Ga'Hoole",
+    "a": []
+   },
+   {
+    "t": "Friend Owl",
+    "a": []
+   },
+   {
+    "t": "Big Mama (The Fox and the Hound)",
+    "a": [
+     "Big Mama"
+    ]
+   },
+   {
+    "t": "Kaepora Gaebora",
+    "a": []
+   },
+   {
+    "t": "Glimfeather",
+    "a": []
+   },
+   {
+    "t": "Owl (The Owl and the Pussy-cat)",
+    "a": [
+     "The Owl and the Pussycat",
+     "The Owl and the Pussy-cat"
+    ]
+   },
+   {
+    "t": "Wol",
+    "a": []
+   },
+   {
+    "t": "Plop (The Owl Who Was Afraid of the Dark)",
+    "a": [
+     "Plop"
+    ]
+   },
+   {
+    "t": "Ozzy the Owl",
+    "a": []
+   },
+   {
+    "t": "Woodsy Owl",
+    "a": []
+   },
+   {
+    "t": "Owlman",
+    "a": []
+   },
+   {
+    "t": "Bubo (Clash of the Titans)",
+    "a": [
+     "Bubo"
+    ]
+   },
+   {
+    "t": "Professor Owl",
+    "a": []
+   },
+   {
+    "t": "Dr. Hoot",
+    "a": []
+   },
+   {
+    "t": "Owlbear",
+    "a": []
+   },
+   {
+    "t": "Mrs. Plithiver",
+    "a": []
+   },
+   {
+    "t": "Twilight (owl)",
+    "a": []
+   },
+   {
+    "t": "Owl (Animal Crossing)",
+    "a": [
+     "Blathers",
+     "Celeste"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kinds-aliens",
+  "q": "Name a famous fictional alien",
+  "cat": "screen",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "E.T. the Extra-Terrestrial (character)",
+    "a": [
+     "E.T.",
+     "ET"
+    ]
+   },
+   {
+    "t": "Stitch (Lilo & Stitch)",
+    "a": [
+     "Stitch",
+     "Experiment 626"
+    ]
+   },
+   {
+    "t": "Superman",
+    "a": [
+     "Kal-El"
+    ]
+   },
+   {
+    "t": "Xenomorph",
+    "a": [
+     "Alien",
+     "The Alien"
+    ]
+   },
+   {
+    "t": "Predator (alien)",
+    "a": [
+     "Predator",
+     "Yautja"
+    ]
+   },
+   {
+    "t": "Marvin the Martian",
+    "a": []
+   },
+   {
+    "t": "The Doctor (Doctor Who)",
+    "a": [
+     "The Doctor",
+     "Doctor Who"
+    ]
+   },
+   {
+    "t": "Dalek",
+    "a": [
+     "Daleks"
+    ]
+   },
+   {
+    "t": "ALF (TV series)",
+    "a": [
+     "ALF",
+     "Gordon Shumway"
+    ]
+   },
+   {
+    "t": "Groot",
+    "a": []
+   },
+   {
+    "t": "Thanos",
+    "a": []
+   },
+   {
+    "t": "Martian Manhunter",
+    "a": []
+   },
+   {
+    "t": "Kang and Kodos",
+    "a": [
+     "Kang",
+     "Kodos"
+    ]
+   },
+   {
+    "t": "Zim (Invader Zim)",
+    "a": [
+     "Zim",
+     "Invader Zim"
+    ]
+   },
+   {
+    "t": "Roger (American Dad!)",
+    "a": [
+     "Roger"
+    ]
+   },
+   {
+    "t": "Aliens (Toy Story)",
+    "a": [
+     "Little Green Men",
+     "Squeeze Toy Aliens"
+    ]
+   },
+   {
+    "t": "Mork",
+    "a": [
+     "Mork from Ork"
+    ]
+   },
+   {
+    "t": "Paul (2011 film)",
+    "a": [
+     "Paul"
+    ]
+   },
+   {
+    "t": "Gamora",
+    "a": []
+   },
+   {
+    "t": "Starfire (Teen Titans)",
+    "a": [
+     "Starfire"
+    ]
+   },
+   {
+    "t": "Beast (Ben 10)",
+    "a": []
+   },
+   {
+    "t": "Prawn (District 9)",
+    "a": [
+     "Prawns",
+     "Christopher Johnson"
+    ]
+   },
+   {
+    "t": "Neytiri",
+    "a": []
+   },
+   {
+    "t": "Na'vi",
+    "a": []
+   },
+   {
+    "t": "Cybermen",
+    "a": [
+     "Cyberman"
+    ]
+   },
+   {
+    "t": "Ood",
+    "a": []
+   },
+   {
+    "t": "Brainiac (character)",
+    "a": [
+     "Brainiac"
+    ]
+   },
+   {
+    "t": "Galactus",
+    "a": []
+   },
+   {
+    "t": "Silver Surfer",
+    "a": []
+   },
+   {
+    "t": "Morty's alien",
+    "a": []
+   },
+   {
+    "t": "Gazoo",
+    "a": [
+     "The Great Gazoo"
+    ]
+   },
+   {
+    "t": "Ford Prefect (character)",
+    "a": [
+     "Ford Prefect"
+    ]
+   },
+   {
+    "t": "Zaphod Beeblebrox",
+    "a": [
+     "Zaphod"
+    ]
+   },
+   {
+    "t": "Ultra Man",
+    "a": []
+   },
+   {
+    "t": "Ultraman",
+    "a": []
+   },
+   {
+    "t": "Goku",
+    "a": []
+   },
+   {
+    "t": "Vegeta",
+    "a": []
+   },
+   {
+    "t": "Piccolo (Dragon Ball)",
+    "a": [
+     "Piccolo"
+    ]
+   },
+   {
+    "t": "The Thing (1982 film)",
+    "a": [
+     "The Thing"
+    ]
+   },
+   {
+    "t": "Venom (character)",
+    "a": [
+     "Venom"
+    ]
+   },
+   {
+    "t": "Optimus Prime",
+    "a": []
+   },
+   {
+    "t": "Megatron",
+    "a": []
+   },
+   {
+    "t": "Ben 10",
+    "a": []
+   },
+   {
+    "t": "Kirby (character)",
+    "a": [
+     "Kirby"
+    ]
+   },
+   {
+    "t": "Pleakley",
+    "a": []
+   },
+   {
+    "t": "Jumba Jookiba",
+    "a": [
+     "Jumba"
+    ]
+   },
+   {
+    "t": "Gorg (Fraggle Rock)",
+    "a": []
+   },
+   {
+    "t": "Mr. Meeseeks",
+    "a": [
+     "Meeseeks"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kinds-cars",
+  "q": "Name a famous fictional car",
+  "cat": "screen",
+  "level": 1,
+  "since": 8,
+  "items": [
+   {
+    "t": "Herbie",
+    "a": [
+     "Herbie the Love Bug",
+     "The Love Bug"
+    ]
+   },
+   {
+    "t": "KITT",
+    "a": [
+     "K.I.T.T."
+    ]
+   },
+   {
+    "t": "Batmobile",
+    "a": [
+     "The Batmobile"
+    ]
+   },
+   {
+    "t": "DeLorean time machine",
+    "a": [
+     "DeLorean",
+     "Back to the Future car"
+    ]
+   },
+   {
+    "t": "Chitty Chitty Bang Bang",
+    "a": [
+     "Chitty"
+    ]
+   },
+   {
+    "t": "General Lee (car)",
+    "a": [
+     "General Lee"
+    ]
+   },
+   {
+    "t": "Ecto-1",
+    "a": [
+     "Ectomobile",
+     "Ghostbusters car"
+    ]
+   },
+   {
+    "t": "Christine (1983 film)",
+    "a": [
+     "Christine"
+    ]
+   },
+   {
+    "t": "Bumblebee (Transformers)",
+    "a": [
+     "Bumblebee"
+    ]
+   },
+   {
+    "t": "Optimus Prime",
+    "a": []
+   },
+   {
+    "t": "Flying Ford Anglia",
+    "a": [
+     "Ford Anglia",
+     "Weasleys' car"
+    ]
+   },
+   {
+    "t": "Aston Martin DB5",
+    "a": [
+     "James Bond's car",
+     "Bond car"
+    ]
+   },
+   {
+    "t": "Mach Five",
+    "a": [
+     "Mach 5"
+    ]
+   },
+   {
+    "t": "Brum (TV series)",
+    "a": [
+     "Brum"
+    ]
+   },
+   {
+    "t": "Bessie (Doctor Who)",
+    "a": [
+     "Bessie"
+    ]
+   },
+   {
+    "t": "Lady Penelope's FAB 1",
+    "a": [
+     "FAB 1",
+     "FAB1"
+    ]
+   },
+   {
+    "t": "Mean Machine (Wacky Races)",
+    "a": [
+     "Mean Machine"
+    ]
+   },
+   {
+    "t": "Wacky Races",
+    "a": []
+   },
+   {
+    "t": "Gadgetmobile",
+    "a": []
+   },
+   {
+    "t": "The Munster Koach",
+    "a": [
+     "Munster Koach"
+    ]
+   },
+   {
+    "t": "Mr. Bean's Mini",
+    "a": [
+     "Mr Bean's car"
+    ]
+   },
+   {
+    "t": "Eleanor (Gone in 60 Seconds)",
+    "a": [
+     "Eleanor"
+    ]
+   },
+   {
+    "t": "Greased Lightnin'",
+    "a": [
+     "Greased Lightning"
+    ]
+   },
+   {
+    "t": "Bluesmobile",
+    "a": []
+   },
+   {
+    "t": "Turbo Teen",
+    "a": []
+   },
+   {
+    "t": "Dick Dastardly",
+    "a": []
+   },
+   {
+    "t": "Gumball Rally",
+    "a": []
+   },
+   {
+    "t": "Mutt Cutts van",
+    "a": [
+     "Mutt Cutts"
+    ]
+   },
+   {
+    "t": "Speed Racer",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "ghibli",
+  "q": "Name a Studio Ghibli film or character",
+  "cat": "anime",
+  "level": 2,
+  "since": 8,
+  "items": [
+   {
+    "t": "Spirited Away",
+    "a": []
+   },
+   {
+    "t": "My Neighbor Totoro",
+    "a": [
+     "Totoro"
+    ]
+   },
+   {
+    "t": "Howl's Moving Castle (film)",
+    "a": [
+     "Howl's Moving Castle"
+    ]
+   },
+   {
+    "t": "Princess Mononoke",
+    "a": [
+     "Mononoke"
+    ]
+   },
+   {
+    "t": "Kiki's Delivery Service",
+    "a": [
+     "Kiki"
+    ]
+   },
+   {
+    "t": "Ponyo",
+    "a": []
+   },
+   {
+    "t": "Castle in the Sky",
+    "a": [
+     "Laputa"
+    ]
+   },
+   {
+    "t": "Nausicaä of the Valley of the Wind (film)",
+    "a": [
+     "Nausicaa",
+     "Nausicaä"
+    ]
+   },
+   {
+    "t": "Grave of the Fireflies",
+    "a": []
+   },
+   {
+    "t": "The Wind Rises",
+    "a": []
+   },
+   {
+    "t": "The Boy and the Heron",
+    "a": []
+   },
+   {
+    "t": "Porco Rosso",
+    "a": []
+   },
+   {
+    "t": "Whisper of the Heart",
+    "a": []
+   },
+   {
+    "t": "The Cat Returns",
+    "a": []
+   },
+   {
+    "t": "Arrietty",
+    "a": [
+     "The Secret World of Arrietty"
+    ]
+   },
+   {
+    "t": "When Marnie Was There",
+    "a": []
+   },
+   {
+    "t": "From Up on Poppy Hill",
+    "a": []
+   },
+   {
+    "t": "Tales from Earthsea (film)",
+    "a": [
+     "Tales from Earthsea"
+    ]
+   },
+   {
+    "t": "The Tale of the Princess Kaguya",
+    "a": [
+     "Princess Kaguya"
+    ]
+   },
+   {
+    "t": "Pom Poko",
+    "a": []
+   },
+   {
+    "t": "Only Yesterday (1991 film)",
+    "a": [
+     "Only Yesterday"
+    ]
+   },
+   {
+    "t": "My Neighbors the Yamadas",
+    "a": []
+   },
+   {
+    "t": "Ocean Waves (film)",
+    "a": [
+     "Ocean Waves"
+    ]
+   },
+   {
+    "t": "Earwig and the Witch",
+    "a": []
+   },
+   {
+    "t": "No-Face",
+    "a": [
+     "No Face",
+     "Kaonashi"
+    ]
+   },
+   {
+    "t": "Chihiro Ogino",
+    "a": [
+     "Chihiro",
+     "Sen"
+    ]
+   },
+   {
+    "t": "Haku (Spirited Away)",
+    "a": [
+     "Haku"
+    ]
+   },
+   {
+    "t": "Yubaba",
+    "a": []
+   },
+   {
+    "t": "Calcifer",
+    "a": []
+   },
+   {
+    "t": "Howl (character)",
+    "a": [
+     "Howl"
+    ]
+   },
+   {
+    "t": "Sophie Hatter",
+    "a": [
+     "Sophie"
+    ]
+   },
+   {
+    "t": "Catbus",
+    "a": [
+     "Cat Bus",
+     "Nekobasu"
+    ]
+   },
+   {
+    "t": "Jiji (Kiki's Delivery Service)",
+    "a": [
+     "Jiji"
+    ]
+   },
+   {
+    "t": "Satsuki and Mei",
+    "a": [
+     "Mei Kusakabe",
+     "Satsuki Kusakabe",
+     "Mei",
+     "Satsuki"
+    ]
+   },
+   {
+    "t": "San (Princess Mononoke)",
+    "a": [
+     "San"
+    ]
+   },
+   {
+    "t": "Ashitaka",
+    "a": []
+   },
+   {
+    "t": "Kodama (Princess Mononoke)",
+    "a": [
+     "Kodama"
+    ]
+   },
+   {
+    "t": "Soot sprites",
+    "a": [
+     "Susuwatari",
+     "Soot sprite"
+    ]
+   },
+   {
+    "t": "Turnip Head",
+    "a": []
+   },
+   {
+    "t": "Pazu",
+    "a": []
+   },
+   {
+    "t": "Sheeta",
+    "a": []
+   },
+   {
+    "t": "Baron Humbert von Gikkingen",
+    "a": [
+     "The Baron",
+     "Baron"
+    ]
+   },
+   {
+    "t": "Lady Eboshi",
+    "a": [
+     "Eboshi"
+    ]
+   },
+   {
+    "t": "Moro (Princess Mononoke)",
+    "a": [
+     "Moro"
+    ]
+   },
+   {
+    "t": "Kamaji",
+    "a": []
+   },
+   {
+    "t": "Lin (Spirited Away)",
+    "a": [
+     "Lin"
+    ]
+   },
+   {
+    "t": "Boh (Spirited Away)",
+    "a": [
+     "Boh"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mad-scientists",
+  "q": "Name a fictional mad scientist",
+  "cat": "kinds",
+  "level": 2,
+  "since": 8,
+  "items": [
+   {
+    "t": "Victor Frankenstein",
+    "a": [
+     "Dr. Frankenstein",
+     "Frankenstein",
+     "Doctor Frankenstein"
+    ]
+   },
+   {
+    "t": "Dr. Jekyll and Mr. Hyde (character)",
+    "a": [
+     "Dr Jekyll",
+     "Jekyll",
+     "Mr Hyde",
+     "Henry Jekyll"
+    ]
+   },
+   {
+    "t": "Emmett Brown",
+    "a": [
+     "Doc Brown",
+     "Doc"
+    ]
+   },
+   {
+    "t": "Rick Sanchez (Rick and Morty)",
+    "a": [
+     "Rick Sanchez",
+     "Rick"
+    ]
+   },
+   {
+    "t": "Dr. Heinz Doofenshmirtz",
+    "a": [
+     "Doofenshmirtz",
+     "Dr. Doofenshmirtz"
+    ]
+   },
+   {
+    "t": "Doctor Moreau",
+    "a": [
+     "Dr. Moreau",
+     "Dr Moreau"
+    ]
+   },
+   {
+    "t": "Dr. Evil",
+    "a": [
+     "Doctor Evil"
+    ]
+   },
+   {
+    "t": "Doctor Octopus",
+    "a": [
+     "Doc Ock",
+     "Otto Octavius"
+    ]
+   },
+   {
+    "t": "Dr. Robotnik",
+    "a": [
+     "Doctor Eggman",
+     "Eggman",
+     "Robotnik"
+    ]
+   },
+   {
+    "t": "Dexter (Dexter's Laboratory)",
+    "a": [
+     "Dexter"
+    ]
+   },
+   {
+    "t": "Professor Hubert Farnsworth",
+    "a": [
+     "Farnsworth",
+     "Professor Farnsworth"
+    ]
+   },
+   {
+    "t": "Dr. Frank-N-Furter",
+    "a": [
+     "Frank-N-Furter",
+     "Frank N Furter"
+    ]
+   },
+   {
+    "t": "Dr. Strangelove (character)",
+    "a": [
+     "Dr. Strangelove",
+     "Strangelove"
+    ]
+   },
+   {
+    "t": "Rotwang",
+    "a": []
+   },
+   {
+    "t": "Herbert West",
+    "a": [
+     "Re-Animator"
+    ]
+   },
+   {
+    "t": "The Invisible Man (character)",
+    "a": [
+     "Griffin",
+     "The Invisible Man"
+    ]
+   },
+   {
+    "t": "Doctor Wily",
+    "a": [
+     "Dr. Wily",
+     "Dr Wily"
+    ]
+   },
+   {
+    "t": "Dr. Nefario",
+    "a": [
+     "Nefario"
+    ]
+   },
+   {
+    "t": "Mojo Jojo",
+    "a": []
+   },
+   {
+    "t": "The Brain (Pinky and the Brain)",
+    "a": [
+     "The Brain",
+     "Brain",
+     "Pinky and the Brain"
+    ]
+   },
+   {
+    "t": "Dr. Zoidberg",
+    "a": []
+   },
+   {
+    "t": "Professor Utonium",
+    "a": [
+     "Utonium"
+    ]
+   },
+   {
+    "t": "Dr. Doom",
+    "a": [
+     "Doctor Doom"
+    ]
+   },
+   {
+    "t": "Lex Luthor",
+    "a": []
+   },
+   {
+    "t": "Seth Brundle",
+    "a": [
+     "The Fly",
+     "Brundlefly"
+    ]
+   },
+   {
+    "t": "Dr. Henry Pym",
+    "a": []
+   },
+   {
+    "t": "Dr. Curt Connors",
+    "a": [
+     "Curt Connors",
+     "The Lizard"
+    ]
+   },
+   {
+    "t": "Norman Osborn",
+    "a": [
+     "Green Goblin"
+    ]
+   },
+   {
+    "t": "Dr. Finkelstein",
+    "a": [
+     "Finkelstein"
+    ]
+   },
+   {
+    "t": "Flint Lockwood",
+    "a": []
+   },
+   {
+    "t": "Professor Calculus",
+    "a": [
+     "Cuthbert Calculus"
+    ]
+   },
+   {
+    "t": "Caractacus Potts",
+    "a": []
+   },
+   {
+    "t": "Wayne Szalinski",
+    "a": []
+   },
+   {
+    "t": "Dr. Victor Fries",
+    "a": [
+     "Mr. Freeze",
+     "Mr Freeze"
+    ]
+   },
+   {
+    "t": "Hugo Strange",
+    "a": []
+   },
+   {
+    "t": "Dr. Krieger",
+    "a": [
+     "Krieger"
+    ]
+   },
+   {
+    "t": "Doctor Caligari",
+    "a": [
+     "Dr Caligari"
+    ]
+   },
+   {
+    "t": "Dr. Totenkopf",
+    "a": []
+   },
+   {
+    "t": "Dr. Claw",
+    "a": []
+   },
+   {
+    "t": "Professor Branestawm",
+    "a": [
+     "Branestawm"
+    ]
+   },
+   {
+    "t": "Dr. Pretorius",
+    "a": []
+   },
+   {
+    "t": "Herbert West–Reanimator",
+    "a": []
+   },
+   {
+    "t": "Dr. Bombay",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kinds-wolves",
+  "q": "Name a fictional wolf",
+  "cat": "animals",
+  "level": 2,
+  "since": 8,
+  "items": [
+   {
+    "t": "Big Bad Wolf",
+    "a": [
+     "The Big Bad Wolf",
+     "Wolf"
+    ]
+   },
+   {
+    "t": "Akela (The Jungle Book)",
+    "a": [
+     "Akela"
+    ]
+   },
+   {
+    "t": "White Fang",
+    "a": []
+   },
+   {
+    "t": "Ghost (A Song of Ice and Fire)",
+    "a": [
+     "Ghost",
+     "Jon Snow's direwolf"
+    ]
+   },
+   {
+    "t": "Direwolf (A Song of Ice and Fire)",
+    "a": [
+     "Direwolves",
+     "Direwolf",
+     "Nymeria",
+     "Summer",
+     "Grey Wind",
+     "Lady",
+     "Shaggydog"
+    ]
+   },
+   {
+    "t": "Fenrir",
+    "a": [
+     "Fenris"
+    ]
+   },
+   {
+    "t": "Maugrim",
+    "a": []
+   },
+   {
+    "t": "Wolf (Little Red Riding Hood)",
+    "a": [
+     "Little Red Riding Hood wolf"
+    ]
+   },
+   {
+    "t": "Balto",
+    "a": []
+   },
+   {
+    "t": "Werewolf",
+    "a": [
+     "Werewolves"
+    ]
+   },
+   {
+    "t": "Remus Lupin",
+    "a": [
+     "Lupin"
+    ]
+   },
+   {
+    "t": "Fenrir Greyback",
+    "a": [
+     "Greyback"
+    ]
+   },
+   {
+    "t": "Raksha (The Jungle Book)",
+    "a": [
+     "Raksha"
+    ]
+   },
+   {
+    "t": "Mr. Wolf (The Bad Guys)",
+    "a": [
+     "Mr Wolf"
+    ]
+   },
+   {
+    "t": "Wolf (Wolfwalkers)",
+    "a": []
+   },
+   {
+    "t": "Wolfie (Wolfwalkers)",
+    "a": []
+   },
+   {
+    "t": "Gray Wolf (Wolf Children)",
+    "a": []
+   },
+   {
+    "t": "Wolf O'Donnell",
+    "a": []
+   },
+   {
+    "t": "Skoll and Hati",
+    "a": [
+     "Sköll",
+     "Hati"
+    ]
+   },
+   {
+    "t": "Sif (Dark Souls)",
+    "a": []
+   },
+   {
+    "t": "Wolf Link",
+    "a": []
+   },
+   {
+    "t": "Bigby Wolf",
+    "a": []
+   },
+   {
+    "t": "Wolf (Gladiators)",
+    "a": []
+   },
+   {
+    "t": "Wolf (Tom Kitten)",
+    "a": []
+   },
+   {
+    "t": "Ookami (Okami)",
+    "a": [
+     "Amaterasu"
+    ]
+   },
+   {
+    "t": "Kiba (Wolf's Rain)",
+    "a": [
+     "Kiba"
+    ]
+   },
+   {
+    "t": "Hector the Wolf",
+    "a": []
+   },
+   {
+    "t": "Wolf (Peter and the Wolf)",
+    "a": [
+     "Peter and the Wolf"
+    ]
+   },
+   {
+    "t": "Wolf (The Boy Who Cried Wolf)",
+    "a": [
+     "The Boy Who Cried Wolf"
+    ]
+   },
+   {
+    "t": "Wolf (The Three Little Pigs)",
+    "a": [
+     "The Three Little Pigs wolf"
+    ]
+   },
+   {
+    "t": "Lobo (wolf)",
+    "a": [
+     "Lobo the King of Currumpaw"
+    ]
+   },
+   {
+    "t": "Wolf Man (1941 film)",
+    "a": [
+     "The Wolf Man",
+     "Wolfman",
+     "Larry Talbot"
+    ]
+   },
+   {
+    "t": "Jacob Black",
+    "a": []
+   },
+   {
+    "t": "Gmork",
+    "a": []
+   },
+   {
+    "t": "Warg",
+    "a": [
+     "Wargs"
+    ]
+   },
+   {
+    "t": "Wolf's Rain",
+    "a": []
+   },
+   {
+    "t": "Hungry Wolf",
+    "a": []
+   },
+   {
+    "t": "Marrok",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kinds-snakes",
+  "q": "Name a fictional snake",
+  "cat": "animals",
+  "level": 2,
+  "since": 8,
+  "items": [
+   {
+    "t": "Kaa",
+    "a": []
+   },
+   {
+    "t": "Nagini",
+    "a": []
+   },
+   {
+    "t": "Basilisk (Harry Potter)",
+    "a": [
+     "Basilisk"
+    ]
+   },
+   {
+    "t": "Sir Hiss",
+    "a": [
+     "Hiss"
+    ]
+   },
+   {
+    "t": "Jörmungandr",
+    "a": [
+     "Jormungandr",
+     "Midgard Serpent",
+     "World Serpent"
+    ]
+   },
+   {
+    "t": "Nag and Nagaina",
+    "a": [
+     "Nag",
+     "Nagaina"
+    ]
+   },
+   {
+    "t": "Serpent (Bible)",
+    "a": [
+     "Serpent in the Garden of Eden",
+     "The Serpent"
+    ]
+   },
+   {
+    "t": "Medusa",
+    "a": []
+   },
+   {
+    "t": "Apep",
+    "a": [
+     "Apophis"
+    ]
+   },
+   {
+    "t": "Quetzalcoatl",
+    "a": []
+   },
+   {
+    "t": "Python (mythology)",
+    "a": [
+     "Python"
+    ]
+   },
+   {
+    "t": "Snake (Kung Fu Panda)",
+    "a": [
+     "Master Viper",
+     "Viper"
+    ]
+   },
+   {
+    "t": "Mr. Snake (The Bad Guys)",
+    "a": [
+     "Mr Snake"
+    ]
+   },
+   {
+    "t": "Slytherin",
+    "a": []
+   },
+   {
+    "t": "Rattlesnake Jake",
+    "a": [
+     "Jake"
+    ]
+   },
+   {
+    "t": "Trevor (The Gruffalo)",
+    "a": []
+   },
+   {
+    "t": "Snake (The Gruffalo)",
+    "a": []
+   },
+   {
+    "t": "Sid the Snake",
+    "a": []
+   },
+   {
+    "t": "Snake (The Little Prince)",
+    "a": []
+   },
+   {
+    "t": "Lernaean Hydra",
+    "a": [
+     "Hydra"
+    ]
+   },
+   {
+    "t": "Snake (Snakes on a Plane)",
+    "a": []
+   },
+   {
+    "t": "Sssnake",
+    "a": []
+   },
+   {
+    "t": "Orochimaru",
+    "a": []
+   },
+   {
+    "t": "Yamata no Orochi",
+    "a": [
+     "Orochi"
+    ]
+   },
+   {
+    "t": "Rainbow Serpent",
+    "a": []
+   },
+   {
+    "t": "Ouroboros",
+    "a": []
+   },
+   {
+    "t": "Ladon (mythology)",
+    "a": [
+     "Ladon"
+    ]
+   },
+   {
+    "t": "Snake Eyes",
+    "a": []
+   },
+   {
+    "t": "Viper (Kung Fu Panda)",
+    "a": []
+   },
+   {
+    "t": "Snake (Alice in Wonderland)",
+    "a": []
+   },
+   {
+    "t": "Serpentor",
+    "a": []
+   },
+   {
+    "t": "Anaconda (film)",
+    "a": [
+     "Anaconda"
+    ]
+   },
+   {
+    "t": "Snake Plissken",
+    "a": []
+   },
+   {
+    "t": "Rattlesnake (Rango)",
+    "a": []
+   },
+   {
+    "t": "Snake (Metal Gear)",
+    "a": [
+     "Solid Snake"
+    ]
+   },
+   {
+    "t": "Tamatoa",
+    "a": []
+   },
+   {
+    "t": "King Cobra (Marvel Comics)",
+    "a": []
+   },
+   {
+    "t": "Copperhead (comics)",
+    "a": []
+   },
+   {
+    "t": "The Serpent (Tolkien)",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kinds-dinosaurs",
+  "q": "Name a fictional dinosaur",
+  "cat": "creatures",
+  "level": 2,
+  "since": 8,
+  "items": [
+   {
+    "t": "Barney the Dinosaur",
+    "a": [
+     "Barney"
+    ]
+   },
+   {
+    "t": "Godzilla",
+    "a": []
+   },
+   {
+    "t": "Rex (Toy Story)",
+    "a": [
+     "Rex"
+    ]
+   },
+   {
+    "t": "Littlefoot",
+    "a": []
+   },
+   {
+    "t": "Dino (The Flintstones)",
+    "a": [
+     "Dino"
+    ]
+   },
+   {
+    "t": "Yoshi",
+    "a": []
+   },
+   {
+    "t": "Blue (Jurassic Park)",
+    "a": [
+     "Blue",
+     "Blue the raptor"
+    ]
+   },
+   {
+    "t": "Rexy (Jurassic Park)",
+    "a": [
+     "Rexy",
+     "The T. rex",
+     "T-Rex"
+    ]
+   },
+   {
+    "t": "Indominus rex",
+    "a": []
+   },
+   {
+    "t": "Cera (The Land Before Time)",
+    "a": [
+     "Cera"
+    ]
+   },
+   {
+    "t": "Ducky (The Land Before Time)",
+    "a": [
+     "Ducky"
+    ]
+   },
+   {
+    "t": "Petrie (The Land Before Time)",
+    "a": [
+     "Petrie"
+    ]
+   },
+   {
+    "t": "Spike (The Land Before Time)",
+    "a": [
+     "Spike"
+    ]
+   },
+   {
+    "t": "Sharptooth",
+    "a": []
+   },
+   {
+    "t": "Arlo (The Good Dinosaur)",
+    "a": [
+     "Arlo"
+    ]
+   },
+   {
+    "t": "Gertie the Dinosaur",
+    "a": [
+     "Gertie"
+    ]
+   },
+   {
+    "t": "Grimlock",
+    "a": [
+     "Dinobots",
+     "Dinobot"
+    ]
+   },
+   {
+    "t": "Reptar",
+    "a": []
+   },
+   {
+    "t": "Earl Sinclair",
+    "a": [
+     "Dinosaurs (TV series)",
+     "Baby Sinclair"
+    ]
+   },
+   {
+    "t": "Danny the Dinosaur",
+    "a": []
+   },
+   {
+    "t": "Harry and His Bucket Full of Dinosaurs",
+    "a": []
+   },
+   {
+    "t": "Gon (manga)",
+    "a": [
+     "Gon"
+    ]
+   },
+   {
+    "t": "Dinobot",
+    "a": []
+   },
+   {
+    "t": "Rexy the dinosaur",
+    "a": []
+   },
+   {
+    "t": "Aladar",
+    "a": []
+   },
+   {
+    "t": "Buck (Ice Age)",
+    "a": [
+     "Momma Dino"
+    ]
+   },
+   {
+    "t": "Rudy (Ice Age)",
+    "a": [
+     "Rudy"
+    ]
+   },
+   {
+    "t": "Chomp (Dinosaur Train)",
+    "a": []
+   },
+   {
+    "t": "Buddy (Dinosaur Train)",
+    "a": [
+     "Dinosaur Train"
+    ]
+   },
+   {
+    "t": "Gojira",
+    "a": []
+   },
+   {
+    "t": "Anguirus",
+    "a": []
+   },
+   {
+    "t": "Rodan",
+    "a": []
+   },
+   {
+    "t": "Mechagodzilla",
+    "a": []
+   },
+   {
+    "t": "Tiny (Dino-Riders)",
+    "a": []
+   },
+   {
+    "t": "Denver, the Last Dinosaur",
+    "a": [
+     "Denver"
+    ]
+   },
+   {
+    "t": "Cecil (Ice Age)",
+    "a": []
+   },
+   {
+    "t": "Ichy and Dil",
+    "a": []
+   },
+   {
+    "t": "Dinosaur (Night at the Museum)",
+    "a": [
+     "Rexy"
+    ]
+   },
+   {
+    "t": "Tyrannosaurus (Jurassic Park)",
+    "a": []
+   },
+   {
+    "t": "Spinosaurus (Jurassic Park)",
+    "a": []
+   },
+   {
+    "t": "Bowser",
+    "a": []
+   },
+   {
+    "t": "Agumon",
+    "a": []
+   },
+   {
+    "t": "Gigantosaurus (TV series)",
+    "a": [
+     "Giganto"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mr-men",
+  "q": "Name a Mr. Men or Little Miss character",
+  "cat": "kids",
+  "level": 2,
+  "since": 8,
+  "items": [
+   {
+    "t": "Mr. Tickle",
+    "a": [
+     "Mr Tickle"
+    ]
+   },
+   {
+    "t": "Mr. Happy",
+    "a": [
+     "Mr Happy"
+    ]
+   },
+   {
+    "t": "Mr. Bump",
+    "a": [
+     "Mr Bump"
+    ]
+   },
+   {
+    "t": "Mr. Greedy",
+    "a": [
+     "Mr Greedy"
+    ]
+   },
+   {
+    "t": "Mr. Messy",
+    "a": [
+     "Mr Messy"
+    ]
+   },
+   {
+    "t": "Mr. Strong",
+    "a": [
+     "Mr Strong"
+    ]
+   },
+   {
+    "t": "Mr. Grumpy",
+    "a": [
+     "Mr Grumpy"
+    ]
+   },
+   {
+    "t": "Mr. Silly",
+    "a": [
+     "Mr Silly"
+    ]
+   },
+   {
+    "t": "Mr. Nosey",
+    "a": [
+     "Mr Nosey"
+    ]
+   },
+   {
+    "t": "Mr. Lazy",
+    "a": [
+     "Mr Lazy"
+    ]
+   },
+   {
+    "t": "Mr. Funny",
+    "a": [
+     "Mr Funny"
+    ]
+   },
+   {
+    "t": "Mr. Small",
+    "a": [
+     "Mr Small"
+    ]
+   },
+   {
+    "t": "Mr. Tall",
+    "a": [
+     "Mr Tall"
+    ]
+   },
+   {
+    "t": "Mr. Bounce",
+    "a": [
+     "Mr Bounce"
+    ]
+   },
+   {
+    "t": "Mr. Rush",
+    "a": [
+     "Mr Rush"
+    ]
+   },
+   {
+    "t": "Mr. Noisy",
+    "a": [
+     "Mr Noisy"
+    ]
+   },
+   {
+    "t": "Mr. Clever",
+    "a": [
+     "Mr Clever"
+    ]
+   },
+   {
+    "t": "Mr. Muddle",
+    "a": [
+     "Mr Muddle"
+    ]
+   },
+   {
+    "t": "Mr. Worry",
+    "a": [
+     "Mr Worry"
+    ]
+   },
+   {
+    "t": "Mr. Mean",
+    "a": [
+     "Mr Mean"
+    ]
+   },
+   {
+    "t": "Mr. Chatterbox",
+    "a": [
+     "Mr Chatterbox"
+    ]
+   },
+   {
+    "t": "Mr. Sneeze",
+    "a": [
+     "Mr Sneeze"
+    ]
+   },
+   {
+    "t": "Mr. Snow",
+    "a": [
+     "Mr Snow"
+    ]
+   },
+   {
+    "t": "Mr. Topsy-Turvy",
+    "a": [
+     "Mr Topsy Turvy"
+    ]
+   },
+   {
+    "t": "Mr. Uppity",
+    "a": [
+     "Mr Uppity"
+    ]
+   },
+   {
+    "t": "Mr. Forgetful",
+    "a": [
+     "Mr Forgetful"
+    ]
+   },
+   {
+    "t": "Mr. Dizzy",
+    "a": [
+     "Mr Dizzy"
+    ]
+   },
+   {
+    "t": "Mr. Impossible",
+    "a": [
+     "Mr Impossible"
+    ]
+   },
+   {
+    "t": "Mr. Daydream",
+    "a": [
+     "Mr Daydream"
+    ]
+   },
+   {
+    "t": "Mr. Slow",
+    "a": [
+     "Mr Slow"
+    ]
+   },
+   {
+    "t": "Mr. Brave",
+    "a": [
+     "Mr Brave"
+    ]
+   },
+   {
+    "t": "Mr. Nobody",
+    "a": [
+     "Mr Nobody"
+    ]
+   },
+   {
+    "t": "Mr. Cheerful",
+    "a": [
+     "Mr Cheerful"
+    ]
+   },
+   {
+    "t": "Mr. Wrong",
+    "a": [
+     "Mr Wrong"
+    ]
+   },
+   {
+    "t": "Mr. Rude",
+    "a": [
+     "Mr Rude"
+    ]
+   },
+   {
+    "t": "Little Miss Sunshine",
+    "a": [
+     "Little Miss Sunshine"
+    ]
+   },
+   {
+    "t": "Little Miss Naughty",
+    "a": []
+   },
+   {
+    "t": "Little Miss Bossy",
+    "a": []
+   },
+   {
+    "t": "Little Miss Chatterbox",
+    "a": []
+   },
+   {
+    "t": "Little Miss Giggles",
+    "a": []
+   },
+   {
+    "t": "Little Miss Princess",
+    "a": []
+   },
+   {
+    "t": "Little Miss Scatterbrain",
+    "a": []
+   },
+   {
+    "t": "Little Miss Tiny",
+    "a": []
+   },
+   {
+    "t": "Little Miss Trouble",
+    "a": []
+   },
+   {
+    "t": "Little Miss Hug",
+    "a": []
+   },
+   {
+    "t": "Little Miss Splendid",
+    "a": []
+   },
+   {
+    "t": "Little Miss Magic",
+    "a": []
+   },
+   {
+    "t": "Little Miss Helpful",
+    "a": []
+   },
+   {
+    "t": "Little Miss Curious",
+    "a": []
+   },
+   {
+    "t": "Little Miss Brainy",
+    "a": []
+   },
+   {
+    "t": "Little Miss Late",
+    "a": []
+   },
+   {
+    "t": "Little Miss Shy",
+    "a": []
+   },
+   {
+    "t": "Little Miss Star",
+    "a": []
+   },
+   {
+    "t": "Little Miss Whoops",
+    "a": []
+   },
+   {
+    "t": "Little Miss Fun",
+    "a": []
+   },
+   {
+    "t": "Little Miss Wise",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "magic-spells",
+  "q": "Name a magic spell or magic word from a story",
+  "cat": "magic",
+  "level": 2,
+  "since": 8,
+  "items": [
+   {
+    "t": "Abracadabra",
+    "a": []
+   },
+   {
+    "t": "Expelliarmus",
+    "a": []
+   },
+   {
+    "t": "Wingardium Leviosa",
+    "a": [
+     "Wingardium Leviosa"
+    ]
+   },
+   {
+    "t": "Avada Kedavra",
+    "a": [
+     "Killing Curse"
+    ]
+   },
+   {
+    "t": "Expecto Patronum",
+    "a": [
+     "Patronus Charm"
+    ]
+   },
+   {
+    "t": "Alohomora",
+    "a": []
+   },
+   {
+    "t": "Lumos",
+    "a": [
+     "Lumos Maxima"
+    ]
+   },
+   {
+    "t": "Nox (spell)",
+    "a": [
+     "Nox"
+    ]
+   },
+   {
+    "t": "Accio",
+    "a": [
+     "Summoning Charm"
+    ]
+   },
+   {
+    "t": "Crucio",
+    "a": [
+     "Cruciatus Curse"
+    ]
+   },
+   {
+    "t": "Imperio",
+    "a": [
+     "Imperius Curse"
+    ]
+   },
+   {
+    "t": "Stupefy",
+    "a": [
+     "Stunning Spell"
+    ]
+   },
+   {
+    "t": "Obliviate",
+    "a": [
+     "Memory Charm"
+    ]
+   },
+   {
+    "t": "Sectumsempra",
+    "a": []
+   },
+   {
+    "t": "Riddikulus",
+    "a": []
+   },
+   {
+    "t": "Petrificus Totalus",
+    "a": [
+     "Full Body-Bind Curse"
+    ]
+   },
+   {
+    "t": "Expulso",
+    "a": []
+   },
+   {
+    "t": "Reparo",
+    "a": []
+   },
+   {
+    "t": "Episkey",
+    "a": []
+   },
+   {
+    "t": "Levicorpus",
+    "a": []
+   },
+   {
+    "t": "Morsmordre",
+    "a": []
+   },
+   {
+    "t": "Silencio",
+    "a": []
+   },
+   {
+    "t": "Protego",
+    "a": []
+   },
+   {
+    "t": "Open sesame",
+    "a": [
+     "Open Sesame"
+    ]
+   },
+   {
+    "t": "Bibbidi-Bobbidi-Boo",
+    "a": [
+     "Bibbidi Bobbidi Boo"
+    ]
+   },
+   {
+    "t": "Hocus pocus",
+    "a": [
+     "Hocus Pocus"
+    ]
+   },
+   {
+    "t": "Shazam (word)",
+    "a": [
+     "Shazam"
+    ]
+   },
+   {
+    "t": "Supercalifragilisticexpialidocious",
+    "a": []
+   },
+   {
+    "t": "Alakazam",
+    "a": []
+   },
+   {
+    "t": "Mellon (Tolkien)",
+    "a": [
+     "Mellon",
+     "Speak friend and enter"
+    ]
+   },
+   {
+    "t": "Klaatu barada nikto",
+    "a": []
+   },
+   {
+    "t": "Sim sala bim",
+    "a": []
+   },
+   {
+    "t": "Presto (magic word)",
+    "a": [
+     "Presto"
+    ]
+   },
+   {
+    "t": "Avada Kedavra curse",
+    "a": []
+   },
+   {
+    "t": "Bippity Boppity Boo",
+    "a": []
+   },
+   {
+    "t": "Hey presto",
+    "a": []
+   },
+   {
+    "t": "Mischief Managed",
+    "a": [
+     "Mischief managed",
+     "I solemnly swear that I am up to no good"
+    ]
+   },
+   {
+    "t": "Dracarys",
+    "a": []
+   },
+   {
+    "t": "Ex-ter-mi-nate",
+    "a": []
+   },
+   {
+    "t": "Fus Ro Dah",
+    "a": [
+     "Unrelenting Force"
+    ]
+   },
+   {
+    "t": "Hakuna matata",
+    "a": []
+   },
+   {
+    "t": "Aguamenti",
+    "a": []
+   },
+   {
+    "t": "Confundo",
+    "a": []
+   },
+   {
+    "t": "Incendio",
+    "a": []
+   },
+   {
+    "t": "Engorgio",
+    "a": []
+   },
+   {
+    "t": "Finite Incantatem",
+    "a": []
+   },
+   {
+    "t": "Sonorus",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kinds-foxes",
+  "q": "Name a fictional fox",
+  "cat": "animals",
+  "level": 2,
+  "since": 9,
+  "items": [
+   {
+    "t": "Fantastic Mr Fox",
+    "a": [
+     "Mr Fox",
+     "Mr. Fox"
+    ]
+   },
+   {
+    "t": "Robin Hood (Disney character)",
+    "a": [
+     "Robin Hood"
+    ]
+   },
+   {
+    "t": "Nick Wilde",
+    "a": [
+     "Nick"
+    ]
+   },
+   {
+    "t": "Tod (The Fox and the Hound)",
+    "a": [
+     "Tod"
+    ]
+   },
+   {
+    "t": "Swiper (Dora the Explorer)",
+    "a": [
+     "Swiper"
+    ]
+   },
+   {
+    "t": "Tails (Sonic the Hedgehog)",
+    "a": [
+     "Tails",
+     "Miles Prower"
+    ]
+   },
+   {
+    "t": "Foxy (Five Nights at Freddy's)",
+    "a": [
+     "Foxy"
+    ]
+   },
+   {
+    "t": "Br'er Fox",
+    "a": [
+     "Brer Fox"
+    ]
+   },
+   {
+    "t": "Basil Brush",
+    "a": []
+   },
+   {
+    "t": "Reynard",
+    "a": [
+     "Reynard the Fox"
+    ]
+   },
+   {
+    "t": "Kitsune",
+    "a": []
+   },
+   {
+    "t": "Kurama (Naruto)",
+    "a": [
+     "Kurama",
+     "Nine-Tailed Fox",
+     "Kyuubi"
+    ]
+   },
+   {
+    "t": "Vulpix",
+    "a": []
+   },
+   {
+    "t": "Ninetales",
+    "a": []
+   },
+   {
+    "t": "Fennekin",
+    "a": []
+   },
+   {
+    "t": "Zorua",
+    "a": []
+   },
+   {
+    "t": "Fox McCloud",
+    "a": [
+     "Fox McCloud",
+     "Star Fox"
+    ]
+   },
+   {
+    "t": "Mr. Tod",
+    "a": [
+     "Mr Tod"
+    ]
+   },
+   {
+    "t": "The Fox (The Little Prince)",
+    "a": []
+   },
+   {
+    "t": "Fox (Aesop)",
+    "a": [
+     "The Fox and the Grapes",
+     "The Fox and the Crow"
+    ]
+   },
+   {
+    "t": "Honest John (Pinocchio)",
+    "a": [
+     "Honest John"
+    ]
+   },
+   {
+    "t": "The Fox and the Cat",
+    "a": [
+     "The Fox"
+    ]
+   },
+   {
+    "t": "Foxy Loxy",
+    "a": [
+     "Foxy Woxy"
+    ]
+   },
+   {
+    "t": "Mrs. Fox (Fantastic Mr Fox)",
+    "a": [
+     "Mrs Fox",
+     "Felicity Fox"
+    ]
+   },
+   {
+    "t": "Ash Fox",
+    "a": []
+   },
+   {
+    "t": "Kristofferson Silverfox",
+    "a": []
+   },
+   {
+    "t": "Fox (Animals of Farthing Wood)",
+    "a": [
+     "Fox",
+     "Vixen"
+    ]
+   },
+   {
+    "t": "Tod Fox",
+    "a": []
+   },
+   {
+    "t": "Vixey",
+    "a": []
+   },
+   {
+    "t": "Gentleman fox (Jemima Puddle-Duck)",
+    "a": [
+     "Foxy-whiskered gentleman"
+    ]
+   },
+   {
+    "t": "Ahri",
+    "a": []
+   },
+   {
+    "t": "Krystal (Star Fox)",
+    "a": []
+   },
+   {
+    "t": "Ralph (Fox in Socks)",
+    "a": [
+     "Fox in Socks"
+    ]
+   },
+   {
+    "t": "Rosie's Walk",
+    "a": []
+   },
+   {
+    "t": "Foxglove",
+    "a": []
+   },
+   {
+    "t": "Russell (Fantastic Mr Fox)",
+    "a": []
+   },
+   {
+    "t": "Rebel (fox)",
+    "a": []
+   },
+   {
+    "t": "Inari Ōkami",
+    "a": [
+     "Inari"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kinds-frogs",
+  "q": "Name a fictional frog or toad",
+  "cat": "animals",
+  "level": 2,
+  "since": 9,
+  "items": [
+   {
+    "t": "Kermit the Frog",
+    "a": [
+     "Kermit"
+    ]
+   },
+   {
+    "t": "Mr. Toad",
+    "a": [
+     "Mr Toad",
+     "Toad of Toad Hall",
+     "Toad"
+    ]
+   },
+   {
+    "t": "Frog and Toad",
+    "a": [
+     "Frog",
+     "Toad"
+    ]
+   },
+   {
+    "t": "Tiana (Disney)",
+    "a": [
+     "Tiana"
+    ]
+   },
+   {
+    "t": "Prince Naveen",
+    "a": [
+     "Naveen"
+    ]
+   },
+   {
+    "t": "Frog Prince",
+    "a": [
+     "The Frog Prince"
+    ]
+   },
+   {
+    "t": "Mr. Jeremy Fisher",
+    "a": [
+     "Jeremy Fisher"
+    ]
+   },
+   {
+    "t": "Michigan J. Frog",
+    "a": []
+   },
+   {
+    "t": "Freddo Frog",
+    "a": [
+     "Freddo"
+    ]
+   },
+   {
+    "t": "Slippy Toad",
+    "a": []
+   },
+   {
+    "t": "Frogger",
+    "a": []
+   },
+   {
+    "t": "Pepe the Frog",
+    "a": []
+   },
+   {
+    "t": "Keroro",
+    "a": [
+     "Sergeant Frog"
+    ]
+   },
+   {
+    "t": "Toad (Nintendo)",
+    "a": [
+     "Toad"
+    ]
+   },
+   {
+    "t": "Frog (Chrono Trigger)",
+    "a": [
+     "Glenn"
+    ]
+   },
+   {
+    "t": "Ray (The Princess and the Frog)",
+    "a": []
+   },
+   {
+    "t": "Robin the Frog",
+    "a": [
+     "Robin"
+    ]
+   },
+   {
+    "t": "Hypnotoad",
+    "a": []
+   },
+   {
+    "t": "Wednesday (frog)",
+    "a": []
+   },
+   {
+    "t": "Jeremy Fisher",
+    "a": []
+   },
+   {
+    "t": "Hop-Frog",
+    "a": []
+   },
+   {
+    "t": "Flip the Frog",
+    "a": []
+   },
+   {
+    "t": "Crazy Frog",
+    "a": []
+   },
+   {
+    "t": "Budweiser Frogs",
+    "a": []
+   },
+   {
+    "t": "Mr. Frog (Wind in the Willows)",
+    "a": []
+   },
+   {
+    "t": "Frogs (Bible)",
+    "a": []
+   },
+   {
+    "t": "Hoppy (Cats & Dogs)",
+    "a": []
+   },
+   {
+    "t": "Tree frog (Zelda)",
+    "a": []
+   },
+   {
+    "t": "Gamabunta",
+    "a": []
+   },
+   {
+    "t": "Tsuyu Asui",
+    "a": [
+     "Froppy"
+    ]
+   },
+   {
+    "t": "Frog (Rugrats)",
+    "a": []
+   },
+   {
+    "t": "Hopsalot",
+    "a": []
+   },
+   {
+    "t": "The Frog Princess",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kinds-apes",
+  "q": "Name a fictional monkey or ape",
+  "cat": "animals",
+  "level": 2,
+  "since": 9,
+  "items": [
+   {
+    "t": "King Kong",
+    "a": [
+     "Kong"
+    ]
+   },
+   {
+    "t": "Curious George",
+    "a": [
+     "George"
+    ]
+   },
+   {
+    "t": "Donkey Kong",
+    "a": []
+   },
+   {
+    "t": "Diddy Kong",
+    "a": []
+   },
+   {
+    "t": "Rafiki",
+    "a": []
+   },
+   {
+    "t": "Abu (Aladdin)",
+    "a": [
+     "Abu"
+    ]
+   },
+   {
+    "t": "King Louie",
+    "a": []
+   },
+   {
+    "t": "Caesar (Planet of the Apes)",
+    "a": [
+     "Caesar"
+    ]
+   },
+   {
+    "t": "Sun Wukong",
+    "a": [
+     "Monkey King",
+     "The Monkey King",
+     "Monkey"
+    ]
+   },
+   {
+    "t": "Boots (Dora the Explorer)",
+    "a": [
+     "Boots"
+    ]
+   },
+   {
+    "t": "Grape Ape",
+    "a": []
+   },
+   {
+    "t": "Magilla Gorilla",
+    "a": []
+   },
+   {
+    "t": "Bubbles (chimpanzee)",
+    "a": []
+   },
+   {
+    "t": "Marcel (Friends)",
+    "a": [
+     "Marcel"
+    ]
+   },
+   {
+    "t": "Gorilla Grodd",
+    "a": [
+     "Grodd"
+    ]
+   },
+   {
+    "t": "Cornelius (Planet of the Apes)",
+    "a": [
+     "Cornelius"
+    ]
+   },
+   {
+    "t": "Zira (Planet of the Apes)",
+    "a": [
+     "Zira"
+    ]
+   },
+   {
+    "t": "Dr. Zaius",
+    "a": [
+     "Zaius"
+    ]
+   },
+   {
+    "t": "Kerchak",
+    "a": []
+   },
+   {
+    "t": "Terk",
+    "a": []
+   },
+   {
+    "t": "Kala (Tarzan)",
+    "a": [
+     "Kala"
+    ]
+   },
+   {
+    "t": "Monkey (Journey to the West)",
+    "a": []
+   },
+   {
+    "t": "Mighty Joe Young",
+    "a": []
+   },
+   {
+    "t": "Cheeta",
+    "a": [
+     "Cheetah",
+     "Tarzan's chimp"
+    ]
+   },
+   {
+    "t": "Jack the Monkey",
+    "a": [
+     "Jack"
+    ]
+   },
+   {
+    "t": "Mr. Teeny",
+    "a": []
+   },
+   {
+    "t": "Bonzo (Bedtime for Bonzo)",
+    "a": [
+     "Bonzo"
+    ]
+   },
+   {
+    "t": "Spank (Hello Kitty)",
+    "a": []
+   },
+   {
+    "t": "Ham (chimpanzee)",
+    "a": []
+   },
+   {
+    "t": "Koba (Planet of the Apes)",
+    "a": [
+     "Koba"
+    ]
+   },
+   {
+    "t": "Maurice (Planet of the Apes)",
+    "a": [
+     "Maurice"
+    ]
+   },
+   {
+    "t": "Mankey",
+    "a": []
+   },
+   {
+    "t": "Aipom",
+    "a": []
+   },
+   {
+    "t": "Bananas in Pyjamas",
+    "a": []
+   },
+   {
+    "t": "Monkey D. Luffy",
+    "a": []
+   },
+   {
+    "t": "Funky Kong",
+    "a": []
+   },
+   {
+    "t": "Cranky Kong",
+    "a": []
+   },
+   {
+    "t": "Monsieur Mallah",
+    "a": []
+   },
+   {
+    "t": "Sun Wukong (Journey to the West)",
+    "a": []
+   },
+   {
+    "t": "Hanuman",
+    "a": []
+   },
+   {
+    "t": "Dodger (Monkey)",
+    "a": []
+   },
+   {
+    "t": "Ai Ai",
+    "a": [
+     "AiAi"
+    ]
+   },
+   {
+    "t": "Mr. Bubbles",
+    "a": []
+   },
+   {
+    "t": "Darwin (The Wild Thornberrys)",
+    "a": [
+     "Darwin"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kinds-giants",
+  "q": "Name a fictional giant",
+  "cat": "spooky",
+  "level": 2,
+  "since": 9,
+  "items": [
+   {
+    "t": "The BFG",
+    "a": [
+     "BFG",
+     "Big Friendly Giant"
+    ]
+   },
+   {
+    "t": "Rubeus Hagrid",
+    "a": [
+     "Hagrid"
+    ]
+   },
+   {
+    "t": "Grawp",
+    "a": []
+   },
+   {
+    "t": "Goliath",
+    "a": []
+   },
+   {
+    "t": "Polyphemus",
+    "a": [
+     "Cyclops"
+    ]
+   },
+   {
+    "t": "Paul Bunyan",
+    "a": []
+   },
+   {
+    "t": "Giant (Jack and the Beanstalk)",
+    "a": [
+     "Jack and the Beanstalk giant",
+     "Fee-fi-fo-fum",
+     "The Giant"
+    ]
+   },
+   {
+    "t": "The Iron Giant",
+    "a": [
+     "Iron Giant"
+    ]
+   },
+   {
+    "t": "Ymir",
+    "a": []
+   },
+   {
+    "t": "Frost giant",
+    "a": [
+     "Frost Giants",
+     "Jötunn"
+    ]
+   },
+   {
+    "t": "Gargantua",
+    "a": [
+     "Gargantua and Pantagruel",
+     "Pantagruel"
+    ]
+   },
+   {
+    "t": "Fleshlumpeater",
+    "a": []
+   },
+   {
+    "t": "Bloodbottler",
+    "a": []
+   },
+   {
+    "t": "Fezzik",
+    "a": []
+   },
+   {
+    "t": "Giant Despair",
+    "a": []
+   },
+   {
+    "t": "Selfish Giant",
+    "a": [
+     "The Selfish Giant"
+    ]
+   },
+   {
+    "t": "Atlas (mythology)",
+    "a": [
+     "Atlas"
+    ]
+   },
+   {
+    "t": "Titan (mythology)",
+    "a": [
+     "Titans"
+    ]
+   },
+   {
+    "t": "Colossal Titan",
+    "a": [
+     "Titans (Attack on Titan)"
+    ]
+   },
+   {
+    "t": "Giant-Man",
+    "a": [
+     "Goliath (Marvel)"
+    ]
+   },
+   {
+    "t": "Ent",
+    "a": [
+     "Ents",
+     "Treebeard"
+    ]
+   },
+   {
+    "t": "Brobdingnag",
+    "a": [
+     "Brobdingnagians",
+     "Glumdalclitch"
+    ]
+   },
+   {
+    "t": "Fionn mac Cumhaill",
+    "a": [
+     "Finn McCool"
+    ]
+   },
+   {
+    "t": "Bran the Blessed",
+    "a": []
+   },
+   {
+    "t": "Gog and Magog",
+    "a": []
+   },
+   {
+    "t": "Cormoran (giant)",
+    "a": [
+     "Cormoran"
+    ]
+   },
+   {
+    "t": "Giant (Narnia)",
+    "a": [
+     "Rumblebuffin",
+     "Giant Rumblebuffin"
+    ]
+   },
+   {
+    "t": "Orgoglio",
+    "a": []
+   },
+   {
+    "t": "Hrungnir",
+    "a": []
+   },
+   {
+    "t": "Surtr",
+    "a": []
+   },
+   {
+    "t": "Thrym",
+    "a": []
+   },
+   {
+    "t": "Gigantes",
+    "a": [
+     "Giants"
+    ]
+   },
+   {
+    "t": "Antaeus",
+    "a": []
+   },
+   {
+    "t": "Talos",
+    "a": []
+   },
+   {
+    "t": "Giant (Dungeons & Dragons)",
+    "a": []
+   },
+   {
+    "t": "Stone giants (The Hobbit)",
+    "a": [
+     "Stone giants",
+     "Stone Giant"
+    ]
+   },
+   {
+    "t": "Gentle Giant",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "fairytale-villains",
+  "q": "Name a fairy-tale villain",
+  "cat": "fairytale",
+  "level": 2,
+  "since": 9,
+  "items": [
+   {
+    "t": "Evil Queen (Snow White)",
+    "a": [
+     "Evil Queen",
+     "Wicked Queen",
+     "Queen Grimhilde",
+     "Snow White's stepmother"
+    ]
+   },
+   {
+    "t": "Lady Tremaine",
+    "a": [
+     "Wicked stepmother",
+     "Cinderella's stepmother",
+     "Stepmother"
+    ]
+   },
+   {
+    "t": "Ugly Stepsisters",
+    "a": [
+     "Stepsisters",
+     "Anastasia and Drizella",
+     "Drizella",
+     "Anastasia Tremaine"
+    ]
+   },
+   {
+    "t": "Rumpelstiltskin",
+    "a": []
+   },
+   {
+    "t": "Witch (Hansel and Gretel)",
+    "a": [
+     "Gingerbread witch",
+     "The Witch"
+    ]
+   },
+   {
+    "t": "Maleficent",
+    "a": [
+     "Wicked fairy",
+     "Evil fairy"
+    ]
+   },
+   {
+    "t": "Ursula (The Little Mermaid)",
+    "a": [
+     "Ursula",
+     "Sea Witch",
+     "The Sea Witch"
+    ]
+   },
+   {
+    "t": "Snow Queen",
+    "a": [
+     "The Snow Queen"
+    ]
+   },
+   {
+    "t": "Bluebeard",
+    "a": []
+   },
+   {
+    "t": "Mother Gothel",
+    "a": [
+     "Gothel",
+     "Dame Gothel",
+     "Enchantress (Rapunzel)"
+    ]
+   },
+   {
+    "t": "Troll (Three Billy Goats Gruff)",
+    "a": [
+     "The Troll",
+     "Troll under the bridge"
+    ]
+   },
+   {
+    "t": "Baba Yaga",
+    "a": []
+   },
+   {
+    "t": "Koschei",
+    "a": [
+     "Koschei the Deathless"
+    ]
+   },
+   {
+    "t": "Pied Piper of Hamelin",
+    "a": [
+     "Pied Piper"
+    ]
+   },
+   {
+    "t": "Gaston (Beauty and the Beast)",
+    "a": [
+     "Gaston"
+    ]
+   },
+   {
+    "t": "Ogre (Puss in Boots)",
+    "a": [
+     "The Ogre"
+    ]
+   },
+   {
+    "t": "Fox (Gingerbread Man)",
+    "a": [
+     "The Fox"
+    ]
+   },
+   {
+    "t": "Lord Farquaad",
+    "a": [
+     "Farquaad"
+    ]
+   },
+   {
+    "t": "Fairy Godmother (Shrek)",
+    "a": []
+   },
+   {
+    "t": "Mr. Fox (fairy tale)",
+    "a": [
+     "Mr Fox"
+    ]
+   },
+   {
+    "t": "The Sea Witch (Andersen)",
+    "a": []
+   },
+   {
+    "t": "The Robber Bridegroom",
+    "a": []
+   },
+   {
+    "t": "Ogre (Hop-o'-My-Thumb)",
+    "a": []
+   },
+   {
+    "t": "Tom Thumb's ogre",
+    "a": []
+   },
+   {
+    "t": "Evil stepmother",
+    "a": []
+   },
+   {
+    "t": "Prince Hans",
+    "a": [
+     "Hans"
+    ]
+   },
+   {
+    "t": "Morgan le Fay",
+    "a": []
+   },
+   {
+    "t": "Carabosse",
+    "a": []
+   },
+   {
+    "t": "Dragon (Saint George)",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "thomas-chars",
+  "q": "Name a Thomas the Tank Engine character",
+  "cat": "kids",
+  "level": 2,
+  "since": 9,
+  "items": [
+   {
+    "t": "Thomas the Tank Engine",
+    "a": [
+     "Thomas"
+    ]
+   },
+   {
+    "t": "Percy the Small Engine",
+    "a": [
+     "Percy"
+    ]
+   },
+   {
+    "t": "Gordon the Big Engine",
+    "a": [
+     "Gordon"
+    ]
+   },
+   {
+    "t": "James the Red Engine",
+    "a": [
+     "James"
+    ]
+   },
+   {
+    "t": "Henry the Green Engine",
+    "a": [
+     "Henry"
+    ]
+   },
+   {
+    "t": "Edward the Blue Engine",
+    "a": [
+     "Edward"
+    ]
+   },
+   {
+    "t": "Toby the Tram Engine",
+    "a": [
+     "Toby"
+    ]
+   },
+   {
+    "t": "Emily (Thomas & Friends)",
+    "a": [
+     "Emily"
+    ]
+   },
+   {
+    "t": "The Fat Controller",
+    "a": [
+     "Sir Topham Hatt",
+     "Fat Controller"
+    ]
+   },
+   {
+    "t": "Diesel (Thomas & Friends)",
+    "a": [
+     "Diesel"
+    ]
+   },
+   {
+    "t": "Annie and Clarabel",
+    "a": [
+     "Annie",
+     "Clarabel"
+    ]
+   },
+   {
+    "t": "Bertie the Bus",
+    "a": [
+     "Bertie"
+    ]
+   },
+   {
+    "t": "Harold the Helicopter",
+    "a": [
+     "Harold"
+    ]
+   },
+   {
+    "t": "Cranky the Crane",
+    "a": [
+     "Cranky"
+    ]
+   },
+   {
+    "t": "Troublesome Trucks",
+    "a": []
+   },
+   {
+    "t": "Duck the Great Western Engine",
+    "a": [
+     "Duck"
+    ]
+   },
+   {
+    "t": "Oliver the Western Engine",
+    "a": [
+     "Oliver"
+    ]
+   },
+   {
+    "t": "Bill and Ben (Thomas & Friends)",
+    "a": [
+     "Bill and Ben"
+    ]
+   },
+   {
+    "t": "Donald and Douglas",
+    "a": [
+     "Donald",
+     "Douglas"
+    ]
+   },
+   {
+    "t": "Spencer (Thomas & Friends)",
+    "a": [
+     "Spencer"
+    ]
+   },
+   {
+    "t": "Hiro (Thomas & Friends)",
+    "a": [
+     "Hiro"
+    ]
+   },
+   {
+    "t": "Rosie (Thomas & Friends)",
+    "a": [
+     "Rosie"
+    ]
+   },
+   {
+    "t": "Lady (Thomas & Friends)",
+    "a": [
+     "Lady"
+    ]
+   },
+   {
+    "t": "Mavis (Thomas & Friends)",
+    "a": [
+     "Mavis"
+    ]
+   },
+   {
+    "t": "Daisy (Thomas & Friends)",
+    "a": [
+     "Daisy"
+    ]
+   },
+   {
+    "t": "BoCo",
+    "a": []
+   },
+   {
+    "t": "Terence the Tractor",
+    "a": [
+     "Terence"
+    ]
+   },
+   {
+    "t": "Trevor the Traction Engine",
+    "a": [
+     "Trevor"
+    ]
+   },
+   {
+    "t": "Salty (Thomas & Friends)",
+    "a": [
+     "Salty"
+    ]
+   },
+   {
+    "t": "Diesel 10",
+    "a": []
+   },
+   {
+    "t": "Arry and Bert",
+    "a": []
+   },
+   {
+    "t": "Mighty Mac",
+    "a": []
+   },
+   {
+    "t": "Skarloey",
+    "a": []
+   },
+   {
+    "t": "Rheneas",
+    "a": []
+   },
+   {
+    "t": "Sir Handel",
+    "a": []
+   },
+   {
+    "t": "Peter Sam",
+    "a": []
+   },
+   {
+    "t": "Rusty (Thomas & Friends)",
+    "a": [
+     "Rusty"
+    ]
+   },
+   {
+    "t": "Duncan (Thomas & Friends)",
+    "a": [
+     "Duncan"
+    ]
+   },
+   {
+    "t": "Bulgy",
+    "a": []
+   },
+   {
+    "t": "Hector (Thomas & Friends)",
+    "a": []
+   },
+   {
+    "t": "Nia (Thomas & Friends)",
+    "a": [
+     "Nia"
+    ]
+   },
+   {
+    "t": "Rebecca (Thomas & Friends)",
+    "a": [
+     "Rebecca"
+    ]
+   },
+   {
+    "t": "Flying Scotsman",
+    "a": []
+   },
+   {
+    "t": "Stepney",
+    "a": []
+   },
+   {
+    "t": "Murdoch (Thomas & Friends)",
+    "a": []
+   },
+   {
+    "t": "Victor (Thomas & Friends)",
+    "a": []
+   },
+   {
+    "t": "Kevin (Thomas & Friends)",
+    "a": []
+   },
+   {
+    "t": "Hank (Thomas & Friends)",
+    "a": []
+   },
+   {
+    "t": "Belle (Thomas & Friends)",
+    "a": []
+   },
+   {
+    "t": "Charlie (Thomas & Friends)",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "startrek-chars",
+  "q": "Name a Star Trek character",
+  "cat": "trek",
+  "level": 2,
+  "since": 9,
+  "items": [
+   {
+    "t": "James T. Kirk",
+    "a": [
+     "Captain Kirk",
+     "Kirk"
+    ]
+   },
+   {
+    "t": "Spock",
+    "a": [
+     "Mr. Spock",
+     "Mr Spock"
+    ]
+   },
+   {
+    "t": "Leonard McCoy",
+    "a": [
+     "Bones",
+     "Dr. McCoy",
+     "McCoy"
+    ]
+   },
+   {
+    "t": "Montgomery Scott",
+    "a": [
+     "Scotty"
+    ]
+   },
+   {
+    "t": "Nyota Uhura",
+    "a": [
+     "Uhura"
+    ]
+   },
+   {
+    "t": "Hikaru Sulu",
+    "a": [
+     "Sulu"
+    ]
+   },
+   {
+    "t": "Pavel Chekov",
+    "a": [
+     "Chekov"
+    ]
+   },
+   {
+    "t": "Jean-Luc Picard",
+    "a": [
+     "Captain Picard",
+     "Picard"
+    ]
+   },
+   {
+    "t": "Data (Star Trek)",
+    "a": [
+     "Data",
+     "Lieutenant Commander Data"
+    ]
+   },
+   {
+    "t": "William Riker",
+    "a": [
+     "Riker",
+     "Number One"
+    ]
+   },
+   {
+    "t": "Worf",
+    "a": []
+   },
+   {
+    "t": "Geordi La Forge",
+    "a": [
+     "Geordi",
+     "La Forge"
+    ]
+   },
+   {
+    "t": "Deanna Troi",
+    "a": [
+     "Troi"
+    ]
+   },
+   {
+    "t": "Beverly Crusher",
+    "a": [
+     "Dr. Crusher"
+    ]
+   },
+   {
+    "t": "Wesley Crusher",
+    "a": [
+     "Wesley"
+    ]
+   },
+   {
+    "t": "Q (Star Trek)",
+    "a": [
+     "Q"
+    ]
+   },
+   {
+    "t": "Borg",
+    "a": [
+     "The Borg"
+    ]
+   },
+   {
+    "t": "Borg Queen",
+    "a": []
+   },
+   {
+    "t": "Locutus",
+    "a": []
+   },
+   {
+    "t": "Seven of Nine",
+    "a": []
+   },
+   {
+    "t": "Kathryn Janeway",
+    "a": [
+     "Captain Janeway",
+     "Janeway"
+    ]
+   },
+   {
+    "t": "The Doctor (Star Trek: Voyager)",
+    "a": [
+     "The Doctor",
+     "EMH"
+    ]
+   },
+   {
+    "t": "Benjamin Sisko",
+    "a": [
+     "Sisko",
+     "Captain Sisko"
+    ]
+   },
+   {
+    "t": "Quark (Star Trek)",
+    "a": [
+     "Quark"
+    ]
+   },
+   {
+    "t": "Odo (Star Trek)",
+    "a": [
+     "Odo"
+    ]
+   },
+   {
+    "t": "Kira Nerys",
+    "a": [
+     "Kira"
+    ]
+   },
+   {
+    "t": "Jadzia Dax",
+    "a": [
+     "Dax"
+    ]
+   },
+   {
+    "t": "Khan Noonien Singh",
+    "a": [
+     "Khan"
+    ]
+   },
+   {
+    "t": "Guinan",
+    "a": []
+   },
+   {
+    "t": "Tribble",
+    "a": [
+     "Tribbles"
+    ]
+   },
+   {
+    "t": "Gul Dukat",
+    "a": [
+     "Dukat"
+    ]
+   },
+   {
+    "t": "Jonathan Archer",
+    "a": [
+     "Captain Archer",
+     "Archer"
+    ]
+   },
+   {
+    "t": "T'Pol",
+    "a": []
+   },
+   {
+    "t": "Michael Burnham",
+    "a": [
+     "Burnham"
+    ]
+   },
+   {
+    "t": "Christopher Pike",
+    "a": [
+     "Captain Pike",
+     "Pike"
+    ]
+   },
+   {
+    "t": "Neelix",
+    "a": []
+   },
+   {
+    "t": "Tuvok",
+    "a": []
+   },
+   {
+    "t": "Tom Paris",
+    "a": []
+   },
+   {
+    "t": "B'Elanna Torres",
+    "a": []
+   },
+   {
+    "t": "Harry Kim",
+    "a": []
+   },
+   {
+    "t": "Chakotay",
+    "a": []
+   },
+   {
+    "t": "Miles O'Brien (Star Trek)",
+    "a": [
+     "Miles O'Brien",
+     "O'Brien"
+    ]
+   },
+   {
+    "t": "Julian Bashir",
+    "a": [
+     "Bashir"
+    ]
+   },
+   {
+    "t": "Garak",
+    "a": [
+     "Elim Garak"
+    ]
+   },
+   {
+    "t": "Lwaxana Troi",
+    "a": []
+   },
+   {
+    "t": "Tasha Yar",
+    "a": []
+   },
+   {
+    "t": "Reginald Barclay",
+    "a": [
+     "Barclay"
+    ]
+   },
+   {
+    "t": "Sarek",
+    "a": []
+   },
+   {
+    "t": "Christine Chapel",
+    "a": []
+   },
+   {
+    "t": "Saru (Star Trek)",
+    "a": [
+     "Saru"
+    ]
+   },
+   {
+    "t": "Lore (Star Trek)",
+    "a": [
+     "Lore"
+    ]
+   },
+   {
+    "t": "Gowron",
+    "a": []
+   },
+   {
+    "t": "Martok",
+    "a": []
+   },
+   {
+    "t": "Hugh (Star Trek)",
+    "a": []
+   },
+   {
+    "t": "Nero (Star Trek)",
+    "a": []
+   }
+  ]
+ }
+]
