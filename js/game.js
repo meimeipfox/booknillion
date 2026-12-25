@@ -36,7 +36,7 @@
     (k.length >= 5 && n.startsWith(k + ' ')) || (n.length >= 8 && n.split(' ').length >= 2 && k.startsWith(n + ' '));
 
   // Answer lists are built offline (tools/answers/build.mjs) and loaded only for the prompts being played.
-  const ANS_V = '9';
+  const ANS_V = '10';
   const loading = {};
   function loadList(p) {
     if (p.list) return Promise.resolve();
