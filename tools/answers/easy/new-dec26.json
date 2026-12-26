@@ -6066,7 +6066,10 @@
     "t": "Mr. Burns",
     "a": [
      "Montgomery Burns",
-     "Mr Burns"
+     "Mr Burns",
+     "Charles Montgomery Burns",
+     "Monty Burns",
+     "C. Montgomery Burns"
     ]
    },
    {
@@ -6396,7 +6399,9 @@
     "t": "Mr. Krabs",
     "a": [
      "Eugene Krabs",
-     "Mr Krabs"
+     "Mr Krabs",
+     "Eugene H. Krabs",
+     "Eugene Harold Krabs"
     ]
    },
    {

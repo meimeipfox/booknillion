@@ -1303,5 +1303,229 @@ window.PROMPTS = [
   "q": "Name a planet, moon or constellation named after a figure from mythology",
   "pool": "sequel",
   "cat": "myth"
+ },
+ {
+  "id": "pixar-chars",
+  "q": "Name a Pixar character",
+  "pool": "daily",
+  "cat": "pixar",
+  "since": 8
+ },
+ {
+  "id": "starwars-chars",
+  "q": "Name a Star Wars character",
+  "pool": "daily",
+  "cat": "starwars",
+  "since": 8
+ },
+ {
+  "id": "pokemon",
+  "q": "Name a Pokémon",
+  "pool": "daily",
+  "cat": "games",
+  "since": 8
+ },
+ {
+  "id": "simpsons-chars",
+  "q": "Name a character from The Simpsons",
+  "pool": "daily",
+  "cat": "cartoons",
+  "since": 8
+ },
+ {
+  "id": "spongebob-chars",
+  "q": "Name a SpongeBob SquarePants character",
+  "pool": "daily",
+  "cat": "spongebob",
+  "since": 8
+ },
+ {
+  "id": "looney-tunes",
+  "q": "Name a Looney Tunes character",
+  "pool": "daily",
+  "cat": "looney",
+  "since": 8
+ },
+ {
+  "id": "scooby-doo",
+  "q": "Name a Scooby-Doo character",
+  "pool": "daily",
+  "cat": "scooby",
+  "since": 8
+ },
+ {
+  "id": "muppets",
+  "q": "Name a Muppet or Sesame Street character",
+  "pool": "daily",
+  "cat": "muppets",
+  "since": 8
+ },
+ {
+  "id": "kinds-ducks",
+  "q": "Name a fictional duck",
+  "pool": "daily",
+  "cat": "animals",
+  "since": 8
+ },
+ {
+  "id": "kinds-lions",
+  "q": "Name a fictional lion",
+  "pool": "daily",
+  "cat": "animals",
+  "since": 8
+ },
+ {
+  "id": "kinds-elephants",
+  "q": "Name a fictional elephant",
+  "pool": "daily",
+  "cat": "animals",
+  "since": 8
+ },
+ {
+  "id": "kinds-owls",
+  "q": "Name a fictional owl",
+  "pool": "daily",
+  "cat": "animals",
+  "since": 8
+ },
+ {
+  "id": "kinds-aliens",
+  "q": "Name a famous fictional alien",
+  "pool": "daily",
+  "cat": "screen",
+  "since": 8
+ },
+ {
+  "id": "kinds-cars",
+  "q": "Name a famous fictional car",
+  "pool": "daily",
+  "cat": "screen",
+  "since": 8
+ },
+ {
+  "id": "ghibli",
+  "q": "Name a Studio Ghibli film or character",
+  "pool": "sequel",
+  "cat": "anime",
+  "since": 8
+ },
+ {
+  "id": "mad-scientists",
+  "q": "Name a fictional mad scientist",
+  "pool": "sequel",
+  "cat": "kinds",
+  "since": 8
+ },
+ {
+  "id": "kinds-wolves",
+  "q": "Name a fictional wolf",
+  "pool": "sequel",
+  "cat": "animals",
+  "since": 8
+ },
+ {
+  "id": "kinds-snakes",
+  "q": "Name a fictional snake",
+  "pool": "sequel",
+  "cat": "animals",
+  "since": 8
+ },
+ {
+  "id": "kinds-dinosaurs",
+  "q": "Name a fictional dinosaur",
+  "pool": "sequel",
+  "cat": "creatures",
+  "since": 8
+ },
+ {
+  "id": "mr-men",
+  "q": "Name a Mr. Men or Little Miss character",
+  "pool": "sequel",
+  "cat": "kids",
+  "since": 8
+ },
+ {
+  "id": "magic-spells",
+  "q": "Name a magic spell or magic word from a story",
+  "pool": "sequel",
+  "cat": "magic",
+  "since": 8
+ },
+ {
+  "id": "kinds-foxes",
+  "q": "Name a fictional fox",
+  "pool": "sequel",
+  "cat": "animals",
+  "since": 9
+ },
+ {
+  "id": "kinds-frogs",
+  "q": "Name a fictional frog or toad",
+  "pool": "sequel",
+  "cat": "animals",
+  "since": 9
+ },
+ {
+  "id": "kinds-apes",
+  "q": "Name a fictional monkey or ape",
+  "pool": "sequel",
+  "cat": "animals",
+  "since": 9
+ },
+ {
+  "id": "kinds-giants",
+  "q": "Name a fictional giant",
+  "pool": "sequel",
+  "cat": "spooky",
+  "since": 9
+ },
+ {
+  "id": "fairytale-villains",
+  "q": "Name a fairy-tale villain",
+  "pool": "sequel",
+  "cat": "fairytale",
+  "since": 9
+ },
+ {
+  "id": "thomas-chars",
+  "q": "Name a Thomas the Tank Engine character",
+  "pool": "sequel",
+  "cat": "kids",
+  "since": 9
+ },
+ {
+  "id": "startrek-chars",
+  "q": "Name a Star Trek character",
+  "pool": "sequel",
+  "cat": "trek",
+  "since": 9
+ },
+ {
+  "id": "stranger-things-chars",
+  "q": "Name a Stranger Things character",
+  "pool": "daily",
+  "cat": "tv",
+  "since": 8
+ },
+ {
+  "id": "mario-chars",
+  "q": "Name a Super Mario character",
+  "pool": "daily",
+  "cat": "games",
+  "since": 8
+ },
+ {
+  "id": "friends-chars",
+  "q": "Name a character from Friends",
+  "pool": "sequel",
+  "cat": "tv",
+  "since": 8
+ },
+ {
+  "id": "mcu-films",
+  "q": "Name a Marvel Cinematic Universe film",
+  "pool": "sequel",
+  "cat": "movies",
+  "since": 8
  }
 ];

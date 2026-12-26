@@ -635,6 +635,21 @@ const MORE = {
   'got-chars+': { off: '^(Daenerys I Targaryen|Robert I Baratheon|Joffrey I Baratheon)$' },
   'christmas-characters+': { boost: { 'Buddy': 40, 'Scott Calvin': 30, 'The Nutcracker': 3, 'Hermey': 6, 'Gingerbread man': 3, 'Clara': 1.5, 'Grinch': 3, 'Ebenezer Scrooge': 2.5, 'Santa Claus\'s reindeer': 0.5, 'Max': 20, 'Companions of Saint Nicholas': 0.2 } },
   'hp-objects+': { off: '^(The Hogwarts Diary|Hogwarts Pensieve|Hogwarts Tapestry)$', boost: { 'Hand of Glory': 0.2 } },
+  // 26-27 Dec lists (easy/new-dec26.json, easy/pop-culture.json): crossovers, fan-wiki filler, duplicates
+  'scooby-doo+': { off: ' and (Scrappy-Doo|Daphne Blake|Fred Jones|Velma Dinkley|Shaggy Rogers|Scooby-Doo)$|^(Dick Dastardly|Muttley|Batman|Robin|Dean Winchester|Sam Winchester|Castiel|The Joker|Penguin|Sonny and Cher|The Harlem Globetrotters|Don Knotts|Fraternitas Mysterium)$' },
+  'spongebob-chars+': { off: '^(Incidental \\d+|Pilot|Prisoner [A-Z]|Plankton and Karen|Eugene H\\. Krabs|Ferry worker|See-through fantasia)$' },
+  'simpsons-chars+': { off: '^(Lois Griffin|Peter Griffin|Stewie Griffin|Brian Griffin|Pinhead|Charles Montgomery Burns|Buck-toothed boy|Boy with bangs|Dakota)$' },
+  'friends-chars+': { off: '^(Emma Geller-Greene|Leonard Greene|Katie / Rachel Green|Guy on the Plane)$' },
+  'mcu-films+': { off: '^(Inhumans|Untitled .*)$' },
+  'kinds-cars+': { off: '^(Sally Carrera|From a Buick 8|Trash Truck|Associated British Motors Orbit)$' },
+  'mario-chars+': { off: '^(Cow)$' },
+  'magic-spells+': { off: '^(Kotodama|Magic word|Magical formula|Agape|Alu|AGLA|Charm|Concealing charms|Talking spell|Anti-Cheating Spell)$' },
+  'kinds-giants+': { off: '^(Guinevere|White Witch|Hela|Loki|Zelph)$' },
+  'kinds-dinosaurs+': { off: '^(Birdo|Cubone|Bradford Buzzard|Gobbles|Little Beeper)$' },
+  'kinds-wolves+': { off: '^(The Three Little Pigs|Two Wolves)$' },
+  'kinds-snakes+': { off: '^(Slytherin|Poison)$', boost: { 'Medusa': 0.3 } },
+  'mad-scientists+': { off: '^(Mad scientist)$' },
+  'kinds-elephants+': { off: "^(Babar.s Kingdom)$" },
 };
 for (const [key, r] of Object.entries(MORE)) {
   const id = key.replace(/\+$/, ''), o = (REVIEW[id] ||= {});
