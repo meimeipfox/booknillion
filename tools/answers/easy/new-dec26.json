@@ -9786,14 +9786,22 @@
     "a": []
    },
    {
-    "t": "Expelliarmus",
-    "a": []
+    "t": "Magic in Harry Potter",
+    "n": "Expelliarmus",
+    "a": [
+     "Disarming Charm",
+     "Expeliarmus"
+    ],
+    "w": 1
    },
    {
-    "t": "Wingardium Leviosa",
+    "t": "Magic in Harry Potter",
+    "n": "Wingardium Leviosa",
     "a": [
-     "Wingardium Leviosa"
-    ]
+     "Levitation Charm",
+     "Wingardium Levio-sa"
+    ],
+    "w": 1
    },
    {
     "t": "Avada Kedavra",
@@ -9802,14 +9810,22 @@
     ]
    },
    {
-    "t": "Expecto Patronum",
+    "t": "Magic in Harry Potter",
+    "n": "Expecto Patronum",
     "a": [
-     "Patronus Charm"
-    ]
+     "Patronus Charm",
+     "Patronus"
+    ],
+    "w": 0.8
    },
    {
-    "t": "Alohomora",
-    "a": []
+    "t": "Magic in Harry Potter",
+    "n": "Alohomora",
+    "a": [
+     "Unlocking Charm",
+     "Alohamora"
+    ],
+    "w": 0.5
    },
    {
     "t": "Lumos",
@@ -9818,82 +9834,12 @@
     ]
    },
    {
-    "t": "Nox (spell)",
-    "a": [
-     "Nox"
-    ]
-   },
-   {
-    "t": "Accio",
+    "t": "Magic in Harry Potter",
+    "n": "Accio",
     "a": [
      "Summoning Charm"
-    ]
-   },
-   {
-    "t": "Crucio",
-    "a": [
-     "Cruciatus Curse"
-    ]
-   },
-   {
-    "t": "Imperio",
-    "a": [
-     "Imperius Curse"
-    ]
-   },
-   {
-    "t": "Stupefy",
-    "a": [
-     "Stunning Spell"
-    ]
-   },
-   {
-    "t": "Obliviate",
-    "a": [
-     "Memory Charm"
-    ]
-   },
-   {
-    "t": "Sectumsempra",
-    "a": []
-   },
-   {
-    "t": "Riddikulus",
-    "a": []
-   },
-   {
-    "t": "Petrificus Totalus",
-    "a": [
-     "Full Body-Bind Curse"
-    ]
-   },
-   {
-    "t": "Expulso",
-    "a": []
-   },
-   {
-    "t": "Reparo",
-    "a": []
-   },
-   {
-    "t": "Episkey",
-    "a": []
-   },
-   {
-    "t": "Levicorpus",
-    "a": []
-   },
-   {
-    "t": "Morsmordre",
-    "a": []
-   },
-   {
-    "t": "Silencio",
-    "a": []
-   },
-   {
-    "t": "Protego",
-    "a": []
+    ],
+    "w": 0.4
    },
    {
     "t": "Open sesame",
@@ -9914,10 +9860,51 @@
     ]
    },
    {
-    "t": "Shazam (word)",
+    "t": "Crucio",
     "a": [
-     "Shazam"
+     "Cruciatus Curse"
     ]
+   },
+   {
+    "t": "Imperio",
+    "a": [
+     "Imperius Curse"
+    ]
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Obliviate",
+    "a": [
+     "Memory Charm"
+    ],
+    "w": 0.25
+   },
+   {
+    "t": "Stupefy",
+    "a": [
+     "Stunning Spell"
+    ]
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Petrificus Totalus",
+    "a": [
+     "Full Body-Bind Curse",
+     "Body-Bind Curse"
+    ],
+    "w": 0.2
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Riddikulus",
+    "a": [
+     "Boggart-Banishing Spell"
+    ],
+    "w": 0.15
+   },
+   {
+    "t": "Sectumsempra",
+    "a": []
    },
    {
     "t": "Supercalifragilisticexpialidocious",
@@ -9928,15 +9915,127 @@
     "a": []
    },
    {
+    "t": "Magic in Harry Potter",
+    "n": "Protego",
+    "a": [
+     "Shield Charm"
+    ],
+    "w": 0.1
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Nox",
+    "a": [
+     "Wand-Extinguishing Charm"
+    ],
+    "w": 0.1
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Reparo",
+    "a": [
+     "Mending Charm"
+    ],
+    "w": 0.06
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Levicorpus",
+    "a": [],
+    "w": 0.05
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Morsmordre",
+    "a": [
+     "Dark Mark"
+    ],
+    "w": 0.04
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Mischief Managed",
+    "a": [
+     "I solemnly swear that I am up to no good"
+    ],
+    "w": 0.08
+   },
+   {
+    "t": "Silencio",
+    "a": []
+   },
+   {
+    "t": "Klaatu barada nikto",
+    "a": []
+   },
+   {
+    "t": "Hey presto",
+    "a": []
+   },
+   {
+    "t": "Dracarys",
+    "a": []
+   },
+   {
+    "t": "Hakuna matata",
+    "a": []
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Episkey",
+    "a": [],
+    "w": 0.02
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Confundo",
+    "a": [
+     "Confundus Charm"
+    ],
+    "w": 0.02
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Engorgio",
+    "a": [
+     "Engorgement Charm"
+    ],
+    "w": 0.02
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Finite Incantatem",
+    "a": [],
+    "w": 0.02
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Sonorus",
+    "a": [],
+    "w": 0.02
+   },
+   {
+    "t": "Magic in Harry Potter",
+    "n": "Aguamenti",
+    "a": [],
+    "w": 0.02
+   },
+   {
+    "t": "Incendio",
+    "a": []
+   },
+   {
+    "t": "Shazam (word)",
+    "a": [
+     "Shazam"
+    ]
+   },
+   {
     "t": "Mellon (Tolkien)",
     "a": [
      "Mellon",
      "Speak friend and enter"
     ]
-   },
-   {
-    "t": "Klaatu barada nikto",
-    "a": []
    },
    {
     "t": "Sim sala bim",
@@ -9949,26 +10048,7 @@
     ]
    },
    {
-    "t": "Avada Kedavra curse",
-    "a": []
-   },
-   {
     "t": "Bippity Boppity Boo",
-    "a": []
-   },
-   {
-    "t": "Hey presto",
-    "a": []
-   },
-   {
-    "t": "Mischief Managed",
-    "a": [
-     "Mischief managed",
-     "I solemnly swear that I am up to no good"
-    ]
-   },
-   {
-    "t": "Dracarys",
     "a": []
    },
    {
@@ -9980,34 +10060,6 @@
     "a": [
      "Unrelenting Force"
     ]
-   },
-   {
-    "t": "Hakuna matata",
-    "a": []
-   },
-   {
-    "t": "Aguamenti",
-    "a": []
-   },
-   {
-    "t": "Confundo",
-    "a": []
-   },
-   {
-    "t": "Incendio",
-    "a": []
-   },
-   {
-    "t": "Engorgio",
-    "a": []
-   },
-   {
-    "t": "Finite Incantatem",
-    "a": []
-   },
-   {
-    "t": "Sonorus",
-    "a": []
    }
   ]
  },

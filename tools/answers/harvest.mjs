@@ -175,7 +175,7 @@ export const HARVEST = {
   'kinds-snakes': [{ cat: 'Fictional snakes', depth: 1, skip: SKIP }],
   'kinds-dinosaurs': [{ cat: 'Fictional dinosaurs', depth: 1, skip: SKIP }],
   'mr-men': [{ cat: 'Mr. Men', host: 'mrmen.fandom.com', skip: SKIP }, { cat: 'Little Misses', host: 'mrmen.fandom.com', skip: SKIP }],
-  'magic-spells': [{ cat: 'Magic words', depth: 0, skip: SKIP }, { cat: 'Charms', host: 'harrypotter.fandom.com', skip: SKIP }],
+  'magic-spells': [{ cat: 'Charms', host: 'harrypotter.fandom.com', skip: SKIP }],
   'kinds-foxes': [{ cat: 'Fictional foxes', depth: 1, skip: SKIP }],
   'kinds-frogs': [{ cat: 'Fictional frogs', depth: 1, skip: SKIP }, { cat: 'Fictional toads', depth: 0, skip: SKIP }],
   'kinds-apes': [{ cat: 'Fictional monkeys', depth: 1, skip: SKIP }, { cat: 'Fictional apes', depth: 1, skip: SKIP }, { cat: 'Fictional gorillas', depth: 0, skip: SKIP }, { cat: 'Fictional chimpanzees', depth: 0, skip: SKIP }],

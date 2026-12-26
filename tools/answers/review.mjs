@@ -637,18 +637,19 @@ const MORE = {
   'hp-objects+': { off: '^(The Hogwarts Diary|Hogwarts Pensieve|Hogwarts Tapestry)$', boost: { 'Hand of Glory': 0.2 } },
   // 26-27 Dec lists (easy/new-dec26.json, easy/pop-culture.json): crossovers, fan-wiki filler, duplicates
   'scooby-doo+': { off: ' and (Scrappy-Doo|Daphne Blake|Fred Jones|Velma Dinkley|Shaggy Rogers|Scooby-Doo)$|^(Dick Dastardly|Muttley|Batman|Robin|Dean Winchester|Sam Winchester|Castiel|The Joker|Penguin|Sonny and Cher|The Harlem Globetrotters|Don Knotts|Fraternitas Mysterium)$' },
-  'spongebob-chars+': { off: '^(Incidental \\d+|Pilot|Prisoner [A-Z]|Plankton and Karen|Eugene H\\. Krabs|Ferry worker|See-through fantasia)$' },
+  'spongebob-chars+': { off: '^Incidental\\b|^(Pilot|Prisoner [A-Z]|Plankton and Karen|Eugene H\\. Krabs|Ferry worker|See-through fantasia)$' },
   'simpsons-chars+': { off: '^(Lois Griffin|Peter Griffin|Stewie Griffin|Brian Griffin|Pinhead|Charles Montgomery Burns|Buck-toothed boy|Boy with bangs|Dakota)$' },
   'friends-chars+': { off: '^(Emma Geller-Greene|Leonard Greene|Katie / Rachel Green|Guy on the Plane)$' },
   'mcu-films+': { off: '^(Inhumans|Untitled .*)$' },
   'kinds-cars+': { off: '^(Sally Carrera|From a Buick 8|Trash Truck|Associated British Motors Orbit)$' },
   'mario-chars+': { off: '^(Cow)$' },
-  'magic-spells+': { off: '^(Kotodama|Magic word|Magical formula|Agape|Alu|AGLA|Charm|Concealing charms|Talking spell|Anti-Cheating Spell)$' },
-  'kinds-giants+': { off: '^(Guinevere|White Witch|Hela|Loki|Zelph)$' },
+  'magic-spells+': { off: '^(Disarming Charm|Levitation Charm|Memory Charm|Summoning Charm|Unlocking Charm|Boggart-Banishing Spell|Patronus Charm|Full Body-Bind Curse|Shield Charm|Mending Charm|Essay on .*|.* Duo|Wand-Extinguishing Charm|Confundus Charm|Engorgement Charm|Kotodama|Magic word|Magical formula|Agape|Alu|AGLA|Charm|Concealing charms|Talking spell|Anti-Cheating Spell)$' },
+  'kinds-giants+': { off: '^(Guinevere|White Witch|Hela|Loki|Zelph|Onslaught|Sylvie)$' },
   'kinds-dinosaurs+': { off: '^(Birdo|Cubone|Bradford Buzzard|Gobbles|Little Beeper)$' },
   'kinds-wolves+': { off: '^(The Three Little Pigs|Two Wolves)$' },
   'kinds-snakes+': { off: '^(Slytherin|Poison)$', boost: { 'Medusa': 0.3 } },
   'mad-scientists+': { off: '^(Mad scientist)$' },
+  'magic-spells+': { boost: { 'Avada Kedavra': 5, 'Lumos': 4, 'Crucio': 3, 'Imperio': 2, 'Supercalifragilisticexpialidocious': 0.3, 'Bibbidi-Bobbidi-Boo': 1.5, 'Hocus pocus': 3 } },
   'kinds-elephants+': { off: "^(Babar.s Kingdom)$" },
 };
 for (const [key, r] of Object.entries(MORE)) {
