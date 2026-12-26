@@ -641,7 +641,7 @@ const MORE = {
   'simpsons-chars+': { off: '^(Lois Griffin|Peter Griffin|Stewie Griffin|Brian Griffin|Pinhead|Charles Montgomery Burns|Buck-toothed boy|Boy with bangs|Dakota)$' },
   'friends-chars+': { off: '^(Emma Geller-Greene|Leonard Greene|Katie / Rachel Green|Guy on the Plane)$' },
   'mcu-films+': { off: '^(Inhumans|Untitled .*)$' },
-  'kinds-cars+': { off: '^(Sally Carrera|From a Buick 8|Trash Truck|Associated British Motors Orbit)$' },
+  'kinds-cars+': { off: '^Sponsor \\d+$|.\'s partner$|^(Lemons|From a Buick 8|Trash Truck|Associated British Motors Orbit)$' },
   'mario-chars+': { off: '^(Cow)$' },
   'magic-spells+': { off: '^(Disarming Charm|Levitation Charm|Memory Charm|Summoning Charm|Unlocking Charm|Boggart-Banishing Spell|Patronus Charm|Full Body-Bind Curse|Shield Charm|Mending Charm|Essay on .*|.* Duo|Wand-Extinguishing Charm|Confundus Charm|Engorgement Charm|Kotodama|Magic word|Magical formula|Agape|Alu|AGLA|Charm|Concealing charms|Talking spell|Anti-Cheating Spell)$' },
   'kinds-giants+': { off: '^(Guinevere|White Witch|Hela|Loki|Zelph|Onslaught|Sylvie)$' },

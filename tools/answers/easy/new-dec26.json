@@ -8145,6 +8145,14 @@
   "since": 8,
   "items": [
    {
+    "t": "Lightning McQueen",
+    "a": [
+     "McQueen",
+     "Lightning",
+     "Kachow"
+    ]
+   },
+   {
     "t": "Herbie",
     "a": [
      "Herbie the Love Bug",
@@ -8161,6 +8169,13 @@
     "t": "Batmobile",
     "a": [
      "The Batmobile"
+    ]
+   },
+   {
+    "t": "Mater (Cars)",
+    "a": [
+     "Tow Mater",
+     "Mater"
     ]
    },
    {
@@ -8203,6 +8218,163 @@
    },
    {
     "t": "Optimus Prime",
+    "a": []
+   },
+   {
+    "t": "Sally Carrera",
+    "a": [
+     "Sally"
+    ]
+   },
+   {
+    "t": "Doc Hudson",
+    "a": [
+     "Doc",
+     "Hudson Hornet",
+     "The Fabulous Hudson Hornet"
+    ]
+   },
+   {
+    "t": "Ramone (Cars)",
+    "a": [
+     "Ramone"
+    ]
+   },
+   {
+    "t": "Luigi (Cars)",
+    "a": [
+     "Luigi"
+    ]
+   },
+   {
+    "t": "Guido (Cars)",
+    "a": [
+     "Guido"
+    ]
+   },
+   {
+    "t": "Flo (Cars)",
+    "a": [
+     "Flo"
+    ]
+   },
+   {
+    "t": "Fillmore (Cars)",
+    "a": [
+     "Fillmore"
+    ]
+   },
+   {
+    "t": "Sarge (Cars)",
+    "a": [
+     "Sarge"
+    ]
+   },
+   {
+    "t": "Sheriff (Cars)",
+    "a": [
+     "Sheriff"
+    ]
+   },
+   {
+    "t": "Lizzie (Cars)",
+    "a": [
+     "Lizzie"
+    ]
+   },
+   {
+    "t": "Red (Cars)",
+    "a": [
+     "Red"
+    ]
+   },
+   {
+    "t": "Mack (Cars)",
+    "a": [
+     "Mack"
+    ]
+   },
+   {
+    "t": "Chick Hicks",
+    "a": [
+     "Chick"
+    ]
+   },
+   {
+    "t": "Strip Weathers",
+    "a": [
+     "The King",
+     "King"
+    ]
+   },
+   {
+    "t": "Cruz Ramirez",
+    "a": [
+     "Cruz"
+    ]
+   },
+   {
+    "t": "Jackson Storm",
+    "a": [
+     "Storm"
+    ]
+   },
+   {
+    "t": "Francesco Bernoulli",
+    "a": [
+     "Francesco"
+    ]
+   },
+   {
+    "t": "Finn McMissile",
+    "a": [
+     "Finn"
+    ]
+   },
+   {
+    "t": "Holley Shiftwell",
+    "a": [
+     "Holley"
+    ]
+   },
+   {
+    "t": "Miss Fritter",
+    "a": []
+   },
+   {
+    "t": "Smokey (Cars)",
+    "a": [
+     "Smokey"
+    ]
+   },
+   {
+    "t": "Tex Dinoco",
+    "a": [
+     "Tex"
+    ]
+   },
+   {
+    "t": "Professor Z",
+    "a": [
+     "Professor Zündapp"
+    ]
+   },
+   {
+    "t": "Fillmore and Sarge",
+    "a": []
+   },
+   {
+    "t": "Minny and Van",
+    "a": []
+   },
+   {
+    "t": "Frank (Cars)",
+    "a": [
+     "Frank the combine"
+    ]
+   },
+   {
+    "t": "Lightning McQueen's trailer",
     "a": []
    },
    {

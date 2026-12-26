@@ -168,7 +168,7 @@ export const HARVEST = {
   'kinds-elephants': [{ cat: 'Fictional elephants', depth: 1, skip: SKIP }],
   'kinds-owls': [{ cat: 'Fictional owls', depth: 1, skip: SKIP }],
   'kinds-aliens': [{ cat: 'Fictional extraterrestrial characters', depth: 0, skip: SKIP }, { cat: 'Extraterrestrial superheroes', depth: 0, skip: SKIP }],
-  'kinds-cars': [{ cat: 'Fictional cars', depth: 0, skip: SKIP }, { cat: 'Fictional automobiles', depth: 0, skip: SKIP }],
+  'kinds-cars': [{ cat: 'Cars Characters', host: 'pixar.fandom.com', skip: SKIP }, { cat: 'Cars 2 Characters', host: 'pixar.fandom.com', skip: SKIP }, { cat: 'Cars 3 Characters', host: 'pixar.fandom.com', skip: SKIP }, { cat: 'Cars on the Road Characters', host: 'pixar.fandom.com', skip: SKIP }, { cat: 'Fictional cars', depth: 0, skip: SKIP }, { cat: 'Fictional automobiles', depth: 0, skip: SKIP }],
   'ghibli': [{ cat: 'Studio Ghibli animated films', depth: 0, skip: SKIP }],
   'mad-scientists': [{ cat: 'Fictional mad scientists', depth: 0, skip: SKIP }],
   'kinds-wolves': [{ cat: 'Fictional wolves', depth: 1, skip: SKIP }, { cat: 'Fictional werewolves', depth: 0, skip: SKIP }],
