@@ -7179,7 +7179,7 @@
  },
  {
   "id": "kinds-ducks",
-  "q": "Name a fictional duck",
+  "q": "Name a duck from a book, film or cartoon",
   "cat": "animals",
   "level": 1,
   "since": 8,
@@ -7355,7 +7355,7 @@
  },
  {
   "id": "kinds-lions",
-  "q": "Name a fictional lion",
+  "q": "Name a lion from a book, film or cartoon",
   "cat": "animals",
   "level": 1,
   "since": 8,
@@ -7539,7 +7539,7 @@
  },
  {
   "id": "kinds-elephants",
-  "q": "Name a fictional elephant",
+  "q": "Name an elephant from a book, film or cartoon",
   "cat": "animals",
   "level": 1,
   "since": 8,
@@ -7713,7 +7713,7 @@
  },
  {
   "id": "kinds-owls",
-  "q": "Name a fictional owl",
+  "q": "Name an owl from a book, film or cartoon",
   "cat": "animals",
   "level": 1,
   "since": 8,
@@ -7874,7 +7874,7 @@
  },
  {
   "id": "kinds-aliens",
-  "q": "Name a famous fictional alien",
+  "q": "Name an alien from a book, film or TV show",
   "cat": "screen",
   "level": 1,
   "since": 8,
@@ -8535,7 +8535,7 @@
  },
  {
   "id": "kinds-cars",
-  "q": "Name a famous fictional car",
+  "q": "Name a famous car from a film, cartoon or TV show",
   "cat": "screen",
   "level": 1,
   "since": 8,
@@ -9140,7 +9140,7 @@
  },
  {
   "id": "mad-scientists",
-  "q": "Name a fictional mad scientist",
+  "q": "Name a mad scientist from a book, film or TV show",
   "cat": "kinds",
   "level": 2,
   "since": 8,
@@ -9401,7 +9401,7 @@
  },
  {
   "id": "kinds-wolves",
-  "q": "Name a fictional wolf",
+  "q": "Name a wolf from a book, film or cartoon",
   "cat": "animals",
   "level": 2,
   "since": 8,
@@ -9613,7 +9613,7 @@
  },
  {
   "id": "kinds-snakes",
-  "q": "Name a fictional snake",
+  "q": "Name a snake from a book, film or cartoon",
   "cat": "animals",
   "level": 2,
   "since": 8,
@@ -9813,7 +9813,7 @@
  },
  {
   "id": "kinds-dinosaurs",
-  "q": "Name a fictional dinosaur",
+  "q": "Name a dinosaur from a book, film or cartoon",
   "cat": "creatures",
   "level": 2,
   "since": 8,
@@ -10633,7 +10633,7 @@
  },
  {
   "id": "kinds-foxes",
-  "q": "Name a fictional fox",
+  "q": "Name a fox from a book, film or cartoon",
   "cat": "animals",
   "level": 2,
   "since": 9,
@@ -10844,7 +10844,7 @@
  },
  {
   "id": "kinds-frogs",
-  "q": "Name a fictional frog or toad",
+  "q": "Name a frog or toad from a book, film or cartoon",
   "cat": "animals",
   "level": 2,
   "since": 9,
@@ -11014,7 +11014,7 @@
  },
  {
   "id": "kinds-apes",
-  "q": "Name a fictional monkey or ape",
+  "q": "Name a monkey or ape from a book, film or cartoon",
   "cat": "animals",
   "level": 2,
   "since": 9,
@@ -11240,7 +11240,7 @@
  },
  {
   "id": "kinds-giants",
-  "q": "Name a fictional giant",
+  "q": "Name a giant from a story, film or legend",
   "cat": "spooky",
   "level": 2,
   "since": 9,

@@ -750,12 +750,12 @@ window.PROMPTS = [
  },
  {
   "id": "fictional-dogs",
-  "q": "Name a famous fictional dog",
+  "q": "Name a famous dog from a book, film or cartoon",
   "level": 1
  },
  {
   "id": "fictional-cats",
-  "q": "Name a famous fictional cat",
+  "q": "Name a famous cat from a book, film or cartoon",
   "level": 1
  },
  {
@@ -832,7 +832,7 @@ window.PROMPTS = [
  },
  {
   "id": "detectives",
-  "q": "Name a famous fictional detective",
+  "q": "Name a famous detective from a book, film or TV show",
   "pool": "daily",
   "cat": "chars"
  },
@@ -1006,7 +1006,7 @@ window.PROMPTS = [
  },
  {
   "id": "comic-places",
-  "q": "Name a fictional place from comics",
+  "q": "Name a made-up place from a comic book",
   "pool": "daily",
   "cat": "comics"
  },
@@ -1096,43 +1096,43 @@ window.PROMPTS = [
  },
  {
   "id": "kinds-ghosts",
-  "q": "Name a fictional ghost",
+  "q": "Name a ghost from a book, film or cartoon",
   "pool": "daily",
   "cat": "spooky"
  },
  {
   "id": "kinds-robots",
-  "q": "Name a famous fictional robot",
+  "q": "Name a famous robot from a book, film or TV show",
   "pool": "daily",
   "cat": "screen"
  },
  {
   "id": "kinds-bears",
-  "q": "Name a fictional bear",
+  "q": "Name a bear from a book, film or cartoon",
   "pool": "daily",
   "cat": "animals"
  },
  {
   "id": "kinds-horses",
-  "q": "Name a fictional horse or pony",
+  "q": "Name a horse or pony from a book, film or cartoon",
   "pool": "daily",
   "cat": "animals"
  },
  {
   "id": "kinds-pigs",
-  "q": "Name a fictional pig",
+  "q": "Name a pig from a book, film or cartoon",
   "pool": "daily",
   "cat": "animals"
  },
  {
   "id": "kinds-rabbits",
-  "q": "Name a fictional rabbit",
+  "q": "Name a rabbit from a book, film or cartoon",
   "pool": "daily",
   "cat": "animals"
  },
  {
   "id": "kinds-mice",
-  "q": "Name a fictional mouse",
+  "q": "Name a mouse from a book, film or cartoon",
   "pool": "daily",
   "cat": "animals"
  },
@@ -1150,13 +1150,13 @@ window.PROMPTS = [
  },
  {
   "id": "kinds-ships",
-  "q": "Name a famous fictional ship or spaceship",
+  "q": "Name a ship or spaceship from a book, film or TV show",
   "pool": "sequel",
   "cat": "screen"
  },
  {
   "id": "kinds-places",
-  "q": "Name a fictional land, kingdom or country",
+  "q": "Name a made-up land or kingdom from a book or film",
   "pool": "sequel",
   "cat": "kinds"
  },
@@ -1168,7 +1168,7 @@ window.PROMPTS = [
  },
  {
   "id": "kinds-spies",
-  "q": "Name a fictional spy or secret agent",
+  "q": "Name a spy or secret agent from a book, film or TV show",
   "pool": "sequel",
   "cat": "screen"
  },
@@ -1362,42 +1362,42 @@ window.PROMPTS = [
  },
  {
   "id": "kinds-ducks",
-  "q": "Name a fictional duck",
+  "q": "Name a duck from a book, film or cartoon",
   "pool": "daily",
   "cat": "animals",
   "since": 8
  },
  {
   "id": "kinds-lions",
-  "q": "Name a fictional lion",
+  "q": "Name a lion from a book, film or cartoon",
   "pool": "daily",
   "cat": "animals",
   "since": 8
  },
  {
   "id": "kinds-elephants",
-  "q": "Name a fictional elephant",
+  "q": "Name an elephant from a book, film or cartoon",
   "pool": "daily",
   "cat": "animals",
   "since": 8
  },
  {
   "id": "kinds-owls",
-  "q": "Name a fictional owl",
+  "q": "Name an owl from a book, film or cartoon",
   "pool": "daily",
   "cat": "animals",
   "since": 8
  },
  {
   "id": "kinds-aliens",
-  "q": "Name a famous fictional alien",
+  "q": "Name an alien from a book, film or TV show",
   "pool": "daily",
   "cat": "screen",
   "since": 8
  },
  {
   "id": "kinds-cars",
-  "q": "Name a famous fictional car",
+  "q": "Name a famous car from a film, cartoon or TV show",
   "pool": "daily",
   "cat": "screen",
   "since": 8
@@ -1411,28 +1411,28 @@ window.PROMPTS = [
  },
  {
   "id": "mad-scientists",
-  "q": "Name a fictional mad scientist",
+  "q": "Name a mad scientist from a book, film or TV show",
   "pool": "sequel",
   "cat": "kinds",
   "since": 8
  },
  {
   "id": "kinds-wolves",
-  "q": "Name a fictional wolf",
+  "q": "Name a wolf from a book, film or cartoon",
   "pool": "sequel",
   "cat": "animals",
   "since": 8
  },
  {
   "id": "kinds-snakes",
-  "q": "Name a fictional snake",
+  "q": "Name a snake from a book, film or cartoon",
   "pool": "sequel",
   "cat": "animals",
   "since": 8
  },
  {
   "id": "kinds-dinosaurs",
-  "q": "Name a fictional dinosaur",
+  "q": "Name a dinosaur from a book, film or cartoon",
   "pool": "sequel",
   "cat": "creatures",
   "since": 8
@@ -1453,28 +1453,28 @@ window.PROMPTS = [
  },
  {
   "id": "kinds-foxes",
-  "q": "Name a fictional fox",
+  "q": "Name a fox from a book, film or cartoon",
   "pool": "sequel",
   "cat": "animals",
   "since": 9
  },
  {
   "id": "kinds-frogs",
-  "q": "Name a fictional frog or toad",
+  "q": "Name a frog or toad from a book, film or cartoon",
   "pool": "sequel",
   "cat": "animals",
   "since": 9
  },
  {
   "id": "kinds-apes",
-  "q": "Name a fictional monkey or ape",
+  "q": "Name a monkey or ape from a book, film or cartoon",
   "pool": "sequel",
   "cat": "animals",
   "since": 9
  },
  {
   "id": "kinds-giants",
-  "q": "Name a fictional giant",
+  "q": "Name a giant from a story, film or legend",
   "pool": "sequel",
   "cat": "spooky",
   "since": 9

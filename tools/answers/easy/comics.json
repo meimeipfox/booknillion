@@ -6594,7 +6594,7 @@
  },
  {
   "id": "comic-places",
-  "q": "Name a fictional place from comics",
+  "q": "Name a made-up place from a comic book",
   "cat": "comics",
   "level": 1,
   "items": [

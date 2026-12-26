@@ -1,7 +1,7 @@
 [
  {
   "id": "kinds-ghosts",
-  "q": "Name a fictional ghost",
+  "q": "Name a ghost from a book, film or cartoon",
   "cat": "spooky",
   "level": 1,
   "items": [
@@ -171,7 +171,7 @@
  },
  {
   "id": "kinds-robots",
-  "q": "Name a famous fictional robot",
+  "q": "Name a famous robot from a book, film or TV show",
   "cat": "screen",
   "level": 1,
   "items": [
@@ -394,7 +394,7 @@
  },
  {
   "id": "kinds-bears",
-  "q": "Name a fictional bear",
+  "q": "Name a bear from a book, film or cartoon",
   "cat": "animals",
   "level": 1,
   "items": [
@@ -600,7 +600,7 @@
  },
  {
   "id": "kinds-horses",
-  "q": "Name a fictional horse or pony",
+  "q": "Name a horse or pony from a book, film or cartoon",
   "cat": "animals",
   "level": 1,
   "items": [
@@ -767,7 +767,7 @@
  },
  {
   "id": "kinds-pigs",
-  "q": "Name a fictional pig",
+  "q": "Name a pig from a book, film or cartoon",
   "cat": "animals",
   "level": 1,
   "items": [
@@ -938,7 +938,7 @@
  },
  {
   "id": "kinds-rabbits",
-  "q": "Name a fictional rabbit",
+  "q": "Name a rabbit from a book, film or cartoon",
   "cat": "animals",
   "level": 1,
   "items": [
@@ -1117,7 +1117,7 @@
  },
  {
   "id": "kinds-mice",
-  "q": "Name a fictional mouse",
+  "q": "Name a mouse from a book, film or cartoon",
   "cat": "animals",
   "level": 1,
   "items": [
@@ -1888,7 +1888,7 @@
  },
  {
   "id": "kinds-ships",
-  "q": "Name a famous fictional ship or spaceship",
+  "q": "Name a ship or spaceship from a book, film or TV show",
   "cat": "screen",
   "level": 2,
   "items": [
@@ -2015,7 +2015,7 @@
  },
  {
   "id": "kinds-places",
-  "q": "Name a fictional land, kingdom or country",
+  "q": "Name a made-up land or kingdom from a book or film",
   "cat": "kinds",
   "level": 2,
   "items": [
@@ -2534,7 +2534,7 @@
  },
  {
   "id": "kinds-spies",
-  "q": "Name a fictional spy or secret agent",
+  "q": "Name a spy or secret agent from a book, film or TV show",
   "cat": "screen",
   "level": 2,
   "items": [

@@ -229,7 +229,7 @@
     8: { daily: ['pixar-chars', 'pokemon', 'simpsons-chars', 'stranger-things-chars', 'scooby-doo', 'mario-chars', 'kinds-cars'],
          sequel: ['ghibli', 'mad-scientists', 'kinds-snakes', 'friends-chars', 'magic-spells', 'mcu-films', 'kinds-frogs'] },
     9: { daily: ['starwars-chars', 'spongebob-chars', 'looney-tunes', 'muppets', 'kinds-lions', 'kinds-elephants', 'kinds-aliens'],
-         sequel: ['kinds-wolves', 'kinds-foxes', 'kinds-apes', 'kinds-dinosaurs', 'kinds-giants', 'fairytale-villains', 'thomas-chars'] },
+         sequel: ['disney-princesses', 'kinds-ships', 'mr-men', 'bond-villains', 'kinds-wolves', 'king-arthur', 'thomas-chars'] },
   };
   // From SEQUEL_APART_DAY: Sequel players have played the daily fall too, so the Sequel never asks anything that was ever in
   // a daily fall; and the same topic under another prompt counts as asked (Game of Thrones places, then its characters).

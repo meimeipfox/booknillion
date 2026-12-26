@@ -257,11 +257,11 @@ export const PROMPTS = [
 
   /* ---------------- fictional things ---------------- */
   { id: 'fictional-detectives', q: 'Name a fictional detective', level: 1, src: { type: 'inst', classes: ['fictional detective'], fiction: true } },
-  { id: 'fictional-dogs', q: 'Name a famous fictional dog', level: 1, src: { type: 'inst', classes: ['fictional dog'], fiction: true } },
-  { id: 'fictional-cats', q: 'Name a famous fictional cat', level: 1, src: { type: 'inst', classes: ['fictional cat'], fiction: true, exclude: ["Schr\u00f6dinger's cat", 'Kerfu\u015b', 'Cat'] } },
+  { id: 'fictional-dogs', q: 'Name a famous dog from a book, film or cartoon', level: 1, src: { type: 'inst', classes: ['fictional dog'], fiction: true } },
+  { id: 'fictional-cats', q: 'Name a famous cat from a book, film or cartoon', level: 1, src: { type: 'inst', classes: ['fictional cat'], fiction: true, exclude: ["Schr\u00f6dinger's cat", 'Kerfu\u015b', 'Cat'] } },
   { id: 'fictional-horses', q: 'Name a famous fictional horse', level: 2, src: { type: 'inst', classes: ['fictional horse'], fiction: true } },
   { id: 'fictional-bears', q: 'Name a famous fictional bear', level: 2, src: { type: 'inst', classes: ['fictional bear'], fiction: true } },
-  { id: 'fictional-robots', q: 'Name a famous fictional robot', level: 2, src: { type: 'inst', classes: ['fictional robot'], fiction: true } },
+  { id: 'fictional-robots', q: 'Name a famous robot from a book, film or TV show', level: 2, src: { type: 'inst', classes: ['fictional robot'], fiction: true } },
   { id: 'fictional-wizards', q: 'Name a fictional wizard', level: 1, src: { type: 'inst', classes: ['wizard'], fiction: true } },
   { id: 'fictional-schools', q: 'Name a fictional school', level: 2, src: { type: 'inst', classes: ['fictional school'], fiction: true } },
   { id: 'fictional-places', q: 'Name a fictional place from a book', level: 1, src: { type: 'places', minPop: 1500 } },

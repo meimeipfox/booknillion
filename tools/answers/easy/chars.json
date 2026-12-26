@@ -3425,7 +3425,7 @@
  },
  {
   "id": "detectives",
-  "q": "Name a famous fictional detective",
+  "q": "Name a famous detective from a book, film or TV show",
   "cat": "chars",
   "level": 1,
   "items": [
