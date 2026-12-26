@@ -2,13 +2,13 @@
 
 Generated 2026-12-26. 264 prompts in the pool.
 
-## Name a famous fictional car  `kinds-cars` (level undefined)
-Not on Wikipedia (dropped): Professor Z; Fillmore and Sarge; Minny and Van; Lightning McQueen's trailer; Flying Ford Anglia; Bessie (Doctor Who); Lady Penelope's FAB 1; Mean Machine (Wacky Races); Mr. Bean's Mini; Eleanor (Gone in 60 Seconds); Mutt Cutts van
-Harvested: 530 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity matched by page length to 21 answers.
-Other names: 12 spellings from Wikipedia redirects and Wikidata aliases.
-Fan-wiki pages left out as real-world things: Mario Andretti; Fernando Alonso; British Army; Gremlins; Lewis Hamilton; Victor Hugo; Popemobile; Queen Elizabeth II; Gabriel; Taco
-571 answers. Most common → rarest (share %):
+## Name a famous fictional alien  `kinds-aliens` (level undefined)
+Not on Wikipedia (dropped): Morty's alien; Gorg (Fraggle Rock); Aliens Love Underpants; Gazorpazorp; Ludo (Star vs. the Forces of Evil)
+Harvested: 138 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+Other names: 177 spellings from Wikipedia redirects and Wikidata aliases.
+Fan-wiki pages left out as real-world things: Black Doom; The Bozz Chronicles; The Brain from Planet Arous; Cookie Puss; Lunatone; Nivis, amigos de otro mundo; Dr. Octagon; Pinkfong; Plaplatootoo; Pou; Quisp; Solrock; Unown; VBirds; Visser Three; Butt-Ugly Martians; Choushinsei Flashman; Goomer; HappinessCharge Pretty Cure!; Jikuu Senshi Spielban; Masked Rider; Max Steel; MegaBeast Investigator Juspion; Mighty Ducks: The Animated Series; Mork & Mindy; My Hero; National Kid; Nocturnals; Saber Rider and the Star Sheriffs; Sport Billy; Star Twinkle PreCure; Super Sentai; Supersonic Man; Uchu Sentai Kyuranger; Ultraman Ace
+227 answers. Most common → rarest (share %):
 
-Lightning McQueen 22.0 · Herbie 11.8 · KITT 11.5 · Chitty Chitty Bang Bang 7.9 · Batmobile 6.5 · Mater 5.5 · DeLorean time machine 5.1 · Christine 5.1 · General Lee 3.9 · Optimus Prime 3.6 · Bumblebee 3.0 · Doc Hudson 2.8 · Sally Carrera 2.1 · Ramone 1.1 · Luigi 0.94 · Ecto-1 0.62 · Guido 0.60 · Fillmore 0.56 · Flo 0.45 · Chick Hicks 0.38 · Lizzie 0.37 · Arcee 0.35 · The Car 0.33 · Cliffjumper 0.32 · Eleanor 0.31
+Stitch 28.0 · E.T. 16.5 · Superman 12.8 · Xenomorph 6.8 · The Doctor 4.2 · Thanos 3.6 · ALF 3.4 · Dalek 2.9 · Marvin the Martian 2.6 · Martian Manhunter 2.0 · Spock 2.0 · Groot 1.5 · Rocky 1.3 · Klingon 1.0 · Weeping Angel 0.98 · Predator 0.85 · Darkseid 0.83 · Rocket Raccoon 0.79 · Doomsday 0.64 · The Master 0.59 · Drax the Destroyer 0.51 · Nebula 0.48 · General Zod 0.43 · Men in Black 0.41 · Supergirl 0.39
 
-…rarest: Kay Pillar-Durev 0.0000063 · Mae Pillar-Durev 0.0000063 · Road Rumblers 0.0000063 · Speed Demon 0.0000063 · Speed Racer 0.0000025 · Gumball Rally 4.8e-8 · Fliewatüüt 1.6e-8 · The Chevron Cars 1.6e-8
+…rarest: West 468 0.045 · Xal-Kor the Human Cat 2.7e-15 · Zorotl 2.7e-15 · Bengali 2.7e-15 · Caspin 2.7e-15 · Jagara 2.7e-15 · Javan 2.7e-15 · Meteor Man 2.7e-15

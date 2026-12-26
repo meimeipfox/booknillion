@@ -7880,10 +7880,11 @@
   "since": 8,
   "items": [
    {
-    "t": "E.T. the Extra-Terrestrial (character)",
+    "t": "E.T. (character)",
     "a": [
      "E.T.",
-     "ET"
+     "ET",
+     "E.T. the Extra-Terrestrial"
     ]
    },
    {
@@ -7950,6 +7951,128 @@
     "a": []
    },
    {
+    "t": "Spock",
+    "a": [
+     "Mr. Spock",
+     "Mr Spock"
+    ]
+   },
+   {
+    "t": "Rocky (Project Hail Mary)",
+    "a": [
+     "Rocky"
+    ]
+   },
+   {
+    "t": "Klingon",
+    "a": [
+     "Klingons",
+     "Worf"
+    ]
+   },
+   {
+    "t": "Rocket Raccoon",
+    "a": [
+     "Rocket"
+    ]
+   },
+   {
+    "t": "Drax the Destroyer",
+    "a": [
+     "Drax"
+    ]
+   },
+   {
+    "t": "Nebula (character)",
+    "a": [
+     "Nebula"
+    ]
+   },
+   {
+    "t": "Frank the Pug",
+    "a": [
+     "Frank"
+    ]
+   },
+   {
+    "t": "Men in Black (franchise)",
+    "a": [
+     "Men in Black aliens",
+     "Edgar the Bug",
+     "Edgar"
+    ]
+   },
+   {
+    "t": "Weeping Angel",
+    "a": [
+     "Weeping Angels"
+    ]
+   },
+   {
+    "t": "Sontaran",
+    "a": [
+     "Sontarans"
+    ]
+   },
+   {
+    "t": "The Master (Doctor Who)",
+    "a": [
+     "The Master"
+    ]
+   },
+   {
+    "t": "Supergirl",
+    "a": [
+     "Kara Zor-El"
+    ]
+   },
+   {
+    "t": "General Zod",
+    "a": [
+     "Zod"
+    ]
+   },
+   {
+    "t": "Darkseid",
+    "a": []
+   },
+   {
+    "t": "Doomsday (DC Comics)",
+    "a": [
+     "Doomsday"
+    ]
+   },
+   {
+    "t": "Skrull",
+    "a": [
+     "Skrulls"
+    ]
+   },
+   {
+    "t": "Kree",
+    "a": [
+     "The Kree"
+    ]
+   },
+   {
+    "t": "Ronan the Accuser",
+    "a": [
+     "Ronan"
+    ]
+   },
+   {
+    "t": "Ego the Living Planet",
+    "a": [
+     "Ego"
+    ]
+   },
+   {
+    "t": "Frieza",
+    "a": [
+     "Freeza"
+    ]
+   },
+   {
     "t": "Kang and Kodos",
     "a": [
      "Kang",
@@ -7999,8 +8122,20 @@
     ]
    },
    {
-    "t": "Beast (Ben 10)",
-    "a": []
+    "t": "Ben 10",
+    "a": [
+     "Ben 10 aliens",
+     "Diamondhead",
+     "XLR8",
+     "Grey Matter",
+     "Upgrade",
+     "Ghostfreak",
+     "Wildmutt",
+     "Stinkfly",
+     "Ripjaws"
+    ],
+    "n": "Heatblast and the Ben 10 aliens",
+    "w": 0.005
    },
    {
     "t": "Prawn (District 9)",
@@ -8133,6 +8268,267 @@
     "t": "Mr. Meeseeks",
     "a": [
      "Meeseeks"
+    ]
+   },
+   {
+    "t": "Aliens Love Underpants",
+    "a": [
+     "Underpants aliens"
+    ]
+   },
+   {
+    "t": "Clangers",
+    "a": [
+     "Clanger"
+    ]
+   },
+   {
+    "t": "Grey alien",
+    "a": [
+     "Greys",
+     "Grey aliens",
+     "Gray alien"
+    ]
+   },
+   {
+    "t": "Little green men",
+    "a": [
+     "Little green man"
+    ]
+   },
+   {
+    "t": "Martian",
+    "a": [
+     "Martians"
+    ]
+   },
+   {
+    "t": "Tribble",
+    "a": [
+     "Tribbles"
+    ]
+   },
+   {
+    "t": "Vulcan (Star Trek)",
+    "a": [
+     "Vulcans",
+     "Vulcan"
+    ]
+   },
+   {
+    "t": "Vogon",
+    "a": [
+     "Vogons"
+    ]
+   },
+   {
+    "t": "Slartibartfast",
+    "a": []
+   },
+   {
+    "t": "Tralfamadore",
+    "a": [
+     "Tralfamadorians"
+    ]
+   },
+   {
+    "t": "Valentine Michael Smith",
+    "a": [
+     "Michael Valentine Smith"
+    ]
+   },
+   {
+    "t": "Gort (The Day the Earth Stood Still)",
+    "a": [
+     "Gort"
+    ]
+   },
+   {
+    "t": "Klaatu (The Day the Earth Stood Still)",
+    "a": [
+     "Klaatu"
+    ]
+   },
+   {
+    "t": "Mars Attacks!",
+    "a": [
+     "Mars Attacks Martians"
+    ]
+   },
+   {
+    "t": "Monstars",
+    "a": []
+   },
+   {
+    "t": "Lrrr",
+    "a": []
+   },
+   {
+    "t": "Nibbler (Futurama)",
+    "a": [
+     "Nibbler"
+    ]
+   },
+   {
+    "t": "Kif Kroker",
+    "a": [
+     "Kif"
+    ]
+   },
+   {
+    "t": "Birdperson",
+    "a": []
+   },
+   {
+    "t": "Squanchy",
+    "a": []
+   },
+   {
+    "t": "Gazorpazorp",
+    "a": []
+   },
+   {
+    "t": "Among Us",
+    "a": [
+     "Crewmate",
+     "Impostor",
+     "Among Us",
+     "Among Us impostor"
+    ],
+    "n": "Among Us crewmate",
+    "w": 0.05
+   },
+   {
+    "t": "Captain Olimar",
+    "a": [
+     "Olimar"
+    ]
+   },
+   {
+    "t": "Heatblast",
+    "a": []
+   },
+   {
+    "t": "Ben 10",
+    "a": [],
+    "n": "Four Arms",
+    "w": 0.01
+   },
+   {
+    "t": "Gallaxhar",
+    "a": []
+   },
+   {
+    "t": "Uncle Martin",
+    "a": [
+     "My Favorite Martian"
+    ]
+   },
+   {
+    "t": "Abe Sapien",
+    "a": []
+   },
+   {
+    "t": "Ratchet (Ratchet & Clank)",
+    "a": [
+     "Ratchet"
+    ]
+   },
+   {
+    "t": "Majin Buu",
+    "a": [
+     "Buu"
+    ]
+   },
+   {
+    "t": "Cell (Dragon Ball)",
+    "a": [
+     "Cell"
+    ]
+   },
+   {
+    "t": "Krang",
+    "a": []
+   },
+   {
+    "t": "Dr. Zoidberg",
+    "a": [
+     "Zoidberg",
+     "John A. Zoidberg"
+    ]
+   },
+   {
+    "t": "Ludo (Star vs. the Forces of Evil)",
+    "a": []
+   },
+   {
+    "t": "Plutonians",
+    "a": []
+   },
+   {
+    "t": "The Borg",
+    "a": [
+     "Borg"
+    ]
+   },
+   {
+    "t": "Q (Star Trek)",
+    "a": [
+     "Q"
+    ]
+   },
+   {
+    "t": "Ferengi",
+    "a": [
+     "Quark"
+    ]
+   },
+   {
+    "t": "Goa'uld",
+    "a": []
+   },
+   {
+    "t": "Thermians",
+    "a": []
+   },
+   {
+    "t": "Asari",
+    "a": []
+   },
+   {
+    "t": "Covenant (Halo)",
+    "a": [
+     "The Covenant",
+     "Elites",
+     "Grunts"
+    ]
+   },
+   {
+    "t": "Metroid",
+    "a": []
+   },
+   {
+    "t": "Kerrigan",
+    "a": []
+   },
+   {
+    "t": "Zerg",
+    "a": []
+   },
+   {
+    "t": "Protoss",
+    "a": []
+   },
+   {
+    "t": "Engineers (Alien)",
+    "a": [
+     "Engineer"
+    ]
+   },
+   {
+    "t": "Facehugger",
+    "a": [
+     "Chestburster"
     ]
    }
   ]

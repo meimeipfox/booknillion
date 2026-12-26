@@ -650,6 +650,7 @@ const MORE = {
   'kinds-snakes+': { off: '^(Slytherin|Poison)$', boost: { 'Medusa': 0.3 } },
   'mad-scientists+': { off: '^(Mad scientist)$' },
   'magic-spells+': { boost: { 'Avada Kedavra': 5, 'Lumos': 4, 'Crucio': 3, 'Imperio': 2, 'Supercalifragilisticexpialidocious': 0.3, 'Bibbidi-Bobbidi-Boo': 1.5, 'Hocus pocus': 3 } },
+  'kinds-aliens+': { boost: { 'E.T.': 1.25, 'Rocky': 20 }, off: '^(She-Ra|Ahsoka Tano|Yoda|Kit Fisto|Gonzo|Lion-O|Duck Dodgers|Buzz Lightyear|Salem Saberhagen|Zelda Spellman|Maturin the Turtle|Extraterrestrials in fiction|Extraterrestrial life|Panthera|Kitana|Mileena|Clover|Leo|Aliens|Toby Hamee)$' },
   'kinds-elephants+': { off: "^(Babar.s Kingdom)$" },
 };
 for (const [key, r] of Object.entries(MORE)) {
