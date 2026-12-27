@@ -1,0 +1,4038 @@
+[
+ {
+  "id": "taylor-swift-songs",
+  "q": "Name a Taylor Swift song",
+  "cat": "music",
+  "level": 1,
+  "since": 10,
+  "items": [
+   {
+    "t": "Shake It Off"
+   },
+   {
+    "t": "Love Story (Taylor Swift song)",
+    "a": [
+     "Love Story"
+    ]
+   },
+   {
+    "t": "Blank Space"
+   },
+   {
+    "t": "Anti-Hero (song)",
+    "a": [
+     "Anti-Hero"
+    ]
+   },
+   {
+    "t": "Cruel Summer (Taylor Swift song)",
+    "a": [
+     "Cruel Summer"
+    ]
+   },
+   {
+    "t": "You Belong with Me"
+   },
+   {
+    "t": "We Are Never Ever Getting Back Together"
+   },
+   {
+    "t": "All Too Well",
+    "a": [
+     "All Too Well (10 Minute Version)"
+    ]
+   },
+   {
+    "t": "Bad Blood (Taylor Swift song)",
+    "a": [
+     "Bad Blood"
+    ]
+   },
+   {
+    "t": "Style (Taylor Swift song)",
+    "a": [
+     "Style"
+    ]
+   },
+   {
+    "t": "Look What You Made Me Do"
+   },
+   {
+    "t": "Cardigan (song)",
+    "a": [
+     "Cardigan"
+    ]
+   },
+   {
+    "t": "22 (Taylor Swift song)",
+    "a": [
+     "22"
+    ]
+   },
+   {
+    "t": "I Knew You Were Trouble"
+   },
+   {
+    "t": "Wildest Dreams (Taylor Swift song)",
+    "a": [
+     "Wildest Dreams"
+    ]
+   },
+   {
+    "t": "Lover (album)",
+    "a": [
+     "Lover"
+    ],
+    "n": "Lover",
+    "w": 0.5
+   },
+   {
+    "t": "The Fate of Ophelia",
+    "a": [
+     "Fate of Ophelia"
+    ]
+   },
+   {
+    "t": "Willow (song)",
+    "a": [
+     "Willow"
+    ]
+   },
+   {
+    "t": "Fortnight (song)",
+    "a": [
+     "Fortnight"
+    ]
+   },
+   {
+    "t": "Delicate (Taylor Swift song)",
+    "a": [
+     "Delicate"
+    ]
+   },
+   {
+    "t": "Teardrops on My Guitar"
+   },
+   {
+    "t": "Enchanted (Taylor Swift song)",
+    "a": [
+     "Enchanted"
+    ]
+   },
+   {
+    "t": "Mine (Taylor Swift song)",
+    "a": [
+     "Mine"
+    ]
+   },
+   {
+    "t": "Fearless (Taylor Swift song)",
+    "a": [
+     "Fearless"
+    ]
+   },
+   {
+    "t": "Fifteen (song)",
+    "a": [
+     "Fifteen"
+    ]
+   },
+   {
+    "t": "Tim McGraw (song)",
+    "a": [
+     "Tim McGraw"
+    ]
+   },
+   {
+    "t": "Our Song (Taylor Swift song)",
+    "a": [
+     "Our Song"
+    ]
+   },
+   {
+    "t": "Back to December"
+   },
+   {
+    "t": "Mean (song)",
+    "a": [
+     "Mean"
+    ]
+   },
+   {
+    "t": "Red (Taylor Swift song)",
+    "a": [
+     "Red"
+    ]
+   },
+   {
+    "t": "Everything Has Changed"
+   },
+   {
+    "t": "Exile (song)",
+    "a": [
+     "Exile"
+    ]
+   },
+   {
+    "t": "August (Taylor Swift song)",
+    "a": [
+     "August"
+    ]
+   },
+   {
+    "t": "Betty (Taylor Swift song)",
+    "a": [
+     "Betty"
+    ]
+   },
+   {
+    "t": "Champagne Problems"
+   },
+   {
+    "t": "Karma (Taylor Swift song)",
+    "a": [
+     "Karma"
+    ]
+   },
+   {
+    "t": "Midnights",
+    "a": [
+     "Lavender Haze"
+    ],
+    "n": "Lavender Haze",
+    "w": 0.3
+   },
+   {
+    "t": "Bejeweled (song)",
+    "a": [
+     "Bejeweled"
+    ]
+   },
+   {
+    "t": "Midnight Rain"
+   },
+   {
+    "t": "Me!",
+    "a": [
+     "Me"
+    ]
+   },
+   {
+    "t": "You Need to Calm Down"
+   },
+   {
+    "t": "The Man (Taylor Swift song)",
+    "a": [
+     "The Man"
+    ]
+   },
+   {
+    "t": "Reputation (album)",
+    "a": [
+     "...Ready for It?",
+     "Ready for It?",
+     "Ready for It"
+    ],
+    "n": "...Ready for It?",
+    "w": 0.3
+   },
+   {
+    "t": "End Game (Taylor Swift song)",
+    "a": [
+     "End Game"
+    ]
+   },
+   {
+    "t": "Gorgeous (Taylor Swift song)",
+    "a": [
+     "Gorgeous"
+    ]
+   },
+   {
+    "t": "1989 (album)",
+    "a": [
+     "Out of the Woods"
+    ],
+    "n": "Out of the Woods",
+    "w": 0.2
+   },
+   {
+    "t": "Speak Now",
+    "a": [
+     "Sparks Fly"
+    ],
+    "n": "Sparks Fly",
+    "w": 0.1
+   },
+   {
+    "t": "Begin Again (Taylor Swift song)",
+    "a": [
+     "Begin Again"
+    ]
+   },
+   {
+    "t": "State of Grace (song)",
+    "a": [
+     "State of Grace"
+    ]
+   },
+   {
+    "t": "Is It Over Now?"
+   },
+   {
+    "t": "The Tortured Poets Department",
+    "a": [
+     "Down Bad"
+    ],
+    "n": "Down Bad",
+    "w": 0.15
+   },
+   {
+    "t": "I Can Do It with a Broken Heart"
+   },
+   {
+    "t": "Midnights",
+    "a": [
+     "Mastermind"
+    ],
+    "n": "Mastermind",
+    "w": 0.1
+   },
+   {
+    "t": "White Horse (Taylor Swift song)",
+    "a": [
+     "White Horse"
+    ]
+   },
+   {
+    "t": "Picture to Burn"
+   },
+   {
+    "t": "Should've Said No"
+   },
+   {
+    "t": "Safe & Sound (Taylor Swift song)",
+    "a": [
+     "Safe and Sound",
+     "Safe & Sound"
+    ]
+   },
+   {
+    "t": "New Romantics (song)",
+    "a": [
+     "New Romantics"
+    ]
+   },
+   {
+    "t": "Welcome to New York (song)",
+    "a": [
+     "Welcome to New York"
+    ]
+   },
+   {
+    "t": "Cornelia Street"
+   },
+   {
+    "t": "Paper Rings"
+   },
+   {
+    "t": "Reputation (album)",
+    "a": [
+     "Getaway Car"
+    ],
+    "n": "Getaway Car",
+    "w": 0.2
+   },
+   {
+    "t": "The Last Great American Dynasty"
+   },
+   {
+    "t": "My Tears Ricochet"
+   },
+   {
+    "t": "Seven (Taylor Swift song)"
+   },
+   {
+    "t": "No Body, No Crime"
+   },
+   {
+    "t": "Ivy (Taylor Swift song)",
+    "a": [
+     "Ivy"
+    ]
+   },
+   {
+    "t": "Snow on the Beach"
+   },
+   {
+    "t": "Maroon (song)",
+    "a": [
+     "Maroon"
+    ]
+   },
+   {
+    "t": "You're Losing Me"
+   },
+   {
+    "t": "Who's Afraid of Little Old Me?"
+   },
+   {
+    "t": "So Long, London"
+   },
+   {
+    "t": "The Tortured Poets Department (song)",
+    "a": [
+     "The Tortured Poets Department"
+    ]
+   },
+   {
+    "t": "Florida!!!",
+    "a": [
+     "Florida"
+    ]
+   },
+   {
+    "t": "Opalite (song)",
+    "a": [
+     "Opalite"
+    ]
+   },
+   {
+    "t": "Elizabeth Taylor (song)",
+    "a": [
+     "Elizabeth Taylor"
+    ]
+   },
+   {
+    "t": "Father Figure (Taylor Swift song)"
+   },
+   {
+    "t": "Actually Romantic"
+   },
+   {
+    "t": "Change (Taylor Swift song)",
+    "a": [
+     "Change"
+    ]
+   },
+   {
+    "t": "Ours (song)",
+    "a": [
+     "Ours"
+    ]
+   },
+   {
+    "t": "Today Was a Fairytale"
+   },
+   {
+    "t": "Beautiful Ghosts"
+   },
+   {
+    "t": "Only the Young (Taylor Swift song)",
+    "a": [
+     "Only the Young"
+    ]
+   },
+   {
+    "t": "I Don't Wanna Live Forever"
+   },
+   {
+    "t": "Christmas Tree Farm"
+   },
+   {
+    "t": "Carolina (Taylor Swift song)",
+    "a": [
+     "Carolina"
+    ]
+   },
+   {
+    "t": "Message in a Bottle (Taylor Swift song)",
+    "a": [
+     "Message in a Bottle"
+    ]
+   },
+   {
+    "t": "Mr. Perfectly Fine"
+   },
+   {
+    "t": "I Bet You Think About Me"
+   },
+   {
+    "t": "Now That We Don't Talk"
+   }
+  ]
+ },
+ {
+  "id": "minecraft-mobs",
+  "q": "Name a mob (creature) from Minecraft",
+  "cat": "games",
+  "level": 1,
+  "since": 10,
+  "items": [
+   {
+    "t": "Creeper (Minecraft)",
+    "a": [
+     "Creeper",
+     "Creepers"
+    ]
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Enderman",
+     "Endermen"
+    ],
+    "n": "Enderman",
+    "w": 0.8
+   },
+   {
+    "t": "Steve (Minecraft)",
+    "a": [
+     "Steve"
+    ]
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Zombies"
+    ],
+    "n": "Zombie",
+    "w": 0.6
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Skeletons"
+    ],
+    "n": "Skeleton",
+    "w": 0.5
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "The Ender Dragon",
+     "Enderdragon"
+    ],
+    "n": "Ender Dragon",
+    "w": 0.5
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Villagers",
+     "Testificate"
+    ],
+    "n": "Villager",
+    "w": 0.4
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "The Wither"
+    ],
+    "n": "Wither",
+    "w": 0.3
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "The Warden"
+    ],
+    "n": "Warden",
+    "w": 0.3
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Spiders"
+    ],
+    "n": "Spider",
+    "w": 0.3
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Pigs"
+    ],
+    "n": "Pig",
+    "w": 0.25
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Iron golem"
+    ],
+    "n": "Iron Golem",
+    "w": 0.2
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Ghasts"
+    ],
+    "n": "Ghast",
+    "w": 0.2
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Cows"
+    ],
+    "n": "Cow",
+    "w": 0.2
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Chickens"
+    ],
+    "n": "Chicken",
+    "w": 0.15
+   },
+   {
+    "t": "Minecraft",
+    "n": "Sheep",
+    "w": 0.15
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Slimes"
+    ],
+    "n": "Slime",
+    "w": 0.15
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Axolotls"
+    ],
+    "n": "Axolotl",
+    "w": 0.12
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Blazes"
+    ],
+    "n": "Blaze",
+    "w": 0.1
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Piglins"
+    ],
+    "n": "Piglin",
+    "w": 0.1
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Witches"
+    ],
+    "n": "Witch",
+    "w": 0.1
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Wolves",
+     "Dog"
+    ],
+    "n": "Wolf",
+    "w": 0.1
+   },
+   {
+    "t": "Minecraft",
+    "n": "Wither Skeleton",
+    "w": 0.08
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Zombified Piglin",
+     "Pigman",
+     "Zombie Pigmen"
+    ],
+    "n": "Zombie Pigman",
+    "w": 0.08
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Phantoms"
+    ],
+    "n": "Phantom",
+    "w": 0.06
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Pillagers"
+    ],
+    "n": "Pillager",
+    "w": 0.06
+   },
+   {
+    "t": "Minecraft",
+    "n": "Ravager",
+    "w": 0.05
+   },
+   {
+    "t": "Minecraft",
+    "n": "Allay",
+    "w": 0.05
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Bees"
+    ],
+    "n": "Bee",
+    "w": 0.05
+   },
+   {
+    "t": "Minecraft",
+    "n": "Horse",
+    "w": 0.05
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Ocelot"
+    ],
+    "n": "Cat",
+    "w": 0.05
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Snowman",
+     "Snow golem"
+    ],
+    "n": "Snow Golem",
+    "w": 0.05
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Magma cube"
+    ],
+    "n": "Magma Cube",
+    "w": 0.04
+   },
+   {
+    "t": "Minecraft",
+    "n": "Drowned",
+    "w": 0.04
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Elder Guardian"
+    ],
+    "n": "Guardian",
+    "w": 0.04
+   },
+   {
+    "t": "Minecraft",
+    "n": "Shulker",
+    "w": 0.04
+   },
+   {
+    "t": "Minecraft",
+    "n": "Silverfish",
+    "w": 0.04
+   },
+   {
+    "t": "Minecraft",
+    "n": "Endermite",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Glow Squid"
+    ],
+    "n": "Squid",
+    "w": 0.04
+   },
+   {
+    "t": "Minecraft",
+    "n": "Panda",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Parrot",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Trader Llama"
+    ],
+    "n": "Llama",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Dolphin",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Turtle",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Tadpole"
+    ],
+    "n": "Frog",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Goat",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Camel",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Sniffer",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Fox",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Killer Bunny"
+    ],
+    "n": "Rabbit",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Polar Bear",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Bat",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Mooshroom cow"
+    ],
+    "n": "Mooshroom",
+    "w": 0.03
+   },
+   {
+    "t": "Minecraft",
+    "n": "Strider",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Hoglin",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Zoglin",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Piglin Brute",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Vex",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Evoker",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Vindicator",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Stray",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Husk",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Zombie Villager",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Wandering Trader",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Armadillo",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Breeze",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Bogged",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "The Creaking"
+    ],
+    "n": "Creaking",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Mule"
+    ],
+    "n": "Donkey",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Tropical Fish",
+     "Cod",
+     "Salmon"
+    ],
+    "n": "Pufferfish",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "a": [
+     "Zombie Horse"
+    ],
+    "n": "Skeleton Horse",
+    "w": 0.02
+   },
+   {
+    "t": "Minecraft",
+    "n": "Herobrine",
+    "w": 0.04
+   }
+  ]
+ },
+ {
+  "id": "musicals",
+  "q": "Name a musical",
+  "cat": "stage",
+  "level": 1,
+  "since": 10,
+  "items": [
+   {
+    "t": "Hamilton (musical)",
+    "a": [
+     "Hamilton"
+    ]
+   },
+   {
+    "t": "Wicked (musical)",
+    "a": [
+     "Wicked"
+    ]
+   },
+   {
+    "t": "The Phantom of the Opera (1986 musical)",
+    "a": [
+     "Phantom of the Opera",
+     "The Phantom of the Opera"
+    ]
+   },
+   {
+    "t": "Les Misérables (musical)",
+    "a": [
+     "Les Misérables",
+     "Les Miserables",
+     "Les Mis"
+    ]
+   },
+   {
+    "t": "The Lion King (musical)",
+    "a": [
+     "The Lion King"
+    ]
+   },
+   {
+    "t": "Cats (musical)",
+    "a": [
+     "Cats"
+    ]
+   },
+   {
+    "t": "Mamma Mia! (musical)",
+    "a": [
+     "Mamma Mia!",
+     "Mamma Mia"
+    ]
+   },
+   {
+    "t": "Grease (musical)",
+    "a": [
+     "Grease"
+    ]
+   },
+   {
+    "t": "Chicago (musical)",
+    "a": [
+     "Chicago"
+    ]
+   },
+   {
+    "t": "The Sound of Music",
+    "a": [
+     "Sound of Music"
+    ]
+   },
+   {
+    "t": "West Side Story"
+   },
+   {
+    "t": "Annie (musical)",
+    "a": [
+     "Annie"
+    ]
+   },
+   {
+    "t": "Hairspray (musical)",
+    "a": [
+     "Hairspray"
+    ]
+   },
+   {
+    "t": "The Book of Mormon (musical)",
+    "a": [
+     "The Book of Mormon",
+     "Book of Mormon"
+    ]
+   },
+   {
+    "t": "Rent (musical)",
+    "a": [
+     "Rent"
+    ]
+   },
+   {
+    "t": "Matilda the Musical",
+    "a": [
+     "Matilda"
+    ]
+   },
+   {
+    "t": "Mary Poppins (musical)",
+    "a": [
+     "Mary Poppins"
+    ]
+   },
+   {
+    "t": "The Greatest Showman",
+    "a": [
+     "Greatest Showman"
+    ]
+   },
+   {
+    "t": "La La Land"
+   },
+   {
+    "t": "High School Musical"
+   },
+   {
+    "t": "Dear Evan Hansen"
+   },
+   {
+    "t": "Fiddler on the Roof"
+   },
+   {
+    "t": "My Fair Lady"
+   },
+   {
+    "t": "Oliver!",
+    "a": [
+     "Oliver"
+    ]
+   },
+   {
+    "t": "Joseph and the Amazing Technicolor Dreamcoat",
+    "a": [
+     "Joseph",
+     "Joseph and the Technicolor Dreamcoat"
+    ]
+   },
+   {
+    "t": "Jesus Christ Superstar"
+   },
+   {
+    "t": "Evita (musical)",
+    "a": [
+     "Evita"
+    ]
+   },
+   {
+    "t": "Miss Saigon"
+   },
+   {
+    "t": "Cabaret (musical)",
+    "a": [
+     "Cabaret"
+    ]
+   },
+   {
+    "t": "Into the Woods"
+   },
+   {
+    "t": "Sweeney Todd: The Demon Barber of Fleet Street",
+    "a": [
+     "Sweeney Todd"
+    ]
+   },
+   {
+    "t": "Little Shop of Horrors (musical)",
+    "a": [
+     "Little Shop of Horrors"
+    ]
+   },
+   {
+    "t": "Mean Girls (musical)",
+    "a": [
+     "Mean Girls"
+    ]
+   },
+   {
+    "t": "Hadestown"
+   },
+   {
+    "t": "Six (musical)",
+    "a": [
+     "Six"
+    ]
+   },
+   {
+    "t": "Beauty and the Beast (musical)",
+    "a": [
+     "Beauty and the Beast"
+    ]
+   },
+   {
+    "t": "Frozen (musical)",
+    "a": [
+     "Frozen"
+    ]
+   },
+   {
+    "t": "Aladdin (2011 musical)",
+    "a": [
+     "Aladdin"
+    ]
+   },
+   {
+    "t": "Moulin Rouge! (musical)",
+    "a": [
+     "Moulin Rouge!",
+     "Moulin Rouge"
+    ]
+   },
+   {
+    "t": "Heathers: The Musical",
+    "a": [
+     "Heathers"
+    ]
+   },
+   {
+    "t": "Waitress (musical)",
+    "a": [
+     "Waitress"
+    ]
+   },
+   {
+    "t": "Kinky Boots (musical)",
+    "a": [
+     "Kinky Boots"
+    ]
+   },
+   {
+    "t": "Dreamgirls"
+   },
+   {
+    "t": "A Chorus Line"
+   },
+   {
+    "t": "Oklahoma!",
+    "a": [
+     "Oklahoma"
+    ]
+   },
+   {
+    "t": "South Pacific (musical)",
+    "a": [
+     "South Pacific"
+    ]
+   },
+   {
+    "t": "The King and I"
+   },
+   {
+    "t": "Hello, Dolly! (musical)",
+    "a": [
+     "Hello, Dolly!",
+     "Hello Dolly"
+    ]
+   },
+   {
+    "t": "Guys and Dolls"
+   },
+   {
+    "t": "Starlight Express"
+   },
+   {
+    "t": "Blood Brothers (musical)",
+    "a": [
+     "Blood Brothers"
+    ]
+   },
+   {
+    "t": "Billy Elliot the Musical",
+    "a": [
+     "Billy Elliot"
+    ]
+   },
+   {
+    "t": "School of Rock (musical)",
+    "a": [
+     "School of Rock"
+    ]
+   },
+   {
+    "t": "The Rocky Horror Show",
+    "a": [
+     "Rocky Horror",
+     "The Rocky Horror Picture Show"
+    ]
+   },
+   {
+    "t": "Spring Awakening (musical)",
+    "a": [
+     "Spring Awakening"
+    ]
+   },
+   {
+    "t": "Avenue Q"
+   },
+   {
+    "t": "Jersey Boys"
+   },
+   {
+    "t": "Come from Away"
+   },
+   {
+    "t": "Next to Normal"
+   },
+   {
+    "t": "In the Heights"
+   },
+   {
+    "t": "Newsies (musical)",
+    "a": [
+     "Newsies"
+    ]
+   },
+   {
+    "t": "Shrek the Musical"
+   },
+   {
+    "t": "The Producers (musical)",
+    "a": [
+     "The Producers"
+    ]
+   },
+   {
+    "t": "Anything Goes"
+   },
+   {
+    "t": "Kiss Me, Kate",
+    "a": [
+     "Kiss Me Kate"
+    ]
+   },
+   {
+    "t": "Carousel (musical)",
+    "a": [
+     "Carousel"
+    ]
+   },
+   {
+    "t": "Gypsy (musical)",
+    "a": [
+     "Gypsy"
+    ]
+   },
+   {
+    "t": "Company (musical)",
+    "a": [
+     "Company"
+    ]
+   },
+   {
+    "t": "Pippin (musical)",
+    "a": [
+     "Pippin"
+    ]
+   },
+   {
+    "t": "Godspell"
+   },
+   {
+    "t": "Hair (musical)",
+    "a": [
+     "Hair"
+    ]
+   },
+   {
+    "t": "Charlie and the Chocolate Factory (musical)"
+   },
+   {
+    "t": "Singin' in the Rain",
+    "a": [
+     "Singing in the Rain"
+    ]
+   },
+   {
+    "t": "Back to the Future: The Musical"
+   },
+   {
+    "t": "Mrs. Doubtfire (musical)"
+   },
+   {
+    "t": "Legally Blonde (musical)",
+    "a": [
+     "Legally Blonde"
+    ]
+   },
+   {
+    "t": "Beetlejuice (musical)"
+   },
+   {
+    "t": "Phantom of the Opera"
+   },
+   {
+    "t": "Bat Out of Hell: The Musical"
+   },
+   {
+    "t": "We Will Rock You (musical)",
+    "a": [
+     "We Will Rock You"
+    ]
+   },
+   {
+    "t": "Priscilla, Queen of the Desert (musical)"
+   },
+   {
+    "t": "Everybody's Talking About Jamie"
+   }
+  ]
+ },
+ {
+  "id": "brand-mascots",
+  "q": "Name a brand mascot, like Tony the Tiger",
+  "cat": "ads",
+  "level": 1,
+  "since": 10,
+  "items": [
+   {
+    "t": "Ronald McDonald"
+   },
+   {
+    "t": "Tony the Tiger"
+   },
+   {
+    "t": "Mr. Peanut",
+    "a": [
+     "Mr Peanut"
+    ]
+   },
+   {
+    "t": "Pillsbury Doughboy",
+    "a": [
+     "Doughboy",
+     "Poppin' Fresh"
+    ]
+   },
+   {
+    "t": "Kool-Aid Man",
+    "a": [
+     "Koolaid Man",
+     "Kool Aid Man"
+    ]
+   },
+   {
+    "t": "Colonel Sanders",
+    "a": [
+     "The Colonel",
+     "Harland Sanders"
+    ]
+   },
+   {
+    "t": "Energizer Bunny"
+   },
+   {
+    "t": "Michelin Man",
+    "a": [
+     "Bibendum"
+    ]
+   },
+   {
+    "t": "Mr. Clean",
+    "a": [
+     "Mr Clean",
+     "Mr. Proper",
+     "Mr Muscle"
+    ]
+   },
+   {
+    "t": "Jolly Green Giant",
+    "a": [
+     "Green Giant"
+    ]
+   },
+   {
+    "t": "Snap, Crackle and Pop",
+    "a": [
+     "Snap",
+     "Crackle",
+     "Pop"
+    ]
+   },
+   {
+    "t": "Toucan Sam"
+   },
+   {
+    "t": "Lucky Charms",
+    "a": [
+     "Lucky the Leprechaun",
+     "Lucky"
+    ],
+    "n": "Lucky the Leprechaun",
+    "w": 0.5
+   },
+   {
+    "t": "Cap'n Crunch",
+    "a": [
+     "Captain Crunch"
+    ]
+   },
+   {
+    "t": "Trix Rabbit",
+    "a": [
+     "Trix rabbit",
+     "Silly Rabbit"
+    ]
+   },
+   {
+    "t": "Chester Cheetah",
+    "a": [
+     "Chester"
+    ]
+   },
+   {
+    "t": "GEICO",
+    "a": [
+     "Geico Gecko",
+     "GEICO Gecko",
+     "The Gecko",
+     "Gecko"
+    ],
+    "n": "The GEICO Gecko",
+    "w": 0.8
+   },
+   {
+    "t": "Smokey Bear",
+    "a": [
+     "Smokey the Bear"
+    ]
+   },
+   {
+    "t": "Rich Uncle Pennybags",
+    "a": [
+     "Mr. Monopoly",
+     "Monopoly Man",
+     "Monopoly man"
+    ]
+   },
+   {
+    "t": "Hamburglar"
+   },
+   {
+    "t": "Grimace (character)",
+    "a": [
+     "Grimace"
+    ]
+   },
+   {
+    "t": "Count Chocula"
+   },
+   {
+    "t": "Elsie the Cow",
+    "a": [
+     "Elsie"
+    ]
+   },
+   {
+    "t": "Charlie the Tuna"
+   },
+   {
+    "t": "Aflac Duck",
+    "a": [
+     "Aflac duck"
+    ]
+   },
+   {
+    "t": "Flo (Progressive)",
+    "a": [
+     "Flo"
+    ]
+   },
+   {
+    "t": "Morris the Cat"
+   },
+   {
+    "t": "Spuds MacKenzie"
+   },
+   {
+    "t": "Joe Camel"
+   },
+   {
+    "t": "M&M's",
+    "a": [
+     "M&Ms",
+     "Red",
+     "Yellow",
+     "M&M"
+    ],
+    "n": "The M&M's",
+    "w": 0.3
+   },
+   {
+    "t": "The Burger King",
+    "a": [
+     "Burger King King",
+     "King"
+    ]
+   },
+   {
+    "t": "Wendy's",
+    "a": [
+     "Wendy"
+    ],
+    "n": "Wendy",
+    "w": 0.15
+   },
+   {
+    "t": "Jack Box",
+    "a": [
+     "Jack",
+     "Jack in the Box"
+    ]
+   },
+   {
+    "t": "Big Boy Restaurants",
+    "a": [
+     "Big Boy"
+    ],
+    "n": "Big Boy",
+    "w": 1
+   },
+   {
+    "t": "Mayor McCheese"
+   },
+   {
+    "t": "Birdie the Early Bird",
+    "a": [
+     "Birdie"
+    ]
+   },
+   {
+    "t": "Sonny the Cuckoo Bird",
+    "a": [
+     "Sonny",
+     "Cocoa Puffs bird"
+    ]
+   },
+   {
+    "t": "Duolingo",
+    "a": [
+     "Duo",
+     "Duolingo owl",
+     "Duolingo Owl"
+    ],
+    "n": "Duo the Duolingo owl",
+    "w": 0.4
+   },
+   {
+    "t": "Captain Birdseye",
+    "a": [
+     "Captain Birds Eye"
+    ]
+   },
+   {
+    "t": "Honey Monster"
+   },
+   {
+    "t": "Coco the Monkey",
+    "a": [
+     "Coco"
+    ]
+   },
+   {
+    "t": "Aleksandr Orlov",
+    "a": [
+     "Aleksandr the Meerkat",
+     "Compare the Meerkat",
+     "Meerkat"
+    ]
+   },
+   {
+    "t": "Churchill Insurance",
+    "a": [
+     "Churchill",
+     "Churchill dog"
+    ],
+    "n": "Churchill the dog",
+    "w": 1
+   },
+   {
+    "t": "Bertie Bassett"
+   },
+   {
+    "t": "Pringles",
+    "a": [
+     "Julius Pringles",
+     "Mr. Pringle",
+     "Pringles man",
+     "Pringles guy"
+    ],
+    "n": "Julius Pringles",
+    "w": 0.3
+   },
+   {
+    "t": "Little Debbie"
+   },
+   {
+    "t": "Gerber Baby"
+   },
+   {
+    "t": "McGruff the Crime Dog",
+    "a": [
+     "McGruff"
+    ]
+   },
+   {
+    "t": "Mr. Bubble"
+   },
+   {
+    "t": "Mr. Whipple"
+   },
+   {
+    "t": "Chiquita Banana",
+    "a": [
+     "Miss Chiquita"
+    ]
+   },
+   {
+    "t": "Quaker Oats Company",
+    "a": [
+     "Quaker Oats man",
+     "Larry"
+    ],
+    "n": "The Quaker Oats man",
+    "w": 0.15
+   },
+   {
+    "t": "Honey Nut Cheerios",
+    "a": [
+     "Buzz the Bee",
+     "BuzzBee"
+    ],
+    "n": "Buzz the Bee",
+    "w": 0.5
+   },
+   {
+    "t": "Mr. Owl",
+    "a": [
+     "Tootsie Pop owl"
+    ]
+   },
+   {
+    "t": "The Most Interesting Man in the World"
+   },
+   {
+    "t": "Mac Tonight"
+   },
+   {
+    "t": "Noid",
+    "a": [
+     "The Noid"
+    ]
+   },
+   {
+    "t": "Taco Bell chihuahua",
+    "a": [
+     "Gidget",
+     "Yo quiero Taco Bell"
+    ]
+   },
+   {
+    "t": "Budweiser Clydesdales",
+    "a": [
+     "Clydesdales"
+    ]
+   },
+   {
+    "t": "Budweiser Frogs"
+   },
+   {
+    "t": "Tetley Tea Folk"
+   },
+   {
+    "t": "Mr. Muscle"
+   },
+   {
+    "t": "Nesquik",
+    "a": [
+     "Nesquik Bunny",
+     "Quicky",
+     "Nesquik rabbit"
+    ],
+    "n": "Quicky the Nesquik Bunny",
+    "w": 0.3
+   },
+   {
+    "t": "Frosty the Snowman"
+   },
+   {
+    "t": "Duracell Bunny"
+   },
+   {
+    "t": "Bazooka Joe"
+   },
+   {
+    "t": "Jake from State Farm",
+    "a": [
+     "Jake"
+    ]
+   },
+   {
+    "t": "Allstate",
+    "a": [
+     "Mayhem"
+    ],
+    "n": "Mayhem",
+    "w": 0.5
+   },
+   {
+    "t": "Rocky the Flying Squirrel"
+   },
+   {
+    "t": "Pepsiman"
+   }
+  ]
+ },
+ {
+  "id": "sitcoms",
+  "q": "Name a sitcom",
+  "cat": "tv",
+  "level": 1,
+  "since": 10,
+  "items": [
+   {
+    "t": "Friends"
+   },
+   {
+    "t": "The Office (American TV series)",
+    "a": [
+     "The Office",
+     "The Office US"
+    ]
+   },
+   {
+    "t": "The Big Bang Theory",
+    "a": [
+     "Big Bang Theory"
+    ]
+   },
+   {
+    "t": "Seinfeld"
+   },
+   {
+    "t": "How I Met Your Mother",
+    "a": [
+     "HIMYM"
+    ]
+   },
+   {
+    "t": "Brooklyn Nine-Nine",
+    "a": [
+     "Brooklyn 99",
+     "Brooklyn Nine Nine"
+    ]
+   },
+   {
+    "t": "Modern Family"
+   },
+   {
+    "t": "Parks and Recreation",
+    "a": [
+     "Parks and Rec"
+    ]
+   },
+   {
+    "t": "The Fresh Prince of Bel-Air",
+    "a": [
+     "Fresh Prince",
+     "Fresh Prince of Bel Air"
+    ]
+   },
+   {
+    "t": "Two and a Half Men"
+   },
+   {
+    "t": "Cheers"
+   },
+   {
+    "t": "Frasier"
+   },
+   {
+    "t": "That '70s Show",
+    "a": [
+     "That 70s Show"
+    ]
+   },
+   {
+    "t": "Arrested Development"
+   },
+   {
+    "t": "It's Always Sunny in Philadelphia",
+    "a": [
+     "Always Sunny",
+     "It's Always Sunny"
+    ]
+   },
+   {
+    "t": "Schitt's Creek"
+   },
+   {
+    "t": "The Good Place"
+   },
+   {
+    "t": "New Girl"
+   },
+   {
+    "t": "Community (TV series)",
+    "a": [
+     "Community"
+    ]
+   },
+   {
+    "t": "Scrubs (TV series)",
+    "a": [
+     "Scrubs"
+    ]
+   },
+   {
+    "t": "Malcolm in the Middle"
+   },
+   {
+    "t": "Everybody Loves Raymond"
+   },
+   {
+    "t": "I Love Lucy"
+   },
+   {
+    "t": "Full House"
+   },
+   {
+    "t": "Family Matters"
+   },
+   {
+    "t": "Married... with Children",
+    "a": [
+     "Married with Children"
+    ]
+   },
+   {
+    "t": "Fawlty Towers"
+   },
+   {
+    "t": "Only Fools and Horses"
+   },
+   {
+    "t": "Mr. Bean",
+    "a": [
+     "Mr Bean"
+    ]
+   },
+   {
+    "t": "Blackadder"
+   },
+   {
+    "t": "The Inbetweeners"
+   },
+   {
+    "t": "Gavin & Stacey",
+    "a": [
+     "Gavin and Stacey"
+    ]
+   },
+   {
+    "t": "The Office (British TV series)",
+    "a": [
+     "The Office UK"
+    ]
+   },
+   {
+    "t": "Dad's Army"
+   },
+   {
+    "t": "Red Dwarf"
+   },
+   {
+    "t": "Absolutely Fabulous",
+    "a": [
+     "Ab Fab"
+    ]
+   },
+   {
+    "t": "Peep Show (British TV series)",
+    "a": [
+     "Peep Show"
+    ]
+   },
+   {
+    "t": "The IT Crowd",
+    "a": [
+     "IT Crowd"
+    ]
+   },
+   {
+    "t": "Father Ted"
+   },
+   {
+    "t": "Mrs. Brown's Boys",
+    "a": [
+     "Mrs Brown's Boys"
+    ]
+   },
+   {
+    "t": "Miranda (TV series)",
+    "a": [
+     "Miranda"
+    ]
+   },
+   {
+    "t": "Abbott Elementary"
+   },
+   {
+    "t": "Superstore (TV series)",
+    "a": [
+     "Superstore"
+    ]
+   },
+   {
+    "t": "The Golden Girls",
+    "a": [
+     "Golden Girls"
+    ]
+   },
+   {
+    "t": "Happy Days"
+   },
+   {
+    "t": "Will & Grace",
+    "a": [
+     "Will and Grace"
+    ]
+   },
+   {
+    "t": "30 Rock"
+   },
+   {
+    "t": "Curb Your Enthusiasm"
+   },
+   {
+    "t": "Young Sheldon"
+   },
+   {
+    "t": "Mom (TV series)",
+    "a": [
+     "Mom"
+    ]
+   },
+   {
+    "t": "Fresh Off the Boat"
+   },
+   {
+    "t": "Black-ish",
+    "a": [
+     "Blackish"
+    ]
+   },
+   {
+    "t": "Everybody Hates Chris"
+   },
+   {
+    "t": "The King of Queens",
+    "a": [
+     "King of Queens"
+    ]
+   },
+   {
+    "t": "Boy Meets World"
+   },
+   {
+    "t": "Saved by the Bell"
+   },
+   {
+    "t": "ICarly",
+    "a": [
+     "iCarly"
+    ],
+    "n": "iCarly"
+   },
+   {
+    "t": "Hannah Montana"
+   },
+   {
+    "t": "The Nanny"
+   },
+   {
+    "t": "Roseanne"
+   },
+   {
+    "t": "Home Improvement (TV series)",
+    "a": [
+     "Home Improvement"
+    ]
+   },
+   {
+    "t": "M*A*S*H (TV series)",
+    "a": [
+     "MASH",
+     "M*A*S*H"
+    ]
+   },
+   {
+    "t": "The Brady Bunch",
+    "a": [
+     "Brady Bunch"
+    ]
+   },
+   {
+    "t": "Gilligan's Island"
+   },
+   {
+    "t": "Bewitched"
+   },
+   {
+    "t": "The Jeffersons"
+   },
+   {
+    "t": "Family Ties"
+   },
+   {
+    "t": "Silicon Valley (TV series)",
+    "a": [
+     "Silicon Valley"
+    ]
+   },
+   {
+    "t": "Veep"
+   },
+   {
+    "t": "What We Do in the Shadows (TV series)",
+    "a": [
+     "What We Do in the Shadows"
+    ]
+   },
+   {
+    "t": "Derry Girls"
+   },
+   {
+    "t": "Ghosts (2019 TV series)",
+    "a": [
+     "Ghosts"
+    ]
+   },
+   {
+    "t": "Not Going Out"
+   },
+   {
+    "t": "Outnumbered (British TV series)",
+    "a": [
+     "Outnumbered"
+    ]
+   },
+   {
+    "t": "Friday Night Dinner"
+   },
+   {
+    "t": "Keeping Up Appearances"
+   },
+   {
+    "t": "The Vicar of Dibley",
+    "a": [
+     "Vicar of Dibley"
+    ]
+   },
+   {
+    "t": "Last of the Summer Wine"
+   },
+   {
+    "t": "The Young Ones (TV series)",
+    "a": [
+     "The Young Ones"
+    ]
+   },
+   {
+    "t": "Kath & Kim",
+    "a": [
+     "Kath and Kim"
+    ]
+   },
+   {
+    "t": "Ted Lasso"
+   },
+   {
+    "t": "The Simpsons"
+   },
+   {
+    "t": "Family Guy"
+   },
+   {
+    "t": "South Park"
+   },
+   {
+    "t": "Bob's Burgers"
+   },
+   {
+    "t": "King of the Hill"
+   },
+   {
+    "t": "Futurama"
+   },
+   {
+    "t": "The Middle (TV series)",
+    "a": [
+     "The Middle"
+    ]
+   },
+   {
+    "t": "2 Broke Girls",
+    "a": [
+     "Two Broke Girls"
+    ]
+   },
+   {
+    "t": "Mike & Molly"
+   },
+   {
+    "t": "The Goldbergs (2013 TV series)",
+    "a": [
+     "The Goldbergs"
+    ]
+   },
+   {
+    "t": "Girls5eva"
+   },
+   {
+    "t": "Unbreakable Kimmy Schmidt"
+   },
+   {
+    "t": "The Bernie Mac Show"
+   },
+   {
+    "t": "Martin (TV series)",
+    "a": [
+     "Martin"
+    ]
+   },
+   {
+    "t": "Sister, Sister (TV series)",
+    "a": [
+     "Sister, Sister"
+    ]
+   },
+   {
+    "t": "Kenan & Kel"
+   },
+   {
+    "t": "Drake & Josh",
+    "a": [
+     "Drake and Josh"
+    ]
+   },
+   {
+    "t": "Victorious"
+   },
+   {
+    "t": "Wizards of Waverly Place"
+   },
+   {
+    "t": "The Suite Life of Zack & Cody",
+    "a": [
+     "Suite Life"
+    ]
+   },
+   {
+    "t": "Good Luck Charlie"
+   },
+   {
+    "t": "That's So Raven"
+   },
+   {
+    "t": "Lizzie McGuire"
+   },
+   {
+    "t": "Spaced"
+   },
+   {
+    "t": "Phoenix Nights"
+   },
+   {
+    "t": "The Royle Family"
+   },
+   {
+    "t": "Porridge (1974 TV series)",
+    "a": [
+     "Porridge"
+    ]
+   },
+   {
+    "t": "Rising Damp"
+   },
+   {
+    "t": "Steptoe and Son"
+   },
+   {
+    "t": "Hi-de-Hi!"
+   },
+   {
+    "t": "'Allo 'Allo!",
+    "a": [
+     "Allo Allo"
+    ]
+   },
+   {
+    "t": "Open All Hours"
+   },
+   {
+    "t": "Men Behaving Badly"
+   },
+   {
+    "t": "Bottom (TV series)",
+    "a": [
+     "Bottom"
+    ]
+   },
+   {
+    "t": "Motherland (TV series)",
+    "a": [
+     "Motherland"
+    ]
+   },
+   {
+    "t": "Brassic"
+   }
+  ]
+ },
+ {
+  "id": "addams-family-chars",
+  "q": "Name an Addams Family character",
+  "cat": "tv",
+  "level": 2,
+  "since": 10,
+  "items": [
+   {
+    "t": "Wednesday Addams"
+   },
+   {
+    "t": "Morticia Addams",
+    "a": [
+     "Morticia"
+    ]
+   },
+   {
+    "t": "Gomez Addams",
+    "a": [
+     "Gomez"
+    ]
+   },
+   {
+    "t": "Uncle Fester",
+    "a": [
+     "Fester",
+     "Fester Addams"
+    ]
+   },
+   {
+    "t": "Pugsley Addams",
+    "a": [
+     "Pugsley"
+    ]
+   },
+   {
+    "t": "Thing (The Addams Family)",
+    "a": [
+     "Thing"
+    ]
+   },
+   {
+    "t": "Lurch (The Addams Family)",
+    "a": [
+     "Lurch"
+    ]
+   },
+   {
+    "t": "Cousin Itt",
+    "a": [
+     "Itt",
+     "Cousin It"
+    ]
+   },
+   {
+    "t": "Grandmama (The Addams Family)",
+    "a": [
+     "Grandmama",
+     "Grandma Addams",
+     "Granny Frump"
+    ]
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Enid"
+    ],
+    "n": "Enid Sinclair",
+    "w": 0.4
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Tyler"
+    ],
+    "n": "Tyler Galpin",
+    "w": 0.2
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Xavier"
+    ],
+    "n": "Xavier Thorpe",
+    "w": 0.15
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Bianca"
+    ],
+    "n": "Bianca Barclay",
+    "w": 0.12
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Principal Weems",
+     "Weems"
+    ],
+    "n": "Larissa Weems",
+    "w": 0.1
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Ms. Thornhill",
+     "Laurel Gates",
+     "Thornhill"
+    ],
+    "n": "Marilyn Thornhill",
+    "w": 0.08
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Eugene"
+    ],
+    "n": "Eugene Ottinger",
+    "w": 0.06
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Ajax"
+    ],
+    "n": "Ajax Petropolus",
+    "w": 0.06
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Agnes"
+    ],
+    "n": "Agnes DeMille",
+    "w": 0.04
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Rowan"
+    ],
+    "n": "Rowan Laslow",
+    "w": 0.03
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Isadora"
+    ],
+    "n": "Isadora Capri",
+    "w": 0.03
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Crackstone"
+    ],
+    "n": "Joseph Crackstone",
+    "w": 0.03
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Goody"
+    ],
+    "n": "Goody Addams",
+    "w": 0.03
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Donovan Galpin"
+    ],
+    "n": "Sheriff Galpin",
+    "w": 0.02
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "n": "Lucas Walker",
+    "w": 0.02
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "n": "Kent",
+    "w": 0.01
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "n": "Uncle Fester",
+    "w": 0.01
+   },
+   {
+    "t": "The Addams Family",
+    "a": [
+     "Pubert"
+    ],
+    "n": "Pubert Addams",
+    "w": 0.1
+   },
+   {
+    "t": "The Addams Family",
+    "a": [
+     "Ophelia"
+    ],
+    "n": "Ophelia Frump",
+    "w": 0.03
+   },
+   {
+    "t": "The Addams Family",
+    "n": "Kitty Kat",
+    "w": 0.02
+   },
+   {
+    "t": "The Addams Family",
+    "n": "Cleopatra",
+    "w": 0.02
+   },
+   {
+    "t": "The Addams Family",
+    "a": [
+     "Grandmama Frump"
+    ],
+    "n": "Hester Frump",
+    "w": 0.02
+   },
+   {
+    "t": "Addams Family Values",
+    "a": [
+     "Debbie"
+    ],
+    "n": "Debbie Jellinsky",
+    "w": 0.1
+   },
+   {
+    "t": "Addams Family Values",
+    "a": [
+     "Joel"
+    ],
+    "n": "Joel Glicker",
+    "w": 0.03
+   },
+   {
+    "t": "Addams Family Values",
+    "n": "Gary Granger",
+    "w": 0.02
+   },
+   {
+    "t": "Addams Family Values",
+    "n": "Becky Martin-Granger",
+    "w": 0.02
+   },
+   {
+    "t": "The Addams Family (2019 film)",
+    "a": [
+     "Margaux"
+    ],
+    "n": "Margaux Needler",
+    "w": 0.03
+   },
+   {
+    "t": "The Addams Family (2019 film)",
+    "n": "Parker Needler",
+    "w": 0.02
+   }
+  ]
+ },
+ {
+  "id": "tim-burton-films",
+  "q": "Name a film directed by Tim Burton",
+  "cat": "film",
+  "level": 2,
+  "since": 10,
+  "items": [
+   {
+    "t": "Beetlejuice",
+    "a": [
+     "Beetle Juice"
+    ]
+   },
+   {
+    "t": "Edward Scissorhands"
+   },
+   {
+    "t": "The Nightmare Before Christmas",
+    "a": [
+     "Nightmare Before Christmas"
+    ]
+   },
+   {
+    "t": "Batman (1989 film)",
+    "a": [
+     "Batman"
+    ]
+   },
+   {
+    "t": "Corpse Bride",
+    "a": [
+     "Tim Burton's Corpse Bride"
+    ]
+   },
+   {
+    "t": "Charlie and the Chocolate Factory (film)",
+    "a": [
+     "Charlie and the Chocolate Factory"
+    ]
+   },
+   {
+    "t": "Alice in Wonderland (2010 film)",
+    "a": [
+     "Alice in Wonderland"
+    ]
+   },
+   {
+    "t": "Batman Returns"
+   },
+   {
+    "t": "Sweeney Todd: The Demon Barber of Fleet Street (2007 film)",
+    "a": [
+     "Sweeney Todd"
+    ]
+   },
+   {
+    "t": "Beetlejuice Beetlejuice",
+    "a": [
+     "Beetlejuice 2"
+    ]
+   },
+   {
+    "t": "Big Fish"
+   },
+   {
+    "t": "Sleepy Hollow (film)",
+    "a": [
+     "Sleepy Hollow"
+    ]
+   },
+   {
+    "t": "Mars Attacks!",
+    "a": [
+     "Mars Attacks"
+    ]
+   },
+   {
+    "t": "Ed Wood (film)",
+    "a": [
+     "Ed Wood"
+    ]
+   },
+   {
+    "t": "Frankenweenie (2012 film)",
+    "a": [
+     "Frankenweenie"
+    ]
+   },
+   {
+    "t": "Dark Shadows (film)",
+    "a": [
+     "Dark Shadows"
+    ]
+   },
+   {
+    "t": "Miss Peregrine's Home for Peculiar Children (film)",
+    "a": [
+     "Miss Peregrine's Home for Peculiar Children",
+     "Miss Peregrine"
+    ]
+   },
+   {
+    "t": "Pee-wee's Big Adventure",
+    "a": [
+     "Pee Wee's Big Adventure"
+    ]
+   },
+   {
+    "t": "Big Eyes"
+   },
+   {
+    "t": "Dumbo (2019 film)",
+    "a": [
+     "Dumbo"
+    ]
+   },
+   {
+    "t": "Planet of the Apes (2001 film)",
+    "a": [
+     "Planet of the Apes"
+    ]
+   },
+   {
+    "t": "Frankenweenie (1984 film)"
+   },
+   {
+    "t": "Vincent (1982 film)",
+    "a": [
+     "Vincent"
+    ]
+   },
+   {
+    "t": "James and the Giant Peach (film)",
+    "a": [
+     "James and the Giant Peach"
+    ]
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Wednesday"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "avatar-tla-chars",
+  "q": "Name a character from Avatar: The Last Airbender",
+  "cat": "tv",
+  "level": 2,
+  "since": 10,
+  "items": [
+   {
+    "t": "Aang",
+    "a": [
+     "Avatar Aang"
+    ]
+   },
+   {
+    "t": "Zuko",
+    "a": [
+     "Prince Zuko"
+    ]
+   },
+   {
+    "t": "Katara"
+   },
+   {
+    "t": "Sokka"
+   },
+   {
+    "t": "Toph Beifong",
+    "a": [
+     "Toph"
+    ]
+   },
+   {
+    "t": "Iroh",
+    "a": [
+     "Uncle Iroh"
+    ]
+   },
+   {
+    "t": "Azula",
+    "a": [
+     "Princess Azula"
+    ]
+   },
+   {
+    "t": "Appa"
+   },
+   {
+    "t": "Korra",
+    "a": [
+     "Avatar Korra"
+    ]
+   },
+   {
+    "t": "Ozai",
+    "a": [
+     "Fire Lord Ozai"
+    ]
+   },
+   {
+    "t": "Momo (Avatar: The Last Airbender)",
+    "a": [
+     "Momo"
+    ]
+   },
+   {
+    "t": "Suki (Avatar: The Last Airbender)",
+    "a": [
+     "Suki"
+    ]
+   },
+   {
+    "t": "Mai (Avatar: The Last Airbender)",
+    "a": [
+     "Mai"
+    ]
+   },
+   {
+    "t": "Ty Lee"
+   },
+   {
+    "t": "Avatar Roku",
+    "a": [
+     "Roku"
+    ]
+   },
+   {
+    "t": "Avatar Kyoshi",
+    "a": [
+     "Kyoshi"
+    ]
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Jet"
+    ],
+    "n": "Jet",
+    "w": 0.15
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Bumi",
+     "King Bumi"
+    ],
+    "n": "Bumi",
+    "w": 0.15
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Yue",
+     "Princess Yue"
+    ],
+    "n": "Yue",
+    "w": 0.15
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Zhao",
+     "Admiral Zhao"
+    ],
+    "n": "Zhao",
+    "w": 0.12
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Cabbage Merchant",
+     "Cabbage man",
+     "My cabbages"
+    ],
+    "n": "Cabbage Merchant",
+    "w": 0.12
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Hama"
+    ],
+    "n": "Hama",
+    "w": 0.08
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Long Feng"
+    ],
+    "n": "Long Feng",
+    "w": 0.08
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Combustion Man"
+    ],
+    "n": "Combustion Man",
+    "w": 0.08
+   },
+   {
+    "t": "Gyatso",
+    "a": [
+     "Monk Gyatso"
+    ]
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Hakoda"
+    ],
+    "n": "Hakoda",
+    "w": 0.06
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Pakku",
+     "Master Pakku"
+    ],
+    "n": "Pakku",
+    "w": 0.05
+   },
+   {
+    "t": "Mako (The Legend of Korra)",
+    "a": [
+     "Mako"
+    ]
+   },
+   {
+    "t": "Bolin"
+   },
+   {
+    "t": "Asami Sato",
+    "a": [
+     "Asami"
+    ]
+   },
+   {
+    "t": "Tenzin"
+   },
+   {
+    "t": "Amon (The Legend of Korra)",
+    "a": [
+     "Amon"
+    ]
+   },
+   {
+    "t": "Lin Beifong"
+   },
+   {
+    "t": "Zaheer"
+   },
+   {
+    "t": "Kuvira"
+   },
+   {
+    "t": "List of The Legend of Korra characters",
+    "a": [
+     "Unalaq"
+    ],
+    "n": "Unalaq",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Wan Shi Tong"
+    ],
+    "n": "Wan Shi Tong",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Koh",
+     "Face Stealer"
+    ],
+    "n": "Koh",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Avatar Kuruk",
+     "Kuruk"
+    ],
+    "n": "Avatar Kuruk",
+    "w": 0.03
+   },
+   {
+    "t": "Avatar Yangchen",
+    "a": [
+     "Yangchen"
+    ]
+   },
+   {
+    "t": "List of The Legend of Korra characters",
+    "a": [
+     "Avatar Wan",
+     "Wan"
+    ],
+    "n": "Avatar Wan",
+    "w": 0.03
+   },
+   {
+    "t": "Raava"
+   },
+   {
+    "t": "List of The Legend of Korra characters",
+    "a": [
+     "Vaatu"
+    ],
+    "n": "Vaatu",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Sozin",
+     "Fire Lord Sozin"
+    ],
+    "n": "Sozin",
+    "w": 0.05
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Ursa"
+    ],
+    "n": "Ursa",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Haru"
+    ],
+    "n": "Haru",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Teo"
+    ],
+    "n": "Teo",
+    "w": 0.03
+   },
+   {
+    "t": "The Duke",
+    "a": [
+     "Duke"
+    ]
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Smellerbee"
+    ],
+    "n": "Smellerbee",
+    "w": 0.03
+   },
+   {
+    "t": "Piandao"
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "June"
+    ],
+    "n": "June",
+    "w": 0.03
+   },
+   {
+    "t": "Kya"
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Gran Gran",
+     "Kanna"
+    ],
+    "n": "Gran Gran",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Hei Bai"
+    ],
+    "n": "Hei Bai",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Huu"
+    ],
+    "n": "Huu",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Joo Dee"
+    ],
+    "n": "Joo Dee",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Earth King",
+     "Kuei"
+    ],
+    "n": "Earth King",
+    "w": 0.03
+   },
+   {
+    "t": "Bosco"
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Hawky"
+    ],
+    "n": "Hawky",
+    "w": 0.03
+   },
+   {
+    "t": "List of Avatar: The Last Airbender characters",
+    "a": [
+     "Foo Foo Cuddlypoops"
+    ],
+    "n": "Foo Foo Cuddlypoops",
+    "w": 0.03
+   },
+   {
+    "t": "List of The Legend of Korra characters",
+    "a": [
+     "Naga"
+    ],
+    "n": "Naga",
+    "w": 0.03
+   },
+   {
+    "t": "Pabu"
+   },
+   {
+    "t": "List of The Legend of Korra characters",
+    "a": [
+     "Meelo"
+    ],
+    "n": "Meelo",
+    "w": 0.03
+   },
+   {
+    "t": "Jinora"
+   },
+   {
+    "t": "Ikki"
+   },
+   {
+    "t": "List of The Legend of Korra characters",
+    "a": [
+     "Varrick"
+    ],
+    "n": "Varrick",
+    "w": 0.03
+   },
+   {
+    "t": "List of The Legend of Korra characters",
+    "a": [
+     "Zhu Li"
+    ],
+    "n": "Zhu Li",
+    "w": 0.03
+   }
+  ]
+ },
+ {
+  "id": "kung-fu-panda-chars",
+  "q": "Name a Kung Fu Panda character",
+  "cat": "film",
+  "level": 2,
+  "since": 10,
+  "items": [
+   {
+    "t": "Po (Kung Fu Panda)",
+    "a": [
+     "Po",
+     "Dragon Warrior"
+    ]
+   },
+   {
+    "t": "Master Shifu",
+    "a": [
+     "Shifu"
+    ]
+   },
+   {
+    "t": "Tigress (Kung Fu Panda)",
+    "a": [
+     "Tigress",
+     "Master Tigress"
+    ]
+   },
+   {
+    "t": "Tai Lung"
+   },
+   {
+    "t": "Master Oogway",
+    "a": [
+     "Oogway",
+     "Grand Master Oogway"
+    ]
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Mr Ping",
+     "Ping"
+    ],
+    "n": "Mr. Ping",
+    "w": 0.5
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Master Monkey"
+    ],
+    "n": "Monkey",
+    "w": 0.4
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Master Mantis"
+    ],
+    "n": "Mantis",
+    "w": 0.35
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Master Viper"
+    ],
+    "n": "Viper",
+    "w": 0.35
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Master Crane"
+    ],
+    "n": "Crane",
+    "w": 0.35
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Shen"
+    ],
+    "n": "Lord Shen",
+    "w": 0.4
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "General Kai"
+    ],
+    "n": "Kai",
+    "w": 0.3
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Li"
+    ],
+    "n": "Li Shan",
+    "w": 0.2
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "The Furious Five"
+    ],
+    "n": "Furious Five",
+    "w": 0.25
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Chameleon"
+    ],
+    "n": "The Chameleon",
+    "w": 0.15
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "n": "Mei Mei",
+    "w": 0.1
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Master Rhino",
+     "Thundering Rhino"
+    ],
+    "n": "Master Thundering Rhino",
+    "w": 0.06
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Croc"
+    ],
+    "n": "Master Croc",
+    "w": 0.05
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Master Ox",
+     "Storming Ox"
+    ],
+    "n": "Master Storming Ox",
+    "w": 0.05
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "The Soothsayer"
+    ],
+    "n": "Soothsayer",
+    "w": 0.05
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "n": "Boss Wolf",
+    "w": 0.05
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "n": "Zeng",
+    "w": 0.04
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "a": [
+     "Vachir"
+    ],
+    "n": "Commander Vachir",
+    "w": 0.03
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "n": "Bao",
+    "w": 0.02
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "n": "Lei Lei",
+    "w": 0.02
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "n": "Grandma Panda",
+    "w": 0.02
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "n": "Master Chicken",
+    "w": 0.01
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "n": "Fung",
+    "w": 0.02
+   },
+   {
+    "t": "List of Kung Fu Panda characters",
+    "n": "Han",
+    "w": 0.01
+   }
+  ]
+ },
+ {
+  "id": "bluey-chars",
+  "q": "Name a character from Bluey",
+  "cat": "tv",
+  "level": 2,
+  "since": 10,
+  "items": [
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Bluey Heeler"
+    ],
+    "n": "Bluey",
+    "w": 1
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Bingo Heeler"
+    ],
+    "n": "Bingo",
+    "w": 0.7
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Bandit Heeler",
+     "Dad"
+    ],
+    "n": "Bandit",
+    "w": 0.6
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Chilli Heeler",
+     "Mum"
+    ],
+    "n": "Chilli",
+    "w": 0.5
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Muffin Heeler"
+    ],
+    "n": "Muffin",
+    "w": 0.3
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Socks Heeler"
+    ],
+    "n": "Socks",
+    "w": 0.2
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Stripe Heeler",
+     "Uncle Stripe"
+    ],
+    "n": "Stripe",
+    "w": 0.2
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Trixie Heeler",
+     "Aunt Trixie"
+    ],
+    "n": "Trixie",
+    "w": 0.15
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Uncle Rad",
+     "Radley"
+    ],
+    "n": "Rad",
+    "w": 0.1
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Chris Heeler"
+    ],
+    "n": "Nana",
+    "w": 0.1
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Grandad",
+     "Bob Heeler",
+     "Grandad Bob"
+    ],
+    "n": "Bob",
+    "w": 0.06
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Calypso",
+    "w": 0.1
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Mackenzie",
+    "w": 0.08
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Rusty",
+    "w": 0.08
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Indy",
+    "w": 0.06
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Coco",
+    "w": 0.06
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Snickers",
+    "w": 0.06
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Honey",
+    "w": 0.06
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Chloe",
+    "w": 0.06
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Judo",
+    "w": 0.06
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Jack",
+    "w": 0.05
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Lucky",
+    "w": 0.06
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Lucky's Dad"
+    ],
+    "n": "Pat",
+    "w": 0.04
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Aunt Frisky"
+    ],
+    "n": "Frisky",
+    "w": 0.04
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "a": [
+     "Aunt Brandy"
+    ],
+    "n": "Brandy",
+    "w": 0.04
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Winton",
+    "w": 0.04
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Pom Pom",
+    "w": 0.05
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Missy",
+    "w": 0.03
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Bentley",
+    "w": 0.03
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Lila",
+    "w": 0.03
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Wendy",
+    "w": 0.03
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Unicorse",
+    "w": 0.04
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Chattermax",
+    "w": 0.03
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Mr. Socks",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Bella",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Juniper",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Busker",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Jean-Luc",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Mia",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Pretzel",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Captain",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Bucky",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Hercules",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Valerie",
+    "w": 0.02
+   },
+   {
+    "t": "Bluey (2018 TV series)",
+    "n": "Barky Boats",
+    "w": 0.02
+   }
+  ]
+ },
+ {
+  "id": "best-picture",
+  "q": "Name a film that won the Oscar for Best Picture",
+  "cat": "film",
+  "level": 2,
+  "since": 10,
+  "items": [
+   {
+    "t": "Titanic (1997 film)",
+    "a": [
+     "Titanic"
+    ]
+   },
+   {
+    "t": "The Godfather",
+    "a": [
+     "Godfather"
+    ]
+   },
+   {
+    "t": "Forrest Gump"
+   },
+   {
+    "t": "Gladiator (2000 film)",
+    "a": [
+     "Gladiator"
+    ]
+   },
+   {
+    "t": "The Lord of the Rings: The Return of the King",
+    "a": [
+     "The Return of the King",
+     "Return of the King"
+    ]
+   },
+   {
+    "t": "Oppenheimer (film)",
+    "a": [
+     "Oppenheimer"
+    ]
+   },
+   {
+    "t": "Parasite (2019 film)",
+    "a": [
+     "Parasite"
+    ]
+   },
+   {
+    "t": "Casablanca (film)",
+    "a": [
+     "Casablanca"
+    ]
+   },
+   {
+    "t": "Gone with the Wind (film)",
+    "a": [
+     "Gone with the Wind"
+    ]
+   },
+   {
+    "t": "The Silence of the Lambs (film)",
+    "a": [
+     "The Silence of the Lambs",
+     "Silence of the Lambs"
+    ]
+   },
+   {
+    "t": "Schindler's List"
+   },
+   {
+    "t": "Braveheart"
+   },
+   {
+    "t": "Rocky"
+   },
+   {
+    "t": "Everything Everywhere All at Once"
+   },
+   {
+    "t": "Slumdog Millionaire"
+   },
+   {
+    "t": "The Departed"
+   },
+   {
+    "t": "The King's Speech"
+   },
+   {
+    "t": "The Shape of Water"
+   },
+   {
+    "t": "Green Book (film)",
+    "a": [
+     "Green Book"
+    ]
+   },
+   {
+    "t": "Moonlight (2016 film)",
+    "a": [
+     "Moonlight"
+    ]
+   },
+   {
+    "t": "CODA (2021 film)",
+    "a": [
+     "CODA",
+     "Coda"
+    ]
+   },
+   {
+    "t": "Argo (2012 film)",
+    "a": [
+     "Argo"
+    ]
+   },
+   {
+    "t": "12 Years a Slave (film)",
+    "a": [
+     "12 Years a Slave",
+     "Twelve Years a Slave"
+    ]
+   },
+   {
+    "t": "Birdman (film)",
+    "a": [
+     "Birdman"
+    ]
+   },
+   {
+    "t": "Spotlight (film)",
+    "a": [
+     "Spotlight"
+    ]
+   },
+   {
+    "t": "The Artist (film)",
+    "a": [
+     "The Artist"
+    ]
+   },
+   {
+    "t": "No Country for Old Men (film)",
+    "a": [
+     "No Country for Old Men"
+    ]
+   },
+   {
+    "t": "Million Dollar Baby"
+   },
+   {
+    "t": "Chicago (2002 film)",
+    "a": [
+     "Chicago"
+    ]
+   },
+   {
+    "t": "A Beautiful Mind (film)",
+    "a": [
+     "A Beautiful Mind"
+    ]
+   },
+   {
+    "t": "American Beauty (1999 film)",
+    "a": [
+     "American Beauty"
+    ]
+   },
+   {
+    "t": "Shakespeare in Love"
+   },
+   {
+    "t": "The English Patient (film)",
+    "a": [
+     "The English Patient"
+    ]
+   },
+   {
+    "t": "Unforgiven"
+   },
+   {
+    "t": "Dances with Wolves"
+   },
+   {
+    "t": "Rain Man"
+   },
+   {
+    "t": "The Last Emperor"
+   },
+   {
+    "t": "Platoon (film)",
+    "a": [
+     "Platoon"
+    ]
+   },
+   {
+    "t": "Out of Africa (film)",
+    "a": [
+     "Out of Africa"
+    ]
+   },
+   {
+    "t": "Amadeus (film)",
+    "a": [
+     "Amadeus"
+    ]
+   },
+   {
+    "t": "Terms of Endearment"
+   },
+   {
+    "t": "Gandhi (film)",
+    "a": [
+     "Gandhi"
+    ]
+   },
+   {
+    "t": "Chariots of Fire"
+   },
+   {
+    "t": "Ordinary People"
+   },
+   {
+    "t": "Kramer vs. Kramer",
+    "a": [
+     "Kramer vs Kramer"
+    ]
+   },
+   {
+    "t": "The Deer Hunter"
+   },
+   {
+    "t": "Annie Hall"
+   },
+   {
+    "t": "One Flew Over the Cuckoo's Nest (film)",
+    "a": [
+     "One Flew Over the Cuckoo's Nest"
+    ]
+   },
+   {
+    "t": "The Godfather Part II",
+    "a": [
+     "Godfather Part II",
+     "Godfather 2"
+    ]
+   },
+   {
+    "t": "The Sting"
+   },
+   {
+    "t": "The French Connection"
+   },
+   {
+    "t": "Patton (film)",
+    "a": [
+     "Patton"
+    ]
+   },
+   {
+    "t": "Midnight Cowboy"
+   },
+   {
+    "t": "Oliver! (film)",
+    "a": [
+     "Oliver!",
+     "Oliver"
+    ]
+   },
+   {
+    "t": "In the Heat of the Night (film)",
+    "a": [
+     "In the Heat of the Night"
+    ]
+   },
+   {
+    "t": "The Sound of Music (film)",
+    "a": [
+     "The Sound of Music"
+    ]
+   },
+   {
+    "t": "My Fair Lady (film)",
+    "a": [
+     "My Fair Lady"
+    ]
+   },
+   {
+    "t": "Lawrence of Arabia (film)",
+    "a": [
+     "Lawrence of Arabia"
+    ]
+   },
+   {
+    "t": "West Side Story (1961 film)",
+    "a": [
+     "West Side Story"
+    ]
+   },
+   {
+    "t": "The Apartment"
+   },
+   {
+    "t": "Ben-Hur (1959 film)",
+    "a": [
+     "Ben-Hur",
+     "Ben Hur"
+    ]
+   },
+   {
+    "t": "The Bridge on the River Kwai"
+   },
+   {
+    "t": "On the Waterfront"
+   },
+   {
+    "t": "From Here to Eternity"
+   },
+   {
+    "t": "All About Eve"
+   },
+   {
+    "t": "The Best Years of Our Lives"
+   },
+   {
+    "t": "It Happened One Night"
+   },
+   {
+    "t": "Wings (1927 film)",
+    "a": [
+     "Wings"
+    ]
+   },
+   {
+    "t": "Crash (2004 film)",
+    "a": [
+     "Crash"
+    ]
+   },
+   {
+    "t": "The Hurt Locker"
+   },
+   {
+    "t": "Nomadland (film)",
+    "a": [
+     "Nomadland"
+    ]
+   },
+   {
+    "t": "Anora (film)",
+    "a": [
+     "Anora"
+    ]
+   },
+   {
+    "t": "Driving Miss Daisy"
+   },
+   {
+    "t": "Rebecca (1940 film)",
+    "a": [
+     "Rebecca"
+    ]
+   },
+   {
+    "t": "How Green Was My Valley (film)"
+   },
+   {
+    "t": "Mrs. Miniver"
+   },
+   {
+    "t": "The Lost Weekend"
+   },
+   {
+    "t": "Hamlet (1948 film)"
+   },
+   {
+    "t": "An American in Paris"
+   },
+   {
+    "t": "Marty (film)",
+    "a": [
+     "Marty"
+    ]
+   },
+   {
+    "t": "Around the World in 80 Days (1956 film)",
+    "a": [
+     "Around the World in 80 Days"
+    ]
+   },
+   {
+    "t": "Gigi (1958 film)",
+    "a": [
+     "Gigi"
+    ]
+   },
+   {
+    "t": "Tom Jones (1963 film)",
+    "a": [
+     "Tom Jones"
+    ]
+   },
+   {
+    "t": "A Man for All Seasons (1966 film)",
+    "a": [
+     "A Man for All Seasons"
+    ]
+   },
+   {
+    "t": "One Battle After Another"
+   }
+  ]
+ }
+]
