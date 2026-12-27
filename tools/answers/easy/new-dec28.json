@@ -3,7 +3,7 @@
   "id": "taylor-swift-songs",
   "q": "Name a Taylor Swift song",
   "cat": "music",
-  "level": 1,
+  "level": 2,
   "since": 10,
   "items": [
    {
@@ -466,7 +466,7 @@
   "id": "minecraft-mobs",
   "q": "Name a mob (creature) from Minecraft",
   "cat": "games",
-  "level": 1,
+  "level": 2,
   "since": 10,
   "items": [
    {
@@ -955,7 +955,7 @@
   "id": "musicals",
   "q": "Name a musical",
   "cat": "stage",
-  "level": 1,
+  "level": 2,
   "since": 10,
   "items": [
    {
@@ -1372,7 +1372,7 @@
   "id": "brand-mascots",
   "q": "Name a brand mascot, like Tony the Tiger",
   "cat": "ads",
-  "level": 1,
+  "level": 2,
   "since": 10,
   "items": [
    {
@@ -1777,7 +1777,7 @@
   "id": "sitcoms",
   "q": "Name a sitcom",
   "cat": "tv",
-  "level": 1,
+  "level": 2,
   "since": 10,
   "items": [
    {
@@ -2284,7 +2284,7 @@
   "id": "addams-family-chars",
   "q": "Name an Addams Family character",
   "cat": "tv",
-  "level": 2,
+  "level": 1,
   "since": 10,
   "items": [
    {
@@ -2551,7 +2551,7 @@
   "id": "tim-burton-films",
   "q": "Name a film directed by Tim Burton",
   "cat": "film",
-  "level": 2,
+  "level": 1,
   "since": 10,
   "items": [
    {
@@ -2696,7 +2696,7 @@
   "id": "avatar-tla-chars",
   "q": "Name a character from Avatar: The Last Airbender",
   "cat": "tv",
-  "level": 2,
+  "level": 1,
   "since": 10,
   "items": [
    {
@@ -3137,7 +3137,7 @@
   "id": "kung-fu-panda-chars",
   "q": "Name a Kung Fu Panda character",
   "cat": "film",
-  "level": 2,
+  "level": 1,
   "since": 10,
   "items": [
    {
@@ -3344,7 +3344,7 @@
   "id": "bluey-chars",
   "q": "Name a character from Bluey",
   "cat": "tv",
-  "level": 2,
+  "level": 1,
   "since": 10,
   "items": [
    {
@@ -3627,7 +3627,7 @@
   "id": "best-picture",
   "q": "Name a film that won the Oscar for Best Picture",
   "cat": "film",
-  "level": 2,
+  "level": 1,
   "since": 10,
   "items": [
    {
