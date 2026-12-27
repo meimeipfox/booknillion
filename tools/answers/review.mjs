@@ -648,6 +648,12 @@ const MORE = {
   'kinds-dinosaurs+': { off: '^(Birdo|Cubone|Bradford Buzzard|Gobbles|Little Beeper)$' },
   'kinds-wolves+': { off: '^(The Three Little Pigs|Two Wolves|Ralph Wolf and Sam Sheepdog)$' },
   'disney-princesses+': { off: '^(Nala|Kiara)$' },
+  // 28 Dec
+  'avatar-tla-chars+': { off: "relationships$|^History of |^(Kai)$" },
+  'best-picture+': { off: '^Academy Award for Best Picture$' },
+  'taylor-swift-songs+': { off: '^(Taylor Swift singles discography|Last Christmas|Santa Baby|I Knew It, I Knew You)$' },
+  'minecraft-mobs+': { off: '^Steve$', boost: { 'Creeper': 4 } },
+  'kung-fu-panda-chars+': { off: '^Kitsune$' },
   'kinds-snakes+': { off: '^(Slytherin|Poison)$', boost: { 'Medusa': 0.3 } },
   'mad-scientists+': { off: '^(Mad scientist)$' },
   'magic-spells+': { boost: { 'Avada Kedavra': 5, 'Lumos': 4, 'Crucio': 3, 'Imperio': 2, 'Supercalifragilisticexpialidocious': 0.3, 'Bibbidi-Bobbidi-Boo': 1.5, 'Hocus pocus': 3 } },

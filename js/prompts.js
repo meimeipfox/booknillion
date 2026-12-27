@@ -1501,6 +1501,83 @@ window.PROMPTS = [
   "since": 9
  },
  {
+  "id": "taylor-swift-songs",
+  "q": "Name a Taylor Swift song",
+  "pool": "sequel",
+  "cat": "music",
+  "since": 10
+ },
+ {
+  "id": "minecraft-mobs",
+  "q": "Name a mob (creature) from Minecraft",
+  "pool": "sequel",
+  "cat": "games",
+  "since": 10
+ },
+ {
+  "id": "musicals",
+  "q": "Name a musical",
+  "pool": "sequel",
+  "cat": "stage",
+  "since": 10
+ },
+ {
+  "id": "brand-mascots",
+  "q": "Name a brand mascot, like Tony the Tiger",
+  "pool": "sequel",
+  "cat": "ads",
+  "since": 10
+ },
+ {
+  "id": "sitcoms",
+  "q": "Name a sitcom",
+  "pool": "sequel",
+  "cat": "tv",
+  "since": 10
+ },
+ {
+  "id": "addams-family-chars",
+  "q": "Name an Addams Family character",
+  "pool": "daily",
+  "cat": "tv",
+  "since": 10
+ },
+ {
+  "id": "tim-burton-films",
+  "q": "Name a film directed by Tim Burton",
+  "pool": "daily",
+  "cat": "film",
+  "since": 10
+ },
+ {
+  "id": "avatar-tla-chars",
+  "q": "Name a character from Avatar: The Last Airbender",
+  "pool": "daily",
+  "cat": "tv",
+  "since": 10
+ },
+ {
+  "id": "kung-fu-panda-chars",
+  "q": "Name a Kung Fu Panda character",
+  "pool": "daily",
+  "cat": "film",
+  "since": 10
+ },
+ {
+  "id": "bluey-chars",
+  "q": "Name a character from Bluey",
+  "pool": "daily",
+  "cat": "tv",
+  "since": 10
+ },
+ {
+  "id": "best-picture",
+  "q": "Name a film that won the Oscar for Best Picture",
+  "pool": "daily",
+  "cat": "film",
+  "since": 10
+ },
+ {
   "id": "stranger-things-chars",
   "q": "Name a Stranger Things character",
   "pool": "daily",
