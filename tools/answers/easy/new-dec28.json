@@ -1752,10 +1752,13 @@
     "t": "Bazooka Joe"
    },
    {
-    "t": "Jake from State Farm",
+    "t": "State Farm",
     "a": [
+     "Jake from State Farm",
      "Jake"
-    ]
+    ],
+    "n": "Jake from State Farm",
+    "w": 0.3
    },
    {
     "t": "Allstate",
@@ -1770,6 +1773,81 @@
    },
    {
     "t": "Pepsiman"
+   },
+   {
+    "t": "Chuck E. Cheese",
+    "a": [
+     "Chuck E Cheese",
+     "Chuck E."
+    ]
+   },
+   {
+    "t": "Office Assistant",
+    "a": [
+     "Clippy",
+     "Clippit"
+    ],
+    "n": "Clippy",
+    "w": 0.5
+   },
+   {
+    "t": "Tux (mascot)",
+    "a": [
+     "Tux",
+     "Tux the penguin"
+    ],
+    "n": "Tux",
+    "w": 0.3
+   },
+   {
+    "t": "Captain Morgan"
+   },
+   {
+    "t": "Keebler Company",
+    "a": [
+     "Ernie Keebler",
+     "Keebler Elves",
+     "Keebler elf"
+    ],
+    "n": "Ernie Keebler",
+    "w": 0.3
+   },
+   {
+    "t": "Juan Valdez"
+   },
+   {
+    "t": "Reddy Kilowatt"
+   },
+   {
+    "t": "Little Caesars",
+    "a": [
+     "Little Caesar"
+    ],
+    "n": "Little Caesar",
+    "w": 0.1
+   },
+   {
+    "t": "Hello Kitty",
+    "n": "Hello Kitty",
+    "w": 0.15
+   },
+   {
+    "t": "Aldi",
+    "a": [
+     "Kevin the Carrot",
+     "Kevin"
+    ],
+    "n": "Kevin the Carrot",
+    "w": 0.03
+   },
+   {
+    "t": "Old English Sheepdog",
+    "a": [
+     "Dulux dog",
+     "The Dulux dog"
+    ],
+    "n": "The Dulux dog",
+    "w": 0.05
    }
   ]
  },
@@ -3413,7 +3491,8 @@
     "t": "Bluey (2018 TV series)",
     "a": [
      "Uncle Rad",
-     "Radley"
+     "Radley",
+     "Radley Heeler"
     ],
     "n": "Rad",
     "w": 0.1
@@ -3443,6 +3522,9 @@
    },
    {
     "t": "Bluey (2018 TV series)",
+    "a": [
+     "Mackenzie Border Collie"
+    ],
     "n": "Mackenzie",
     "w": 0.08
    },
@@ -3483,6 +3565,9 @@
    },
    {
     "t": "Bluey (2018 TV series)",
+    "a": [
+     "Jack Russell"
+    ],
     "n": "Jack",
     "w": 0.05
    },
@@ -3502,7 +3587,8 @@
    {
     "t": "Bluey (2018 TV series)",
     "a": [
-     "Aunt Frisky"
+     "Aunt Frisky",
+     "Frisky Heeler"
     ],
     "n": "Frisky",
     "w": 0.04
@@ -3510,7 +3596,8 @@
    {
     "t": "Bluey (2018 TV series)",
     "a": [
-     "Aunt Brandy"
+     "Aunt Brandy",
+     "Brandy Cattle"
     ],
     "n": "Brandy",
     "w": 0.04
@@ -3597,6 +3684,9 @@
    },
    {
     "t": "Bluey (2018 TV series)",
+    "a": [
+     "Bucky Dunstan"
+    ],
     "n": "Bucky",
     "w": 0.02
    },

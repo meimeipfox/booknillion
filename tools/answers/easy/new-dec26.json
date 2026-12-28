@@ -10664,10 +10664,12 @@
     ]
    },
    {
-    "t": "Swiper (Dora the Explorer)",
+    "t": "Dora the Explorer",
     "a": [
      "Swiper"
-    ]
+    ],
+    "n": "Swiper",
+    "w": 0.5
    },
    {
     "t": "Tails (Sonic the Hedgehog)",
@@ -10740,21 +10742,22 @@
     ]
    },
    {
-    "t": "The Fox (The Little Prince)",
-    "a": []
+    "t": "The Little Prince",
+    "a": [
+     "The Fox (The Little Prince)"
+    ],
+    "n": "The Fox (The Little Prince)",
+    "w": 0.05
    },
    {
-    "t": "Fox (Aesop)",
+    "t": "The Fox and the Grapes",
     "a": [
+     "The Fox (Aesop)",
      "The Fox and the Grapes",
      "The Fox and the Crow"
-    ]
-   },
-   {
-    "t": "Honest John (Pinocchio)",
-    "a": [
-     "Honest John"
-    ]
+    ],
+    "n": "The Fox (Aesop)",
+    "w": 0.15
    },
    {
     "t": "The Fox and the Cat",
@@ -10763,46 +10766,57 @@
     ]
    },
    {
-    "t": "Foxy Loxy",
+    "t": "Fantastic Mr Fox",
     "a": [
-     "Foxy Woxy"
-    ]
-   },
-   {
-    "t": "Mrs. Fox (Fantastic Mr Fox)",
-    "a": [
+     "Mrs. Fox",
      "Mrs Fox",
      "Felicity Fox"
-    ]
+    ],
+    "n": "Mrs. Fox",
+    "w": 0.05
    },
    {
-    "t": "Ash Fox",
-    "a": []
-   },
-   {
-    "t": "Kristofferson Silverfox",
-    "a": []
-   },
-   {
-    "t": "Fox (Animals of Farthing Wood)",
+    "t": "Fantastic Mr Fox",
     "a": [
+     "Ash"
+    ],
+    "n": "Ash",
+    "w": 0.03
+   },
+   {
+    "t": "Fantastic Mr Fox",
+    "a": [
+     "Kristofferson"
+    ],
+    "n": "Kristofferson",
+    "w": 0.02
+   },
+   {
+    "t": "The Animals of Farthing Wood",
+    "a": [
+     "Fox (Farthing Wood)",
      "Fox",
      "Vixen"
-    ]
+    ],
+    "n": "Fox (Farthing Wood)",
+    "w": 0.6
    },
    {
-    "t": "Tod Fox",
-    "a": []
-   },
-   {
-    "t": "Vixey",
-    "a": []
-   },
-   {
-    "t": "Gentleman fox (Jemima Puddle-Duck)",
+    "t": "The Fox and the Hound",
     "a": [
+     "Vixey"
+    ],
+    "n": "Vixey",
+    "w": 0.03
+   },
+   {
+    "t": "The Tale of Jemima Puddle-Duck",
+    "a": [
+     "The foxy gentleman",
      "Foxy-whiskered gentleman"
-    ]
+    ],
+    "n": "The foxy gentleman",
+    "w": 0.3
    },
    {
     "t": "Ahri",
@@ -10813,12 +10827,6 @@
     "a": []
    },
    {
-    "t": "Ralph (Fox in Socks)",
-    "a": [
-     "Fox in Socks"
-    ]
-   },
-   {
     "t": "Rosie's Walk",
     "a": []
    },
@@ -10827,18 +10835,25 @@
     "a": []
    },
    {
-    "t": "Russell (Fantastic Mr Fox)",
-    "a": []
-   },
-   {
-    "t": "Rebel (fox)",
-    "a": []
-   },
-   {
     "t": "Inari Ōkami",
     "a": [
      "Inari"
     ]
+   },
+   {
+    "t": "Fox in Socks",
+    "a": [
+     "Fox in Socks",
+     "Fox"
+    ]
+   },
+   {
+    "t": "The Gruffalo",
+    "a": [
+     "Fox (The Gruffalo)"
+    ],
+    "n": "Fox (The Gruffalo)",
+    "w": 0.08
    }
   ]
  },

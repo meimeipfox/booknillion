@@ -653,7 +653,12 @@ const MORE = {
   'best-picture+': { off: '^Academy Award for Best Picture$' },
   'taylor-swift-songs+': { off: '^(Taylor Swift singles discography|Last Christmas|Santa Baby|I Knew It, I Knew You)$' },
   'minecraft-mobs+': { off: '^Steve$', boost: { 'Creeper': 4 } },
-  'kung-fu-panda-chars+': { off: '^Kitsune$' },
+  'kung-fu-panda-chars+': { off: "^(Kitsune|Ancient.*|.* (army|Army|Clan|Bandits)|Anvil of Heaven|Alien Rice Weevils|Bad Po|Good Po|Academy Instructor|Antelope .*|Jombies|Undertaker|Snow Leopard|Pai Mei|Legendary Warrior|Wu Sisters|Sun Wukong|Wu Kong|Colin|Klaus|Alfred|Alice)$" },
+  'addams-family-chars+': { off: '^(Fred Jones|Shaggy Rogers|Relatives|Scooby-Doo|Velma Dinkley|Daphne Blake)$' },
+  'bluey-chars+': { off: '^(Radley Heeler|Frisky Heeler|Brandy Cattle|Jack Russell|Mackenzie Border Collie|Bucky Dunstan|Grey Nomads)$' },
+  'sitcoms+': { off: "^(SpongeBob SquarePants|Hollywood Arts|Haunted Hotel|Stewie|Regular Show.*|The Loud House|Rugrats|The Amazing World of Gumball|The Wonderfully Weird World of Gumball|Hey Arnold!|The Ren & Stimpy Show|Rocko's Modern Life|Foster's Home for Imaginary Friends|We Bare Bears|Johnny Bravo|Doug|The Looney Tunes Show|Pepper Ann|CatDog|Kick Buttowski.*|Cow and Chicken|Goof Troop|The Angry Beavers|Craig of the Creek|Fish Hooks|President Curtis|Monsters at Work|The Proud Family.*|Squidbillies|Aqua Teen Hunger Force|Harvey Birdman.*|Mr. Pickles|Grimsburg|Universal Basic Guys|Digman!|Long Story Short|Mating Season)$" },
+  'musicals+': { off: '^(The Color Purple|The Scarlet Pimpernel|The Woman in White|Love Story)$' },
+  'kinds-foxes++': { off: "^(Stiles Stilinski|Rosie's Walk)$" },
   'kinds-snakes+': { off: '^(Slytherin|Poison)$', boost: { 'Medusa': 0.3 } },
   'mad-scientists+': { off: '^(Mad scientist)$' },
   'magic-spells+': { boost: { 'Avada Kedavra': 5, 'Lumos': 4, 'Crucio': 3, 'Imperio': 2, 'Supercalifragilisticexpialidocious': 0.3, 'Bibbidi-Bobbidi-Boo': 1.5, 'Hocus pocus': 3 } },
@@ -661,7 +666,7 @@ const MORE = {
   'kinds-elephants+': { off: "^(Babar.s Kingdom)$" },
 };
 for (const [key, r] of Object.entries(MORE)) {
-  const id = key.replace(/\+$/, ''), o = (REVIEW[id] ||= {});
+  const id = key.replace(/\++$/, ''), o = (REVIEW[id] ||= {});
   if (r.add) o.add = [...(o.add || []), ...r.add];
   if (r.boost) o.boost = { ...(o.boost || {}), ...r.boost };
   if (r.off) o.off = o.off ? `${o.off}|${r.off}` : r.off;

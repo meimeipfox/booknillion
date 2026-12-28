@@ -153,7 +153,7 @@ export const HARVEST = {
   /* ---- new prompts for 28 Dec (easy/new-dec28.json) ---- */
   'taylor-swift-songs': [{ cat: 'Taylor Swift songs', depth: 0, skip: SKIP }],
   'musicals': [{ cat: 'Broadway musicals', depth: 0, skip: SKIP }, { cat: 'West End musicals', depth: 0, skip: SKIP }],
-  'sitcoms': [{ cat: 'American sitcoms', depth: 1, skip: SKIP }, { cat: 'British sitcoms', depth: 1, skip: SKIP }],
+  'sitcoms': [{ cat: 'American television sitcoms', depth: 1, skip: SKIP }, { cat: 'British television sitcoms', depth: 1, skip: SKIP }, { cat: 'American sitcoms', depth: 1, skip: SKIP }, { cat: 'British sitcoms', depth: 1, skip: SKIP }],
   'addams-family-chars': [{ cat: 'The Addams Family characters', depth: 0, skip: SKIP }, { cat: 'Characters', host: 'addamsfamily.fandom.com', depth: 1, skip: SKIP }],
   'tim-burton-films': [{ cat: 'Films directed by Tim Burton', depth: 0, skip: SKIP }],
   'avatar-tla-chars': [{ cat: 'Avatar: The Last Airbender characters', depth: 1, skip: SKIP }, { cat: 'Characters', host: 'avatar.fandom.com', depth: 1, skip: SKIP }],
