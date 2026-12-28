@@ -759,6 +759,11 @@ window.PROMPTS = [
   "level": 1
  },
  {
+  "id": "fictional-schools",
+  "q": "Name a fictional school",
+  "level": 2
+ },
+ {
   "id": "hogwarts-staff",
   "q": "Name a Hogwarts teacher or staff member",
   "pool": "daily",
@@ -1576,6 +1581,34 @@ window.PROMPTS = [
   "pool": "daily",
   "cat": "film",
   "since": 10
+ },
+ {
+  "id": "board-games",
+  "q": "Name a board game",
+  "pool": "daily",
+  "cat": "games",
+  "since": 11
+ },
+ {
+  "id": "toys",
+  "q": "Name a famous toy",
+  "pool": "daily",
+  "cat": "toys",
+  "since": 11
+ },
+ {
+  "id": "sonic-chars",
+  "q": "Name a Sonic the Hedgehog character",
+  "pool": "daily",
+  "cat": "games",
+  "since": 11
+ },
+ {
+  "id": "fictional-companies",
+  "q": "Name a made-up company from a film, cartoon or TV show",
+  "pool": "sequel",
+  "cat": "misc",
+  "since": 11
  },
  {
   "id": "stranger-things-chars",
