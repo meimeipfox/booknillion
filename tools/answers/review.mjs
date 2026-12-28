@@ -658,6 +658,8 @@ const MORE = {
   'bluey-chars+': { off: '^(Radley Heeler|Frisky Heeler|Brandy Cattle|Jack Russell|Mackenzie Border Collie|Bucky Dunstan|Grey Nomads)$' },
   'sitcoms+': { off: "^(SpongeBob SquarePants|Hollywood Arts|Haunted Hotel|Stewie|Regular Show.*|The Loud House|Rugrats|The Amazing World of Gumball|The Wonderfully Weird World of Gumball|Hey Arnold!|The Ren & Stimpy Show|Rocko's Modern Life|Foster's Home for Imaginary Friends|We Bare Bears|Johnny Bravo|Doug|The Looney Tunes Show|Pepper Ann|CatDog|Kick Buttowski.*|Cow and Chicken|Goof Troop|The Angry Beavers|Craig of the Creek|Fish Hooks|President Curtis|Monsters at Work|The Proud Family.*|Squidbillies|Aqua Teen Hunger Force|Harvey Birdman.*|Mr. Pickles|Grimsburg|Universal Basic Guys|Digman!|Long Story Short|Mating Season)$" },
   'musicals+': { off: '^(The Color Purple|The Scarlet Pimpernel|The Woman in White|Love Story)$' },
+  // 29 Dec
+  'comic-strips+': { off: '^Captain Pugwash$' },
   'kinds-foxes++': { off: "^(Stiles Stilinski|Rosie's Walk)$" },
   'kinds-snakes+': { off: '^(Slytherin|Poison)$', boost: { 'Medusa': 0.3 } },
   'mad-scientists+': { off: '^(Mad scientist)$' },

@@ -1,0 +1,4319 @@
+[
+ {
+  "id": "board-games",
+  "q": "Name a board game",
+  "cat": "games",
+  "level": 1,
+  "since": 11,
+  "items": [
+   {
+    "t": "Monopoly (game)",
+    "a": [
+     "Monopoly"
+    ]
+   },
+   {
+    "t": "Chess"
+   },
+   {
+    "t": "Scrabble"
+   },
+   {
+    "t": "Cluedo",
+    "a": [
+     "Clue"
+    ]
+   },
+   {
+    "t": "Snakes and ladders",
+    "a": [
+     "Snakes and Ladders",
+     "Chutes and Ladders"
+    ]
+   },
+   {
+    "t": "Risk (game)",
+    "a": [
+     "Risk"
+    ]
+   },
+   {
+    "t": "Trivial Pursuit"
+   },
+   {
+    "t": "The Game of Life",
+    "a": [
+     "Game of Life",
+     "Life"
+    ]
+   },
+   {
+    "t": "Draughts",
+    "a": [
+     "Checkers"
+    ]
+   },
+   {
+    "t": "Connect Four",
+    "a": [
+     "Connect 4"
+    ]
+   },
+   {
+    "t": "Battleship (game)",
+    "a": [
+     "Battleship",
+     "Battleships"
+    ]
+   },
+   {
+    "t": "Catan",
+    "a": [
+     "Settlers of Catan",
+     "The Settlers of Catan"
+    ]
+   },
+   {
+    "t": "Operation (game)",
+    "a": [
+     "Operation"
+    ]
+   },
+   {
+    "t": "Guess Who?",
+    "a": [
+     "Guess Who"
+    ]
+   },
+   {
+    "t": "Candy Land",
+    "a": [
+     "Candyland"
+    ]
+   },
+   {
+    "t": "Ludo (board game)",
+    "a": [
+     "Ludo"
+    ]
+   },
+   {
+    "t": "Backgammon"
+   },
+   {
+    "t": "Sorry! (game)",
+    "a": [
+     "Sorry!",
+     "Sorry"
+    ]
+   },
+   {
+    "t": "Ticket to Ride (board game)",
+    "a": [
+     "Ticket to Ride"
+    ]
+   },
+   {
+    "t": "Mouse Trap (board game)",
+    "a": [
+     "Mouse Trap",
+     "Mousetrap"
+    ]
+   },
+   {
+    "t": "Pandemic (board game)",
+    "a": [
+     "Pandemic"
+    ]
+   },
+   {
+    "t": "Ouija",
+    "a": [
+     "Ouija board"
+    ]
+   },
+   {
+    "t": "Go (game)",
+    "a": [
+     "Go",
+     "Weiqi",
+     "Baduk"
+    ]
+   },
+   {
+    "t": "Othello (game)",
+    "a": [
+     "Othello",
+     "Reversi"
+    ]
+   },
+   {
+    "t": "Carcassonne (board game)",
+    "a": [
+     "Carcassonne"
+    ]
+   },
+   {
+    "t": "Hungry Hungry Hippos",
+    "a": [
+     "Hungry Hippos"
+    ]
+   },
+   {
+    "t": "Stratego"
+   },
+   {
+    "t": "Mastermind (board game)",
+    "a": [
+     "Mastermind"
+    ]
+   },
+   {
+    "t": "Trouble (board game)",
+    "a": [
+     "Trouble",
+     "Frustration"
+    ]
+   },
+   {
+    "t": "Pictionary"
+   },
+   {
+    "t": "Boggle"
+   },
+   {
+    "t": "Parcheesi",
+    "a": [
+     "Pachisi"
+    ]
+   },
+   {
+    "t": "Mahjong",
+    "a": [
+     "Mah-jong",
+     "Mah jong"
+    ]
+   },
+   {
+    "t": "Chinese checkers",
+    "a": [
+     "Chinese Checkers"
+    ]
+   },
+   {
+    "t": "Mancala"
+   },
+   {
+    "t": "Codenames (board game)",
+    "a": [
+     "Codenames"
+    ]
+   },
+   {
+    "t": "Diplomacy (game)",
+    "a": [
+     "Diplomacy"
+    ]
+   },
+   {
+    "t": "Axis & Allies",
+    "a": [
+     "Axis and Allies"
+    ]
+   },
+   {
+    "t": "Cranium (board game)",
+    "a": [
+     "Cranium"
+    ]
+   },
+   {
+    "t": "Taboo (game)",
+    "a": [
+     "Taboo"
+    ]
+   },
+   {
+    "t": "Scattergories"
+   },
+   {
+    "t": "Balderdash"
+   },
+   {
+    "t": "Articulate!",
+    "a": [
+     "Articulate"
+    ]
+   },
+   {
+    "t": "Azul (board game)",
+    "a": [
+     "Azul"
+    ]
+   },
+   {
+    "t": "Wingspan (board game)",
+    "a": [
+     "Wingspan"
+    ]
+   },
+   {
+    "t": "Splendor (game)",
+    "a": [
+     "Splendor"
+    ]
+   },
+   {
+    "t": "Dixit (board game)",
+    "a": [
+     "Dixit"
+    ]
+   },
+   {
+    "t": "Terraforming Mars (board game)",
+    "a": [
+     "Terraforming Mars"
+    ]
+   },
+   {
+    "t": "Gloomhaven"
+   },
+   {
+    "t": "7 Wonders (board game)",
+    "a": [
+     "7 Wonders"
+    ]
+   },
+   {
+    "t": "King of Tokyo"
+   },
+   {
+    "t": "Betrayal at House on the Hill"
+   },
+   {
+    "t": "Arkham Horror"
+   },
+   {
+    "t": "HeroQuest"
+   },
+   {
+    "t": "Small World (board game)",
+    "a": [
+     "Small World"
+    ]
+   },
+   {
+    "t": "Agricola (board game)",
+    "a": [
+     "Agricola"
+    ]
+   },
+   {
+    "t": "Puerto Rico (board game)",
+    "a": [
+     "Puerto Rico"
+    ]
+   },
+   {
+    "t": "Root (board game)",
+    "a": [
+     "Root"
+    ]
+   },
+   {
+    "t": "Shogi"
+   },
+   {
+    "t": "Xiangqi",
+    "a": [
+     "Chinese chess"
+    ]
+   },
+   {
+    "t": "Nine men's morris",
+    "a": [
+     "Nine Men's Morris"
+    ]
+   },
+   {
+    "t": "Halma"
+   },
+   {
+    "t": "Board game",
+    "a": [
+     "Hotels"
+    ],
+    "n": "Hotels",
+    "w": 0.3
+   },
+   {
+    "t": "Downfall (game)",
+    "a": [
+     "Downfall"
+    ]
+   },
+   {
+    "t": "Escape from Colditz"
+   },
+   {
+    "t": "Twilight Imperium"
+   },
+   {
+    "t": "Kingdomino"
+   },
+   {
+    "t": "Board game",
+    "a": [
+     "Kerplunk"
+    ],
+    "n": "Kerplunk",
+    "w": 0.28
+   },
+   {
+    "t": "Don't Wake Daddy"
+   },
+   {
+    "t": "Pop-Up Pirate",
+    "a": [
+     "Pop Up Pirate"
+    ]
+   },
+   {
+    "t": "Board game",
+    "a": [
+     "Frustration"
+    ],
+    "n": "Frustration",
+    "w": 0.26
+   },
+   {
+    "t": "Board game",
+    "a": [
+     "Game of Thrones: The Board Game"
+    ],
+    "n": "Game of Thrones: The Board Game",
+    "w": 0.24
+   },
+   {
+    "t": "Scotland Yard (board game)",
+    "a": [
+     "Scotland Yard"
+    ]
+   },
+   {
+    "t": "Rummikub"
+   },
+   {
+    "t": "Qwirkle"
+   },
+   {
+    "t": "Sequence (game)",
+    "a": [
+     "Sequence"
+    ]
+   },
+   {
+    "t": "Labyrinth (board game)",
+    "a": [
+     "Labyrinth"
+    ]
+   },
+   {
+    "t": "Heroscape"
+   },
+   {
+    "t": "Blokus"
+   }
+  ]
+ },
+ {
+  "id": "toys",
+  "q": "Name a famous toy",
+  "cat": "toys",
+  "level": 1,
+  "since": 11,
+  "items": [
+   {
+    "t": "Lego",
+    "a": [
+     "LEGO",
+     "Lego bricks"
+    ]
+   },
+   {
+    "t": "Barbie",
+    "a": [
+     "Barbie doll"
+    ]
+   },
+   {
+    "t": "Rubik's Cube",
+    "a": [
+     "Rubiks Cube",
+     "Rubik's cube"
+    ]
+   },
+   {
+    "t": "Slinky"
+   },
+   {
+    "t": "Furby"
+   },
+   {
+    "t": "Teddy bear",
+    "a": [
+     "Teddy"
+    ]
+   },
+   {
+    "t": "Yo-yo",
+    "a": [
+     "Yoyo",
+     "Yo yo"
+    ]
+   },
+   {
+    "t": "Play-Doh",
+    "a": [
+     "Playdough",
+     "Play Doh"
+    ]
+   },
+   {
+    "t": "Hot Wheels"
+   },
+   {
+    "t": "Nerf",
+    "a": [
+     "Nerf gun",
+     "Nerf blaster"
+    ]
+   },
+   {
+    "t": "Tamagotchi"
+   },
+   {
+    "t": "Etch A Sketch",
+    "a": [
+     "Etch-a-Sketch"
+    ]
+   },
+   {
+    "t": "Mr. Potato Head",
+    "a": [
+     "Mr Potato Head",
+     "Potato Head"
+    ]
+   },
+   {
+    "t": "Beanie Babies",
+    "a": [
+     "Beanie Baby"
+    ]
+   },
+   {
+    "t": "Cabbage Patch Kids"
+   },
+   {
+    "t": "Transformers (toy line)",
+    "a": [
+     "Transformers"
+    ]
+   },
+   {
+    "t": "G.I. Joe",
+    "a": [
+     "GI Joe"
+    ]
+   },
+   {
+    "t": "Action Man"
+   },
+   {
+    "t": "My Little Pony"
+   },
+   {
+    "t": "Polly Pocket"
+   },
+   {
+    "t": "Bratz"
+   },
+   {
+    "t": "L.O.L. Surprise!",
+    "a": [
+     "LOL Surprise",
+     "LOL Dolls"
+    ]
+   },
+   {
+    "t": "Tickle Me Elmo"
+   },
+   {
+    "t": "Fidget spinner"
+   },
+   {
+    "t": "Magic 8-Ball",
+    "a": [
+     "Magic 8 Ball",
+     "Magic Eight Ball"
+    ]
+   },
+   {
+    "t": "Lite-Brite",
+    "a": [
+     "Lite Brite"
+    ]
+   },
+   {
+    "t": "Spirograph"
+   },
+   {
+    "t": "Easy-Bake Oven",
+    "a": [
+     "Easy Bake Oven"
+    ]
+   },
+   {
+    "t": "Matchbox (brand)",
+    "a": [
+     "Matchbox",
+     "Matchbox cars"
+    ]
+   },
+   {
+    "t": "Tonka"
+   },
+   {
+    "t": "K'Nex",
+    "a": [
+     "Knex"
+    ]
+   },
+   {
+    "t": "Meccano",
+    "a": [
+     "Erector Set"
+    ]
+   },
+   {
+    "t": "View-Master",
+    "a": [
+     "Viewmaster"
+    ]
+   },
+   {
+    "t": "Stretch Armstrong"
+   },
+   {
+    "t": "Super Soaker"
+   },
+   {
+    "t": "Frisbee"
+   },
+   {
+    "t": "Hula hoop",
+    "a": [
+     "Hula Hoop"
+    ]
+   },
+   {
+    "t": "Pogo stick"
+   },
+   {
+    "t": "Jack-in-the-box"
+   },
+   {
+    "t": "Rocking horse"
+   },
+   {
+    "t": "Sylvanian Families",
+    "a": [
+     "Calico Critters"
+    ]
+   },
+   {
+    "t": "Playmobil"
+   },
+   {
+    "t": "Squishmallows",
+    "a": [
+     "Squishmallow"
+    ]
+   },
+   {
+    "t": "Funko",
+    "a": [
+     "Funko Pop",
+     "Funko Pop!"
+    ]
+   },
+   {
+    "t": "Beyblade"
+   },
+   {
+    "t": "Bop It"
+   },
+   {
+    "t": "Simon (game)",
+    "a": [
+     "Simon"
+    ]
+   },
+   {
+    "t": "Speak & Spell (toy)",
+    "a": [
+     "Speak & Spell",
+     "Speak and Spell"
+    ]
+   },
+   {
+    "t": "Teddy Ruxpin"
+   },
+   {
+    "t": "Silly Putty"
+   },
+   {
+    "t": "Lincoln Logs"
+   },
+   {
+    "t": "Tinkertoy",
+    "a": [
+     "Tinker Toys"
+    ]
+   },
+   {
+    "t": "Cozy Coupe",
+    "a": [
+     "Little Tikes Cozy Coupe"
+    ]
+   },
+   {
+    "t": "Troll doll",
+    "a": [
+     "Troll dolls",
+     "Trolls"
+    ]
+   },
+   {
+    "t": "Shopkins"
+   },
+   {
+    "t": "Webkinz"
+   },
+   {
+    "t": "American Girl",
+    "a": [
+     "American Girl doll"
+    ]
+   },
+   {
+    "t": "Sock monkey"
+   },
+   {
+    "t": "Marble (toy)",
+    "a": [
+     "Marbles",
+     "Marble"
+    ]
+   },
+   {
+    "t": "Rainbow Loom"
+   },
+   {
+    "t": "Labubu"
+   },
+   {
+    "t": "Sea-Monkeys",
+    "a": [
+     "Sea Monkeys"
+    ]
+   },
+   {
+    "t": "Pet Rock"
+   },
+   {
+    "t": "Big Wheel (tricycle)",
+    "a": [
+     "Big Wheel"
+    ]
+   },
+   {
+    "t": "Kinetic sand",
+    "a": [
+     "Kinetic Sand"
+    ]
+   },
+   {
+    "t": "Koosh ball",
+    "a": [
+     "Koosh"
+    ]
+   },
+   {
+    "t": "Pound Puppies"
+   },
+   {
+    "t": "Monster High"
+   },
+   {
+    "t": "Uglydoll"
+   },
+   {
+    "t": "Rock 'Em Sock 'Em Robots",
+    "a": [
+     "Rock Em Sock Em Robots"
+    ]
+   },
+   {
+    "t": "Hatchimals"
+   },
+   {
+    "t": "Zhu Zhu Pets"
+   },
+   {
+    "t": "Toy",
+    "a": [
+     "Water Wiggle"
+    ],
+    "n": "Water Wiggle",
+    "w": 0.56
+   },
+   {
+    "t": "Weebles"
+   },
+   {
+    "t": "Gak"
+   },
+   {
+    "t": "Glo Worm"
+   },
+   {
+    "t": "Baby Born"
+   },
+   {
+    "t": "Toy",
+    "a": [
+     "Cindy",
+     "Sindy"
+    ],
+    "n": "Cindy",
+    "w": 0.52
+   },
+   {
+    "t": "Toy",
+    "a": [
+     "Pokémon cards",
+     "Pokemon cards"
+    ],
+    "n": "Pokémon cards",
+    "w": 0.49
+   },
+   {
+    "t": "Duplo",
+    "a": [
+     "Lego Duplo"
+    ]
+   },
+   {
+    "t": "Toy",
+    "a": [
+     "Furreal Friends",
+     "FurReal"
+    ],
+    "n": "Furreal Friends",
+    "w": 0.45
+   },
+   {
+    "t": "Hexbug"
+   },
+   {
+    "t": "Micro Machines"
+   },
+   {
+    "t": "Scalextric"
+   },
+   {
+    "t": "Hornby Railways",
+    "a": [
+     "Hornby"
+    ]
+   },
+   {
+    "t": "Toy",
+    "a": [
+     "Thomas & Friends wooden railway",
+     "Brio"
+    ],
+    "n": "Thomas & Friends wooden railway",
+    "w": 0.42
+   },
+   {
+    "t": "Toy",
+    "a": [
+     "Fisher-Price Little People",
+     "Little People"
+    ],
+    "n": "Fisher-Price Little People",
+    "w": 0.39
+   },
+   {
+    "t": "Jumping jack"
+   },
+   {
+    "t": "Spinning top",
+    "a": [
+     "Top"
+    ]
+   },
+   {
+    "t": "Kendama"
+   },
+   {
+    "t": "Diabolo"
+   },
+   {
+    "t": "Toy",
+    "a": [
+     "Wooden toy"
+    ],
+    "n": "Wooden toy",
+    "w": 0.36
+   },
+   {
+    "t": "Rag doll"
+   },
+   {
+    "t": "Russian doll",
+    "a": [
+     "Matryoshka doll",
+     "Matryoshka",
+     "Nesting doll"
+    ]
+   },
+   {
+    "t": "Hobby horse"
+   },
+   {
+    "t": "Kite"
+   },
+   {
+    "t": "Toy soldier",
+    "a": [
+     "Toy soldiers"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sonic-chars",
+  "q": "Name a Sonic the Hedgehog character",
+  "cat": "games",
+  "level": 1,
+  "since": 11,
+  "items": [
+   {
+    "t": "Sonic the Hedgehog (character)",
+    "a": [
+     "Sonic",
+     "Sonic the Hedgehog"
+    ]
+   },
+   {
+    "t": "Shadow the Hedgehog",
+    "a": [
+     "Shadow"
+    ]
+   },
+   {
+    "t": "Knuckles the Echidna",
+    "a": [
+     "Knuckles"
+    ]
+   },
+   {
+    "t": "Doctor Eggman",
+    "a": [
+     "Eggman",
+     "Dr. Eggman",
+     "Dr Eggman",
+     "Robotnik",
+     "Dr. Robotnik",
+     "Doctor Robotnik",
+     "Ivo Robotnik"
+    ]
+   },
+   {
+    "t": "Tails (Sonic the Hedgehog)",
+    "a": [
+     "Tails",
+     "Miles Prower",
+     "Miles \"Tails\" Prower"
+    ]
+   },
+   {
+    "t": "Amy Rose",
+    "a": [
+     "Amy"
+    ]
+   },
+   {
+    "t": "Metal Sonic"
+   },
+   {
+    "t": "Silver the Hedgehog",
+    "a": [
+     "Silver"
+    ]
+   },
+   {
+    "t": "Rouge the Bat",
+    "a": [
+     "Rouge"
+    ]
+   },
+   {
+    "t": "Big the Cat",
+    "a": [
+     "Big"
+    ]
+   },
+   {
+    "t": "Cream the Rabbit",
+    "a": [
+     "Cream"
+    ]
+   },
+   {
+    "t": "Blaze the Cat",
+    "a": [
+     "Blaze"
+    ]
+   },
+   {
+    "t": "Chaos (Sonic the Hedgehog)",
+    "a": [
+     "Chaos",
+     "Perfect Chaos"
+    ]
+   },
+   {
+    "t": "Infinite (Sonic the Hedgehog)",
+    "a": [
+     "Infinite"
+    ]
+   },
+   {
+    "t": "E-123 Omega",
+    "a": [
+     "Omega"
+    ]
+   },
+   {
+    "t": "Chao (Sonic)",
+    "a": [
+     "Chao",
+     "Chaos Chao"
+    ]
+   },
+   {
+    "t": "Espio the Chameleon",
+    "a": [
+     "Espio"
+    ]
+   },
+   {
+    "t": "Vector the Crocodile",
+    "a": [
+     "Vector"
+    ]
+   },
+   {
+    "t": "Charmy Bee",
+    "a": [
+     "Charmy"
+    ]
+   },
+   {
+    "t": "Sticks the Badger",
+    "a": [
+     "Sticks"
+    ]
+   },
+   {
+    "t": "Tikal the Echidna",
+    "a": [
+     "Tikal"
+    ]
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Mephiles the Dark",
+     "Mephiles"
+    ],
+    "n": "Mephiles the Dark",
+    "w": 0.2
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Cosmo"
+    ],
+    "n": "Cosmo",
+    "w": 0.18
+   },
+   {
+    "t": "Sally Acorn",
+    "a": [
+     "Sally",
+     "Princess Sally"
+    ]
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Scourge the Hedgehog",
+     "Scourge"
+    ],
+    "n": "Scourge the Hedgehog",
+    "w": 0.17
+   },
+   {
+    "t": "Mighty the Armadillo",
+    "a": [
+     "Mighty"
+    ]
+   },
+   {
+    "t": "Ray the Flying Squirrel",
+    "a": [
+     "Ray"
+    ]
+   },
+   {
+    "t": "Fang the Sniper",
+    "a": [
+     "Fang",
+     "Nack the Weasel"
+    ]
+   },
+   {
+    "t": "Maria Robotnik",
+    "a": [
+     "Maria"
+    ]
+   },
+   {
+    "t": "Gerald Robotnik",
+    "a": [
+     "Professor Gerald Robotnik"
+    ]
+   },
+   {
+    "t": "Jet the Hawk",
+    "a": [
+     "Jet"
+    ]
+   },
+   {
+    "t": "Wave the Swallow",
+    "a": [
+     "Wave"
+    ]
+   },
+   {
+    "t": "Storm the Albatross",
+    "a": [
+     "Storm"
+    ]
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Marine the Raccoon",
+     "Marine"
+    ],
+    "n": "Marine the Raccoon",
+    "w": 0.16
+   },
+   {
+    "t": "Orbot and Cubot",
+    "a": [
+     "Orbot",
+     "Cubot"
+    ]
+   },
+   {
+    "t": "Zavok",
+    "a": [
+     "Deadly Six"
+    ]
+   },
+   {
+    "t": "Eggman Nega"
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Surge the Tenrec",
+     "Surge"
+    ],
+    "n": "Surge the Tenrec",
+    "w": 0.15
+   },
+   {
+    "t": "Whisper the Wolf",
+    "a": [
+     "Whisper"
+    ]
+   },
+   {
+    "t": "Tangle the Lemur",
+    "a": [
+     "Tangle"
+    ]
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Chip",
+     "Light Gaia"
+    ],
+    "n": "Chip",
+    "w": 0.14
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Dark Gaia"
+    ],
+    "n": "Dark Gaia",
+    "w": 0.13
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Emerl"
+    ],
+    "n": "Emerl",
+    "w": 0.12
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Froggy"
+    ],
+    "n": "Froggy",
+    "w": 0.11
+   },
+   {
+    "t": "Sonic the Hedgehog (film)",
+    "a": [
+     "Tom Wachowski",
+     "Tom"
+    ],
+    "n": "Tom Wachowski",
+    "w": 0.074
+   },
+   {
+    "t": "Sonic the Hedgehog (film)",
+    "a": [
+     "Maddie Wachowski",
+     "Maddie"
+    ],
+    "n": "Maddie Wachowski",
+    "w": 0.069
+   },
+   {
+    "t": "Sonic the Hedgehog (film)",
+    "a": [
+     "Agent Stone",
+     "Stone"
+    ],
+    "n": "Agent Stone",
+    "w": 0.064
+   },
+   {
+    "t": "Sonic the Hedgehog 2 (film)",
+    "a": [
+     "Longclaw"
+    ],
+    "n": "Longclaw",
+    "w": 0.092
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Bean the Dynamite",
+     "Bean"
+    ],
+    "n": "Bean the Dynamite",
+    "w": 0.077
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Bark the Polar Bear",
+     "Bark"
+    ],
+    "n": "Bark the Polar Bear",
+    "w": 0.072
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Shade the Echidna",
+     "Shade"
+    ],
+    "n": "Shade the Echidna",
+    "w": 0.067
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Sage"
+    ],
+    "n": "Sage",
+    "w": 0.062
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Kit the Fennec",
+     "Kit"
+    ],
+    "n": "Kit the Fennec",
+    "w": 0.058
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Belle the Tinkerer",
+     "Belle"
+    ],
+    "n": "Belle the Tinkerer",
+    "w": 0.054
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Rotor the Walrus",
+     "Rotor"
+    ],
+    "n": "Rotor the Walrus",
+    "w": 0.05
+   },
+   {
+    "t": "Bunnie Rabbot",
+    "a": [
+     "Bunnie"
+    ]
+   },
+   {
+    "t": "List of Sonic the Hedgehog characters",
+    "a": [
+     "Antoine D'Coolette",
+     "Antoine"
+    ],
+    "n": "Antoine D'Coolette",
+    "w": 0.046
+   }
+  ]
+ },
+ {
+  "id": "fictional-schools",
+  "q": "Name a school from a book, film or TV show",
+  "cat": "places",
+  "level": 1,
+  "since": 11,
+  "items": [
+   {
+    "t": "Hogwarts",
+    "a": [
+     "Hogwarts School of Witchcraft and Wizardry"
+    ]
+   },
+   {
+    "t": "Grease (film)",
+    "a": [
+     "Rydell High",
+     "Rydell High School"
+    ],
+    "n": "Rydell High",
+    "w": 0.076
+   },
+   {
+    "t": "Wednesday (TV series)",
+    "a": [
+     "Nevermore Academy",
+     "Nevermore"
+    ],
+    "n": "Nevermore Academy",
+    "w": 0.048
+   },
+   {
+    "t": "The Simpsons",
+    "a": [
+     "Springfield Elementary School",
+     "Springfield Elementary"
+    ],
+    "n": "Springfield Elementary School",
+    "w": 0.029
+   },
+   {
+    "t": "Saved by the Bell",
+    "a": [
+     "Bayside High School",
+     "Bayside High",
+     "Bayside"
+    ],
+    "n": "Bayside High School",
+    "w": 0.11
+   },
+   {
+    "t": "Mean Girls",
+    "a": [
+     "North Shore High School",
+     "North Shore High"
+    ],
+    "n": "North Shore High School",
+    "w": 0.052
+   },
+   {
+    "t": "High School Musical",
+    "a": [
+     "East High School",
+     "East High"
+    ],
+    "n": "East High School",
+    "w": 0.1
+   },
+   {
+    "t": "Xavier's School for Gifted Youngsters",
+    "a": [
+     "Xavier Institute",
+     "X-Mansion",
+     "Xavier's School",
+     "Xavier's School for Gifted Youngsters"
+    ]
+   },
+   {
+    "t": "Camp Half-Blood chronicles",
+    "a": [
+     "Camp Half-Blood"
+    ],
+    "n": "Camp Half-Blood",
+    "w": 35
+   },
+   {
+    "t": "Malory Towers"
+   },
+   {
+    "t": "St Trinian's School",
+    "a": [
+     "St Trinian's",
+     "St. Trinian's"
+    ]
+   },
+   {
+    "t": "Grange Hill"
+   },
+   {
+    "t": "The Breakfast Club",
+    "a": [
+     "Shermer High School",
+     "Shermer High"
+    ],
+    "n": "Shermer High School",
+    "w": 0.06
+   },
+   {
+    "t": "Degrassi"
+   },
+   {
+    "t": "Glee (TV series)",
+    "a": [
+     "William McKinley High School",
+     "McKinley High"
+    ],
+    "n": "William McKinley High School",
+    "w": 0.033
+   },
+   {
+    "t": "Riverdale (2017 TV series)",
+    "a": [
+     "Riverdale High School",
+     "Riverdale High"
+    ],
+    "n": "Riverdale High School",
+    "w": 0.23
+   },
+   {
+    "t": "Sweet Valley High"
+   },
+   {
+    "t": "Gossip Girl",
+    "a": [
+     "Constance Billard School for Girls",
+     "Constance Billard"
+    ],
+    "n": "Constance Billard School for Girls",
+    "w": 0.042
+   },
+   {
+    "t": "Dudley Dursley",
+    "a": [
+     "Smeltings"
+    ],
+    "n": "Smeltings",
+    "w": 1
+   },
+   {
+    "t": "Matilda (novel)",
+    "a": [
+     "Crunchem Hall",
+     "Crunchem Hall Primary School"
+    ],
+    "n": "Crunchem Hall",
+    "w": 0.11
+   },
+   {
+    "t": "Starfleet Academy"
+   },
+   {
+    "t": "Monsters University"
+   },
+   {
+    "t": "Sky High (2005 film)",
+    "a": [
+     "Sky High"
+    ]
+   },
+   {
+    "t": "My Hero Academia",
+    "a": [
+     "U.A. High School",
+     "UA High",
+     "U.A."
+    ],
+    "n": "U.A. High School",
+    "w": 0.043
+   },
+   {
+    "t": "Ouran High School Host Club",
+    "a": [
+     "Ouran High School",
+     "Ouran"
+    ],
+    "n": "Ouran High School",
+    "w": 0.12
+   },
+   {
+    "t": "Winx Club",
+    "a": [
+     "Alfea"
+    ],
+    "n": "Alfea",
+    "w": 0.065
+   },
+   {
+    "t": "Unseen University"
+   },
+   {
+    "t": "The Worst Witch",
+    "a": [
+     "Miss Cackle's Academy for Witches",
+     "Miss Cackle's Academy",
+     "Cackle's Academy"
+    ],
+    "n": "Miss Cackle's Academy for Witches",
+    "w": 0.21
+   },
+   {
+    "t": "List of fictional schools",
+    "a": [
+     "Brakebills",
+     "Brakebills University"
+    ],
+    "n": "Brakebills",
+    "w": 1.6
+   },
+   {
+    "t": "List of fictional schools",
+    "a": [
+     "Beauxbatons Academy of Magic",
+     "Beauxbatons"
+    ],
+    "n": "Beauxbatons Academy of Magic",
+    "w": 1.4
+   },
+   {
+    "t": "Durmstrang Institute",
+    "a": [
+     "Durmstrang"
+    ]
+   },
+   {
+    "t": "Coal Hill School",
+    "a": [
+     "Coal Hill"
+    ]
+   },
+   {
+    "t": "Victorious",
+    "a": [
+     "Hollywood Arts"
+    ],
+    "n": "Hollywood Arts",
+    "w": 0.03
+   },
+   {
+    "t": "School of Rock",
+    "a": [
+     "Horace Green",
+     "Horace Green Prep"
+    ],
+    "n": "Horace Green",
+    "w": 0.039
+   },
+   {
+    "t": "Dead Poets Society",
+    "a": [
+     "Welton Academy"
+    ],
+    "n": "Welton Academy",
+    "w": 0.011
+   },
+   {
+    "t": "The Catcher in the Rye",
+    "a": [
+     "Pencey Prep"
+    ],
+    "n": "Pencey Prep",
+    "w": 0.014
+   },
+   {
+    "t": "Community (TV series)",
+    "a": [
+     "Greendale Community College",
+     "Greendale"
+    ],
+    "n": "Greendale Community College",
+    "w": 0.013
+   },
+   {
+    "t": "Fast Times at Ridgemont High",
+    "a": [
+     "Ridgemont High"
+    ],
+    "n": "Ridgemont High",
+    "w": 0.022
+   },
+   {
+    "t": "13 Reasons Why",
+    "a": [
+     "Liberty High School",
+     "Liberty High"
+    ],
+    "n": "Liberty High School",
+    "w": 0.012
+   },
+   {
+    "t": "Sex Education (TV series)",
+    "a": [
+     "Moordale Secondary School",
+     "Moordale"
+    ],
+    "n": "Moordale Secondary School",
+    "w": 0.014
+   },
+   {
+    "t": "Stranger Things",
+    "a": [
+     "Hawkins High School",
+     "Hawkins High"
+    ],
+    "n": "Hawkins High School",
+    "w": 0.004
+   },
+   {
+    "t": "Mrs. Puff",
+    "a": [
+     "Mrs. Puff's Boating School",
+     "Boating School"
+    ],
+    "n": "Mrs. Puff's Boating School",
+    "w": 0.14
+   },
+   {
+    "t": "Ender's Game",
+    "a": [
+     "Battle School"
+    ],
+    "n": "Battle School",
+    "w": 0.024
+   },
+   {
+    "t": "The Heroes of Olympus",
+    "a": [
+     "Camp Jupiter"
+    ],
+    "n": "Camp Jupiter",
+    "w": 0.025
+   },
+   {
+    "t": "Abbott Elementary",
+    "a": [
+     "Abbott Elementary School"
+    ]
+   },
+   {
+    "t": "Back to the Future",
+    "a": [
+     "Hill Valley High School",
+     "Hill Valley High"
+    ],
+    "n": "Hill Valley High School",
+    "w": 0.0051
+   },
+   {
+    "t": "Buffy the Vampire Slayer",
+    "a": [
+     "Sunnydale High School",
+     "Sunnydale High"
+    ],
+    "n": "Sunnydale High School",
+    "w": 0.0066
+   },
+   {
+    "t": "List of fictional schools",
+    "a": [
+     "Tree Hill High School",
+     "Tree Hill High"
+    ],
+    "n": "Tree Hill High School",
+    "w": 0.49
+   },
+   {
+    "t": "Veronica Mars",
+    "a": [
+     "Neptune High School",
+     "Neptune High"
+    ],
+    "n": "Neptune High School",
+    "w": 0.01
+   },
+   {
+    "t": "Beverly Hills, 90210",
+    "a": [
+     "West Beverly Hills High School",
+     "West Beverly"
+    ],
+    "n": "West Beverly Hills High School",
+    "w": 0.0064
+   },
+   {
+    "t": "The Bash Street Kids",
+    "a": [
+     "Bash Street School"
+    ],
+    "n": "Bash Street School",
+    "w": 0.18
+   },
+   {
+    "t": "Nicholas Nickleby",
+    "a": [
+     "Dotheboys Hall"
+    ],
+    "n": "Dotheboys Hall",
+    "w": 0.045
+   },
+   {
+    "t": "Jane Eyre",
+    "a": [
+     "Lowood School",
+     "Lowood"
+    ],
+    "n": "Lowood School",
+    "w": 0.005
+   },
+   {
+    "t": "Kingsman: The Secret Service",
+    "a": [
+     "Kingsman"
+    ],
+    "n": "Kingsman",
+    "w": 0.0067
+   }
+  ]
+ },
+ {
+  "id": "breaking-bad-chars",
+  "q": "Name a Breaking Bad or Better Call Saul character",
+  "cat": "tv",
+  "level": 2,
+  "since": 11,
+  "items": [
+   {
+    "t": "Walter White",
+    "a": [
+     "Walt",
+     "Heisenberg",
+     "Walter Hartwell White"
+    ]
+   },
+   {
+    "t": "Jesse Pinkman",
+    "a": [
+     "Jesse",
+     "Pinkman"
+    ]
+   },
+   {
+    "t": "Saul Goodman",
+    "a": [
+     "Saul",
+     "Jimmy McGill",
+     "Jimmy",
+     "Gene Takavic"
+    ]
+   },
+   {
+    "t": "Gus Fring",
+    "a": [
+     "Gustavo Fring",
+     "Gus",
+     "Fring"
+    ]
+   },
+   {
+    "t": "Skyler White",
+    "a": [
+     "Skyler"
+    ]
+   },
+   {
+    "t": "Hank Schrader",
+    "a": [
+     "Hank"
+    ]
+   },
+   {
+    "t": "Mike Ehrmantraut",
+    "a": [
+     "Mike"
+    ]
+   },
+   {
+    "t": "Kim Wexler",
+    "a": [
+     "Kim"
+    ]
+   },
+   {
+    "t": "Lalo Salamanca",
+    "a": [
+     "Lalo"
+    ]
+   },
+   {
+    "t": "Hector Salamanca",
+    "a": [
+     "Hector",
+     "Tio",
+     "Tio Salamanca"
+    ]
+   },
+   {
+    "t": "Tuco Salamanca",
+    "a": [
+     "Tuco"
+    ]
+   },
+   {
+    "t": "Marie Schrader",
+    "a": [
+     "Marie"
+    ]
+   },
+   {
+    "t": "Walter White Jr.",
+    "a": [
+     "Flynn",
+     "Walter Jr.",
+     "Walt Jr."
+    ]
+   },
+   {
+    "t": "Todd Alquist",
+    "a": [
+     "Todd"
+    ]
+   },
+   {
+    "t": "Jane Margolis",
+    "a": [
+     "Jane"
+    ]
+   },
+   {
+    "t": "Gale Boetticher",
+    "a": [
+     "Gale"
+    ]
+   },
+   {
+    "t": "Chuck McGill",
+    "a": [
+     "Chuck"
+    ]
+   },
+   {
+    "t": "Nacho Varga",
+    "a": [
+     "Nacho",
+     "Ignacio Varga"
+    ]
+   },
+   {
+    "t": "Howard Hamlin",
+    "a": [
+     "Howard"
+    ]
+   },
+   {
+    "t": "Lydia Rodarte-Quayle",
+    "a": [
+     "Lydia"
+    ]
+   },
+   {
+    "t": "Leonel and Marco Salamanca",
+    "a": [
+     "The Cousins",
+     "Leonel",
+     "Marco"
+    ]
+   },
+   {
+    "t": "Huell Babineaux",
+    "a": [
+     "Huell"
+    ]
+   },
+   {
+    "t": "Skinny Pete"
+   },
+   {
+    "t": "Badger (Breaking Bad)",
+    "a": [
+     "Badger",
+     "Brandon Mayhew"
+    ]
+   },
+   {
+    "t": "Steven Gomez",
+    "a": [
+     "Gomie",
+     "Gomez"
+    ]
+   },
+   {
+    "t": "Krazy-8",
+    "a": [
+     "Domingo Molina"
+    ]
+   },
+   {
+    "t": "Jack Welker",
+    "a": [
+     "Uncle Jack"
+    ]
+   },
+   {
+    "t": "Don Eladio",
+    "a": [
+     "Eladio Vuente"
+    ]
+   },
+   {
+    "t": "Ted Beneke",
+    "a": [
+     "Ted"
+    ]
+   },
+   {
+    "t": "Andrea Cantillo",
+    "a": [
+     "Andrea"
+    ]
+   },
+   {
+    "t": "Brock Cantillo",
+    "a": [
+     "Brock"
+    ]
+   },
+   {
+    "t": "List of Breaking Bad and Better Call Saul characters",
+    "a": [
+     "Combo"
+    ],
+    "n": "Combo",
+    "w": 1.4
+   },
+   {
+    "t": "Gretchen Schwartz",
+    "a": [
+     "Gretchen"
+    ]
+   },
+   {
+    "t": "Elliott Schwartz",
+    "a": [
+     "Elliott"
+    ]
+   },
+   {
+    "t": "Holly White",
+    "a": [
+     "Holly"
+    ]
+   },
+   {
+    "t": "Ed Galbraith",
+    "a": [
+     "Ed",
+     "The Disappearer",
+     "Vacuum repairman"
+    ]
+   },
+   {
+    "t": "Tortuga (Breaking Bad)",
+    "a": [
+     "Tortuga"
+    ]
+   },
+   {
+    "t": "Victor (Breaking Bad)",
+    "a": [
+     "Victor"
+    ]
+   },
+   {
+    "t": "Tyrus Kitt",
+    "a": [
+     "Tyrus"
+    ]
+   },
+   {
+    "t": "Emilio Koyama",
+    "a": [
+     "Emilio"
+    ]
+   },
+   {
+    "t": "Spooge"
+   },
+   {
+    "t": "Kenny (Breaking Bad)",
+    "a": [
+     "Kenny"
+    ]
+   },
+   {
+    "t": "Francesca Liddy",
+    "a": [
+     "Francesca"
+    ]
+   },
+   {
+    "t": "Max Arciniega",
+    "a": [
+     "Max"
+    ]
+   },
+   {
+    "t": "Juan Bolsa"
+   },
+   {
+    "t": "Kaylee Ehrmantraut",
+    "a": [
+     "Kaylee"
+    ]
+   },
+   {
+    "t": "Stacey Ehrmantraut",
+    "a": [
+     "Stacey"
+    ]
+   },
+   {
+    "t": "Rich Schweikart"
+   },
+   {
+    "t": "Ernesto (Better Call Saul)",
+    "a": [
+     "Ernesto"
+    ]
+   },
+   {
+    "t": "List of Breaking Bad and Better Call Saul characters",
+    "a": [
+     "Kettlemans",
+     "The Kettlemans",
+     "Craig Kettleman",
+     "Betsy Kettleman"
+    ],
+    "n": "Kettlemans",
+    "w": 1.3
+   },
+   {
+    "t": "Werner Ziegler",
+    "a": [
+     "Werner"
+    ]
+   },
+   {
+    "t": "Peter Schuler"
+   },
+   {
+    "t": "Clifford Main",
+    "a": [
+     "Cliff Main"
+    ]
+   },
+   {
+    "t": "Erin Brill"
+   },
+   {
+    "t": "Kevin Wachtell"
+   },
+   {
+    "t": "List of Breaking Bad and Better Call Saul characters",
+    "a": [
+     "Domingo",
+     "Krazy 8"
+    ],
+    "n": "Domingo",
+    "w": 1.2
+   }
+  ]
+ },
+ {
+  "id": "zelda-chars",
+  "q": "Name a character from The Legend of Zelda",
+  "cat": "games",
+  "level": 2,
+  "since": 11,
+  "items": [
+   {
+    "t": "Link (The Legend of Zelda)",
+    "a": [
+     "Link"
+    ]
+   },
+   {
+    "t": "Princess Zelda",
+    "a": [
+     "Zelda"
+    ]
+   },
+   {
+    "t": "Ganon",
+    "a": [
+     "Ganondorf",
+     "Calamity Ganon"
+    ]
+   },
+   {
+    "t": "Navi (The Legend of Zelda)",
+    "a": [
+     "Navi"
+    ]
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Epona"
+    ],
+    "n": "Epona",
+    "w": 0.0091
+   },
+   {
+    "t": "Midna"
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Impa"
+    ],
+    "n": "Impa",
+    "w": 0.0084
+   },
+   {
+    "t": "Tingle (The Legend of Zelda)",
+    "a": [
+     "Tingle"
+    ]
+   },
+   {
+    "t": "Skull Kid"
+   },
+   {
+    "t": "Sheik (The Legend of Zelda)",
+    "a": [
+     "Sheik"
+    ]
+   },
+   {
+    "t": "The Legend of Zelda: Majora's Mask",
+    "a": [
+     "Majora",
+     "Majora's Mask"
+    ],
+    "n": "Majora",
+    "w": 0.047
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Great Deku Tree",
+     "Deku Tree"
+    ],
+    "n": "Great Deku Tree",
+    "w": 0.0073
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Mipha"
+    ],
+    "n": "Mipha",
+    "w": 0.054
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Urbosa"
+    ],
+    "n": "Urbosa",
+    "w": 0.05
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Revali"
+    ],
+    "n": "Revali",
+    "w": 0.046
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Daruk"
+    ],
+    "n": "Daruk",
+    "w": 0.043
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Sidon",
+     "Prince Sidon"
+    ],
+    "n": "Sidon",
+    "w": 0.04
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Hestu"
+    ],
+    "n": "Hestu",
+    "w": 0.037
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Kass"
+    ],
+    "n": "Kass",
+    "w": 0.035
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Purah"
+    ],
+    "n": "Purah",
+    "w": 0.032
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Riju"
+    ],
+    "n": "Riju",
+    "w": 0.03
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Paya"
+    ],
+    "n": "Paya",
+    "w": 0.028
+   },
+   {
+    "t": "The Legend of Zelda: Breath of the Wild",
+    "a": [
+     "Robbie"
+    ],
+    "n": "Robbie",
+    "w": 0.026
+   },
+   {
+    "t": "The Legend of Zelda: The Wind Waker",
+    "a": [
+     "Beedle"
+    ],
+    "n": "Beedle",
+    "w": 0.042
+   },
+   {
+    "t": "Fi (The Legend of Zelda)",
+    "a": [
+     "Fi"
+    ]
+   },
+   {
+    "t": "The Legend of Zelda: Skyward Sword",
+    "a": [
+     "Ghirahim"
+    ],
+    "n": "Ghirahim",
+    "w": 0.037
+   },
+   {
+    "t": "The Legend of Zelda: Skyward Sword",
+    "a": [
+     "Demise"
+    ],
+    "n": "Demise",
+    "w": 0.034
+   },
+   {
+    "t": "The Legend of Zelda: Skyward Sword",
+    "a": [
+     "Groose"
+    ],
+    "n": "Groose",
+    "w": 0.032
+   },
+   {
+    "t": "The Legend of Zelda: The Minish Cap",
+    "a": [
+     "Vaati"
+    ],
+    "n": "Vaati",
+    "w": 0.071
+   },
+   {
+    "t": "The Legend of Zelda: Twilight Princess",
+    "a": [
+     "Zant"
+    ],
+    "n": "Zant",
+    "w": 0.018
+   },
+   {
+    "t": "The Legend of Zelda: The Wind Waker",
+    "a": [
+     "King Daphnes",
+     "King of Red Lions"
+    ],
+    "n": "King Daphnes",
+    "w": 0.027
+   },
+   {
+    "t": "The Legend of Zelda: The Wind Waker",
+    "a": [
+     "Tetra"
+    ],
+    "n": "Tetra",
+    "w": 0.025
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Princess Ruto",
+     "Ruto"
+    ],
+    "n": "Princess Ruto",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Darunia"
+    ],
+    "n": "Darunia",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Saria"
+    ],
+    "n": "Saria",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Nabooru"
+    ],
+    "n": "Nabooru",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: Tears of the Kingdom",
+    "a": [
+     "Rauru"
+    ],
+    "n": "Rauru",
+    "w": 0.012
+   },
+   {
+    "t": "The Legend of Zelda: Tears of the Kingdom",
+    "a": [
+     "Sonia"
+    ],
+    "n": "Sonia",
+    "w": 0.011
+   },
+   {
+    "t": "The Legend of Zelda: Tears of the Kingdom",
+    "a": [
+     "Mineru"
+    ],
+    "n": "Mineru",
+    "w": 0.01
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Malon"
+    ],
+    "n": "Malon",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Talon"
+    ],
+    "n": "Talon",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: Phantom Hourglass",
+    "a": [
+     "Linebeck"
+    ],
+    "n": "Linebeck",
+    "w": 0.031
+   },
+   {
+    "t": "The Legend of Zelda: A Link Between Worlds",
+    "a": [
+     "Ravio"
+    ],
+    "n": "Ravio",
+    "w": 0.018
+   },
+   {
+    "t": "The Legend of Zelda: A Link Between Worlds",
+    "a": [
+     "Hilda",
+     "Princess Hilda"
+    ],
+    "n": "Hilda",
+    "w": 0.017
+   },
+   {
+    "t": "The Legend of Zelda: A Link Between Worlds",
+    "a": [
+     "Yuga"
+    ],
+    "n": "Yuga",
+    "w": 0.016
+   },
+   {
+    "t": "Twinrova",
+    "a": [
+     "Koume",
+     "Kotake"
+    ]
+   },
+   {
+    "t": "The Legend of Zelda: A Link to the Past",
+    "a": [
+     "Agahnim"
+    ],
+    "n": "Agahnim",
+    "w": 0.0076
+   },
+   {
+    "t": "The Legend of Zelda: Majora's Mask",
+    "a": [
+     "Happy Mask Salesman"
+    ],
+    "n": "Happy Mask Salesman",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: Majora's Mask",
+    "a": [
+     "Tatl"
+    ],
+    "n": "Tatl",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: Ocarina of Time",
+    "a": [
+     "Kaepora Gaebora"
+    ],
+    "n": "Kaepora Gaebora",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: Echoes of Wisdom",
+    "a": [
+     "Tri"
+    ],
+    "n": "Tri",
+    "w": 0.008
+   },
+   {
+    "t": "Koroks",
+    "a": [
+     "Korok"
+    ]
+   },
+   {
+    "t": "The Legend of Zelda",
+    "a": [
+     "Gorons",
+     "Goron"
+    ],
+    "n": "Gorons",
+    "w": 0.004
+   },
+   {
+    "t": "Zora (The Legend of Zelda)",
+    "a": [
+     "Zora",
+     "Zoras"
+    ]
+   },
+   {
+    "t": "Moblin",
+    "a": [
+     "Moblins"
+    ]
+   },
+   {
+    "t": "Bokoblin",
+    "a": [
+     "Bokoblins"
+    ]
+   },
+   {
+    "t": "The Legend of Zelda",
+    "a": [
+     "Lynel",
+     "Lynels"
+    ],
+    "n": "Lynel",
+    "w": 0.004
+   },
+   {
+    "t": "Octorok"
+   },
+   {
+    "t": "The Legend of Zelda",
+    "a": [
+     "Guardian",
+     "Guardians"
+    ],
+    "n": "Guardian",
+    "w": 0.004
+   },
+   {
+    "t": "Cucco",
+    "a": [
+     "Cuccos"
+    ]
+   },
+   {
+    "t": "Dark Link"
+   },
+   {
+    "t": "The Legend of Zelda",
+    "a": [
+     "Fierce Deity"
+    ],
+    "n": "Fierce Deity",
+    "w": 0.004
+   },
+   {
+    "t": "The Legend of Zelda: The Minish Cap",
+    "a": [
+     "Ezlo"
+    ],
+    "n": "Ezlo",
+    "w": 0.011
+   }
+  ]
+ },
+ {
+  "id": "game-shows",
+  "q": "Name a TV game show",
+  "cat": "tv",
+  "level": 2,
+  "since": 11,
+  "items": [
+   {
+    "t": "Jeopardy!",
+    "a": [
+     "Jeopardy"
+    ]
+   },
+   {
+    "t": "Wheel of Fortune (American game show)",
+    "a": [
+     "Wheel of Fortune"
+    ]
+   },
+   {
+    "t": "Family Feud"
+   },
+   {
+    "t": "Who Wants to Be a Millionaire?",
+    "a": [
+     "Who Wants to Be a Millionaire",
+     "Millionaire"
+    ]
+   },
+   {
+    "t": "The Price Is Right",
+    "a": [
+     "Price Is Right"
+    ]
+   },
+   {
+    "t": "Deal or No Deal"
+   },
+   {
+    "t": "Are You Smarter than a 5th Grader?",
+    "a": [
+     "Are You Smarter Than a Fifth Grader?",
+     "Are You Smarter Than a 5th Grader"
+    ]
+   },
+   {
+    "t": "The Chase (British game show)",
+    "a": [
+     "The Chase"
+    ]
+   },
+   {
+    "t": "Pointless"
+   },
+   {
+    "t": "Countdown (game show)",
+    "a": [
+     "Countdown"
+    ]
+   },
+   {
+    "t": "Tipping Point (game show)",
+    "a": [
+     "Tipping Point"
+    ]
+   },
+   {
+    "t": "Mastermind (British game show)",
+    "a": [
+     "Mastermind"
+    ]
+   },
+   {
+    "t": "University Challenge"
+   },
+   {
+    "t": "Game show",
+    "a": [
+     "Blockbusters"
+    ],
+    "n": "Blockbusters",
+    "w": 0.72
+   },
+   {
+    "t": "Catchphrase (game show)",
+    "a": [
+     "Catchphrase"
+    ]
+   },
+   {
+    "t": "Blankety Blank"
+   },
+   {
+    "t": "Weakest Link",
+    "a": [
+     "The Weakest Link"
+    ]
+   },
+   {
+    "t": "Fort Boyard (game show)",
+    "a": [
+     "Fort Boyard"
+    ]
+   },
+   {
+    "t": "The Crystal Maze"
+   },
+   {
+    "t": "Gladiators (1992 British TV series)",
+    "a": [
+     "Gladiators"
+    ]
+   },
+   {
+    "t": "Takeshi's Castle"
+   },
+   {
+    "t": "Wipeout (2008 American game show)",
+    "a": [
+     "Wipeout"
+    ]
+   },
+   {
+    "t": "Supermarket Sweep"
+   },
+   {
+    "t": "Let's Make a Deal"
+   },
+   {
+    "t": "The Newlywed Game",
+    "a": [
+     "Newlywed Game"
+    ]
+   },
+   {
+    "t": "The Dating Game",
+    "a": [
+     "Dating Game"
+    ]
+   },
+   {
+    "t": "Match Game"
+   },
+   {
+    "t": "Password (game show)",
+    "a": [
+     "Password"
+    ]
+   },
+   {
+    "t": "Hollywood Squares"
+   },
+   {
+    "t": "Pyramid (franchise)",
+    "a": [
+     "The $100,000 Pyramid",
+     "Pyramid",
+     "$100,000 Pyramid"
+    ]
+   },
+   {
+    "t": "Press Your Luck"
+   },
+   {
+    "t": "Card Sharks"
+   },
+   {
+    "t": "Name That Tune"
+   },
+   {
+    "t": "Fear Factor"
+   },
+   {
+    "t": "Minute to Win It"
+   },
+   {
+    "t": "The Wall (game show)",
+    "a": [
+     "The Wall"
+    ]
+   },
+   {
+    "t": "Game show",
+    "a": [
+     "Lingo"
+    ],
+    "n": "Lingo",
+    "w": 0.67
+   },
+   {
+    "t": "Bullseye (British game show)",
+    "a": [
+     "Bullseye"
+    ]
+   },
+   {
+    "t": "Golden Balls"
+   },
+   {
+    "t": "Total Wipeout"
+   },
+   {
+    "t": "1 vs. 100",
+    "a": [
+     "1 vs 100"
+    ]
+   },
+   {
+    "t": "Beat Shazam"
+   },
+   {
+    "t": "Family Fortunes"
+   },
+   {
+    "t": "Fifteen to One"
+   },
+   {
+    "t": "Eggheads (game show)",
+    "a": [
+     "Eggheads"
+    ]
+   },
+   {
+    "t": "Only Connect"
+   },
+   {
+    "t": "Taskmaster (TV series)",
+    "a": [
+     "Taskmaster"
+    ]
+   },
+   {
+    "t": "American Ninja Warrior",
+    "a": [
+     "Ninja Warrior"
+    ]
+   },
+   {
+    "t": "Squid Game: The Challenge"
+   },
+   {
+    "t": "The Floor (game show)",
+    "a": [
+     "The Floor"
+    ]
+   },
+   {
+    "t": "The 1% Club"
+   },
+   {
+    "t": "The Million Pound Drop",
+    "a": [
+     "Million Pound Drop"
+    ]
+   },
+   {
+    "t": "Game show",
+    "a": [
+     "Hole in the Wall"
+    ],
+    "n": "Hole in the Wall",
+    "w": 0.62
+   },
+   {
+    "t": "Double Dare (franchise)",
+    "a": [
+     "Double Dare"
+    ]
+   },
+   {
+    "t": "Legends of the Hidden Temple"
+   },
+   {
+    "t": "Game show",
+    "a": [
+     "Guts"
+    ],
+    "n": "Guts",
+    "w": 0.58
+   },
+   {
+    "t": "Knightmare"
+   },
+   {
+    "t": "Big Break"
+   },
+   {
+    "t": "Bob's Full House"
+   },
+   {
+    "t": "Game show",
+    "a": [
+     "3-2-1"
+    ],
+    "n": "3-2-1",
+    "w": 0.54
+   },
+   {
+    "t": "The Generation Game",
+    "a": [
+     "Generation Game"
+    ]
+   },
+   {
+    "t": "Celebrity Squares"
+   },
+   {
+    "t": "Strike It Lucky"
+   },
+   {
+    "t": "The Cube (game show)",
+    "a": [
+     "The Cube"
+    ]
+   },
+   {
+    "t": "Bargain Hunt"
+   },
+   {
+    "t": "Wheel of Fortune (British game show)"
+   },
+   {
+    "t": "Deal or No Deal (British game show)"
+   },
+   {
+    "t": "Tenable"
+   },
+   {
+    "t": "Impossible (game show)",
+    "a": [
+     "Impossible"
+    ]
+   },
+   {
+    "t": "Richard Osman's House of Games",
+    "a": [
+     "House of Games"
+    ]
+   },
+   {
+    "t": "Win Ben Stein's Money"
+   },
+   {
+    "t": "Whose Line Is It Anyway?",
+    "a": [
+     "Whose Line"
+    ]
+   },
+   {
+    "t": "Survivor (American TV series)",
+    "a": [
+     "Survivor"
+    ]
+   },
+   {
+    "t": "The Amazing Race"
+   },
+   {
+    "t": "Big Brother (franchise)",
+    "a": [
+     "Big Brother"
+    ]
+   },
+   {
+    "t": "The Traitors (British TV series)",
+    "a": [
+     "The Traitors"
+    ]
+   },
+   {
+    "t": "Cash Cab"
+   },
+   {
+    "t": "Chain Reaction (game show)",
+    "a": [
+     "Chain Reaction"
+    ]
+   },
+   {
+    "t": "Scrabble (game show)"
+   },
+   {
+    "t": "Jeopardy! Masters"
+   },
+   {
+    "t": "Celebrity Jeopardy!"
+   },
+   {
+    "t": "Shop 'til You Drop"
+   },
+   {
+    "t": "Concentration (game show)",
+    "a": [
+     "Concentration"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fictional-companies",
+  "q": "Name a made-up company from a film",
+  "cat": "film",
+  "level": 1,
+  "since": 11,
+  "items": [
+   {
+    "t": "Wayne Enterprises"
+   },
+   {
+    "t": "Stark Industries"
+   },
+   {
+    "t": "Umbrella Corporation",
+    "a": [
+     "Umbrella",
+     "Umbrella Corp"
+    ]
+   },
+   {
+    "t": "Willy Wonka",
+    "a": [
+     "Wonka Industries",
+     "Wonka",
+     "Wonka's chocolate factory",
+     "Willy Wonka's chocolate factory"
+    ],
+    "n": "Wonka Industries",
+    "w": 0.15
+   },
+   {
+    "t": "Cyberdyne Systems",
+    "a": [
+     "Cyberdyne",
+     "Skynet"
+    ]
+   },
+   {
+    "t": "Weyland-Yutani",
+    "a": [
+     "Weyland Yutani",
+     "Weyland Corp"
+    ]
+   },
+   {
+    "t": "Monsters, Inc.",
+    "a": [
+     "Monsters, Inc.",
+     "Monsters Inc"
+    ],
+    "n": "Monsters, Inc.",
+    "w": 0.074
+   },
+   {
+    "t": "Acme Corporation",
+    "a": [
+     "Acme",
+     "ACME"
+    ]
+   },
+   {
+    "t": "WALL-E",
+    "a": [
+     "Buy n Large",
+     "BnL",
+     "Buy N Large"
+    ],
+    "n": "Buy n Large",
+    "w": 0.088
+   },
+   {
+    "t": "Oscorp",
+    "a": [
+     "Oscorp Industries"
+    ]
+   },
+   {
+    "t": "LexCorp"
+   },
+   {
+    "t": "Tyrell Corporation",
+    "a": [
+     "Tyrell Corp"
+    ]
+   },
+   {
+    "t": "Jurassic Park (film)",
+    "a": [
+     "InGen"
+    ],
+    "n": "InGen",
+    "w": 0.57
+   },
+   {
+    "t": "Toy Story",
+    "a": [
+     "Pizza Planet"
+    ],
+    "n": "Pizza Planet",
+    "w": 0.055
+   },
+   {
+    "t": "Office Space",
+    "a": [
+     "Initech"
+    ],
+    "n": "Initech",
+    "w": 0.066
+   },
+   {
+    "t": "Bubba Gump Shrimp Company",
+    "a": [
+     "Bubba Gump",
+     "Bubba Gump Shrimp"
+    ]
+   },
+   {
+    "t": "Die Hard",
+    "a": [
+     "Nakatomi Corporation",
+     "Nakatomi",
+     "Nakatomi Plaza"
+    ],
+    "n": "Nakatomi Corporation",
+    "w": 0.031
+   },
+   {
+    "t": "Omni Consumer Products",
+    "a": [
+     "OCP"
+    ]
+   },
+   {
+    "t": "Soylent Green",
+    "a": [
+     "Soylent Corporation",
+     "Soylent"
+    ],
+    "n": "Soylent Corporation",
+    "w": 0.074
+   },
+   {
+    "t": "Ghostbusters",
+    "a": [
+     "Ghostbusters"
+    ],
+    "n": "Ghostbusters",
+    "w": 0.037
+   },
+   {
+    "t": "Gringotts",
+    "a": [
+     "Gringotts Wizarding Bank"
+    ]
+   },
+   {
+    "t": "Ollivanders",
+    "a": [
+     "Ollivander's"
+    ]
+   },
+   {
+    "t": "Toy Story",
+    "a": [
+     "Dinoco"
+    ],
+    "n": "Dinoco",
+    "w": 0.038
+   },
+   {
+    "t": "Total Recall (1990 film)",
+    "a": [
+     "Rekall"
+    ],
+    "n": "Rekall",
+    "w": 0.045
+   },
+   {
+    "t": "Step Brothers (film)",
+    "a": [
+     "Prestige Worldwide"
+    ],
+    "n": "Prestige Worldwide",
+    "w": 0.073
+   },
+   {
+    "t": "Austin Powers: International Man of Mystery",
+    "a": [
+     "Virtucon"
+    ],
+    "n": "Virtucon",
+    "w": 0.06
+   },
+   {
+    "t": "Pulp Fiction",
+    "a": [
+     "Big Kahuna Burger"
+    ],
+    "n": "Big Kahuna Burger",
+    "w": 0.018
+   },
+   {
+    "t": "Tron",
+    "a": [
+     "Encom",
+     "ENCOM"
+    ],
+    "n": "Encom",
+    "w": 0.065
+   },
+   {
+    "t": "Iron Man 2",
+    "a": [
+     "Hammer Industries"
+    ],
+    "n": "Hammer Industries",
+    "w": 0.033
+   },
+   {
+    "t": "Eternal Sunshine of the Spotless Mind",
+    "a": [
+     "Lacuna Inc.",
+     "Lacuna"
+    ],
+    "n": "Lacuna Inc.",
+    "w": 0.017
+   },
+   {
+    "t": "Wall Street (1987 film)",
+    "a": [
+     "Gekko & Co"
+    ],
+    "n": "Gekko & Co",
+    "w": 0.059
+   },
+   {
+    "t": "Yoyodyne",
+    "a": [
+     "Yoyodyne Propulsion Systems"
+    ]
+   },
+   {
+    "t": "Assassin's Creed (film)",
+    "a": [
+     "Abstergo Industries",
+     "Abstergo"
+    ],
+    "n": "Abstergo Industries",
+    "w": 0.075
+   },
+   {
+    "t": "Daily Planet"
+   },
+   {
+    "t": "Daily Bugle"
+   },
+   {
+    "t": "Dogma (film)",
+    "a": [
+     "Mooby's"
+    ],
+    "n": "Mooby's",
+    "w": 0.017
+   },
+   {
+    "t": "The Hitchhiker's Guide to the Galaxy (film)",
+    "a": [
+     "Sirius Cybernetics Corporation"
+    ],
+    "n": "Sirius Cybernetics Corporation",
+    "w": 0.056
+   },
+   {
+    "t": "Hackers (film)",
+    "a": [
+     "Ellingson Mineral Company"
+    ],
+    "n": "Ellingson Mineral Company",
+    "w": 0.054
+   },
+   {
+    "t": "Roxxon",
+    "a": [
+     "Roxxon Energy Corporation",
+     "Roxxon"
+    ],
+    "n": "Roxxon Energy Corporation",
+    "w": 6.1
+   },
+   {
+    "t": "The Hudsucker Proxy",
+    "a": [
+     "Hudsucker Industries"
+    ],
+    "n": "Hudsucker Industries",
+    "w": 0.066
+   },
+   {
+    "t": "Kingsman: The Secret Service",
+    "a": [
+     "Kingsman"
+    ],
+    "n": "Kingsman",
+    "w": 0.02
+   }
+  ]
+ },
+ {
+  "id": "boy-bands",
+  "q": "Name a boy band",
+  "cat": "music",
+  "level": 1,
+  "since": 11,
+  "items": [
+   {
+    "t": "One Direction",
+    "a": [
+     "1D"
+    ]
+   },
+   {
+    "t": "BTS",
+    "a": [
+     "Bangtan Boys",
+     "Bangtan Sonyeondan"
+    ]
+   },
+   {
+    "t": "Backstreet Boys",
+    "a": [
+     "BSB"
+    ]
+   },
+   {
+    "t": "NSYNC",
+    "a": [
+     "*NSYNC",
+     "N Sync",
+     "N-Sync"
+    ]
+   },
+   {
+    "t": "Jonas Brothers",
+    "a": [
+     "The Jonas Brothers"
+    ]
+   },
+   {
+    "t": "Take That"
+   },
+   {
+    "t": "Westlife"
+   },
+   {
+    "t": "New Kids on the Block",
+    "a": [
+     "NKOTB"
+    ]
+   },
+   {
+    "t": "Boyz II Men"
+   },
+   {
+    "t": "The Jackson 5",
+    "a": [
+     "Jackson 5",
+     "The Jacksons"
+    ]
+   },
+   {
+    "t": "Boyzone"
+   },
+   {
+    "t": "Busted (band)",
+    "a": [
+     "Busted"
+    ]
+   },
+   {
+    "t": "McFly"
+   },
+   {
+    "t": "The Wanted"
+   },
+   {
+    "t": "5 Seconds of Summer",
+    "a": [
+     "5SOS"
+    ]
+   },
+   {
+    "t": "Big Time Rush"
+   },
+   {
+    "t": "New Edition"
+   },
+   {
+    "t": "Menudo (band)",
+    "a": [
+     "Menudo"
+    ]
+   },
+   {
+    "t": "98 Degrees",
+    "a": [
+     "98°"
+    ]
+   },
+   {
+    "t": "O-Town"
+   },
+   {
+    "t": "Hanson (band)",
+    "a": [
+     "Hanson"
+    ]
+   },
+   {
+    "t": "Blue (English band)",
+    "a": [
+     "Blue"
+    ]
+   },
+   {
+    "t": "Five (band)",
+    "a": [
+     "5ive",
+     "Five"
+    ]
+   },
+   {
+    "t": "East 17"
+   },
+   {
+    "t": "Boy band",
+    "a": [
+     "Bros"
+    ],
+    "n": "Bros",
+    "w": 0.34
+   },
+   {
+    "t": "The Osmonds",
+    "a": [
+     "Osmonds"
+    ]
+   },
+   {
+    "t": "The Monkees",
+    "a": [
+     "Monkees"
+    ]
+   },
+   {
+    "t": "Stray Kids"
+   },
+   {
+    "t": "Seventeen (South Korean band)",
+    "a": [
+     "Seventeen"
+    ]
+   },
+   {
+    "t": "Exo (group)",
+    "a": [
+     "EXO",
+     "Exo"
+    ]
+   },
+   {
+    "t": "Big Bang (South Korean band)",
+    "a": [
+     "Big Bang",
+     "BigBang"
+    ]
+   },
+   {
+    "t": "Super Junior"
+   },
+   {
+    "t": "NCT (group)",
+    "a": [
+     "NCT",
+     "NCT 127",
+     "NCT Dream"
+    ]
+   },
+   {
+    "t": "Tomorrow X Together",
+    "a": [
+     "TXT"
+    ]
+   },
+   {
+    "t": "Enhypen"
+   },
+   {
+    "t": "Monsta X"
+   },
+   {
+    "t": "Shinee",
+    "a": [
+     "SHINee"
+    ]
+   },
+   {
+    "t": "Got7"
+   },
+   {
+    "t": "Ateez"
+   },
+   {
+    "t": "SB19"
+   },
+   {
+    "t": "Arashi"
+   },
+   {
+    "t": "SMAP"
+   },
+   {
+    "t": "CNCO"
+   },
+   {
+    "t": "Why Don't We"
+   },
+   {
+    "t": "Union J"
+   },
+   {
+    "t": "JLS"
+   },
+   {
+    "t": "Another Level (band)",
+    "a": [
+     "Another Level"
+    ]
+   },
+   {
+    "t": "Bay City Rollers"
+   },
+   {
+    "t": "A1 (band)",
+    "a": [
+     "A1"
+    ]
+   },
+   {
+    "t": "LFO (American band)",
+    "a": [
+     "LFO"
+    ]
+   },
+   {
+    "t": "Dream Street"
+   },
+   {
+    "t": "B2K"
+   },
+   {
+    "t": "Mindless Behavior"
+   },
+   {
+    "t": "Emblem3"
+   },
+   {
+    "t": "PrettyMuch"
+   },
+   {
+    "t": "Wham!",
+    "a": [
+     "Wham"
+    ]
+   },
+   {
+    "t": "Brother Beyond"
+   },
+   {
+    "t": "Boy band",
+    "a": [
+     "Let Loose"
+    ],
+    "n": "Let Loose",
+    "w": 0.31
+   },
+   {
+    "t": "911 (English band)",
+    "a": [
+     "911"
+    ]
+   },
+   {
+    "t": "New Hope Club"
+   },
+   {
+    "t": "Stereo Kicks"
+   },
+   {
+    "t": "Jedward"
+   },
+   {
+    "t": "The Vamps (British band)",
+    "a": [
+     "The Vamps"
+    ]
+   },
+   {
+    "t": "Il Divo"
+   },
+   {
+    "t": "Bee Gees"
+   },
+   {
+    "t": "2PM"
+   },
+   {
+    "t": "Riize"
+   },
+   {
+    "t": "Zerobaseone",
+    "a": [
+     "ZB1"
+    ]
+   },
+   {
+    "t": "Treasure (band)",
+    "a": [
+     "Treasure"
+    ]
+   },
+   {
+    "t": "TVXQ",
+    "a": [
+     "DBSK",
+     "Dong Bang Shin Ki"
+    ]
+   },
+   {
+    "t": "Wanna One"
+   },
+   {
+    "t": "Boy band",
+    "a": [
+     "iKon"
+    ],
+    "n": "iKon",
+    "w": 0.29
+   },
+   {
+    "t": "In Real Life (band)",
+    "a": [
+     "In Real Life"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "goosebumps-books",
+  "q": "Name a Goosebumps book",
+  "cat": "books",
+  "level": 2,
+  "since": 11,
+  "items": [
+   {
+    "t": "Night of the Living Dummy",
+    "a": [
+     "Night of the Living Dummy"
+    ]
+   },
+   {
+    "t": "Welcome to Dead House"
+   },
+   {
+    "t": "The Haunted Mask"
+   },
+   {
+    "t": "Say Cheese and Die!",
+    "a": [
+     "Say Cheese and Die"
+    ]
+   },
+   {
+    "t": "Monster Blood"
+   },
+   {
+    "t": "Stay Out of the Basement"
+   },
+   {
+    "t": "One Day at HorrorLand",
+    "a": [
+     "One Day at Horrorland"
+    ]
+   },
+   {
+    "t": "The Curse of the Mummy's Tomb"
+   },
+   {
+    "t": "The Werewolf of Fever Swamp"
+   },
+   {
+    "t": "A Night in Terror Tower"
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Let's Get Invisible!",
+     "Let's Get Invisible"
+    ],
+    "n": "Let's Get Invisible!",
+    "w": 0.31
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Why I'm Afraid of Bees"
+    ],
+    "n": "Why I'm Afraid of Bees",
+    "w": 0.29
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Deep Trouble"
+    ],
+    "n": "Deep Trouble",
+    "w": 0.27
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "You Can't Scare Me!",
+     "You Can't Scare Me"
+    ],
+    "n": "You Can't Scare Me!",
+    "w": 0.25
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Piano Lessons Can Be Murder"
+    ],
+    "n": "Piano Lessons Can Be Murder",
+    "w": 0.23
+   },
+   {
+    "t": "Be Careful What You Wish For...",
+    "a": [
+     "Be Careful What You Wish For"
+    ]
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "The Ghost Next Door"
+    ],
+    "n": "The Ghost Next Door",
+    "w": 0.21
+   },
+   {
+    "t": "Attack of the Mutant"
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "The Horror at Camp Jellyjam"
+    ],
+    "n": "The Horror at Camp Jellyjam",
+    "w": 0.2
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Revenge of the Lawn Gnomes"
+    ],
+    "n": "Revenge of the Lawn Gnomes",
+    "w": 0.19
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "The Cuckoo Clock of Doom"
+    ],
+    "n": "The Cuckoo Clock of Doom",
+    "w": 0.17
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "It Came from Beneath the Sink!",
+     "It Came from Beneath the Sink"
+    ],
+    "n": "It Came from Beneath the Sink!",
+    "w": 0.16
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "The Abominable Snowman of Pasadena"
+    ],
+    "n": "The Abominable Snowman of Pasadena",
+    "w": 0.15
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Bad Hare Day"
+    ],
+    "n": "Bad Hare Day",
+    "w": 0.14
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Egg Monsters from Mars"
+    ],
+    "n": "Egg Monsters from Mars",
+    "w": 0.13
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "The Beast from the East"
+    ],
+    "n": "The Beast from the East",
+    "w": 0.12
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Return of the Mummy"
+    ],
+    "n": "Return of the Mummy",
+    "w": 0.11
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Phantom of the Auditorium"
+    ],
+    "n": "Phantom of the Auditorium",
+    "w": 0.1
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Attack of the Jack-O'-Lanterns",
+     "Attack of the Jack O'Lanterns"
+    ],
+    "n": "Attack of the Jack-O'-Lanterns",
+    "w": 0.097
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Vampire Breath"
+    ],
+    "n": "Vampire Breath",
+    "w": 0.09
+   },
+   {
+    "t": "Calling All Creeps!",
+    "a": [
+     "Calling All Creeps"
+    ]
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Beware, the Snowman"
+    ],
+    "n": "Beware, the Snowman",
+    "w": 0.084
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "How I Got My Shrunken Head"
+    ],
+    "n": "How I Got My Shrunken Head",
+    "w": 0.078
+   },
+   {
+    "t": "Night of the Living Dummy II",
+    "a": [
+     "Night of the Living Dummy 2"
+    ]
+   },
+   {
+    "t": "Night of the Living Dummy III",
+    "a": [
+     "Night of the Living Dummy 3"
+    ]
+   },
+   {
+    "t": "Bride of the Living Dummy"
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "The Barking Ghost"
+    ],
+    "n": "The Barking Ghost",
+    "w": 0.072
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "The Scarecrow Walks at Midnight"
+    ],
+    "n": "The Scarecrow Walks at Midnight",
+    "w": 0.067
+   },
+   {
+    "t": "Go Eat Worms!",
+    "a": [
+     "Go Eat Worms"
+    ]
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Ghost Beach"
+    ],
+    "n": "Ghost Beach",
+    "w": 0.063
+   },
+   {
+    "t": "Welcome to Camp Nightmare"
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "The Girl Who Cried Monster"
+    ],
+    "n": "The Girl Who Cried Monster",
+    "w": 0.058
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Monster Blood II",
+     "Monster Blood 2"
+    ],
+    "n": "Monster Blood II",
+    "w": 0.054
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Monster Blood III",
+     "Monster Blood 3"
+    ],
+    "n": "Monster Blood III",
+    "w": 0.05
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "My Hairiest Adventure"
+    ],
+    "n": "My Hairiest Adventure",
+    "w": 0.047
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Chicken Chicken"
+    ],
+    "n": "Chicken Chicken",
+    "w": 0.043
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Don't Go to Sleep!",
+     "Don't Go to Sleep"
+    ],
+    "n": "Don't Go to Sleep!",
+    "w": 0.04
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Ghost Camp"
+    ],
+    "n": "Ghost Camp",
+    "w": 0.038
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "How to Kill a Monster"
+    ],
+    "n": "How to Kill a Monster",
+    "w": 0.035
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Legend of the Lost Legend"
+    ],
+    "n": "Legend of the Lost Legend",
+    "w": 0.033
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Attack of the Graveyard Ghouls"
+    ],
+    "n": "Attack of the Graveyard Ghouls",
+    "w": 0.03
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "The Blob That Ate Everyone"
+    ],
+    "n": "The Blob That Ate Everyone",
+    "w": 0.028
+   },
+   {
+    "t": "The Haunted Mask II",
+    "a": [
+     "The Haunted Mask 2"
+    ]
+   },
+   {
+    "t": "Slappy's Nightmare"
+   },
+   {
+    "t": "Revenge of the Living Dummy"
+   },
+   {
+    "t": "List of Goosebumps books",
+    "a": [
+     "Planet of the Lawn Gnomes"
+    ],
+    "n": "Planet of the Lawn Gnomes",
+    "w": 0.026
+   },
+   {
+    "t": "The Haunted Car"
+   },
+   {
+    "t": "Goosebumps HorrorLand",
+    "a": [
+     "HorrorLand"
+    ]
+   },
+   {
+    "t": "Give Yourself Goosebumps"
+   },
+   {
+    "t": "Goosebumps (film)",
+    "a": [
+     "Goosebumps movie"
+    ],
+    "n": "Goosebumps (film)"
+   }
+  ]
+ },
+ {
+  "id": "sanrio-chars",
+  "q": "Name a Sanrio character, like Hello Kitty",
+  "cat": "toys",
+  "level": 2,
+  "since": 11,
+  "items": [
+   {
+    "t": "Hello Kitty",
+    "a": [
+     "Kitty White"
+    ]
+   },
+   {
+    "t": "Kuromi"
+   },
+   {
+    "t": "My Melody"
+   },
+   {
+    "t": "Cinnamoroll"
+   },
+   {
+    "t": "Pompompurin",
+    "a": [
+     "Pom Pom Purin"
+    ]
+   },
+   {
+    "t": "Pochacco"
+   },
+   {
+    "t": "Keroppi",
+    "a": [
+     "Kerokerokeroppi",
+     "Kero Kero Keroppi"
+    ]
+   },
+   {
+    "t": "Badtz-Maru",
+    "a": [
+     "Badtz Maru",
+     "Bad Badtz-Maru"
+    ]
+   },
+   {
+    "t": "Little Twin Stars",
+    "a": [
+     "Kiki and Lala",
+     "Kiki",
+     "Lala"
+    ]
+   },
+   {
+    "t": "Gudetama"
+   },
+   {
+    "t": "Aggretsuko",
+    "a": [
+     "Retsuko"
+    ]
+   },
+   {
+    "t": "Chococat"
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Tuxedosam",
+     "Tuxedo Sam"
+    ],
+    "n": "Tuxedosam",
+    "w": 0.36
+   },
+   {
+    "t": "Hangyodon"
+   },
+   {
+    "t": "Dear Daniel",
+    "a": [
+     "Daniel Star"
+    ]
+   },
+   {
+    "t": "Pekkle"
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Kirimi-chan",
+     "Kirimichan"
+    ],
+    "n": "Kirimi-chan",
+    "w": 0.33
+   },
+   {
+    "t": "Corocorokuririn"
+   },
+   {
+    "t": "Wish me mell"
+   },
+   {
+    "t": "Charmmy Kitty"
+   },
+   {
+    "t": "Mimmy",
+    "a": [
+     "Mimmy White"
+    ]
+   },
+   {
+    "t": "Usahana"
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "My Sweet Piano"
+    ],
+    "n": "My Sweet Piano",
+    "w": 0.31
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Marumofubiyori"
+    ],
+    "n": "Marumofubiyori",
+    "w": 0.29
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Patty & Jimmy",
+     "Patty and Jimmy"
+    ],
+    "n": "Patty & Jimmy",
+    "w": 0.27
+   },
+   {
+    "t": "Minna no Tabo"
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Bonbonribbon"
+    ],
+    "n": "Bonbonribbon",
+    "w": 0.25
+   },
+   {
+    "t": "Pandapple"
+   },
+   {
+    "t": "Sugarbunnies"
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Monkichi"
+    ],
+    "n": "Monkichi",
+    "w": 0.23
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Ahiru no Pekkle"
+    ],
+    "n": "Ahiru no Pekkle",
+    "w": 0.22
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Pippo"
+    ],
+    "n": "Pippo",
+    "w": 0.2
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Goropikadon"
+    ],
+    "n": "Goropikadon",
+    "w": 0.19
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Marron Cream"
+    ],
+    "n": "Marron Cream",
+    "w": 0.17
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Zashikibuta"
+    ],
+    "n": "Zashikibuta",
+    "w": 0.16
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Kappa-chan"
+    ],
+    "n": "Kappa-chan",
+    "w": 0.15
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Chibimaru"
+    ],
+    "n": "Chibimaru",
+    "w": 0.14
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Hummingmint"
+    ],
+    "n": "Hummingmint",
+    "w": 0.13
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Mr. Bear's Dream"
+    ],
+    "n": "Mr. Bear's Dream",
+    "w": 0.12
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Spottie Dottie"
+    ],
+    "n": "Spottie Dottie",
+    "w": 0.11
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Nyanmi"
+    ],
+    "n": "Nyanmi",
+    "w": 0.1
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Hapidanbui"
+    ],
+    "n": "Hapidanbui",
+    "w": 0.097
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Cogimyun"
+    ],
+    "n": "Cogimyun",
+    "w": 0.09
+   },
+   {
+    "t": "List of Sanrio characters",
+    "a": [
+     "Tenorikuma"
+    ],
+    "n": "Tenorikuma",
+    "w": 0.084
+   }
+  ]
+ }
+]
