@@ -1,58 +1,51 @@
 # Answer lists — review report
 
-Generated 2026-12-28. 280 prompts in the pool.
+Generated 2026-12-28. 285 prompts in the pool.
 
-## Name a fictional school  `fictional-schools` (level 2)
-Harvested: 107 more answers from categories and fan wikis (tools/answers/harvest.mjs).
-254 answers. Most common → rarest (share %):
+## Name a Breaking Bad or Better Call Saul character  `breaking-bad-chars` (level undefined)
+Harvested: 464 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity matched by page length to 54 answers.
+Other names: 7 spellings from Wikipedia redirects and Wikidata aliases.
+Fan-wiki pages left out as real-world things: Aaron; Amber; April; Caldera; Candy; Chad; Chairman; Cisco; David; Gabriel; Gene; June; Kalanchoe; Billy Mays; Mouse; Rose; Charlie Rose; Sherry; Tortoise; Trina; Walt Whitman
+520 answers. Most common → rarest (share %):
 
-Hogwarts 28.0 · Scholomance 9.4 · Midtown High School 3.5 · Unseen University 3.3 · Beauxbatons 3.1 · Shermer High School 1.6 · Durmstrang 1.4 · Ilvermorny 1.2 · Ackley Bridge 1.2 · Chalet School 1.2 · Malory Towers 1.2 · St Trinian's School 1.2 · Sakura Gakuin 1.2 · Shiritsu Ebisu Chugaku 1.2 · X-Mansion 1.2 · Action Pack 1.2 · Avengers Academy 1.2 · DC Super Hero Girls 1.2 · Hero Elementary 1.2 · My Hero Academia 1.2 · My Hero Academia: Smash!! 1.2 · Sidekick 1.2 · Sky High 1.2 · Strange Academy 1.2 · Superhero Kindergarten 1.2
+Jesse Pinkman 19.2 · Saul Goodman 15.8 · Walter White 15.5 · Gus Fring 12.7 · Mike Ehrmantraut 6.5 · Lalo Salamanca 4.8 · Hank Schrader 4.6 · Kim Wexler 4.0 · Skyler White 3.9 · Hector Salamanca 3.1 · Tuco Salamanca 1.9 · Todd Alquist 1.5 · Chuck McGill 1.2 · Nacho Varga 1.1 · Walter White Jr. 1.0 · Marie Schrader 0.79 · Gale Boetticher 0.62 · Howard Hamlin 0.54 · Lydia Rodarte-Quayle 0.41 · Jane Margolis 0.38 · Huell Babineaux 0.37 · Leonel and Marco Salamanca 0.35 · Skinny Pete 0.33 · Combo 0.32 · Jack Welker 0.31
 
-…rarest: Springfield Heights Institute of Technology 0.00031 · University of Felpersham 0.00031 · University of Ithaca 0.00031 · University of Woolamaloo 0.00031 · USND at Hoople 0.00031 · Windsor College 0.00031 · Winston University 0.00031 · Worthington University 0.00031
+…rarest: Bogdan Wolynetz 2.6e-17 · Dorothy Yobs 2.6e-17 · Yolanda 2.6e-17 · Yvonne 2.6e-17 · Zachary Hernandez 2.6e-17 · Zane 2.6e-17 · Margarethe Ziegler 2.6e-17 · Nippy 2.6e-17
 
-## Name a newspaper comic strip  `comic-strips` (level undefined)
-Not on Wikipedia (dropped): Tarzan (comic strip); Grand Avenue (comic strip); Strange Brew (comic strip); WuMo
-Harvested: 861 more answers from categories and fan wikis (tools/answers/harvest.mjs).
-Other names: 4 spellings from Wikipedia redirects and Wikidata aliases.
-Fan-wiki pages left out as real-world things: Robert W. Patten
-925 answers. Most common → rarest (share %):
+## Name a character from The Legend of Zelda  `zelda-chars` (level undefined)
+Harvested: 1760 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity matched by page length to 57 answers.
+Other names: 7 spellings from Wikipedia redirects and Wikidata aliases.
+Fan-wiki pages left out as real-world things: Apricot; Arizona; Bamboo; Baron; Bear; Candy; Candy; Chef; Child; Cloud; Cree; Drona; Eagle; Edelweiss; Gar; Generalissimo; Ghost; Girl; Hand; Holly; Honey; Iona; Jambo; Jasmine; Jolene; Judo; June; Lion; Lumberjack; Maple; Mermaid; Mesa; Monk; Monkey; Orca; Orca; Owl; Potato; Quince; Rabbit … (56)
+1822 answers. Most common → rarest (share %):
 
-Peanuts 22.0 · Garfield 15.4 · Calvin and Hobbes 13.4 · Dilbert 4.8 · Blondie 3.5 · The Far Side 3.5 · Beetle Bailey 2.0 · Doonesbury 1.9 · Bloom County 1.6 · Hägar the Horrible 1.5 · The Family Circus 1.3 · Dick Tracy 1.2 · Life in Hell 1.1 · Dennis the Menace 1.1 · Pearls Before Swine 1.1 · Spy vs. Spy 1.1 · Rupert Bear 0.92 · Little Orphan Annie 0.91 · Li'l Abner 0.90 · Thimble Theatre 0.86 · Marmaduke 0.82 · Krazy Kat 0.76 · Zits 0.76 · Ziggy 0.76 · Prince Valiant 0.75
+Link 22.0 · Princess Zelda 13.6 · Ganon 13.0 · Navi 2.8 · Midna 2.2 · Gerudo 1.9 · Hero of Time 1.9 · Tingle 1.6 · Epona 1.6 · Mipha 1.4 · Impa 1.4 · Urbosa 1.3 · Linkle 1.3 · Revali 1.3 · Daruk 1.3 · Sidon 1.2 · Majora 1.2 · Hestu 1.2 · Skull Kid 1.1 · Kass 1.1 · Sheik 1.1 · Purah 1.0 · Riju 1.0 · Paya 0.93 · Robbie 0.90
 
-…rarest: Mr. Meecher, the Uncool Teacher 5.3e-10 · Oktaaf Keunink 5.3e-10 · Pääkaupunki 5.3e-10 · Ratz 5.3e-10 · Richie Wraggs 5.3e-10 · School Belle 5.3e-10 · Skookum Skool 5.3e-10 · Theater Hopper 5.3e-10
+…rarest: Patriarch 0.000088 · Rescue Knight 0.000088 · Royal Engineer 0.000088 · Safety Patrol 0.000088 · Shield Breakers 0.000088 · Terminan 0.000088 · Witch-Hunting Brigade 0.000088 · Zonai Survey Team 0.000088
 
-## Name a board game  `board-games` (level undefined)
-Harvested: 94 more answers from categories and fan wikis (tools/answers/harvest.mjs).
-Other names: 194 spellings from Wikipedia redirects and Wikidata aliases.
-172 answers. Most common → rarest (share %):
+## Name a TV game show  `game-shows` (level undefined)
+Harvested: 910 more answers from categories and fan wikis (tools/answers/harvest.mjs).
+Other names: 46 spellings from Wikipedia redirects and Wikidata aliases.
+Fan-wiki pages left out as real-world things: Ginny MacColl
+988 answers. Most common → rarest (share %):
 
-Chess 28.0 · Monopoly 27.8 · Scrabble 9.2 · Cluedo 6.5 · Snakes and ladders 2.9 · Risk 2.8 · Catan 1.6 · Trivial Pursuit 1.4 · Draughts 1.4 · The Game of Life 1.4 · Board game 1.3 · Battleship 1.2 · Connect Four 1.1 · Go 1.1 · Backgammon 0.91 · Mahjong 0.79 · Ouija 0.76 · Guess Who? 0.68 · Operation 0.68 · Ludo 0.56 · Candy Land 0.54 · Ticket to Ride 0.49 · Sorry! 0.43 · Carcassonne 0.41 · Mastermind 0.39
+Jeopardy! 22.0 · Wheel of Fortune 12.4 · Family Feud 6.4 · The Price Is Right 3.7 · Who Wants to Be a Millionaire? 3.1 · The Chase 2.1 · Game Changer 2.0 · The Celebrity Traitors 2.0 · The Great Pottery Throw Down 2.0 · Naked Attraction 1.9 · Countdown 1.8 · Deal or No Deal 1.7 · Pointless 1.7 · Top of the Pops 1.5 · MasterChef 1.00 · Are You Smarter than a 5th Grader? 0.95 · Tipping Point 0.91 · University Challenge 0.91 · Never Mind the Buzzcocks 0.90 · Mastermind 0.82 · Blockbusters 0.69 · Takeshi's Castle 0.69 · Make Some Noise 0.66 · What's My Line? 0.66 · The Crystal Maze 0.64
 
-…rarest: Bookshelf game 0.059 · Giganten 0.059 · Home version 3.1e-10 · Kitāb al- Shiṭranj 3.1e-10 · Knock Down Barns 3.1e-10 · La-Trel 3.1e-10 · Superpower 3.1e-10 · Wasteland Express Delivery Service 3.1e-10
+…rarest: Fastest Finger First 3.7e-8 · Hello Campers 3.7e-8 · Square One 3.7e-8 · The Complaints Department 3.7e-8 · The What in the World? Quiz 3.7e-8 · Whispers 3.7e-8 · All the Way from Memphis 3.7e-8 · Booked! 3.7e-8
 
-## Name a famous toy  `toys` (level undefined)
-Other names: 303 spellings from Wikipedia redirects and Wikidata aliases.
-97 answers. Most common → rarest (share %):
+## Name a Goosebumps book  `goosebumps-books` (level undefined)
+Other names: 3 spellings from Wikipedia redirects and Wikidata aliases.
+60 answers. Most common → rarest (share %):
 
-Lego 28.0 · Barbie 18.4 · Rubik's Cube 11.5 · Slinky 4.4 · Furby 4.0 · Teddy bear 3.9 · Hot Wheels 2.8 · Tamagotchi 2.8 · Etch A Sketch 2.4 · Play-Doh 2.2 · Yo-yo 2.2 · Mr. Potato Head 1.4 · Nerf 1.3 · My Little Pony 1.3 · Beanie Babies 1.0 · G.I. Joe 0.99 · Cabbage Patch Kids 0.84 · Bratz 0.71 · Transformers 0.60 · Fidget spinner 0.57 · Action Man 0.49 · Polly Pocket 0.45 · Tickle Me Elmo 0.43 · Matchbox 0.41 · Labubu 0.39
+Night of the Living Dummy 34.0 · Welcome to Dead House 8.0 · The Haunted Mask 6.0 · Let's Get Invisible! 3.9 · The Curse of the Mummy's Tomb 3.4 · One Day at HorrorLand 3.4 · Why I'm Afraid of Bees 3.3 · Deep Trouble 2.9 · The Werewolf of Fever Swamp 2.8 · You Can't Scare Me! 2.8 · Piano Lessons Can Be Murder 2.5 · A Night in Terror Tower 2.4 · The Ghost Next Door 2.0 · Say Cheese and Die! 1.9 · The Horror at Camp Jellyjam 1.8 · Monster Blood 1.7 · Revenge of the Lawn Gnomes 1.6 · The Cuckoo Clock of Doom 1.5 · It Came from Beneath the Sink! 1.4 · The Abominable Snowman of Pasadena 1.3 · Stay Out of the Basement 1.2 · Bad Hare Day 1.1 · Egg Monsters from Mars 1.0 · The Beast from the East 0.96 · Return of the Mummy 0.83
 
-…rarest: Diabolo 0.11 · Baby Born 0.11 · Wooden toy 0.11 · Rag doll 0.11 · Kite 0.10 · Hobby horse 0.00079 · Russian doll 0.00047 · Toy soldier 0.00012
+…rarest: The Blob That Ate Everyone 0.22 · Give Yourself Goosebumps 0.22 · Goosebumps HorrorLand 0.22 · The Haunted Mask II 0.21 · Revenge of the Living Dummy 0.21 · Planet of the Lawn Gnomes 0.0090 · Slappy's Nightmare 0.0090 · The Haunted Car 0.0067
 
-## Name a Sonic the Hedgehog character  `sonic-chars` (level undefined)
-Harvested: 278 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity matched by page length to 24 answers.
-Other names: 1 spellings from Wikipedia redirects and Wikidata aliases.
-Fan-wiki pages left out as real-world things: Cheese; Echidna; Bazooka; Tornado; Christmas Island
-334 answers. Most common → rarest (share %):
+## Name a Sanrio character, like Hello Kitty  `sanrio-chars` (level undefined)
+Harvested: 55 more answers from categories and fan wikis (tools/answers/harvest.mjs); fan-wiki rarity matched by page length to 25 answers.
+Other names: 3 spellings from Wikipedia redirects and Wikidata aliases.
+Fan-wiki pages left out as real-world things: Beatcats; Flint the Time Detective; Mewkledreamy; Mr. Men; My Melody & Kuromi; Show by Rock!!; Timbuctoo; Unico; Yoshikitty; Cappuccino; Espresso; Sugar; Vanilla
+98 answers. Most common → rarest (share %):
 
-Sonic the Hedgehog 22.0 · Shadow the Hedgehog 19.0 · Doctor Eggman 12.2 · Knuckles the Echidna 11.0 · Amy Rose 7.7 · Tails 7.0 · Metal Sonic 4.8 · Silver the Hedgehog 1.9 · Chao 1.2 · Cream the Rabbit 0.85 · Blaze the Cat 0.84 · Rouge the Bat 0.71 · Espio the Chameleon 0.68 · E-123 Omega 0.67 · Mephiles the Dark 0.62 · Cosmo 0.59 · Scourge the Hedgehog 0.55 · Big the Cat 0.48 · Vector the Crocodile 0.45 · Maria Robotnik 0.40 · Chaos 0.38 · Charmy Bee 0.35 · Sally Acorn 0.33 · Marine the Raccoon 0.32 · Infinite 0.31
+Hello Kitty 28.0 · Kuromi 13.4 · Cinnamoroll 7.0 · My Melody 4.5 · Badtz-Maru 3.8 · Pochacco 2.5 · Gudetama 2.4 · Aggretsuko 2.4 · Pompompurin 2.2 · Keroppi 1.9 · Tuxedosam 1.9 · Kirimi-chan 1.6 · Little Twin Stars 1.4 · Dear Daniel 1.4 · My Sweet Piano 1.2 · Marumofubiyori 1.2 · Patty & Jimmy 1.2 · Usahana 1.1 · Bonbonribbon 1.0 · Character Birthdays 1.0 · Wish me mell 0.99 · Charmmy Kitty 0.91 · Chococat 0.89 · Monkichi 0.89 · Ahiru no Pekkle 0.88
 
-…rarest: Beat Gator 0.000029 · Beat Monster 0.000029 · Chaotix Copter 0.000029 · Hard-Boiled 0.000029 · Team Chaotix 0.000029 · Vector Chao 0.000029 · Vector: Pick Up the Beat 0.000029 · Vector: Through the Storm 0.000029
-
-## Name a made-up company from a film, cartoon or TV show  `fictional-companies` (level undefined)
-Harvested: 125 more answers from categories and fan wikis (tools/answers/harvest.mjs).
-Other names: 6 spellings from Wikipedia redirects and Wikidata aliases.
-190 answers. Most common → rarest (share %):
-
-Acme Corporation 28.0 · Wayne Enterprises 7.6 · Dunder Mifflin 4.4 · Umbrella Corporation 3.6 · Weyland-Yutani 2.3 · Wonka Industries 2.2 · Stark Industries 2.1 · Bonsai Kitten 1.6 · Gemini Home Entertainment 1.6 · Archie Bunker's Place 1.6 · Cheers 1.6 · Early Doors 1.6 · Tip Toe 1.6 · Hilbert's paradox of the Grand Hotel 1.6 · Hotel California 1.6 · The Twilight Zone Tower of Terror 1.6 · Los Pollos Hermanos 1.6 · Local 58 1.6 · Phir Bhi Dil Hai Hindustani 1.6 · Dhamaka 1.5 · Satriale's Pork Store 1.3 · Bada Bing! 1.3 · Omega Mart 1.2 · Buy n Large 1.2 · Monsters, Inc. 1.2
-
-…rarest: Al's Toy Barn 0.054 · The Android's Dungeon & Baseball Card Shop 0.053 · Bricoflex 2.8e-9 · Fireplace 2.8e-9 · Medfort Mart 2.8e-9 · The Noddy Shop 2.8e-9 · CQJH 2.8e-9 · WJM-TV 2.8e-9
+…rarest: Marroncream 0.11 · Moppu 0.11 · Patapata Peppy 0.11 · Rolé Molé 0.10 · Sporting Bears 0.10 · We Are Dinosaurs 0.0019 · Cogimyun 0.00044 · Tenorikuma 0.00043

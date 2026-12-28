@@ -153,10 +153,8 @@ export const HARVEST = {
   /* ---- new prompts for 29 Dec (easy/new-dec29.json) ---- */
   'board-games': [{ cat: 'Board games', depth: 0, skip: SKIP }],
   'sonic-chars': [{ cat: 'Sonic the Hedgehog characters', depth: 0, skip: SKIP }, { cat: 'Characters', host: 'sonic.fandom.com', depth: 1, skip: SKIP }],
-  'fictional-schools': [{ cat: 'Fictional schools', depth: 1, skip: SKIP }],
   'breaking-bad-chars': [{ cat: 'Breaking Bad characters', depth: 0, skip: SKIP }, { cat: 'Better Call Saul characters', depth: 0, skip: SKIP }, { cat: 'Characters', host: 'breakingbad.fandom.com', depth: 1, skip: SKIP }],
   'zelda-chars': [{ cat: 'The Legend of Zelda characters', depth: 0, skip: SKIP }, { cat: 'Characters', host: 'zelda.fandom.com', depth: 1, skip: SKIP }],
-  'game-shows': [{ cat: 'American game shows', depth: 1, skip: SKIP }, { cat: 'British game shows', depth: 1, skip: SKIP }],
   'boy-bands': [{ cat: 'Boy bands', depth: 1, skip: SKIP }],
   'goosebumps-books': [{ cat: 'Goosebumps books', depth: 0, skip: SKIP }],
   'sanrio-chars': [{ cat: 'Sanrio characters', depth: 0, skip: SKIP }, { cat: 'Characters', host: 'sanrio.fandom.com', depth: 1, skip: SKIP }],

@@ -1604,10 +1604,45 @@ window.PROMPTS = [
   "since": 11
  },
  {
-  "id": "fictional-companies",
-  "q": "Name a made-up company from a film, cartoon or TV show",
+  "id": "breaking-bad-chars",
+  "q": "Name a Breaking Bad or Better Call Saul character",
   "pool": "sequel",
-  "cat": "misc",
+  "cat": "tv",
+  "since": 11
+ },
+ {
+  "id": "zelda-chars",
+  "q": "Name a character from The Legend of Zelda",
+  "pool": "sequel",
+  "cat": "games",
+  "since": 11
+ },
+ {
+  "id": "game-shows",
+  "q": "Name a TV game show",
+  "pool": "sequel",
+  "cat": "tv",
+  "since": 11
+ },
+ {
+  "id": "fictional-companies",
+  "q": "Name a made-up company from a film",
+  "pool": "daily",
+  "cat": "film",
+  "since": 11
+ },
+ {
+  "id": "goosebumps-books",
+  "q": "Name a Goosebumps book",
+  "pool": "sequel",
+  "cat": "books",
+  "since": 11
+ },
+ {
+  "id": "sanrio-chars",
+  "q": "Name a Sanrio character, like Hello Kitty",
+  "pool": "sequel",
+  "cat": "toys",
   "since": 11
  },
  {

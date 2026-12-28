@@ -660,6 +660,12 @@ const MORE = {
   'musicals+': { off: '^(The Color Purple|The Scarlet Pimpernel|The Woman in White|Love Story)$' },
   // 29 Dec
   'comic-strips+': { off: '^Captain Pugwash$' },
+  'board-games+': { off: '^(Board game|Eurogame)$' },
+  'sonic-chars+': { off: '^(Master Emerald|Chaos Emeralds?|Egg Mobile|Eggman Empire|Angel Island|Guardian Units of Nations|Green Hill Zone|Station Square|Space Colony ARK|Badnik|Wisps?|Ring|Super Sonic)$' },
+  'zelda-chars+': { off: '^(Hero of Time|Knight of Hyrule|Triforce|Master Sword|Hyrule)$' },
+  'kinds-apes+': { off: '^(Goku|Bulk and Skull|Dorothy Spinner)$' },
+  'kinds-giants+': { off: '^(Macrophilia|Giant human skeletons|Giantess|Executioner|Aspidochelone|Ultimo)$' },
+  'sanrio-chars+': { off: '^(Character Birthdays|Bonbon Ribbon)$' },
   'kinds-foxes++': { off: "^(Stiles Stilinski|Rosie's Walk)$" },
   'kinds-snakes+': { off: '^(Slytherin|Poison)$', boost: { 'Medusa': 0.3 } },
   'mad-scientists+': { off: '^(Mad scientist)$' },
