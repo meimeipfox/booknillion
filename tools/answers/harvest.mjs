@@ -305,7 +305,7 @@ export const PEOPLE_OK = new Set(['japanese-folklore', 'legendary-heroes', 'holi
 export const WORKS_OK = new Set(['dystopian-books', 'books-scary', 'books-kids-series', 'picture-books', 'christmas-stories', 'fairy-tale-titles', 'nursery-rhymes', 'aesop-fables',
   'disney-songs', 'manga-series', 'comic-strips', 'superhero-movies', 'famous-graphic-novels', 'european-comics', 'ghibli', 'kinds-cars', 'magic-spells', 'mcu-films',
   'taylor-swift-songs', 'musicals', 'sitcoms', 'tim-burton-films', 'best-picture', 'brand-mascots',
-  'board-games', 'toys', 'game-shows', 'goosebumps-books', 'fictional-companies', 'fictional-schools']);
+  'board-games', 'toys', 'game-shows', 'goosebumps-books', 'fictional-companies', 'schools-fiction']);
 
 // a Wikidata label that isn't what anyone calls the character (the item behind "Miss Trunchbull" is labelled "Madame Legourdin"):
 // [new name, ...aliases]

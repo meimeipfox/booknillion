@@ -1604,6 +1604,13 @@ window.PROMPTS = [
   "since": 11
  },
  {
+  "id": "schools-fiction",
+  "q": "Name a school from a book, film or TV show",
+  "pool": "daily",
+  "cat": "places",
+  "since": 11
+ },
+ {
   "id": "breaking-bad-chars",
   "q": "Name a Breaking Bad or Better Call Saul character",
   "pool": "sequel",
@@ -1629,6 +1636,13 @@ window.PROMPTS = [
   "q": "Name a made-up company from a film",
   "pool": "daily",
   "cat": "film",
+  "since": 11
+ },
+ {
+  "id": "boy-bands",
+  "q": "Name a boy band",
+  "pool": "daily",
+  "cat": "music",
   "since": 11
  },
  {

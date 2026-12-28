@@ -1321,7 +1321,7 @@
   ]
  },
  {
-  "id": "fictional-schools",
+  "id": "schools-fiction",
   "q": "Name a school from a book, film or TV show",
   "cat": "places",
   "level": 1,
@@ -2968,6 +2968,92 @@
    },
    {
     "t": "Shop 'til You Drop"
+   },
+   {
+    "t": "What's My Line?",
+    "a": [
+     "What's My Line"
+    ]
+   },
+   {
+    "t": "The Gong Show",
+    "a": [
+     "Gong Show"
+    ]
+   },
+   {
+    "t": "To Tell the Truth"
+   },
+   {
+    "t": "Win, Lose or Draw",
+    "a": [
+     "Win Lose or Draw"
+    ]
+   },
+   {
+    "t": "Remote Control (game show)",
+    "a": [
+     "Remote Control"
+    ]
+   },
+   {
+    "t": "Game show",
+    "a": [
+     "Figure It Out"
+    ],
+    "n": "Figure It Out",
+    "w": 0.5
+   },
+   {
+    "t": "Celebrity Name Game"
+   },
+   {
+    "t": "Don't Forget the Lyrics!",
+    "a": [
+     "Don't Forget the Lyrics"
+    ]
+   },
+   {
+    "t": "Raid the Cage"
+   },
+   {
+    "t": "The Million Second Quiz"
+   },
+   {
+    "t": "Robot Wars (TV series)",
+    "a": [
+     "Robot Wars"
+    ]
+   },
+   {
+    "t": "Fun House (British game show)",
+    "a": [
+     "Fun House"
+    ]
+   },
+   {
+    "t": "Blind Date (British game show)",
+    "a": [
+     "Blind Date"
+    ]
+   },
+   {
+    "t": "Dog Eat Dog (British game show)",
+    "a": [
+     "Dog Eat Dog"
+    ]
+   },
+   {
+    "t": "Beat the Chasers"
+   },
+   {
+    "t": "The Krypton Factor"
+   },
+   {
+    "t": "Going for Gold"
+   },
+   {
+    "t": "Telly Addicts"
    },
    {
     "t": "Concentration (game show)",

@@ -661,15 +661,16 @@ const MORE = {
   // 29 Dec
   'comic-strips+': { off: '^Captain Pugwash$' },
   'board-games+': { off: '^(Board game|Eurogame)$' },
+  'boy-bands+': { off: '^Boy band$' },
   'sonic-chars+': { off: '^(Master Emerald|Chaos Emeralds?|Egg Mobile|Eggman Empire|Angel Island|Guardian Units of Nations|Green Hill Zone|Station Square|Space Colony ARK|Badnik|Wisps?|Ring|Super Sonic)$' },
   'zelda-chars+': { off: '^(Hero of Time|Knight of Hyrule|Triforce|Master Sword|Hyrule)$' },
   'kinds-apes+': { off: '^(Goku|Bulk and Skull|Dorothy Spinner)$' },
-  'kinds-giants+': { off: '^(Macrophilia|Giant human skeletons|Giantess|Executioner|Aspidochelone|Ultimo)$' },
+  'kinds-giants++': { off: '^(Macrophilia|Giant human skeletons|Giantess|Executioner|Aspidochelone|Ultimo)$' },
   'sanrio-chars+': { off: '^(Character Birthdays|Bonbon Ribbon)$' },
   'kinds-foxes++': { off: "^(Stiles Stilinski|Rosie's Walk)$" },
   'kinds-snakes+': { off: '^(Slytherin|Poison)$', boost: { 'Medusa': 0.3 } },
   'mad-scientists+': { off: '^(Mad scientist)$' },
-  'magic-spells+': { boost: { 'Avada Kedavra': 5, 'Lumos': 4, 'Crucio': 3, 'Imperio': 2, 'Supercalifragilisticexpialidocious': 0.3, 'Bibbidi-Bobbidi-Boo': 1.5, 'Hocus pocus': 3 } },
+  'magic-spells++': { boost: { 'Avada Kedavra': 5, 'Lumos': 4, 'Crucio': 3, 'Imperio': 2, 'Supercalifragilisticexpialidocious': 0.3, 'Bibbidi-Bobbidi-Boo': 1.5, 'Hocus pocus': 3 } },
   'kinds-aliens+': { boost: { 'E.T.': 1.25, 'Rocky': 20 }, off: '^(She-Ra|Ahsoka Tano|Yoda|Kit Fisto|Gonzo|Lion-O|Duck Dodgers|Buzz Lightyear|Salem Saberhagen|Zelda Spellman|Maturin the Turtle|Extraterrestrials in fiction|Extraterrestrial life|Panthera|Kitana|Mileena|Clover|Leo|Aliens|Toby Hamee)$' },
   'kinds-elephants+': { off: "^(Babar.s Kingdom)$" },
 };
