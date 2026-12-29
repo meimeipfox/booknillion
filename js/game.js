@@ -188,9 +188,18 @@
     return `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
   }
   // the countdowns on the meadow and the end screen; when the day turns, a player who isn't mid-fall gets the new one
+  // Everyone plays the same seven: the day's. A fall still open when the day turns (a phone tab left mid-fall overnight)
+  // never goes on with yesterday's prompts: the question being answered may finish, then the page loads today's fall.
+  const NEWDAY = 'bookillion.newday';
+  function dayTurned() {
+    if (dayNo() === G.day) return false;
+    try { if (G.state !== 'start' && G.state !== 'end') sessionStorage.setItem(NEWDAY, '1'); } catch (e) { /* private mode */ }
+    location.reload();
+    return true;
+  }
   function tickNext() {
     if (dayNo() !== G.day) {
-      if (G.state === 'start' || G.state === 'end') { location.reload(); return; }
+      if (G.state !== 'prompt') { dayTurned(); return; }
       for (const el of document.querySelectorAll('.nextIn')) el.textContent = 'NOW';
       return;
     }
@@ -604,6 +613,7 @@
   }
 
   function startPrompt() {
+    if (dayTurned()) return;
     const p = G.prompts[G.i];
     G.state = 'prompt'; G.timeLeft = 25; G.checking = false; G.lastTick = 25; G.clock = Date.now(); clearPending();
     $('#pKicker').textContent = `PROMPT ${G.i + 1} OF ${G.prompts.length}`;
@@ -720,6 +730,7 @@
   }
 
   function finish() {
+    if (dayTurned()) return;
     clearPaused();
     const zi = W_.zoneIndexForMiles(G.miles);
     if (zi === W_.ZONES.length - 1 && !G.surpriseShown) {
@@ -1549,6 +1560,7 @@
     setInterval(checkAnchor, 1500); addEventListener('resize', checkAnchor);
     if (hasSequel()) goAdFree();
     tickNext(); setInterval(tickNext, 1000);
+    try { if (sessionStorage.getItem(NEWDAY)) { sessionStorage.removeItem(NEWDAY); setTimeout(() => toast('\u2014 A NEW DAY: HERE IS TODAY\u2019S FALL \u2014'), 600); } } catch (e) { /* private mode */ }
     // opened from a friend's shared fall (bookillion.com/fall?…): it's just the game, so show the plain address
     if (location.pathname === '/fall') history.replaceState(null, '', '/');
     // leaving mid-fall (refresh, closed tab, switched app): park it, so the menu offers to continue where they were
