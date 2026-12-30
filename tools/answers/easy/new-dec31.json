@@ -853,7 +853,7 @@
  },
  {
   "id": "dinosaurs-real",
-  "q": "Name a dinosaur",
+  "q": "Name a real dinosaur species, like Triceratops",
   "cat": "nature",
   "level": 1,
   "since": 13,
@@ -869,7 +869,10 @@
     ]
    },
    {
-    "t": "Triceratops"
+    "t": "Triceratops",
+    "a": [
+     "Trike"
+    ]
    },
    {
     "t": "Velociraptor",
@@ -878,13 +881,19 @@
     ]
    },
    {
-    "t": "Stegosaurus"
+    "t": "Stegosaurus",
+    "a": [
+     "Stego"
+    ]
    },
    {
     "t": "Brachiosaurus"
    },
    {
-    "t": "Spinosaurus"
+    "t": "Spinosaurus",
+    "a": [
+     "Spino"
+    ]
    },
    {
     "t": "Diplodocus"
@@ -893,7 +902,10 @@
     "t": "Ankylosaurus"
    },
    {
-    "t": "Brontosaurus"
+    "t": "Brontosaurus",
+    "a": [
+     "Bronto"
+    ]
    },
    {
     "t": "Pterodactylus",
@@ -905,7 +917,10 @@
     "t": "Allosaurus"
    },
    {
-    "t": "Parasaurolophus"
+    "t": "Parasaurolophus",
+    "a": [
+     "Parasaur"
+    ]
    },
    {
     "t": "Iguanodon"
@@ -917,7 +932,10 @@
     "t": "Dilophosaurus"
    },
    {
-    "t": "Pachycephalosaurus"
+    "t": "Pachycephalosaurus",
+    "a": [
+     "Pachy"
+    ]
    },
    {
     "t": "Carnotaurus"
@@ -2397,7 +2415,7 @@
  },
  {
   "id": "despicable-me-chars",
-  "q": "Name a character from Despicable Me",
+  "q": "Name a character from the Despicable Me films",
   "cat": "film",
   "level": 1,
   "since": 13,
@@ -2414,7 +2432,8 @@
    {
     "t": "Gru",
     "a": [
-     "Felonious Gru"
+     "Felonious Gru",
+     "Felonius Gru"
     ]
    },
    {
@@ -2846,7 +2865,8 @@
     "t": "Twitter",
     "a": [
      "X",
-     "X (Twitter)"
+     "X (Twitter)",
+     "X.com"
     ]
    },
    {
@@ -3270,6 +3290,9 @@
     "t": "Great Pyramid of Giza",
     "a": [
      "Pyramids",
+     "Egyptian pyramids",
+     "Giza pyramids",
+     "Pyramids of Egypt",
      "Pyramids of Giza",
      "Pyramid of Giza",
      "The Pyramids"
@@ -3284,7 +3307,9 @@
    {
     "t": "Christ the Redeemer (statue)",
     "a": [
-     "Christ the Redeemer"
+     "Christ the Redeemer",
+     "Cristo Redentor",
+     "Jesus statue in Rio"
     ]
    },
    {
@@ -3721,1078 +3746,1903 @@
   ]
  },
  {
-  "id": "queen-songs",
-  "q": "Name a Queen song",
-  "cat": "music",
+  "id": "game-consoles",
+  "q": "Name a video game console",
+  "cat": "games",
   "level": 2,
   "since": 13,
   "items": [
    {
-    "t": "Bohemian Rhapsody"
-   },
-   {
-    "t": "We Will Rock You"
-   },
-   {
-    "t": "We Are the Champions"
-   },
-   {
-    "t": "Don't Stop Me Now"
-   },
-   {
-    "t": "Another One Bites the Dust"
-   },
-   {
-    "t": "Under Pressure"
-   },
-   {
-    "t": "Somebody to Love (Queen song)",
+    "t": "Nintendo Switch",
     "a": [
-     "Somebody to Love"
+     "Switch"
     ]
    },
    {
-    "t": "Radio Ga Ga"
-   },
-   {
-    "t": "I Want to Break Free"
-   },
-   {
-    "t": "Killer Queen"
-   },
-   {
-    "t": "Crazy Little Thing Called Love"
-   },
-   {
-    "t": "The Show Must Go On (Queen song)",
+    "t": "PlayStation 2",
     "a": [
-     "The Show Must Go On"
+     "PS2"
     ]
    },
    {
-    "t": "Who Wants to Live Forever"
-   },
-   {
-    "t": "A Kind of Magic (song)",
+    "t": "PlayStation (console)",
     "a": [
-     "A Kind of Magic"
+     "PlayStation",
+     "PS1",
+     "PSX",
+     "PlayStation 1"
     ]
    },
    {
-    "t": "Fat Bottomed Girls"
-   },
-   {
-    "t": "Bicycle Race"
-   },
-   {
-    "t": "Flash (Queen song)",
+    "t": "PlayStation 4",
     "a": [
-     "Flash",
-     "Flash's Theme",
-     "Flash Gordon"
+     "PS4"
     ]
    },
    {
-    "t": "I Want It All"
-   },
-   {
-    "t": "Innuendo (song)",
+    "t": "PlayStation 5",
     "a": [
-     "Innuendo"
+     "PS5"
     ]
    },
    {
-    "t": "These Are the Days of Our Lives"
+    "t": "Xbox 360"
    },
    {
-    "t": "Love of My Life (Queen song)",
+    "t": "Xbox (console)",
     "a": [
-     "Love of My Life"
+     "Xbox",
+     "Original Xbox"
     ]
    },
    {
-    "t": "You're My Best Friend (Queen song)",
+    "t": "Game Boy"
+   },
+   {
+    "t": "Wii",
     "a": [
-     "You're My Best Friend"
+     "Nintendo Wii"
     ]
    },
    {
-    "t": "Seven Seas of Rhye"
-   },
-   {
-    "t": "Now I'm Here"
-   },
-   {
-    "t": "Tie Your Mother Down"
-   },
-   {
-    "t": "Spread Your Wings"
-   },
-   {
-    "t": "Play the Game (song)",
+    "t": "Nintendo Entertainment System",
     "a": [
-     "Play the Game"
+     "NES",
+     "Nintendo"
     ]
    },
    {
-    "t": "Save Me (Queen song)",
+    "t": "Super Nintendo Entertainment System",
     "a": [
-     "Save Me"
+     "SNES",
+     "Super Nintendo"
     ]
    },
    {
-    "t": "Hammer to Fall"
-   },
-   {
-    "t": "It's a Hard Life"
-   },
-   {
-    "t": "One Vision"
-   },
-   {
-    "t": "Friends Will Be Friends"
-   },
-   {
-    "t": "Princes of the Universe"
-   },
-   {
-    "t": "Breakthru"
-   },
-   {
-    "t": "The Invisible Man (Queen song)",
+    "t": "Nintendo 64",
     "a": [
-     "The Invisible Man"
+     "N64"
     ]
    },
    {
-    "t": "Headlong (song)",
+    "t": "Nintendo DS",
     "a": [
-     "Headlong"
+     "DS"
     ]
    },
    {
-    "t": "I'm Going Slightly Mad"
-   },
-   {
-    "t": "Too Much Love Will Kill You"
-   },
-   {
-    "t": "Heaven for Everyone"
-   },
-   {
-    "t": "A Winter's Tale (Queen song)",
+    "t": "PlayStation 3",
     "a": [
-     "A Winter's Tale"
+     "PS3"
     ]
    },
    {
-    "t": "List of songs recorded by Queen",
+    "t": "Xbox One"
+   },
+   {
+    "t": "Xbox Series X and Series S",
     "a": [
-     "Let Me Live"
+     "Xbox Series X",
+     "Xbox Series S"
+    ]
+   },
+   {
+    "t": "GameCube",
+    "a": [
+     "Nintendo GameCube"
+    ]
+   },
+   {
+    "t": "Game Boy Advance",
+    "a": [
+     "GBA"
+    ]
+   },
+   {
+    "t": "Game Boy Color",
+    "a": [
+     "GBC"
+    ]
+   },
+   {
+    "t": "Nintendo 3DS",
+    "a": [
+     "3DS"
+    ]
+   },
+   {
+    "t": "Wii U"
+   },
+   {
+    "t": "Sega Genesis",
+    "a": [
+     "Mega Drive",
+     "Sega Mega Drive",
+     "Genesis"
+    ]
+   },
+   {
+    "t": "Dreamcast",
+    "a": [
+     "Sega Dreamcast"
+    ]
+   },
+   {
+    "t": "Atari 2600",
+    "a": [
+     "Atari",
+     "Atari VCS"
+    ]
+   },
+   {
+    "t": "PlayStation Portable",
+    "a": [
+     "PSP"
+    ]
+   },
+   {
+    "t": "PlayStation Vita",
+    "a": [
+     "PS Vita",
+     "Vita"
+    ]
+   },
+   {
+    "t": "Nintendo Switch 2",
+    "a": [
+     "Switch 2"
+    ]
+   },
+   {
+    "t": "Sega Saturn",
+    "a": [
+     "Saturn"
+    ]
+   },
+   {
+    "t": "Master System",
+    "a": [
+     "Sega Master System"
+    ]
+   },
+   {
+    "t": "Game Gear",
+    "a": [
+     "Sega Game Gear"
+    ]
+   },
+   {
+    "t": "Steam Deck"
+   },
+   {
+    "t": "Virtual Boy"
+   },
+   {
+    "t": "Atari Jaguar",
+    "a": [
+     "Jaguar"
+    ]
+   },
+   {
+    "t": "Atari Lynx",
+    "a": [
+     "Lynx"
+    ]
+   },
+   {
+    "t": "3DO Interactive Multiplayer",
+    "a": [
+     "3DO"
+    ]
+   },
+   {
+    "t": "Neo Geo (system)",
+    "a": [
+     "Neo Geo"
+    ]
+   },
+   {
+    "t": "TurboGrafx-16",
+    "a": [
+     "PC Engine",
+     "TurboGrafx"
+    ]
+   },
+   {
+    "t": "ColecoVision"
+   },
+   {
+    "t": "Intellivision"
+   },
+   {
+    "t": "Magnavox Odyssey",
+    "a": [
+     "Odyssey"
+    ]
+   },
+   {
+    "t": "Atari 5200"
+   },
+   {
+    "t": "Atari 7800"
+   },
+   {
+    "t": "Game & Watch",
+    "a": [
+     "Game and Watch"
+    ]
+   },
+   {
+    "t": "Nintendo DSi",
+    "a": [
+     "DSi"
+    ]
+   },
+   {
+    "t": "New Nintendo 3DS"
+   },
+   {
+    "t": "Nintendo 2DS",
+    "a": [
+     "2DS"
+    ]
+   },
+   {
+    "t": "Switch Lite",
+    "a": [
+     "Nintendo Switch Lite"
+    ]
+   },
+   {
+    "t": "Ouya"
+   },
+   {
+    "t": "Sega CD",
+    "a": [
+     "Mega-CD"
+    ]
+   },
+   {
+    "t": "32X",
+    "a": [
+     "Sega 32X"
+    ]
+   },
+   {
+    "t": "N-Gage (device)",
+    "a": [
+     "N-Gage"
+    ]
+   },
+   {
+    "t": "WonderSwan"
+   },
+   {
+    "t": "Neo Geo Pocket"
+   },
+   {
+    "t": "Vectrex"
+   },
+   {
+    "t": "Philips CD-i",
+    "a": [
+     "CD-i"
+    ]
+   },
+   {
+    "t": "Amiga CD32",
+    "a": [
+     "CD32"
+    ]
+   },
+   {
+    "t": "Video game console",
+    "a": [
+     "Pippin",
+     "Apple Pippin"
     ],
-    "n": "Let Me Live",
-    "w": 0.39
+    "n": "Pippin",
+    "w": 0.26
    },
    {
-    "t": "No-One but You (Only the Good Die Young)",
+    "t": "Google Stadia",
     "a": [
-     "No-One but You"
+     "Stadia"
     ]
    },
    {
-    "t": "Keep Yourself Alive"
-   },
-   {
-    "t": "Liar (Queen song)",
+    "t": "Meta Quest",
     "a": [
-     "Liar"
+     "Oculus Quest",
+     "Quest"
     ]
    },
    {
-    "t": "Stone Cold Crazy"
+    "t": "Evercade"
    },
    {
-    "t": "Brighton Rock (song)",
+    "t": "Playdate (console)",
     "a": [
-     "Brighton Rock"
+     "Playdate"
     ]
    },
    {
-    "t": "The Prophet's Song"
+    "t": "Analogue Pocket"
    },
    {
-    "t": "'39",
+    "t": "NES Classic Edition",
     "a": [
-     "39"
+     "NES Classic",
+     "NES Mini"
     ]
    },
    {
-    "t": "Death on Two Legs"
-   },
-   {
-    "t": "Good Old-Fashioned Lover Boy"
-   },
-   {
-    "t": "Teo Torriatte (Let Us Cling Together)",
+    "t": "Super NES Classic Edition",
     "a": [
-     "Teo Torriatte"
+     "SNES Classic",
+     "SNES Mini"
     ]
    },
    {
-    "t": "Sheer Heart Attack (song)",
+    "t": "PlayStation Classic"
+   },
+   {
+    "t": "Sega Pico",
     "a": [
-     "Sheer Heart Attack"
+     "Pico"
     ]
    },
    {
-    "t": "Jealousy (Queen song)",
+    "t": "Leapster"
+   },
+   {
+    "t": "Video game console",
     "a": [
-     "Jealousy"
-    ]
-   },
-   {
-    "t": "Need Your Loving Tonight"
-   },
-   {
-    "t": "Body Language (Queen song)",
-    "a": [
-     "Body Language"
-    ]
-   },
-   {
-    "t": "Las Palabras de Amor"
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Back Chat"
+     "VTech V.Smile",
+     "V.Smile"
     ],
-    "n": "Back Chat",
-    "w": 0.36
-   },
-   {
-    "t": "Calling All Girls"
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Staying Power"
-    ],
-    "n": "Staying Power",
-    "w": 0.34
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Machines"
-    ],
-    "n": "Machines",
-    "w": 0.31
-   },
-   {
-    "t": "Is This the World We Created...?",
-    "a": [
-     "Is This the World We Created"
-    ]
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Gimme the Prize"
-    ],
-    "n": "Gimme the Prize",
-    "w": 0.29
-   },
-   {
-    "t": "Pain Is So Close to Pleasure"
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Scandal"
-    ],
-    "n": "Scandal",
-    "w": 0.27
-   },
-   {
-    "t": "The Miracle (song)",
-    "a": [
-     "The Miracle"
-    ]
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Was It All Worth It"
-    ],
-    "n": "Was It All Worth It",
+    "n": "VTech V.Smile",
     "w": 0.25
    },
    {
-    "t": "Ride the Wild Wind"
-   },
-   {
-    "t": "List of songs recorded by Queen",
+    "t": "Tiger Electronics",
     "a": [
-     "Bijou"
-    ],
-    "n": "Bijou",
-    "w": 0.23
-   },
-   {
-    "t": "Mother Love (song)",
-    "a": [
-     "Mother Love"
+     "Game.com"
     ]
    },
    {
-    "t": "Made in Heaven (song)",
+    "t": "Fairchild Channel F",
     "a": [
-     "Made in Heaven"
+     "Channel F"
     ]
    },
    {
-    "t": "You Don't Fool Me"
-   },
-   {
-    "t": "Lazing on a Sunday Afternoon"
-   },
-   {
-    "t": "Seaside Rendezvous"
-   },
-   {
-    "t": "In the Lap of the Gods"
-   },
-   {
-    "t": "Ogre Battle"
-   },
-   {
-    "t": "List of songs recorded by Queen",
+    "t": "Commodore 64",
     "a": [
-     "White Queen"
-    ],
-    "n": "White Queen",
-    "w": 0.22
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Father to Son"
-    ],
-    "n": "Father to Son",
-    "w": 0.2
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "March of the Black Queen",
-     "The March of the Black Queen"
-    ],
-    "n": "March of the Black Queen",
-    "w": 0.19
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Tenement Funster"
-    ],
-    "n": "Tenement Funster",
-    "w": 0.18
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Sweet Lady"
-    ],
-    "n": "Sweet Lady",
-    "w": 0.16
-   },
-   {
-    "t": "I'm in Love with My Car"
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Long Away"
-    ],
-    "n": "Long Away",
-    "w": 0.15
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "Millionaire Waltz",
-     "The Millionaire Waltz"
-    ],
-    "n": "Millionaire Waltz",
-    "w": 0.14
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "White Man"
-    ],
-    "n": "White Man",
-    "w": 0.13
-   },
-   {
-    "t": "Sleeping on the Sidewalk"
-   },
-   {
-    "t": "All Dead, All Dead"
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "It's Late"
-    ],
-    "n": "It's Late",
-    "w": 0.12
-   },
-   {
-    "t": "List of songs recorded by Queen",
-    "a": [
-     "My Melancholy Blues"
-    ],
-    "n": "My Melancholy Blues",
-    "w": 0.11
-   },
-   {
-    "t": "Get Down, Make Love"
-   },
-   {
-    "t": "Mustapha (song)",
-    "a": [
-     "Mustapha"
+     "C64"
     ]
    },
    {
-    "t": "Dreamer's Ball"
-   },
-   {
-    "t": "Dead on Time"
-   },
-   {
-    "t": "Don't Lose Your Head"
-   },
-   {
-    "t": "Sail Away Sweet Sister"
-   },
-   {
-    "t": "Dragon Attack"
-   },
-   {
-    "t": "List of songs recorded by Queen",
+    "t": "ZX Spectrum",
     "a": [
-     "Rock It"
-    ],
-    "n": "Rock It",
-    "w": 0.11
+     "Spectrum"
+    ]
    },
    {
-    "t": "Put Out the Fire"
+    "t": "Amstrad CPC"
    },
    {
-    "t": "List of songs recorded by Queen",
+    "t": "PlayStation Portal"
+   },
+   {
+    "t": "ROG Ally",
     "a": [
-     "Cool Cat"
-    ],
-    "n": "Cool Cat",
-    "w": 0.098
+     "Asus ROG Ally"
+    ]
    },
    {
-    "t": "Man on the Prowl"
+    "t": "Atari VCS (2021 console)"
    },
    {
-    "t": "Keep Passing the Open Windows"
-   },
-   {
-    "t": "Thank God It's Christmas"
-   },
-   {
-    "t": "Face It Alone"
-   },
-   {
-    "t": "List of songs recorded by Queen",
+    "t": "Nvidia Shield",
     "a": [
-     "Mad the Swine"
-    ],
-    "n": "Mad the Swine",
-    "w": 0.091
-   },
-   {
-    "t": "God Save the Queen (Queen song)"
+     "Shield"
+    ]
    }
   ]
  },
  {
-  "id": "doctor-who-chars",
-  "q": "Name a Doctor Who character",
-  "cat": "tv",
+  "id": "theme-parks",
+  "q": "Name a theme park",
+  "cat": "places",
   "level": 2,
   "since": 13,
   "items": [
    {
-    "t": "The Doctor (Doctor Who)",
+    "t": "Disneyland"
+   },
+   {
+    "t": "Walt Disney World",
     "a": [
-     "The Doctor",
-     "Doctor",
-     "Doctor Who"
+     "Disney World"
     ]
    },
    {
-    "t": "Daleks",
+    "t": "Magic Kingdom"
+   },
+   {
+    "t": "Universal Studios Hollywood",
     "a": [
-     "Dalek",
-     "The Daleks"
+     "Universal Studios"
     ]
    },
    {
-    "t": "Cybermen",
+    "t": "Universal Studios Florida"
+   },
+   {
+    "t": "Six Flags"
+   },
+   {
+    "t": "Cedar Point"
+   },
+   {
+    "t": "Legoland",
     "a": [
-     "Cyberman"
+     "LEGOLAND"
     ]
    },
    {
-    "t": "The Master (Doctor Who)",
+    "t": "Alton Towers"
+   },
+   {
+    "t": "Thorpe Park"
+   },
+   {
+    "t": "Blackpool Pleasure Beach",
     "a": [
-     "The Master",
-     "Master",
-     "Missy"
+     "Pleasure Beach"
     ]
    },
    {
-    "t": "Rose Tyler",
+    "t": "Disneyland Paris",
     "a": [
-     "Rose"
+     "Euro Disney"
     ]
    },
    {
-    "t": "Clara Oswald",
+    "t": "Tokyo Disneyland"
+   },
+   {
+    "t": "Tokyo DisneySea",
     "a": [
-     "Clara"
+     "DisneySea"
     ]
    },
    {
-    "t": "Donna Noble",
+    "t": "Epcot",
     "a": [
-     "Donna"
+     "EPCOT"
     ]
    },
    {
-    "t": "Amy Pond",
+    "t": "Disney's Hollywood Studios",
     "a": [
-     "Amy"
+     "Hollywood Studios",
+     "MGM Studios"
     ]
    },
    {
-    "t": "Rory Williams",
+    "t": "Disney's Animal Kingdom",
     "a": [
-     "Rory"
+     "Animal Kingdom"
     ]
    },
    {
-    "t": "River Song (Doctor Who)",
+    "t": "Islands of Adventure",
     "a": [
-     "River Song",
-     "River"
+     "Universal's Islands of Adventure"
     ]
    },
    {
-    "t": "Martha Jones",
+    "t": "Epic Universe",
     "a": [
-     "Martha"
+     "Universal Epic Universe"
     ]
    },
    {
-    "t": "Captain Jack Harkness",
+    "t": "SeaWorld"
+   },
+   {
+    "t": "Busch Gardens Tampa Bay",
     "a": [
-     "Jack Harkness",
-     "Captain Jack"
+     "Busch Gardens"
     ]
    },
    {
-    "t": "Davros"
-   },
-   {
-    "t": "Weeping Angel",
+    "t": "Knott's Berry Farm",
     "a": [
-     "Weeping Angels",
-     "The Weeping Angels"
+     "Knott's"
     ]
    },
    {
-    "t": "K9 (Doctor Who)",
+    "t": "Dollywood"
+   },
+   {
+    "t": "Kings Island"
+   },
+   {
+    "t": "Hersheypark",
     "a": [
-     "K9",
-     "K-9"
+     "Hershey Park"
     ]
    },
    {
-    "t": "Sarah Jane Smith",
+    "t": "Coney Island"
+   },
+   {
+    "t": "Europa-Park",
     "a": [
-     "Sarah Jane"
+     "Europa Park"
     ]
    },
    {
-    "t": "List of Doctor Who characters",
+    "t": "Efteling"
+   },
+   {
+    "t": "Tivoli Gardens",
     "a": [
-     "Bill Potts",
-     "Bill"
+     "Tivoli"
+    ]
+   },
+   {
+    "t": "PortAventura World",
+    "a": [
+     "PortAventura",
+     "Port Aventura"
+    ]
+   },
+   {
+    "t": "Gardaland"
+   },
+   {
+    "t": "Phantasialand"
+   },
+   {
+    "t": "Parc Astérix",
+    "a": [
+     "Parc Asterix"
+    ]
+   },
+   {
+    "t": "Liseberg"
+   },
+   {
+    "t": "Puy du Fou"
+   },
+   {
+    "t": "Universal Studios Japan"
+   },
+   {
+    "t": "Universal Studios Singapore"
+   },
+   {
+    "t": "Hong Kong Disneyland"
+   },
+   {
+    "t": "Shanghai Disneyland"
+   },
+   {
+    "t": "Lotte World"
+   },
+   {
+    "t": "Everland"
+   },
+   {
+    "t": "Ferrari World"
+   },
+   {
+    "t": "Dreamworld (Australia)",
+    "a": [
+     "Dreamworld"
+    ]
+   },
+   {
+    "t": "Warner Bros. Movie World",
+    "a": [
+     "Movie World"
+    ]
+   },
+   {
+    "t": "Sea World (Australia)"
+   },
+   {
+    "t": "Fuji-Q Highland"
+   },
+   {
+    "t": "Chessington World of Adventures",
+    "a": [
+     "Chessington"
+    ]
+   },
+   {
+    "t": "Drayton Manor Theme Park",
+    "a": [
+     "Drayton Manor"
+    ]
+   },
+   {
+    "t": "Paultons Park",
+    "a": [
+     "Peppa Pig World"
+    ]
+   },
+   {
+    "t": "Flamingo Land"
+   },
+   {
+    "t": "Dreamland Margate",
+    "a": [
+     "Dreamland"
+    ]
+   },
+   {
+    "t": "Gröna Lund"
+   },
+   {
+    "t": "Prater"
+   },
+   {
+    "t": "Bakken"
+   },
+   {
+    "t": "Walibi"
+   },
+   {
+    "t": "Movie Park Germany"
+   },
+   {
+    "t": "Heide Park"
+   },
+   {
+    "t": "Silverwood Theme Park",
+    "a": [
+     "Silverwood"
+    ]
+   },
+   {
+    "t": "Six Flags Magic Mountain",
+    "a": [
+     "Magic Mountain"
+    ]
+   },
+   {
+    "t": "Six Flags Great Adventure",
+    "a": [
+     "Great Adventure"
+    ]
+   },
+   {
+    "t": "Six Flags Over Texas"
+   },
+   {
+    "t": "Carowinds"
+   },
+   {
+    "t": "Kennywood"
+   },
+   {
+    "t": "Holiday World & Splashin' Safari",
+    "a": [
+     "Holiday World"
+    ]
+   },
+   {
+    "t": "Silver Dollar City"
+   },
+   {
+    "t": "Canada's Wonderland"
+   },
+   {
+    "t": "La Ronde (amusement park)",
+    "a": [
+     "La Ronde"
+    ]
+   },
+   {
+    "t": "Santa Cruz Beach Boardwalk"
+   },
+   {
+    "t": "Disney California Adventure",
+    "a": [
+     "California Adventure"
+    ]
+   },
+   {
+    "t": "Lagoon (amusement park)",
+    "a": [
+     "Lagoon"
+    ]
+   },
+   {
+    "t": "Worlds of Fun"
+   },
+   {
+    "t": "Valleyfair"
+   },
+   {
+    "t": "Dorney Park & Wildwater Kingdom",
+    "a": [
+     "Dorney Park"
+    ]
+   },
+   {
+    "t": "Knoebels"
+   },
+   {
+    "t": "Michigan's Adventure"
+   },
+   {
+    "t": "Elitch Gardens"
+   },
+   {
+    "t": "Wonderland Eurasia"
+   },
+   {
+    "t": "Chimelong Ocean Kingdom"
+   },
+   {
+    "t": "Ocean Park Hong Kong",
+    "a": [
+     "Ocean Park"
+    ]
+   },
+   {
+    "t": "Window of the World"
+   },
+   {
+    "t": "Beto Carrero World"
+   },
+   {
+    "t": "Xcaret Park",
+    "a": [
+     "Xcaret"
+    ]
+   },
+   {
+    "t": "Gold Reef City"
+   },
+   {
+    "t": "Wet 'n Wild"
+   },
+   {
+    "t": "Aquaventure"
+   },
+   {
+    "t": "Siam Park"
+   },
+   {
+    "t": "Typhoon Lagoon"
+   },
+   {
+    "t": "Blizzard Beach"
+   },
+   {
+    "t": "Volcano Bay"
+   },
+   {
+    "t": "The Wizarding World of Harry Potter",
+    "a": [
+     "Wizarding World of Harry Potter",
+     "Harry Potter World"
+    ]
+   },
+   {
+    "t": "Super Nintendo World"
+   },
+   {
+    "t": "Galaxy's Edge",
+    "a": [
+     "Star Wars: Galaxy's Edge"
+    ]
+   },
+   {
+    "t": "Ghibli Park"
+   },
+   {
+    "t": "Sanrio Puroland"
+   },
+   {
+    "t": "Kidzania",
+    "a": [
+     "KidZania"
+    ]
+   },
+   {
+    "t": "Wonderla"
+   },
+   {
+    "t": "Imagica"
+   },
+   {
+    "t": "Genting SkyWorlds"
+   },
+   {
+    "t": "Energylandia"
+   },
+   {
+    "t": "Djurs Sommerland"
+   },
+   {
+    "t": "Toverland"
+   },
+   {
+    "t": "Plopsaland"
+   },
+   {
+    "t": "Bellewaerde"
+   },
+   {
+    "t": "Futuroscope"
+   }
+  ]
+ },
+ {
+  "id": "fast-food-chains",
+  "q": "Name a fast food chain",
+  "cat": "food",
+  "level": 2,
+  "since": 13,
+  "items": [
+   {
+    "t": "McDonald's",
+    "a": [
+     "McDonalds",
+     "Maccies",
+     "Mickey D's"
+    ]
+   },
+   {
+    "t": "Burger King",
+    "a": [
+     "BK"
+    ]
+   },
+   {
+    "t": "KFC",
+    "a": [
+     "Kentucky Fried Chicken"
+    ]
+   },
+   {
+    "t": "Subway (restaurant)",
+    "a": [
+     "Subway"
+    ]
+   },
+   {
+    "t": "Wendy's",
+    "a": [
+     "Wendys"
+    ]
+   },
+   {
+    "t": "Taco Bell"
+   },
+   {
+    "t": "Domino's",
+    "a": [
+     "Domino's Pizza",
+     "Dominos"
+    ]
+   },
+   {
+    "t": "Pizza Hut"
+   },
+   {
+    "t": "Starbucks"
+   },
+   {
+    "t": "Chick-fil-A",
+    "a": [
+     "Chick fil A"
+    ]
+   },
+   {
+    "t": "Five Guys"
+   },
+   {
+    "t": "In-N-Out Burger",
+    "a": [
+     "In-N-Out",
+     "In N Out"
+    ]
+   },
+   {
+    "t": "Popeyes",
+    "a": [
+     "Popeye's"
+    ]
+   },
+   {
+    "t": "Dunkin'",
+    "a": [
+     "Dunkin' Donuts",
+     "Dunkin"
+    ]
+   },
+   {
+    "t": "Chipotle Mexican Grill",
+    "a": [
+     "Chipotle"
+    ]
+   },
+   {
+    "t": "Arby's",
+    "a": [
+     "Arbys"
+    ]
+   },
+   {
+    "t": "Sonic Drive-In",
+    "a": [
+     "Sonic"
+    ]
+   },
+   {
+    "t": "Jack in the Box"
+   },
+   {
+    "t": "Dairy Queen",
+    "a": [
+     "DQ"
+    ]
+   },
+   {
+    "t": "Shake Shack"
+   },
+   {
+    "t": "Whataburger"
+   },
+   {
+    "t": "Carl's Jr.",
+    "a": [
+     "Carl's Jr",
+     "Hardee's",
+     "Hardees"
+    ]
+   },
+   {
+    "t": "Hardee's"
+   },
+   {
+    "t": "Panda Express"
+   },
+   {
+    "t": "Papa John's",
+    "a": [
+     "Papa Johns"
+    ]
+   },
+   {
+    "t": "Little Caesars",
+    "a": [
+     "Little Caesar's"
+    ]
+   },
+   {
+    "t": "Krispy Kreme"
+   },
+   {
+    "t": "Tim Hortons",
+    "a": [
+     "Timmies",
+     "Tim Horton's"
+    ]
+   },
+   {
+    "t": "Greggs"
+   },
+   {
+    "t": "Nando's",
+    "a": [
+     "Nandos"
+    ]
+   },
+   {
+    "t": "Wingstop"
+   },
+   {
+    "t": "Raising Cane's Chicken Fingers",
+    "a": [
+     "Raising Cane's",
+     "Canes"
+    ]
+   },
+   {
+    "t": "Culver's",
+    "a": [
+     "Culvers"
+    ]
+   },
+   {
+    "t": "Zaxby's"
+   },
+   {
+    "t": "Bojangles"
+   },
+   {
+    "t": "Church's Texas Chicken",
+    "a": [
+     "Church's Chicken",
+     "Texas Chicken"
+    ]
+   },
+   {
+    "t": "White Castle (restaurant)",
+    "a": [
+     "White Castle"
+    ]
+   },
+   {
+    "t": "Krystal (restaurant)",
+    "a": [
+     "Krystal"
+    ]
+   },
+   {
+    "t": "Del Taco"
+   },
+   {
+    "t": "El Pollo Loco"
+   },
+   {
+    "t": "Qdoba"
+   },
+   {
+    "t": "Moe's Southwest Grill",
+    "a": [
+     "Moe's"
+    ]
+   },
+   {
+    "t": "Panera Bread",
+    "a": [
+     "Panera"
+    ]
+   },
+   {
+    "t": "Jimmy John's"
+   },
+   {
+    "t": "Jersey Mike's Subs",
+    "a": [
+     "Jersey Mike's"
+    ]
+   },
+   {
+    "t": "Firehouse Subs"
+   },
+   {
+    "t": "Quiznos"
+   },
+   {
+    "t": "Steak 'n Shake",
+    "a": [
+     "Steak n Shake"
+    ]
+   },
+   {
+    "t": "Checkers and Rally's",
+    "a": [
+     "Checkers",
+     "Rally's"
+    ]
+   },
+   {
+    "t": "A&W Restaurants",
+    "a": [
+     "A&W"
+    ]
+   },
+   {
+    "t": "Long John Silver's"
+   },
+   {
+    "t": "Captain D's"
+   },
+   {
+    "t": "Baskin-Robbins",
+    "a": [
+     "Baskin Robbins"
+    ]
+   },
+   {
+    "t": "Cold Stone Creamery"
+   },
+   {
+    "t": "Auntie Anne's"
+   },
+   {
+    "t": "Cinnabon"
+   },
+   {
+    "t": "Pret a Manger",
+    "a": [
+     "Pret"
+    ]
+   },
+   {
+    "t": "Fast food restaurant",
+    "a": [
+     "Leon"
     ],
-    "n": "Bill Potts",
-    "w": 2.9
+    "n": "Leon",
+    "w": 2.1
    },
    {
-    "t": "Yasmin Khan (Doctor Who)",
+    "t": "Wimpy (restaurant)",
     "a": [
-     "Yaz",
-     "Yasmin Khan"
+     "Wimpy"
     ]
    },
    {
-    "t": "Ryan Sinclair",
+    "t": "Harvey's"
+   },
+   {
+    "t": "Hungry Jack's"
+   },
+   {
+    "t": "Red Rooster"
+   },
+   {
+    "t": "Jollibee"
+   },
+   {
+    "t": "Mos Burger"
+   },
+   {
+    "t": "Lotteria"
+   },
+   {
+    "t": "Yoshinoya"
+   },
+   {
+    "t": "Sukiya"
+   },
+   {
+    "t": "CoCo Ichibanya"
+   },
+   {
+    "t": "Max Hamburgers",
     "a": [
-     "Ryan"
+     "Max"
     ]
    },
    {
-    "t": "Graham O'Brien",
+    "t": "Quick (restaurant)",
     "a": [
-     "Graham"
+     "Quick"
     ]
    },
    {
-    "t": "Ruby Sunday",
+    "t": "Telepizza"
+   },
+   {
+    "t": "Chicken Licken"
+   },
+   {
+    "t": "Steers"
+   },
+   {
+    "t": "Mary Brown's"
+   },
+   {
+    "t": "Pollo Campero"
+   },
+   {
+    "t": "Bembos"
+   },
+   {
+    "t": "Fast food restaurant",
     "a": [
-     "Ruby"
+     "Jamba",
+     "Jamba Juice"
+    ],
+    "n": "Jamba",
+    "w": 1.9
+   },
+   {
+    "t": "Smoothie King"
+   },
+   {
+    "t": "Tropical Smoothie Cafe"
+   },
+   {
+    "t": "Sbarro"
+   },
+   {
+    "t": "Blaze Pizza"
+   },
+   {
+    "t": "MOD Pizza"
+   },
+   {
+    "t": "Marco's Pizza"
+   },
+   {
+    "t": "Papa Murphy's"
+   },
+   {
+    "t": "Hot Dog on a Stick"
+   },
+   {
+    "t": "Nathan's Famous",
+    "a": [
+     "Nathan's"
     ]
    },
    {
-    "t": "Mickey Smith",
+    "t": "Portillo's"
+   },
+   {
+    "t": "Freddy's Frozen Custard & Steakburgers",
     "a": [
-     "Mickey"
+     "Freddy's"
     ]
    },
    {
-    "t": "Jackie Tyler",
+    "t": "Smashburger"
+   },
+   {
+    "t": "Fatburger"
+   },
+   {
+    "t": "Johnny Rockets"
+   },
+   {
+    "t": "Fast food restaurant",
+    "a": [
+     "Habit Burger Grill",
+     "The Habit"
+    ],
+    "n": "Habit Burger Grill",
+    "w": 1.8
+   },
+   {
+    "t": "Bonchon"
+   },
+   {
+    "t": "Wagamama"
+   },
+   {
+    "t": "Itsu"
+   },
+   {
+    "t": "Taco John's"
+   },
+   {
+    "t": "Rubio's Coastal Grill",
+    "a": [
+     "Rubio's"
+    ]
+   },
+   {
+    "t": "Boston Market"
+   },
+   {
+    "t": "Roy Rogers Restaurants",
+    "a": [
+     "Roy Rogers"
+    ]
+   },
+   {
+    "t": "Golden Krust Caribbean Bakery & Grill",
+    "a": [
+     "Golden Krust"
+    ]
+   },
+   {
+    "t": "Dixy Chicken"
+   },
+   {
+    "t": "Chicken Cottage"
+   },
+   {
+    "t": "Morley's"
+   },
+   {
+    "t": "German Doner Kebab",
+    "a": [
+     "GDK"
+    ]
+   },
+   {
+    "t": "Taco Cabana"
+   },
+   {
+    "t": "Pizza Express",
+    "a": [
+     "PizzaExpress"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "magazines",
+  "q": "Name a magazine",
+  "cat": "media",
+  "level": 2,
+  "since": 13,
+  "items": [
+   {
+    "t": "Vogue (magazine)",
+    "a": [
+     "Vogue"
+    ]
+   },
+   {
+    "t": "Time (magazine)",
+    "a": [
+     "Time",
+     "TIME"
+    ]
+   },
+   {
+    "t": "National Geographic (magazine)",
+    "a": [
+     "National Geographic",
+     "Nat Geo"
+    ]
+   },
+   {
+    "t": "People (magazine)",
+    "a": [
+     "People"
+    ]
+   },
+   {
+    "t": "Rolling Stone"
+   },
+   {
+    "t": "Playboy"
+   },
+   {
+    "t": "Cosmopolitan (magazine)",
+    "a": [
+     "Cosmopolitan",
+     "Cosmo"
+    ]
+   },
+   {
+    "t": "The New Yorker",
+    "a": [
+     "New Yorker"
+    ]
+   },
+   {
+    "t": "Sports Illustrated"
+   },
+   {
+    "t": "Forbes"
+   },
+   {
+    "t": "Vanity Fair (magazine)",
+    "a": [
+     "Vanity Fair"
+    ]
+   },
+   {
+    "t": "Reader's Digest"
+   },
+   {
+    "t": "Elle (magazine)",
+    "a": [
+     "Elle"
+    ]
+   },
+   {
+    "t": "GQ"
+   },
+   {
+    "t": "Harper's Bazaar"
+   },
+   {
+    "t": "Mad (magazine)",
+    "a": [
+     "Mad",
+     "MAD"
+    ]
+   },
+   {
+    "t": "Newsweek"
+   },
+   {
+    "t": "The Economist",
+    "a": [
+     "Economist"
+    ]
+   },
+   {
+    "t": "Life (magazine)",
+    "a": [
+     "Life"
+    ]
+   },
+   {
+    "t": "Seventeen (American magazine)",
+    "a": [
+     "Seventeen"
+    ]
+   },
+   {
+    "t": "TV Guide"
+   },
+   {
+    "t": "Entertainment Weekly",
+    "a": [
+     "EW"
+    ]
+   },
+   {
+    "t": "Esquire (magazine)",
+    "a": [
+     "Esquire"
+    ]
+   },
+   {
+    "t": "Wired (magazine)",
+    "a": [
+     "Wired"
+    ]
+   },
+   {
+    "t": "Men's Health"
+   },
+   {
+    "t": "Good Housekeeping"
+   },
+   {
+    "t": "O, The Oprah Magazine",
+    "a": [
+     "O Magazine",
+     "Oprah Magazine"
+    ]
+   },
+   {
+    "t": "Us Weekly"
+   },
+   {
+    "t": "Magazine",
+    "a": [
+     "OK!",
+     "OK"
+    ],
+    "n": "OK!",
+    "w": 0.56
+   },
+   {
+    "t": "Hello! (magazine)",
+    "a": [
+     "Hello!",
+     "Hello"
+    ]
+   },
+   {
+    "t": "Heat (magazine)",
+    "a": [
+     "Heat"
+    ]
+   },
+   {
+    "t": "Marie Claire"
+   },
+   {
+    "t": "Glamour (magazine)",
+    "a": [
+     "Glamour"
+    ]
+   },
+   {
+    "t": "Allure (magazine)",
+    "a": [
+     "Allure"
+    ]
+   },
+   {
+    "t": "Teen Vogue"
+   },
+   {
+    "t": "Billboard (magazine)",
+    "a": [
+     "Billboard"
+    ]
+   },
+   {
+    "t": "NME"
+   },
+   {
+    "t": "Kerrang!",
+    "a": [
+     "Kerrang"
+    ]
+   },
+   {
+    "t": "Q (magazine)",
+    "a": [
+     "Q"
+    ]
+   },
+   {
+    "t": "Smash Hits"
+   },
+   {
+    "t": "Empire (film magazine)",
+    "a": [
+     "Empire"
+    ]
+   },
+   {
+    "t": "Variety (magazine)",
+    "a": [
+     "Variety"
+    ]
+   },
+   {
+    "t": "The Hollywood Reporter",
+    "a": [
+     "Hollywood Reporter"
+    ]
+   },
+   {
+    "t": "Scientific American"
+   },
+   {
+    "t": "New Scientist"
+   },
+   {
+    "t": "Popular Science"
+   },
+   {
+    "t": "Popular Mechanics"
+   },
+   {
+    "t": "Smithsonian (magazine)",
+    "a": [
+     "Smithsonian"
+    ]
+   },
+   {
+    "t": "The Atlantic",
+    "a": [
+     "Atlantic"
+    ]
+   },
+   {
+    "t": "Harper's Magazine",
+    "a": [
+     "Harper's"
+    ]
+   },
+   {
+    "t": "The Spectator",
+    "a": [
+     "Spectator"
+    ]
+   },
+   {
+    "t": "Private Eye"
+   },
+   {
+    "t": "Punch (magazine)",
+    "a": [
+     "Punch"
+    ]
+   },
+   {
+    "t": "Radio Times"
+   },
+   {
+    "t": "Top Gear (magazine)"
+   },
+   {
+    "t": "Car and Driver"
+   },
+   {
+    "t": "Motor Trend",
+    "a": [
+     "MotorTrend"
+    ]
+   },
+   {
+    "t": "Autocar"
+   },
+   {
+    "t": "Game Informer"
+   },
+   {
+    "t": "Nintendo Power"
+   },
+   {
+    "t": "Edge (magazine)",
+    "a": [
+     "Edge"
+    ]
+   },
+   {
+    "t": "PC Gamer"
+   },
+   {
+    "t": "Highlights for Children",
+    "a": [
+     "Highlights"
+    ]
+   },
+   {
+    "t": "National Geographic Kids"
+   },
+   {
+    "t": "Ranger Rick"
+   },
+   {
+    "t": "Boys' Life",
+    "a": [
+     "Scout Life"
+    ]
+   },
+   {
+    "t": "Tiger Beat"
+   },
+   {
+    "t": "J-14 (magazine)",
+    "a": [
+     "J-14"
+    ]
+   },
+   {
+    "t": "Bop (magazine)",
+    "a": [
+     "Bop"
+    ]
+   },
+   {
+    "t": "Just Seventeen"
+   },
+   {
+    "t": "Magazine",
+    "a": [
+     "Mizz"
+    ],
+    "n": "Mizz",
+    "w": 0.52
+   },
+   {
+    "t": "Jackie (magazine)",
     "a": [
      "Jackie"
     ]
    },
    {
-    "t": "Wilfred Mott",
+    "t": "Better Homes and Gardens (magazine)",
     "a": [
-     "Wilf"
+     "Better Homes and Gardens"
     ]
    },
    {
-    "t": "Sontaran",
+    "t": "Martha Stewart Living"
+   },
+   {
+    "t": "Real Simple"
+   },
+   {
+    "t": "Bon Appétit",
     "a": [
-     "Sontarans",
-     "Strax"
+     "Bon Appetit"
     ]
    },
    {
-    "t": "Strax (Doctor Who)",
+    "t": "Food & Wine"
+   },
+   {
+    "t": "Architectural Digest",
     "a": [
-     "Strax"
+     "AD"
     ]
    },
    {
-    "t": "Madame Vastra",
+    "t": "Condé Nast Traveler",
     "a": [
-     "Vastra"
+     "Conde Nast Traveler"
     ]
    },
    {
-    "t": "Jenny Flint",
+    "t": "Travel + Leisure",
     "a": [
-     "Jenny"
+     "Travel and Leisure"
     ]
    },
    {
-    "t": "Silurian (Doctor Who)",
+    "t": "Women's Health (magazine)",
     "a": [
-     "Silurians"
+     "Women's Health"
     ]
    },
    {
-    "t": "Ood",
+    "t": "Shape (magazine)",
     "a": [
-     "The Ood"
+     "Shape"
     ]
    },
    {
-    "t": "The Silence (Doctor Who)",
+    "t": "Runner's World"
+   },
+   {
+    "t": "Golf Digest"
+   },
+   {
+    "t": "ESPN The Magazine"
+   },
+   {
+    "t": "Sports Illustrated Kids"
+   },
+   {
+    "t": "Ebony (magazine)",
     "a": [
-     "The Silence",
-     "Silence"
+     "Ebony"
     ]
    },
    {
-    "t": "Zygon",
+    "t": "Jet (magazine)",
     "a": [
-     "Zygons"
+     "Jet"
     ]
    },
    {
-    "t": "Judoon"
-   },
-   {
-    "t": "Rassilon"
-   },
-   {
-    "t": "Susan Foreman",
+    "t": "Essence (magazine)",
     "a": [
-     "Susan"
+     "Essence"
     ]
    },
    {
-    "t": "Ian Chesterton",
+    "t": "Interview (magazine)",
     "a": [
-     "Ian"
+     "Interview"
     ]
    },
    {
-    "t": "Barbara Wright (Doctor Who)",
+    "t": "Magazine",
     "a": [
-     "Barbara Wright",
-     "Barbara"
-    ]
-   },
-   {
-    "t": "Jamie McCrimmon",
-    "a": [
-     "Jamie"
-    ]
-   },
-   {
-    "t": "Brigadier Lethbridge-Stewart",
-    "a": [
-     "The Brigadier",
-     "Lethbridge-Stewart"
-    ]
-   },
-   {
-    "t": "Jo Grant",
-    "a": [
-     "Jo"
-    ]
-   },
-   {
-    "t": "Leela (Doctor Who)",
-    "a": [
-     "Leela"
-    ]
-   },
-   {
-    "t": "Romana (Doctor Who)",
-    "a": [
-     "Romana"
-    ]
-   },
-   {
-    "t": "Adric"
-   },
-   {
-    "t": "Nyssa (Doctor Who)",
-    "a": [
-     "Nyssa"
-    ]
-   },
-   {
-    "t": "Tegan Jovanka",
-    "a": [
-     "Tegan"
-    ]
-   },
-   {
-    "t": "Peri Brown",
-    "a": [
-     "Peri"
-    ]
-   },
-   {
-    "t": "Ace (Doctor Who)",
-    "a": [
-     "Ace"
-    ]
-   },
-   {
-    "t": "Nardole"
-   },
-   {
-    "t": "Kate Lethbridge-Stewart",
-    "a": [
-     "Kate Stewart"
-    ]
-   },
-   {
-    "t": "List of Doctor Who characters",
-    "a": [
-     "Osgood"
+     "i-D"
     ],
-    "n": "Osgood",
-    "w": 2.7
+    "n": "i-D",
+    "w": 0.48
    },
    {
-    "t": "Danny Pink",
+    "t": "The Face (magazine)",
     "a": [
-     "Danny"
+     "The Face"
     ]
    },
    {
-    "t": "Sutekh"
-   },
-   {
-    "t": "Omega (Doctor Who)",
+    "t": "Dazed",
     "a": [
-     "Omega"
+     "Dazed & Confused"
     ]
    },
    {
-    "t": "The Rani",
+    "t": "W (magazine)",
     "a": [
-     "Rani"
+     "W"
     ]
    },
    {
-    "t": "List of Doctor Who characters",
-    "a": [
-     "Sea Devil",
-     "Sea Devils"
-    ],
-    "n": "Sea Devil",
-    "w": 2.5
+    "t": "InStyle"
    },
    {
-    "t": "Autons",
+    "t": "Paper (magazine)",
     "a": [
-     "Auton"
+     "Paper"
     ]
    },
    {
-    "t": "Ice Warrior",
+    "t": "Tatler"
+   },
+   {
+    "t": "Country Life (magazine)",
     "a": [
-     "Ice Warriors"
+     "Country Life"
     ]
    },
    {
-    "t": "Great Intelligence",
+    "t": "The Week"
+   },
+   {
+    "t": "Prospect (magazine)",
     "a": [
-     "The Great Intelligence"
+     "Prospect"
     ]
    },
    {
-    "t": "List of Doctor Who characters",
+    "t": "New Statesman"
+   },
+   {
+    "t": "Fortune (magazine)",
     "a": [
-     "Toymaker",
-     "The Toymaker",
-     "Celestial Toymaker"
-    ],
-    "n": "Toymaker",
-    "w": 2.3
-   },
-   {
-    "t": "Slitheen"
-   },
-   {
-    "t": "List of Doctor Who characters",
-    "a": [
-     "Adipose"
-    ],
-    "n": "Adipose",
-    "w": 2.2
-   },
-   {
-    "t": "Face of Boe"
-   },
-   {
-    "t": "Lady Cassandra",
-    "a": [
-     "Cassandra"
+     "Fortune"
     ]
    },
    {
-    "t": "Vashta Nerada"
-   },
-   {
-    "t": "The Beast (Doctor Who)",
+    "t": "Bloomberg Businessweek",
     "a": [
-     "The Beast"
+     "Businessweek"
     ]
    },
    {
-    "t": "List of Doctor Who characters",
+    "t": "Fast Company"
+   },
+   {
+    "t": "Inc. (magazine)",
     "a": [
-     "Racnoss"
-    ],
-    "n": "Racnoss",
-    "w": 2
-   },
-   {
-    "t": "Sycorax"
-   },
-   {
-    "t": "Abzorbaloff"
-   },
-   {
-    "t": "Tardis",
-    "a": [
-     "TARDIS"
+     "Inc."
     ]
    },
    {
-    "t": "Belinda Chandra",
+    "t": "Kiplinger's Personal Finance",
     "a": [
-     "Belinda"
+     "Kiplinger"
     ]
    },
    {
-    "t": "Mel Bush",
+    "t": "Maxim (magazine)",
     "a": [
-     "Mel"
+     "Maxim"
     ]
    },
    {
-    "t": "Grace Holloway",
+    "t": "FHM"
+   },
+   {
+    "t": "Loaded (magazine)",
     "a": [
-     "Grace"
+     "Loaded"
     ]
    },
    {
-    "t": "Harriet Jones"
-   },
-   {
-    "t": "Liz Shaw"
-   },
-   {
-    "t": "Zoe Heriot",
+    "t": "Mojo (magazine)",
     "a": [
-     "Zoe"
+     "Mojo"
     ]
    },
    {
-    "t": "Victoria Waterfield",
+    "t": "Spin (magazine)",
     "a": [
-     "Victoria"
+     "Spin"
     ]
-   },
-   {
-    "t": "Polly (Doctor Who)",
-    "a": [
-     "Polly"
-    ]
-   },
-   {
-    "t": "Ben Jackson (Doctor Who)",
-    "a": [
-     "Ben Jackson"
-    ]
-   },
-   {
-    "t": "Vicki (Doctor Who)",
-    "a": [
-     "Vicki"
-    ]
-   },
-   {
-    "t": "Steven Taylor (Doctor Who)",
-    "a": [
-     "Steven Taylor"
-    ]
-   },
-   {
-    "t": "Dodo Chaplet",
-    "a": [
-     "Dodo"
-    ]
-   },
-   {
-    "t": "Harry Sullivan (Doctor Who)",
-    "a": [
-     "Harry Sullivan"
-    ]
-   },
-   {
-    "t": "Kamelion"
-   },
-   {
-    "t": "List of Doctor Who characters",
-    "a": [
-     "Tasha Lem"
-    ],
-    "n": "Tasha Lem",
-    "w": 1.9
-   },
-   {
-    "t": "Ashildr",
-    "a": [
-     "Me"
-    ]
-   },
-   {
-    "t": "Paternoster Gang"
-   },
-   {
-    "t": "Dan Lewis (Doctor Who)",
-    "a": [
-     "Dan Lewis",
-     "Dan"
-    ]
-   },
-   {
-    "t": "Fugitive Doctor"
-   },
-   {
-    "t": "War Doctor"
-   },
-   {
-    "t": "List of Doctor Who characters",
-    "a": [
-     "Pting"
-    ],
-    "n": "Pting",
-    "w": 1.8
-   },
-   {
-    "t": "List of Doctor Who characters",
-    "a": [
-     "Tzim-Sha",
-     "Tim Shaw"
-    ],
-    "n": "Tzim-Sha",
-    "w": 1.6
-   },
-   {
-    "t": "Mrs Flood"
-   },
-   {
-    "t": "Maestro (Doctor Who)",
-    "a": [
-     "Maestro"
-    ]
-   },
-   {
-    "t": "Valeyard",
-    "a": [
-     "The Valeyard"
-    ]
-   },
-   {
-    "t": "List of Doctor Who characters",
-    "a": [
-     "Morbius"
-    ],
-    "n": "Morbius",
-    "w": 1.5
    }
   ]
  },
  {
   "id": "fnaf-chars",
-  "q": "Name a Five Nights at Freddy's character",
+  "q": "Name a character from the Five Nights at Freddy's video games",
   "cat": "games",
   "level": 2,
   "since": 13,
@@ -5306,835 +6156,8 @@
   ]
  },
  {
-  "id": "rick-morty-chars",
-  "q": "Name a Rick and Morty character",
-  "cat": "tv",
-  "level": 2,
-  "since": 13,
-  "items": [
-   {
-    "t": "Rick Sanchez",
-    "a": [
-     "Rick"
-    ]
-   },
-   {
-    "t": "Morty Smith",
-    "a": [
-     "Morty"
-    ]
-   },
-   {
-    "t": "Summer Smith",
-    "a": [
-     "Summer"
-    ]
-   },
-   {
-    "t": "Beth Smith",
-    "a": [
-     "Beth"
-    ]
-   },
-   {
-    "t": "Jerry Smith",
-    "a": [
-     "Jerry"
-    ]
-   },
-   {
-    "t": "Mr. Meeseeks",
-    "a": [
-     "Meeseeks",
-     "Mr Meeseeks"
-    ]
-   },
-   {
-    "t": "Pickle Rick"
-   },
-   {
-    "t": "Birdperson"
-   },
-   {
-    "t": "Squanchy"
-   },
-   {
-    "t": "Mr. Poopybutthole",
-    "a": [
-     "Mr Poopybutthole"
-    ]
-   },
-   {
-    "t": "Evil Morty"
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Unity"
-    ],
-    "n": "Unity",
-    "w": 0.83
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Tammy Guetermann",
-     "Tammy"
-    ],
-    "n": "Tammy Guetermann",
-    "w": 0.77
-   },
-   {
-    "t": "Krombopulos Michael"
-   },
-   {
-    "t": "Scary Terry"
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Abradolf Lincler"
-    ],
-    "n": "Abradolf Lincler",
-    "w": 0.72
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Noob-Noob",
-     "Noob Noob"
-    ],
-    "n": "Noob-Noob",
-    "w": 0.67
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Gearhead"
-    ],
-    "n": "Gearhead",
-    "w": 0.62
-   },
-   {
-    "t": "Mr. Goldenfold",
-    "a": [
-     "Goldenfold"
-    ]
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Principal Vagina",
-     "Gene Vagina"
-    ],
-    "n": "Principal Vagina",
-    "w": 0.58
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Jessica"
-    ],
-    "n": "Jessica",
-    "w": 0.54
-   },
-   {
-    "t": "Space Beth"
-   },
-   {
-    "t": "Snuffles",
-    "a": [
-     "Snowball"
-    ]
-   },
-   {
-    "t": "Mr. Nimbus",
-    "a": [
-     "Nimbus"
-    ]
-   },
-   {
-    "t": "Rick Prime"
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Doofus Rick"
-    ],
-    "n": "Doofus Rick",
-    "w": 0.5
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Mr. President",
-     "The President",
-     "President Curtis"
-    ],
-    "n": "Mr. President",
-    "w": 0.46
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Phoenixperson"
-    ],
-    "n": "Phoenixperson",
-    "w": 0.43
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Ethan"
-    ],
-    "n": "Ethan",
-    "w": 0.4
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Revolio Clockberg Jr.",
-     "Gearhead"
-    ],
-    "n": "Revolio Clockberg Jr.",
-    "w": 0.37
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Glootie"
-    ],
-    "n": "Glootie",
-    "w": 0.35
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Sleepy Gary"
-    ],
-    "n": "Sleepy Gary",
-    "w": 0.32
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Hamurai"
-    ],
-    "n": "Hamurai",
-    "w": 0.3
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Cromulons",
-     "Cromulon",
-     "Head in the sky",
-     "Show me what you got"
-    ],
-    "n": "Cromulons",
-    "w": 0.28
-   },
-   {
-    "t": "Diane Sanchez"
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Jaguar"
-    ],
-    "n": "Jaguar",
-    "w": 0.26
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Gazorpazorpfield"
-    ],
-    "n": "Gazorpazorpfield",
-    "w": 0.24
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Million Ants"
-    ],
-    "n": "Million Ants",
-    "w": 0.22
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Supernova"
-    ],
-    "n": "Supernova",
-    "w": 0.21
-   },
-   {
-    "t": "Vindicators",
-    "a": [
-     "The Vindicators"
-    ]
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Planetina"
-    ],
-    "n": "Planetina",
-    "w": 0.19
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Mr. Beauregard"
-    ],
-    "n": "Mr. Beauregard",
-    "w": 0.18
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Fart"
-    ],
-    "n": "Fart",
-    "w": 0.17
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Shleemypants"
-    ],
-    "n": "Shleemypants",
-    "w": 0.16
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Story Lord"
-    ],
-    "n": "Story Lord",
-    "w": 0.15
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Toxic Rick",
-     "Toxic Morty"
-    ],
-    "n": "Toxic Rick",
-    "w": 0.14
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Simple Rick"
-    ],
-    "n": "Simple Rick",
-    "w": 0.13
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Tiny Rick"
-    ],
-    "n": "Tiny Rick",
-    "w": 0.12
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Morty Jr."
-    ],
-    "n": "Morty Jr.",
-    "w": 0.11
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Ants in My Eyes Johnson"
-    ],
-    "n": "Ants in My Eyes Johnson",
-    "w": 0.1
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Baby Legs"
-    ],
-    "n": "Baby Legs",
-    "w": 0.094
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Uncle Steve"
-    ],
-    "n": "Uncle Steve",
-    "w": 0.088
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Zeep Xanflorp"
-    ],
-    "n": "Zeep Xanflorp",
-    "w": 0.081
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Shrimply Pibbles"
-    ],
-    "n": "Shrimply Pibbles",
-    "w": 0.076
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Gromflomites",
-     "Gromflomite"
-    ],
-    "n": "Gromflomites",
-    "w": 0.07
-   },
-   {
-    "t": "Galactic Federation"
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Council of Ricks"
-    ],
-    "n": "Council of Ricks",
-    "w": 0.066
-   },
-   {
-    "t": "Citadel of Ricks",
-    "a": [
-     "The Citadel"
-    ]
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Blim Blam"
-    ],
-    "n": "Blim Blam",
-    "w": 0.061
-   },
-   {
-    "t": "Concerto"
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Dr. Xenon Bloom"
-    ],
-    "n": "Dr. Xenon Bloom",
-    "w": 0.057
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Hemorrhage"
-    ],
-    "n": "Hemorrhage",
-    "w": 0.053
-   },
-   {
-    "t": "Zick Zack"
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Arthricia"
-    ],
-    "n": "Arthricia",
-    "w": 0.049
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Mr. Needful"
-    ],
-    "n": "Mr. Needful",
-    "w": 0.046
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Balthromaw"
-    ],
-    "n": "Balthromaw",
-    "w": 0.042
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Testicle Monster",
-     "Testicle Monsters"
-    ],
-    "n": "Testicle Monster",
-    "w": 0.039
-   },
-   {
-    "t": "List of Rick and Morty characters",
-    "a": [
-     "Shy Pooper"
-    ],
-    "n": "Shy Pooper",
-    "w": 0.037
-   }
-  ]
- },
- {
-  "id": "fast-furious-chars",
-  "q": "Name a Fast & Furious character",
-  "cat": "film",
-  "level": 2,
-  "since": 13,
-  "items": [
-   {
-    "t": "Dominic Toretto",
-    "a": [
-     "Dom",
-     "Dom Toretto",
-     "Dominic"
-    ]
-   },
-   {
-    "t": "Brian O'Conner",
-    "a": [
-     "Brian"
-    ]
-   },
-   {
-    "t": "Letty Ortiz",
-    "a": [
-     "Letty"
-    ]
-   },
-   {
-    "t": "Luke Hobbs",
-    "a": [
-     "Hobbs"
-    ]
-   },
-   {
-    "t": "Deckard Shaw",
-    "a": [
-     "Shaw"
-    ]
-   },
-   {
-    "t": "Roman Pearce",
-    "a": [
-     "Roman"
-    ]
-   },
-   {
-    "t": "Tej Parker",
-    "a": [
-     "Tej"
-    ]
-   },
-   {
-    "t": "Han Lue",
-    "a": [
-     "Han",
-     "Han Seoul-Oh"
-    ]
-   },
-   {
-    "t": "Mia Toretto",
-    "a": [
-     "Mia"
-    ]
-   },
-   {
-    "t": "Gisele Yashar",
-    "a": [
-     "Gisele"
-    ]
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Ramsey"
-    ],
-    "n": "Ramsey",
-    "w": 0.15
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Cipher"
-    ],
-    "n": "Cipher",
-    "w": 0.14
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Mr. Nobody"
-    ],
-    "n": "Mr. Nobody",
-    "w": 0.13
-   },
-   {
-    "t": "Jakob Toretto",
-    "a": [
-     "Jakob"
-    ]
-   },
-   {
-    "t": "Dante Reyes",
-    "a": [
-     "Dante"
-    ]
-   },
-   {
-    "t": "Owen Shaw"
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Hattie Shaw"
-    ],
-    "n": "Hattie Shaw",
-    "w": 0.12
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Magdalene Shaw",
-     "Queenie"
-    ],
-    "n": "Magdalene Shaw",
-    "w": 0.12
-   },
-   {
-    "t": "Sean Boswell",
-    "a": [
-     "Sean"
-    ]
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Brixton Lore",
-     "Brixton"
-    ],
-    "n": "Brixton Lore",
-    "w": 0.11
-   },
-   {
-    "t": "Elena Neves",
-    "a": [
-     "Elena"
-    ]
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Vince"
-    ],
-    "n": "Vince",
-    "w": 0.1
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Jesse"
-    ],
-    "n": "Jesse",
-    "w": 0.093
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Leon"
-    ],
-    "n": "Leon",
-    "w": 0.087
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Monica Fuentes",
-     "Monica"
-    ],
-    "n": "Monica Fuentes",
-    "w": 0.081
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Carter Verone",
-     "Verone"
-    ],
-    "n": "Carter Verone",
-    "w": 0.075
-   },
-   {
-    "t": "Johnny Tran",
-    "a": [
-     "Tran"
-    ]
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Twinkie"
-    ],
-    "n": "Twinkie",
-    "w": 0.07
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Takashi",
-     "D.K.",
-     "Drift King"
-    ],
-    "n": "Takashi",
-    "w": 0.065
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Neela"
-    ],
-    "n": "Neela",
-    "w": 0.06
-   },
-   {
-    "t": "Hernan Reyes",
-    "a": [
-     "Reyes"
-    ]
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Arturo Braga",
-     "Braga"
-    ],
-    "n": "Arturo Braga",
-    "w": 0.056
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Riley Hicks",
-     "Riley"
-    ],
-    "n": "Riley Hicks",
-    "w": 0.052
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Little Nobody",
-     "Tess"
-    ],
-    "n": "Little Nobody",
-    "w": 0.048
-   },
-   {
-    "t": "Abuelita"
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Samantha Hobbs",
-     "Sam Hobbs"
-    ],
-    "n": "Samantha Hobbs",
-    "w": 0.045
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Little Brian",
-     "Brian Marcos"
-    ],
-    "n": "Little Brian",
-    "w": 0.042
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Suki"
-    ],
-    "n": "Suki",
-    "w": 0.039
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Jonah Hobbs"
-    ],
-    "n": "Jonah Hobbs",
-    "w": 0.036
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Mose Jakande",
-     "Jakande"
-    ],
-    "n": "Mose Jakande",
-    "w": 0.034
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Kiet"
-    ],
-    "n": "Kiet",
-    "w": 0.031
-   },
-   {
-    "t": "Isabel"
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Tego Leo"
-    ],
-    "n": "Tego Leo",
-    "w": 0.029
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Rico Santos"
-    ],
-    "n": "Rico Santos",
-    "w": 0.027
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Edwin"
-    ],
-    "n": "Edwin",
-    "w": 0.025
-   },
-   {
-    "t": "List of Fast & Furious characters",
-    "a": [
-     "Hector"
-    ],
-    "n": "Hector",
-    "w": 0.023
-   }
-  ]
- },
- {
   "id": "adventure-time-chars",
-  "q": "Name an Adventure Time character",
+  "q": "Name a character from the cartoon Adventure Time",
   "cat": "tv",
   "level": 2,
   "since": 13,
@@ -6653,7 +6676,8 @@
    {
     "t": "Comic Sans",
     "a": [
-     "Comic Sans MS"
+     "Comic Sans MS",
+     "Comic sans"
     ]
    },
    {
