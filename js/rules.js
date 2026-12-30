@@ -236,7 +236,54 @@
     // 29 Dec: new topics again (easy/new-dec29.json); none like any day before
     11: { daily: ['board-games', 'toys', 'boy-bands', 'pirates', 'sonic-chars', 'schools-fiction', 'fictional-companies'],
           sequel: ['kinds-apes', 'breaking-bad-chars', 'zelda-chars', 'game-shows', 'goosebumps-books', 'sanrio-chars', 'kinds-giants'] },
+    // 30 Dec: what was dealt and played that day, pinned so nothing later can change it
+    12: { daily: ['kinds-rabbits', 'kinds-ducks', 'book-to-movie', 'marvel-heroes', 'kinds-book-villains', 'books-classics', 'christmas-characters'],
+          sequel: ['books-kids-series', 'hp-creatures', 'chars-percy-jackson', 'startrek-chars', 'kinds-owls', 'norse-mythology', 'disney-sidekicks'] },
+    // 31 Dec: new topics (easy/new-dec31.json), none asked on any day before
+    13: { daily: ['beatles-songs', 'dinosaurs-real', 'famous-paintings', 'dance-crazes', 'despicable-me-chars', 'social-media-apps', 'landmarks'],
+          sequel: ['game-consoles', 'theme-parks', 'fast-food-chains', 'magazines', 'fnaf-chars', 'adventure-time-chars', 'fonts'] },
   };
+  // From NO_REPEAT_DAY a day not picked by hand never asks a prompt that was asked on any day before, nor one of the same
+  // family (a villain prompt after any villain prompt, a myth after any myth...). If nothing new is left, it says so in the
+  // console and only then falls back to the old deal: new prompts are needed before that day.
+  const NO_REPEAT_DAY = 14;
+  const FAMILIES = {
+    villains: ['bond-villains', 'bond-characters', 'batman-villains', 'spiderman-villains', 'marvel-villains', 'superman-villains', 'disney-villains', 'kinds-book-villains', 'fairytale-villains'],
+    wizards: ['chars-harry-potter', 'hogwarts-staff', 'hp-creatures', 'hp-places', 'hp-objects', 'wizards-witches', 'magic-spells', 'kinds-magic-objects'],
+    myths: ['greek-gods', 'roman-gods', 'norse-mythology', 'egyptian-gods', 'greek-heroes', 'greek-monsters', 'mythical-creatures', 'cryptids', 'legendary-heroes', 'mythical-places',
+      'trojan-war', 'japanese-folklore', 'myth-names-in-space', 'monsters', 'kinds-giants', 'arabian-nights', 'king-arthur', 'holiday-folklore-figures', 'dragons', 'fictional-fairies'],
+    disney: ['disney-princesses', 'disney-villains', 'disney-sidekicks', 'disney-heroes', 'disney-book-films', 'disney-songs', 'disney-live-action-remakes'],
+    comics: ['comic-strips', 'manga-series', 'manga-characters', 'famous-graphic-novels', 'european-comics', 'archie-characters', 'comic-animals', 'comic-places', 'peanuts-characters', 'sidekicks', 'secret-identities'],
+    superheroes: ['marvel-heroes', 'dc-heroes', 'xmen-characters', 'superhero-movies', 'superpowers', 'superhero-teams', 'mcu-films', 'marvel-villains', 'batman-villains', 'spiderman-villains', 'superman-villains', 'secret-identities'],
+    bookseries: ['books-kids-series', 'fantasy-books'],
+    dinosaurs: ['kinds-dinosaurs', 'dinosaurs-real'],
+    christmas: ['christmas-characters', 'christmas-stories'],
+  };
+  const familiesOf = new Map();
+  for (const [f, ids] of Object.entries(FAMILIES)) for (const id of ids) familiesOf.set(id, [...(familiesOf.get(id) || []), 'family:' + f]);
+  const marks = (id) => [topic(id), ...(familiesOf.get(id) || [])];
+  const freshDays = new Map();
+  function freshDay(prompts, day) {
+    const key = prompts.length + ':' + day;
+    if (freshDays.has(key)) return freshDays.get(key);
+    const asked = new Set();
+    for (let d = 1; d < day; d++) for (const m of ['daily', 'sequel']) for (const p of promptsFor(prompts, m, d)) marks(p.id).forEach((x) => asked.add(x));
+    const out = { daily: [], sequel: [] }, today = new Set();
+    const isNew = (p) => !marks(p.id).some((x) => asked.has(x) || today.has(x));
+    const take = (which, p) => { out[which].push(p); marks(p.id).forEach((x) => today.add(x)); };
+    const r = rng(day * 9173 + 17);
+    const pool = prompts.filter((p) => inDeck(p, 'daily', day) || inDeck(p, 'sequel', day)).sort(byId).map((p) => [r(), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    for (const which of ['daily', 'sequel']) {
+      for (const p of deckDay(prompts, which, day)) if (out[which].length < 7 && isNew(p)) take(which, p);
+      for (const p of pool) if (out[which].length < 7 && isNew(p)) take(which, p);
+    }
+    for (const which of ['daily', 'sequel']) {
+      if (out[which].length < 7 && typeof console !== 'undefined') console.warn(`BOOKILLION: day ${day} ${which} has only ${out[which].length} new prompts; add new ones to FIXED`);
+      for (const p of deckDay(prompts, which, day)) if (out[which].length < 7 && !out[which].includes(p)) out[which].push(p);
+    }
+    freshDays.set(key, out);
+    return out;
+  }
   // From SEQUEL_APART_DAY: Sequel players have played the daily fall too, so the Sequel never asks anything that was ever in
   // a daily fall; and the same topic under another prompt counts as asked (Game of Thrones places, then its characters).
   const SEQUEL_APART_DAY = 10;
@@ -248,6 +295,7 @@
   const promptsFor = (prompts, mode, day) => {
     const fixed = FIXED[day] && FIXED[day][mode === 'sequel' ? 'sequel' : 'daily'];
     if (fixed) { const ps = fixed.map((id) => prompts.find((p) => p.id === id)).filter(Boolean); if (ps.length === 7) return ps; }
+    if (day >= NO_REPEAT_DAY) return freshDay(prompts, day)[mode === 'sequel' ? 'sequel' : 'daily'];
     if (day >= NEW_DAY) return deckDay(prompts, mode === 'sequel' ? 'sequel' : 'daily', day);
     return mode === 'sequel' ? pickSequel(prompts, day) : pickPrompts(prompts, day, true);
   };

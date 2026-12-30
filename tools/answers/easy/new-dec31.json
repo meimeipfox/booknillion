@@ -1,0 +1,7139 @@
+[
+ {
+  "id": "beatles-songs",
+  "q": "Name a Beatles song",
+  "cat": "music",
+  "level": 1,
+  "since": 13,
+  "items": [
+   {
+    "t": "Hey Jude"
+   },
+   {
+    "t": "Let It Be (song)",
+    "a": [
+     "Let It Be"
+    ]
+   },
+   {
+    "t": "Yesterday (Beatles song)",
+    "a": [
+     "Yesterday"
+    ]
+   },
+   {
+    "t": "Here Comes the Sun"
+   },
+   {
+    "t": "Come Together"
+   },
+   {
+    "t": "Yellow Submarine (song)",
+    "a": [
+     "Yellow Submarine"
+    ]
+   },
+   {
+    "t": "Help! (song)",
+    "a": [
+     "Help!",
+     "Help"
+    ]
+   },
+   {
+    "t": "All You Need Is Love"
+   },
+   {
+    "t": "Twist and Shout"
+   },
+   {
+    "t": "Something (Beatles song)",
+    "a": [
+     "Something"
+    ]
+   },
+   {
+    "t": "Penny Lane"
+   },
+   {
+    "t": "Strawberry Fields Forever"
+   },
+   {
+    "t": "Eleanor Rigby"
+   },
+   {
+    "t": "A Hard Day's Night (song)",
+    "a": [
+     "A Hard Day's Night"
+    ]
+   },
+   {
+    "t": "I Want to Hold Your Hand"
+   },
+   {
+    "t": "She Loves You"
+   },
+   {
+    "t": "Can't Buy Me Love"
+   },
+   {
+    "t": "Love Me Do"
+   },
+   {
+    "t": "Blackbird (Beatles song)",
+    "a": [
+     "Blackbird"
+    ]
+   },
+   {
+    "t": "While My Guitar Gently Weeps"
+   },
+   {
+    "t": "Lucy in the Sky with Diamonds"
+   },
+   {
+    "t": "Hello, Goodbye",
+    "a": [
+     "Hello Goodbye"
+    ]
+   },
+   {
+    "t": "List of songs recorded by the Beatles",
+    "a": [
+     "In My Life"
+    ],
+    "n": "In My Life",
+    "w": 0.043
+   },
+   {
+    "t": "Ob-La-Di, Ob-La-Da",
+    "a": [
+     "Obladi Oblada",
+     "Ob La Di Ob La Da"
+    ]
+   },
+   {
+    "t": "Get Back"
+   },
+   {
+    "t": "Paperback Writer"
+   },
+   {
+    "t": "Ticket to Ride (song)",
+    "a": [
+     "Ticket to Ride"
+    ]
+   },
+   {
+    "t": "Day Tripper"
+   },
+   {
+    "t": "Drive My Car"
+   },
+   {
+    "t": "Norwegian Wood (This Bird Has Flown)",
+    "a": [
+     "Norwegian Wood"
+    ]
+   },
+   {
+    "t": "A Day in the Life"
+   },
+   {
+    "t": "With a Little Help from My Friends"
+   },
+   {
+    "t": "Sgt. Pepper's Lonely Hearts Club Band (song)",
+    "a": [
+     "Sgt. Pepper's Lonely Hearts Club Band",
+     "Sgt Pepper"
+    ]
+   },
+   {
+    "t": "I Am the Walrus"
+   },
+   {
+    "t": "Helter Skelter (song)",
+    "a": [
+     "Helter Skelter"
+    ]
+   },
+   {
+    "t": "Revolution (Beatles song)",
+    "a": [
+     "Revolution"
+    ]
+   },
+   {
+    "t": "Back in the U.S.S.R.",
+    "a": [
+     "Back in the USSR"
+    ]
+   },
+   {
+    "t": "The Long and Winding Road"
+   },
+   {
+    "t": "Across the Universe"
+   },
+   {
+    "t": "Michelle (song)",
+    "a": [
+     "Michelle"
+    ]
+   },
+   {
+    "t": "Girl (Beatles song)",
+    "a": [
+     "Girl"
+    ]
+   },
+   {
+    "t": "All My Loving"
+   },
+   {
+    "t": "Please Please Me (song)",
+    "a": [
+     "Please Please Me"
+    ]
+   },
+   {
+    "t": "From Me to You"
+   },
+   {
+    "t": "Eight Days a Week"
+   },
+   {
+    "t": "I Feel Fine"
+   },
+   {
+    "t": "We Can Work It Out"
+   },
+   {
+    "t": "Nowhere Man (song)",
+    "a": [
+     "Nowhere Man"
+    ]
+   },
+   {
+    "t": "Taxman"
+   },
+   {
+    "t": "Got to Get You into My Life"
+   },
+   {
+    "t": "Here, There and Everywhere"
+   },
+   {
+    "t": "Good Day Sunshine"
+   },
+   {
+    "t": "When I'm Sixty-Four",
+    "a": [
+     "When I'm 64"
+    ]
+   },
+   {
+    "t": "Magical Mystery Tour (song)",
+    "a": [
+     "Magical Mystery Tour"
+    ]
+   },
+   {
+    "t": "Lady Madonna"
+   },
+   {
+    "t": "Dear Prudence"
+   },
+   {
+    "t": "Golden Slumbers"
+   },
+   {
+    "t": "Octopus's Garden"
+   },
+   {
+    "t": "Maxwell's Silver Hammer"
+   },
+   {
+    "t": "I Saw Her Standing There"
+   },
+   {
+    "t": "And I Love Her"
+   },
+   {
+    "t": "Tomorrow Never Knows"
+   },
+   {
+    "t": "Rain (Beatles song)",
+    "a": [
+     "Rain"
+    ]
+   },
+   {
+    "t": "The Ballad of John and Yoko"
+   },
+   {
+    "t": "Don't Let Me Down (Beatles song)",
+    "a": [
+     "Don't Let Me Down"
+    ]
+   },
+   {
+    "t": "Ain't She Sweet"
+   },
+   {
+    "t": "Roll Over Beethoven"
+   },
+   {
+    "t": "Money (That's What I Want)",
+    "a": [
+     "Money"
+    ]
+   },
+   {
+    "t": "Happiness Is a Warm Gun"
+   },
+   {
+    "t": "I've Just Seen a Face"
+   },
+   {
+    "t": "You've Got to Hide Your Love Away"
+   },
+   {
+    "t": "Things We Said Today"
+   },
+   {
+    "t": "If I Fell"
+   },
+   {
+    "t": "Free as a Bird"
+   },
+   {
+    "t": "Now and Then (Beatles song)",
+    "a": [
+     "Now and Then"
+    ]
+   },
+   {
+    "t": "Real Love (Beatles song)",
+    "a": [
+     "Real Love"
+    ]
+   },
+   {
+    "t": "Birthday (Beatles song)",
+    "a": [
+     "Birthday"
+    ]
+   },
+   {
+    "t": "Julia (Beatles song)",
+    "a": [
+     "Julia"
+    ]
+   },
+   {
+    "t": "Mother Nature's Son"
+   },
+   {
+    "t": "Rocky Raccoon"
+   },
+   {
+    "t": "Piggies"
+   },
+   {
+    "t": "Savoy Truffle"
+   },
+   {
+    "t": "I Want You (She's So Heavy)",
+    "a": [
+     "I Want You"
+    ]
+   },
+   {
+    "t": "Because (Beatles song)",
+    "a": [
+     "Because"
+    ]
+   },
+   {
+    "t": "Her Majesty (song)",
+    "a": [
+     "Her Majesty"
+    ]
+   },
+   {
+    "t": "Two of Us (Beatles song)",
+    "a": [
+     "Two of Us"
+    ]
+   },
+   {
+    "t": "I've Got a Feeling"
+   },
+   {
+    "t": "Dig a Pony"
+   },
+   {
+    "t": "For No One"
+   },
+   {
+    "t": "Fixing a Hole"
+   },
+   {
+    "t": "Getting Better"
+   },
+   {
+    "t": "She's Leaving Home"
+   },
+   {
+    "t": "Within You Without You"
+   },
+   {
+    "t": "Lovely Rita"
+   },
+   {
+    "t": "Good Morning Good Morning"
+   },
+   {
+    "t": "Being for the Benefit of Mr. Kite!",
+    "a": [
+     "Mr. Kite"
+    ]
+   },
+   {
+    "t": "The Fool on the Hill"
+   },
+   {
+    "t": "Baby, You're a Rich Man"
+   },
+   {
+    "t": "Hey Bulldog"
+   },
+   {
+    "t": "All Together Now (Beatles song)",
+    "a": [
+     "All Together Now"
+    ]
+   },
+   {
+    "t": "Only a Northern Song"
+   },
+   {
+    "t": "It's All Too Much"
+   },
+   {
+    "t": "Glass Onion"
+   },
+   {
+    "t": "Martha My Dear"
+   },
+   {
+    "t": "I'm So Tired"
+   },
+   {
+    "t": "Honey Pie"
+   },
+   {
+    "t": "Cry Baby Cry"
+   },
+   {
+    "t": "Revolution 9"
+   },
+   {
+    "t": "Good Night (Beatles song)",
+    "a": [
+     "Good Night"
+    ]
+   },
+   {
+    "t": "Yer Blues"
+   },
+   {
+    "t": "Sexy Sadie"
+   },
+   {
+    "t": "Everybody's Got Something to Hide Except Me and My Monkey"
+   },
+   {
+    "t": "The Continuing Story of Bungalow Bill",
+    "a": [
+     "Bungalow Bill"
+    ]
+   },
+   {
+    "t": "Wild Honey Pie"
+   },
+   {
+    "t": "Long, Long, Long"
+   },
+   {
+    "t": "Why Don't We Do It in the Road?"
+   },
+   {
+    "t": "List of songs recorded by the Beatles",
+    "a": [
+     "I Will"
+    ],
+    "n": "I Will",
+    "w": 0.04
+   },
+   {
+    "t": "Sun King (song)",
+    "a": [
+     "Sun King"
+    ]
+   },
+   {
+    "t": "Mean Mr. Mustard"
+   },
+   {
+    "t": "Polythene Pam"
+   },
+   {
+    "t": "She Came In Through the Bathroom Window"
+   },
+   {
+    "t": "Carry That Weight"
+   },
+   {
+    "t": "The End (Beatles song)",
+    "a": [
+     "The End"
+    ]
+   },
+   {
+    "t": "You Never Give Me Your Money"
+   },
+   {
+    "t": "Oh! Darling",
+    "a": [
+     "Oh Darling"
+    ]
+   },
+   {
+    "t": "I Me Mine"
+   },
+   {
+    "t": "For You Blue"
+   },
+   {
+    "t": "One After 909"
+   },
+   {
+    "t": "Dig It (Beatles song)",
+    "a": [
+     "Dig It"
+    ]
+   },
+   {
+    "t": "Maggie Mae"
+   },
+   {
+    "t": "P.S. I Love You (Beatles song)",
+    "a": [
+     "P.S. I Love You"
+    ]
+   },
+   {
+    "t": "Do You Want to Know a Secret"
+   },
+   {
+    "t": "Boys (Shirelles song)",
+    "a": [
+     "Boys"
+    ]
+   },
+   {
+    "t": "Anna (Go to Him)",
+    "a": [
+     "Anna"
+    ]
+   },
+   {
+    "t": "Chains (Cookies song)",
+    "a": [
+     "Chains"
+    ]
+   },
+   {
+    "t": "Misery (Beatles song)",
+    "a": [
+     "Misery"
+    ]
+   },
+   {
+    "t": "There's a Place"
+   },
+   {
+    "t": "A Taste of Honey"
+   },
+   {
+    "t": "Baby It's You"
+   },
+   {
+    "t": "All I've Got to Do"
+   },
+   {
+    "t": "It Won't Be Long"
+   },
+   {
+    "t": "Till There Was You"
+   },
+   {
+    "t": "Please Mr. Postman"
+   },
+   {
+    "t": "List of songs recorded by the Beatles",
+    "a": [
+     "Hold Me Tight"
+    ],
+    "n": "Hold Me Tight",
+    "w": 0.037
+   },
+   {
+    "t": "Not a Second Time"
+   },
+   {
+    "t": "Devil in Her Heart"
+   },
+   {
+    "t": "List of songs recorded by the Beatles",
+    "a": [
+     "Little Child"
+    ],
+    "n": "Little Child",
+    "w": 0.035
+   },
+   {
+    "t": "I Wanna Be Your Man"
+   },
+   {
+    "t": "You Really Got a Hold on Me"
+   },
+   {
+    "t": "Tell Me Why (Beatles song)",
+    "a": [
+     "Tell Me Why"
+    ]
+   },
+   {
+    "t": "List of songs recorded by the Beatles",
+    "a": [
+     "I'll Be Back"
+    ],
+    "n": "I'll Be Back",
+    "w": 0.032
+   },
+   {
+    "t": "I'll Cry Instead"
+   },
+   {
+    "t": "Any Time at All"
+   },
+   {
+    "t": "When I Get Home (song)",
+    "a": [
+     "When I Get Home"
+    ]
+   },
+   {
+    "t": "You Can't Do That"
+   },
+   {
+    "t": "I Should Have Known Better"
+   },
+   {
+    "t": "I'm a Loser"
+   },
+   {
+    "t": "No Reply (song)",
+    "a": [
+     "No Reply"
+    ]
+   },
+   {
+    "t": "Baby's in Black"
+   },
+   {
+    "t": "List of songs recorded by the Beatles",
+    "a": [
+     "Rock and Roll Music"
+    ],
+    "n": "Rock and Roll Music",
+    "w": 0.03
+   },
+   {
+    "t": "I'll Follow the Sun"
+   },
+   {
+    "t": "Mr. Moonlight (song)",
+    "a": [
+     "Mr. Moonlight"
+    ]
+   },
+   {
+    "t": "Kansas City (Leiber and Stoller song)",
+    "a": [
+     "Kansas City"
+    ]
+   },
+   {
+    "t": "Words of Love"
+   },
+   {
+    "t": "Honey Don't"
+   },
+   {
+    "t": "Every Little Thing (Beatles song)",
+    "a": [
+     "Every Little Thing"
+    ]
+   },
+   {
+    "t": "I Don't Want to Spoil the Party"
+   },
+   {
+    "t": "What You're Doing"
+   },
+   {
+    "t": "Everybody's Trying to Be My Baby"
+   },
+   {
+    "t": "The Night Before (song)",
+    "a": [
+     "The Night Before"
+    ]
+   },
+   {
+    "t": "List of songs recorded by the Beatles",
+    "a": [
+     "Another Girl"
+    ],
+    "n": "Another Girl",
+    "w": 0.028
+   },
+   {
+    "t": "You're Going to Lose That Girl"
+   },
+   {
+    "t": "I Need You (Beatles song)",
+    "a": [
+     "I Need You"
+    ]
+   },
+   {
+    "t": "Act Naturally"
+   },
+   {
+    "t": "List of songs recorded by the Beatles",
+    "a": [
+     "It's Only Love"
+    ],
+    "n": "It's Only Love",
+    "w": 0.026
+   },
+   {
+    "t": "You Like Me Too Much"
+   },
+   {
+    "t": "Tell Me What You See"
+   },
+   {
+    "t": "Dizzy Miss Lizzy"
+   },
+   {
+    "t": "You Won't See Me"
+   },
+   {
+    "t": "Think for Yourself"
+   },
+   {
+    "t": "The Word (song)",
+    "a": [
+     "The Word"
+    ]
+   },
+   {
+    "t": "What Goes On (Beatles song)",
+    "a": [
+     "What Goes On"
+    ]
+   },
+   {
+    "t": "Wait (Beatles song)",
+    "a": [
+     "Wait"
+    ]
+   },
+   {
+    "t": "If I Needed Someone"
+   },
+   {
+    "t": "Run for Your Life (Beatles song)",
+    "a": [
+     "Run for Your Life"
+    ]
+   },
+   {
+    "t": "I'm Only Sleeping"
+   },
+   {
+    "t": "Love You To"
+   },
+   {
+    "t": "She Said She Said"
+   },
+   {
+    "t": "And Your Bird Can Sing"
+   },
+   {
+    "t": "Doctor Robert"
+   },
+   {
+    "t": "I Want to Tell You"
+   },
+   {
+    "t": "Old Brown Shoe"
+   },
+   {
+    "t": "I'm Down"
+   },
+   {
+    "t": "Yes It Is"
+   },
+   {
+    "t": "This Boy"
+   },
+   {
+    "t": "I Call Your Name"
+   },
+   {
+    "t": "Slow Down (Larry Williams song)",
+    "a": [
+     "Slow Down"
+    ]
+   },
+   {
+    "t": "List of songs recorded by the Beatles",
+    "a": [
+     "Matchbox"
+    ],
+    "n": "Matchbox",
+    "w": 0.024
+   },
+   {
+    "t": "Bad Boy (Larry Williams song)",
+    "a": [
+     "Bad Boy"
+    ]
+   },
+   {
+    "t": "She's a Woman"
+   },
+   {
+    "t": "Thank You Girl"
+   },
+   {
+    "t": "Komm, gib mir deine Hand"
+   },
+   {
+    "t": "Sie liebt dich"
+   },
+   {
+    "t": "You Know My Name (Look Up the Number)"
+   },
+   {
+    "t": "The Inner Light (song)",
+    "a": [
+     "The Inner Light"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dinosaurs-real",
+  "q": "Name a dinosaur",
+  "cat": "nature",
+  "level": 1,
+  "since": 13,
+  "items": [
+   {
+    "t": "Tyrannosaurus",
+    "a": [
+     "T. rex",
+     "T rex",
+     "T-rex",
+     "Tyrannosaurus rex",
+     "Trex"
+    ]
+   },
+   {
+    "t": "Triceratops"
+   },
+   {
+    "t": "Velociraptor",
+    "a": [
+     "Raptor"
+    ]
+   },
+   {
+    "t": "Stegosaurus"
+   },
+   {
+    "t": "Brachiosaurus"
+   },
+   {
+    "t": "Spinosaurus"
+   },
+   {
+    "t": "Diplodocus"
+   },
+   {
+    "t": "Ankylosaurus"
+   },
+   {
+    "t": "Brontosaurus"
+   },
+   {
+    "t": "Pterodactylus",
+    "a": [
+     "Pterodactyl"
+    ]
+   },
+   {
+    "t": "Allosaurus"
+   },
+   {
+    "t": "Parasaurolophus"
+   },
+   {
+    "t": "Iguanodon"
+   },
+   {
+    "t": "Apatosaurus"
+   },
+   {
+    "t": "Dilophosaurus"
+   },
+   {
+    "t": "Pachycephalosaurus"
+   },
+   {
+    "t": "Carnotaurus"
+   },
+   {
+    "t": "Gallimimus"
+   },
+   {
+    "t": "Giganotosaurus"
+   },
+   {
+    "t": "Argentinosaurus"
+   },
+   {
+    "t": "Compsognathus"
+   },
+   {
+    "t": "Deinonychus"
+   },
+   {
+    "t": "Archaeopteryx"
+   },
+   {
+    "t": "Utahraptor"
+   },
+   {
+    "t": "Baryonyx"
+   },
+   {
+    "t": "Therizinosaurus"
+   },
+   {
+    "t": "Microraptor"
+   },
+   {
+    "t": "Oviraptor"
+   },
+   {
+    "t": "Protoceratops"
+   },
+   {
+    "t": "Maiasaura"
+   },
+   {
+    "t": "Edmontosaurus"
+   },
+   {
+    "t": "Styracosaurus"
+   },
+   {
+    "t": "Megalosaurus"
+   },
+   {
+    "t": "Coelophysis"
+   },
+   {
+    "t": "Plateosaurus"
+   },
+   {
+    "t": "Herrerasaurus"
+   },
+   {
+    "t": "Eoraptor"
+   },
+   {
+    "t": "Albertosaurus"
+   },
+   {
+    "t": "Gorgosaurus"
+   },
+   {
+    "t": "Daspletosaurus"
+   },
+   {
+    "t": "Tarbosaurus"
+   },
+   {
+    "t": "Carcharodontosaurus"
+   },
+   {
+    "t": "Acrocanthosaurus"
+   },
+   {
+    "t": "Ceratosaurus"
+   },
+   {
+    "t": "Suchomimus"
+   },
+   {
+    "t": "Irritator"
+   },
+   {
+    "t": "Troodon"
+   },
+   {
+    "t": "Dromaeosaurus"
+   },
+   {
+    "t": "Struthiomimus"
+   },
+   {
+    "t": "Ornithomimus"
+   },
+   {
+    "t": "Corythosaurus"
+   },
+   {
+    "t": "Lambeosaurus"
+   },
+   {
+    "t": "Hadrosaurus"
+   },
+   {
+    "t": "Saurolophus"
+   },
+   {
+    "t": "Shantungosaurus"
+   },
+   {
+    "t": "Psittacosaurus"
+   },
+   {
+    "t": "Centrosaurus"
+   },
+   {
+    "t": "Chasmosaurus"
+   },
+   {
+    "t": "Pachyrhinosaurus"
+   },
+   {
+    "t": "Torosaurus"
+   },
+   {
+    "t": "Kentrosaurus"
+   },
+   {
+    "t": "Euoplocephalus"
+   },
+   {
+    "t": "Nodosaurus"
+   },
+   {
+    "t": "Sauropelta"
+   },
+   {
+    "t": "Minmi"
+   },
+   {
+    "t": "Camarasaurus"
+   },
+   {
+    "t": "Mamenchisaurus"
+   },
+   {
+    "t": "Patagotitan"
+   },
+   {
+    "t": "Dreadnoughtus"
+   },
+   {
+    "t": "Supersaurus"
+   },
+   {
+    "t": "Sauroposeidon"
+   },
+   {
+    "t": "Amargasaurus"
+   },
+   {
+    "t": "Nigersaurus"
+   },
+   {
+    "t": "Saltasaurus"
+   },
+   {
+    "t": "Titanosaurus"
+   },
+   {
+    "t": "Cryolophosaurus"
+   },
+   {
+    "t": "Monolophosaurus"
+   },
+   {
+    "t": "Guanlong"
+   },
+   {
+    "t": "Yutyrannus"
+   },
+   {
+    "t": "Sinosauropteryx"
+   },
+   {
+    "t": "Mononykus"
+   },
+   {
+    "t": "Deinocheirus"
+   },
+   {
+    "t": "Majungasaurus"
+   },
+   {
+    "t": "Abelisaurus"
+   },
+   {
+    "t": "Rugops"
+   },
+   {
+    "t": "Concavenator"
+   },
+   {
+    "t": "Austroraptor"
+   },
+   {
+    "t": "Pyroraptor"
+   },
+   {
+    "t": "Atrociraptor"
+   },
+   {
+    "t": "Ouranosaurus"
+   },
+   {
+    "t": "Muttaburrasaurus"
+   },
+   {
+    "t": "Leaellynasaura"
+   },
+   {
+    "t": "Australovenator"
+   },
+   {
+    "t": "Hypsilophodon"
+   },
+   {
+    "t": "Tenontosaurus"
+   },
+   {
+    "t": "Dryosaurus"
+   },
+   {
+    "t": "Thescelosaurus"
+   },
+   {
+    "t": "Heterodontosaurus"
+   },
+   {
+    "t": "Scelidosaurus"
+   },
+   {
+    "t": "Lesothosaurus"
+   },
+   {
+    "t": "Mussaurus"
+   },
+   {
+    "t": "Massospondylus"
+   },
+   {
+    "t": "Anchisaurus"
+   },
+   {
+    "t": "Lufengosaurus"
+   },
+   {
+    "t": "Stygimoloch"
+   },
+   {
+    "t": "Dracorex"
+   },
+   {
+    "t": "Zuniceratops"
+   },
+   {
+    "t": "Einiosaurus"
+   },
+   {
+    "t": "Kosmoceratops"
+   },
+   {
+    "t": "Nasutoceratops"
+   },
+   {
+    "t": "Sinoceratops"
+   },
+   {
+    "t": "Regaliceratops"
+   },
+   {
+    "t": "Borealopelta"
+   },
+   {
+    "t": "Dinosaur",
+    "a": [
+     "Zuul"
+    ],
+    "n": "Zuul",
+    "w": 0.051
+   },
+   {
+    "t": "Nothronychus"
+   },
+   {
+    "t": "Segnosaurus"
+   },
+   {
+    "t": "Alxasaurus"
+   },
+   {
+    "t": "Citipati"
+   },
+   {
+    "t": "Caudipteryx"
+   },
+   {
+    "t": "Gigantoraptor"
+   },
+   {
+    "t": "Anzu (dinosaur)",
+    "a": [
+     "Anzu"
+    ]
+   },
+   {
+    "t": "Halszkaraptor"
+   },
+   {
+    "t": "Rajasaurus"
+   },
+   {
+    "t": "Indosuchus"
+   },
+   {
+    "t": "Torvosaurus"
+   },
+   {
+    "t": "Sciurumimus"
+   },
+   {
+    "t": "Juravenator"
+   },
+   {
+    "t": "Anchiornis"
+   },
+   {
+    "t": "Yi qi",
+    "a": [
+     "Yi"
+    ]
+   },
+   {
+    "t": "Pteranodon",
+    "a": [
+     "Pterodactyl"
+    ]
+   },
+   {
+    "t": "Quetzalcoatlus"
+   },
+   {
+    "t": "Mosasaurus"
+   },
+   {
+    "t": "Plesiosaurus"
+   },
+   {
+    "t": "Dimetrodon"
+   }
+  ]
+ },
+ {
+  "id": "famous-paintings",
+  "q": "Name a famous painting",
+  "cat": "art",
+  "level": 1,
+  "since": 13,
+  "items": [
+   {
+    "t": "Mona Lisa",
+    "a": [
+     "La Gioconda",
+     "La Joconde"
+    ]
+   },
+   {
+    "t": "The Starry Night",
+    "a": [
+     "Starry Night"
+    ]
+   },
+   {
+    "t": "The Scream"
+   },
+   {
+    "t": "The Last Supper (Leonardo)",
+    "a": [
+     "The Last Supper",
+     "Last Supper"
+    ]
+   },
+   {
+    "t": "Girl with a Pearl Earring"
+   },
+   {
+    "t": "The Persistence of Memory",
+    "a": [
+     "Melting clocks"
+    ]
+   },
+   {
+    "t": "The Birth of Venus",
+    "a": [
+     "Birth of Venus"
+    ]
+   },
+   {
+    "t": "The Creation of Adam",
+    "a": [
+     "Creation of Adam"
+    ]
+   },
+   {
+    "t": "The Great Wave off Kanagawa",
+    "a": [
+     "The Great Wave"
+    ]
+   },
+   {
+    "t": "American Gothic"
+   },
+   {
+    "t": "The Night Watch"
+   },
+   {
+    "t": "Guernica (Picasso)",
+    "a": [
+     "Guernica"
+    ]
+   },
+   {
+    "t": "Sunflowers (Van Gogh series)",
+    "a": [
+     "Sunflowers",
+     "Van Gogh's Sunflowers"
+    ]
+   },
+   {
+    "t": "The Kiss (Klimt)",
+    "a": [
+     "The Kiss"
+    ]
+   },
+   {
+    "t": "Water Lilies (Monet series)",
+    "a": [
+     "Water Lilies",
+     "Monet's Water Lilies"
+    ]
+   },
+   {
+    "t": "Las Meninas"
+   },
+   {
+    "t": "Nighthawks (Hopper)",
+    "a": [
+     "Nighthawks"
+    ]
+   },
+   {
+    "t": "The Garden of Earthly Delights",
+    "a": [
+     "Garden of Earthly Delights"
+    ]
+   },
+   {
+    "t": "Liberty Leading the People"
+   },
+   {
+    "t": "Campbell's Soup Cans",
+    "a": [
+     "Campbell's Soup Cans",
+     "Soup Cans"
+    ]
+   },
+   {
+    "t": "Impression, Sunrise",
+    "a": [
+     "Impression Sunrise"
+    ]
+   },
+   {
+    "t": "The Arnolfini Portrait",
+    "a": [
+     "Arnolfini Portrait"
+    ]
+   },
+   {
+    "t": "The School of Athens",
+    "a": [
+     "School of Athens"
+    ]
+   },
+   {
+    "t": "Les Demoiselles d'Avignon"
+   },
+   {
+    "t": "A Sunday Afternoon on the Island of La Grande Jatte",
+    "a": [
+     "A Sunday on La Grande Jatte",
+     "La Grande Jatte"
+    ]
+   },
+   {
+    "t": "The Son of Man",
+    "a": [
+     "Son of Man"
+    ]
+   },
+   {
+    "t": "Whistler's Mother"
+   },
+   {
+    "t": "The Hay Wain",
+    "a": [
+     "Hay Wain"
+    ]
+   },
+   {
+    "t": "The Fighting Temeraire"
+   },
+   {
+    "t": "Wanderer above the Sea of Fog",
+    "a": [
+     "Wanderer Above the Sea of Fog"
+    ]
+   },
+   {
+    "t": "The Raft of the Medusa",
+    "a": [
+     "Raft of the Medusa"
+    ]
+   },
+   {
+    "t": "The Third of May 1808",
+    "a": [
+     "The Third of May"
+    ]
+   },
+   {
+    "t": "Saturn Devouring His Son"
+   },
+   {
+    "t": "The Swing (Fragonard)",
+    "a": [
+     "The Swing"
+    ]
+   },
+   {
+    "t": "Primavera (Botticelli)",
+    "a": [
+     "Primavera"
+    ]
+   },
+   {
+    "t": "Lady with an Ermine"
+   },
+   {
+    "t": "Salvator Mundi (Leonardo)",
+    "a": [
+     "Salvator Mundi"
+    ]
+   },
+   {
+    "t": "The Treachery of Images",
+    "a": [
+     "Ceci n'est pas une pipe",
+     "This is not a pipe"
+    ]
+   },
+   {
+    "t": "Christina's World"
+   },
+   {
+    "t": "The Two Fridas"
+   },
+   {
+    "t": "Self-Portrait with Thorn Necklace and Hummingbird"
+   },
+   {
+    "t": "Composition with Red, Blue and Yellow",
+    "a": [
+     "Composition II in Red, Blue, and Yellow"
+    ]
+   },
+   {
+    "t": "Black Square"
+   },
+   {
+    "t": "No. 5, 1948"
+   },
+   {
+    "t": "Marilyn Diptych"
+   },
+   {
+    "t": "Shot Marilyns"
+   },
+   {
+    "t": "Whaam!",
+    "a": [
+     "Whaam"
+    ]
+   },
+   {
+    "t": "Girl with Balloon",
+    "a": [
+     "Balloon Girl"
+    ]
+   },
+   {
+    "t": "The Gleaners"
+   },
+   {
+    "t": "Olympia (Manet)",
+    "a": [
+     "Olympia"
+    ]
+   },
+   {
+    "t": "Le Déjeuner sur l'herbe",
+    "a": [
+     "Luncheon on the Grass"
+    ]
+   },
+   {
+    "t": "Bal du moulin de la Galette"
+   },
+   {
+    "t": "The Card Players"
+   },
+   {
+    "t": "Café Terrace at Night"
+   },
+   {
+    "t": "Bedroom in Arles",
+    "a": [
+     "The Bedroom"
+    ]
+   },
+   {
+    "t": "The Potato Eaters"
+   },
+   {
+    "t": "Irises (painting)",
+    "a": [
+     "Irises"
+    ]
+   },
+   {
+    "t": "Wheatfield with Crows"
+   },
+   {
+    "t": "The Night Café"
+   },
+   {
+    "t": "Almond Blossoms"
+   },
+   {
+    "t": "Portrait of Dr. Gachet"
+   },
+   {
+    "t": "Painting",
+    "a": [
+     "Self-portrait with Bandaged Ear"
+    ],
+    "n": "Self-portrait with Bandaged Ear",
+    "w": 0.28
+   },
+   {
+    "t": "The Ambassadors (Holbein)",
+    "a": [
+     "The Ambassadors"
+    ]
+   },
+   {
+    "t": "The Tower of Babel (Bruegel)",
+    "a": [
+     "The Tower of Babel"
+    ]
+   },
+   {
+    "t": "Netherlandish Proverbs"
+   },
+   {
+    "t": "Hunters in the Snow"
+   },
+   {
+    "t": "The Kiss (Hayez)"
+   },
+   {
+    "t": "Ophelia (painting)",
+    "a": [
+     "Ophelia"
+    ]
+   },
+   {
+    "t": "The Lady of Shalott (painting)",
+    "a": [
+     "The Lady of Shalott"
+    ]
+   },
+   {
+    "t": "The Blue Boy"
+   },
+   {
+    "t": "Washington Crossing the Delaware"
+   },
+   {
+    "t": "The Death of Marat",
+    "a": [
+     "Death of Marat"
+    ]
+   },
+   {
+    "t": "Napoleon Crossing the Alps"
+   },
+   {
+    "t": "Judith Slaying Holofernes (Artemisia Gentileschi, Naples)",
+    "a": [
+     "Judith Slaying Holofernes"
+    ]
+   },
+   {
+    "t": "The Calling of Saint Matthew"
+   },
+   {
+    "t": "Painting",
+    "a": [
+     "The Sistine Madonna",
+     "Sistine Madonna"
+    ],
+    "n": "The Sistine Madonna",
+    "w": 0.26
+   },
+   {
+    "t": "Sistine Chapel ceiling"
+   },
+   {
+    "t": "The Anatomy Lesson of Dr. Nicolaes Tulp",
+    "a": [
+     "The Anatomy Lesson"
+    ]
+   },
+   {
+    "t": "The Milkmaid (Vermeer)",
+    "a": [
+     "The Milkmaid"
+    ]
+   },
+   {
+    "t": "View of Delft"
+   },
+   {
+    "t": "Dance (Matisse)",
+    "a": [
+     "The Dance",
+     "Dance"
+    ]
+   },
+   {
+    "t": "Painting",
+    "a": [
+     "The Snail"
+    ],
+    "n": "The Snail",
+    "w": 0.25
+   },
+   {
+    "t": "The Old Guitarist"
+   },
+   {
+    "t": "Weeping Woman",
+    "a": [
+     "The Weeping Woman"
+    ]
+   },
+   {
+    "t": "Painting",
+    "a": [
+     "Boy with a Pipe"
+    ],
+    "n": "Boy with a Pipe",
+    "w": 0.23
+   },
+   {
+    "t": "Dogs Playing Poker"
+   },
+   {
+    "t": "The Isle of the Dead (painting)",
+    "a": [
+     "Isle of the Dead"
+    ]
+   },
+   {
+    "t": "The Nightmare"
+   },
+   {
+    "t": "Flaming June"
+   },
+   {
+    "t": "Ivan the Terrible and His Son Ivan"
+   },
+   {
+    "t": "Barge Haulers on the Volga"
+   },
+   {
+    "t": "Bathers at Asnières"
+   },
+   {
+    "t": "Painting",
+    "a": [
+     "Madame X"
+    ],
+    "n": "Madame X",
+    "w": 0.21
+   },
+   {
+    "t": "Portrait of Adele Bloch-Bauer I",
+    "a": [
+     "Woman in Gold"
+    ]
+   },
+   {
+    "t": "The Sleeping Gypsy"
+   },
+   {
+    "t": "Painting",
+    "a": [
+     "Tower of Blue Horses"
+    ],
+    "n": "Tower of Blue Horses",
+    "w": 0.2
+   },
+   {
+    "t": "The Lovers (Magritte)",
+    "a": [
+     "The Lovers"
+    ]
+   },
+   {
+    "t": "Golconda (painting)",
+    "a": [
+     "Golconda"
+    ]
+   },
+   {
+    "t": "Painting",
+    "a": [
+     "Lavender Mist",
+     "Number 1"
+    ],
+    "n": "Lavender Mist",
+    "w": 0.18
+   },
+   {
+    "t": "Blue Poles"
+   },
+   {
+    "t": "Vir Heroicus Sublimis"
+   },
+   {
+    "t": "Flag (painting)",
+    "a": [
+     "Flag"
+    ]
+   },
+   {
+    "t": "Nude Descending a Staircase, No. 2",
+    "a": [
+     "Nude Descending a Staircase"
+    ]
+   },
+   {
+    "t": "Broadway Boogie Woogie"
+   },
+   {
+    "t": "The Elephants"
+   },
+   {
+    "t": "Swans Reflecting Elephants"
+   },
+   {
+    "t": "Painting",
+    "a": [
+     "Gala Contemplating the Mediterranean Sea"
+    ],
+    "n": "Gala Contemplating the Mediterranean Sea",
+    "w": 0.17
+   },
+   {
+    "t": "The Disintegration of the Persistence of Memory"
+   },
+   {
+    "t": "Bacchus (Caravaggio)",
+    "a": [
+     "Bacchus"
+    ]
+   },
+   {
+    "t": "Medusa (Caravaggio)",
+    "a": [
+     "Medusa"
+    ]
+   },
+   {
+    "t": "Venus of Urbino"
+   },
+   {
+    "t": "Sleeping Venus"
+   }
+  ]
+ },
+ {
+  "id": "dance-crazes",
+  "q": "Name a dance craze, like the Macarena",
+  "cat": "music",
+  "level": 1,
+  "since": 13,
+  "items": [
+   {
+    "t": "Macarena (song)",
+    "a": [
+     "Macarena",
+     "The Macarena"
+    ]
+   },
+   {
+    "t": "Floss (dance)",
+    "a": [
+     "Floss",
+     "Flossing",
+     "The Floss"
+    ]
+   },
+   {
+    "t": "Gangnam Style",
+    "a": [
+     "Gangnam",
+     "Gangnam Style dance"
+    ]
+   },
+   {
+    "t": "Moonwalk (dance)",
+    "a": [
+     "Moonwalk",
+     "The Moonwalk"
+    ]
+   },
+   {
+    "t": "The Twist (song)",
+    "a": [
+     "The Twist",
+     "Twist"
+    ]
+   },
+   {
+    "t": "Dab (dance)",
+    "a": [
+     "Dab",
+     "Dabbing",
+     "The Dab"
+    ]
+   },
+   {
+    "t": "Cha Cha Slide",
+    "a": [
+     "Cha-Cha Slide"
+    ]
+   },
+   {
+    "t": "Cupid Shuffle"
+   },
+   {
+    "t": "Electric Slide",
+    "a": [
+     "The Electric Slide"
+    ]
+   },
+   {
+    "t": "Y.M.C.A. (song)",
+    "a": [
+     "YMCA",
+     "Y.M.C.A."
+    ]
+   },
+   {
+    "t": "Harlem Shake (meme)",
+    "a": [
+     "Harlem Shake"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Nae Nae",
+     "Whip/Nae Nae",
+     "Whip",
+     "Watch Me (Whip/Nae Nae)"
+    ],
+    "n": "Nae Nae",
+    "w": 1.1
+   },
+   {
+    "t": "Hustle (dance)",
+    "a": [
+     "The Hustle",
+     "Hustle"
+    ]
+   },
+   {
+    "t": "Hand jive",
+    "a": [
+     "Hand Jive"
+    ]
+   },
+   {
+    "t": "The Loco-Motion",
+    "a": [
+     "The Locomotion",
+     "The Loco-Motion",
+     "Loco-Motion"
+    ],
+    "n": "The Locomotion",
+    "w": 0.49
+   },
+   {
+    "t": "Chicken Dance",
+    "a": [
+     "The Chicken Dance",
+     "Birdie Song",
+     "The Birdie Song"
+    ]
+   },
+   {
+    "t": "Hokey cokey",
+    "a": [
+     "Hokey Pokey",
+     "Hokey Cokey",
+     "The Hokey Pokey"
+    ]
+   },
+   {
+    "t": "Conga line",
+    "a": [
+     "Conga",
+     "The Conga"
+    ]
+   },
+   {
+    "t": "Limbo (dance)",
+    "a": [
+     "Limbo"
+    ]
+   },
+   {
+    "t": "Time Warp (song)",
+    "a": [
+     "Time Warp",
+     "The Time Warp"
+    ]
+   },
+   {
+    "t": "Saturday Night (Whigfield song)",
+    "a": [
+     "Saturday Night dance"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Crank That",
+     "Superman",
+     "Crank That Soulja Boy",
+     "Soulja Boy dance"
+    ],
+    "n": "Crank That",
+    "w": 0.91
+   },
+   {
+    "t": "Single Ladies (Put a Ring on It)",
+    "a": [
+     "Single Ladies"
+    ]
+   },
+   {
+    "t": "Thriller (song)",
+    "a": [
+     "Thriller",
+     "Thriller dance"
+    ]
+   },
+   {
+    "t": "Vogue (dance)",
+    "a": [
+     "Voguing",
+     "Vogue"
+    ]
+   },
+   {
+    "t": "Charleston (dance)",
+    "a": [
+     "Charleston",
+     "The Charleston"
+    ]
+   },
+   {
+    "t": "Lindy Hop"
+   },
+   {
+    "t": "Jitterbug"
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Mashed potato",
+     "Mashed Potato",
+     "The Mashed Potato"
+    ],
+    "n": "Mashed potato",
+    "w": 0.85
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "The Swim"
+    ],
+    "n": "The Swim",
+    "w": 0.79
+   },
+   {
+    "t": "Watusi (dance)",
+    "a": [
+     "The Watusi",
+     "Watusi"
+    ],
+    "n": "The Watusi",
+    "w": 1.1
+   },
+   {
+    "t": "Bus Stop (dance)",
+    "a": [
+     "Bus Stop"
+    ]
+   },
+   {
+    "t": "Running man (dance)",
+    "a": [
+     "Running Man",
+     "The Running Man"
+    ]
+   },
+   {
+    "t": "Robot (dance)",
+    "a": [
+     "The Robot",
+     "Robot"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Worm",
+     "The Worm"
+    ],
+    "n": "Worm",
+    "w": 0.68
+   },
+   {
+    "t": "Melbourne Shuffle"
+   },
+   {
+    "t": "Cabbage Patch (dance)",
+    "a": [
+     "Cabbage Patch"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Roger Rabbit"
+    ],
+    "n": "Roger Rabbit",
+    "w": 0.63
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Humpty dance",
+     "Humpty Dance",
+     "The Humpty Dance"
+    ],
+    "n": "Humpty dance",
+    "w": 0.59
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Tootsie Roll"
+    ],
+    "n": "Tootsie Roll",
+    "w": 0.55
+   },
+   {
+    "t": "Achy Breaky Heart",
+    "a": [
+     "Achy Breaky"
+    ]
+   },
+   {
+    "t": "Lambada"
+   },
+   {
+    "t": "Ketchup Song",
+    "a": [
+     "The Ketchup Song",
+     "Aserejé",
+     "Asereje"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Hammer dance",
+     "Hammer Time",
+     "U Can't Touch This"
+    ],
+    "n": "Hammer dance",
+    "w": 0.51
+   },
+   {
+    "t": "Stanky Legg",
+    "a": [
+     "Stanky Leg"
+    ]
+   },
+   {
+    "t": "Dougie",
+    "a": [
+     "The Dougie",
+     "Teach Me How to Dougie"
+    ]
+   },
+   {
+    "t": "Wobble (song)",
+    "a": [
+     "Wobble",
+     "The Wobble"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Shmoney dance",
+     "Shmoney"
+    ],
+    "n": "Shmoney dance",
+    "w": 0.47
+   },
+   {
+    "t": "Hit the Quan"
+   },
+   {
+    "t": "Milly Rock"
+   },
+   {
+    "t": "Fortnite",
+    "a": [
+     "Orange Justice"
+    ],
+    "n": "Orange Justice",
+    "w": 0.027
+   },
+   {
+    "t": "Fortnite",
+    "a": [
+     "Default dance",
+     "Default Dance"
+    ],
+    "n": "Default dance",
+    "w": 0.025
+   },
+   {
+    "t": "Renegade (dance)",
+    "a": [
+     "Renegade"
+    ]
+   },
+   {
+    "t": "Savage (Megan Thee Stallion song)",
+    "a": [
+     "Savage dance"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Shoot",
+     "The Shoot",
+     "Shoot dance"
+    ],
+    "n": "Shoot",
+    "w": 0.38
+   },
+   {
+    "t": "Planking (fad)",
+    "a": [
+     "Planking"
+    ]
+   },
+   {
+    "t": "Mannequin Challenge"
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Gwara gwara"
+    ],
+    "n": "Gwara gwara",
+    "w": 0.36
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Kiki challenge",
+     "In My Feelings",
+     "Kiki Challenge"
+    ],
+    "n": "Kiki challenge",
+    "w": 0.33
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Jerusalema"
+    ],
+    "n": "Jerusalema",
+    "w": 0.31
+   },
+   {
+    "t": "Cotton Eye Joe"
+   },
+   {
+    "t": "Boot Scootin' Boogie"
+   },
+   {
+    "t": "Mexican Hat Dance"
+   },
+   {
+    "t": "Pata Pata"
+   },
+   {
+    "t": "Agadoo"
+   },
+   {
+    "t": "Lambeth Walk"
+   },
+   {
+    "t": "The Hucklebuck",
+    "a": [
+     "Hucklebuck"
+    ]
+   },
+   {
+    "t": "Madison (dance)",
+    "a": [
+     "The Madison"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Stroll",
+     "The Stroll"
+    ],
+    "n": "Stroll",
+    "w": 0.29
+   },
+   {
+    "t": "Pony (dance)",
+    "a": [
+     "The Pony"
+    ]
+   },
+   {
+    "t": "Frug"
+   },
+   {
+    "t": "Monkey (dance)",
+    "a": [
+     "The Monkey"
+    ]
+   },
+   {
+    "t": "Bump (dance)",
+    "a": [
+     "The Bump"
+    ]
+   },
+   {
+    "t": "Funky Chicken",
+    "a": [
+     "The Funky Chicken"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Smurf",
+     "The Smurf"
+    ],
+    "n": "Smurf",
+    "w": 0.27
+   },
+   {
+    "t": "Baby Shark",
+    "a": [
+     "Baby Shark dance"
+    ]
+   },
+   {
+    "t": "Twerking",
+    "a": [
+     "Twerk"
+    ]
+   },
+   {
+    "t": "Fad",
+    "a": [
+     "Shuffle",
+     "Shuffling"
+    ],
+    "n": "Shuffle",
+    "w": 0.25
+   },
+   {
+    "t": "Tecktonik"
+   },
+   {
+    "t": "Jerkin'"
+   },
+   {
+    "t": "Krumping",
+    "a": [
+     "Krump"
+    ]
+   },
+   {
+    "t": "Tutting"
+   },
+   {
+    "t": "Breakdancing",
+    "a": [
+     "Breakdance",
+     "Breaking"
+    ]
+   },
+   {
+    "t": "Dancing Baby"
+   },
+   {
+    "t": "Party Rock Anthem",
+    "a": [
+     "Shuffling"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "despicable-me-chars",
+  "q": "Name a character from Despicable Me",
+  "cat": "film",
+  "level": 1,
+  "since": 13,
+  "items": [
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Minions",
+     "Minion",
+     "A Minion",
+     "The Minions"
+    ]
+   },
+   {
+    "t": "Gru",
+    "a": [
+     "Felonious Gru"
+    ]
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Kevin"
+    ],
+    "n": "Kevin",
+    "w": 0.25
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Stuart"
+    ],
+    "n": "Stuart",
+    "w": 0.23
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Bob"
+    ],
+    "n": "Bob",
+    "w": 0.22
+   },
+   {
+    "t": "Despicable Me",
+    "a": [
+     "Agnes"
+    ],
+    "n": "Agnes",
+    "w": 0.062
+   },
+   {
+    "t": "Despicable Me",
+    "a": [
+     "Margo"
+    ],
+    "n": "Margo",
+    "w": 0.058
+   },
+   {
+    "t": "Despicable Me",
+    "a": [
+     "Edith"
+    ],
+    "n": "Edith",
+    "w": 0.054
+   },
+   {
+    "t": "Despicable Me",
+    "a": [
+     "Dr. Nefario",
+     "Nefario",
+     "Doctor Nefario"
+    ],
+    "n": "Dr. Nefario",
+    "w": 0.05
+   },
+   {
+    "t": "Despicable Me",
+    "a": [
+     "Vector",
+     "Victor Perkins"
+    ],
+    "n": "Vector",
+    "w": 0.046
+   },
+   {
+    "t": "Despicable Me 2",
+    "a": [
+     "Lucy Wilde",
+     "Lucy"
+    ],
+    "n": "Lucy Wilde",
+    "w": 0.13
+   },
+   {
+    "t": "Despicable Me 2",
+    "a": [
+     "El Macho",
+     "Eduardo Pérez",
+     "Eduardo"
+    ],
+    "n": "El Macho",
+    "w": 0.12
+   },
+   {
+    "t": "Despicable Me 3",
+    "a": [
+     "Dru"
+    ],
+    "n": "Dru",
+    "w": 0.12
+   },
+   {
+    "t": "Despicable Me 3",
+    "a": [
+     "Balthazar Bratt",
+     "Bratt"
+    ],
+    "n": "Balthazar Bratt",
+    "w": 0.11
+   },
+   {
+    "t": "Minions (film)",
+    "a": [
+     "Scarlet Overkill",
+     "Scarlet"
+    ],
+    "n": "Scarlet Overkill",
+    "w": 0.053
+   },
+   {
+    "t": "Minions (film)",
+    "a": [
+     "Herb Overkill",
+     "Herb"
+    ],
+    "n": "Herb Overkill",
+    "w": 0.049
+   },
+   {
+    "t": "Despicable Me",
+    "a": [
+     "Kyle"
+    ],
+    "n": "Kyle",
+    "w": 0.028
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Dave"
+    ],
+    "n": "Dave",
+    "w": 0.084
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Jerry"
+    ],
+    "n": "Jerry",
+    "w": 0.078
+   },
+   {
+    "t": "Minions: The Rise of Gru",
+    "a": [
+     "Otto"
+    ],
+    "n": "Otto",
+    "w": 0.047
+   },
+   {
+    "t": "Minions: The Rise of Gru",
+    "a": [
+     "Wild Knuckles"
+    ],
+    "n": "Wild Knuckles",
+    "w": 0.044
+   },
+   {
+    "t": "Minions: The Rise of Gru",
+    "a": [
+     "Belle Bottom"
+    ],
+    "n": "Belle Bottom",
+    "w": 0.041
+   },
+   {
+    "t": "Minions: The Rise of Gru",
+    "a": [
+     "Vicious 6",
+     "The Vicious 6",
+     "Vicious Six"
+    ],
+    "n": "Vicious 6",
+    "w": 0.038
+   },
+   {
+    "t": "Minions: The Rise of Gru",
+    "a": [
+     "Master Chow"
+    ],
+    "n": "Master Chow",
+    "w": 0.035
+   },
+   {
+    "t": "Despicable Me",
+    "a": [
+     "Marlena Gru",
+     "Gru's mom",
+     "Gru's mother",
+     "Marlena"
+    ],
+    "n": "Marlena Gru",
+    "w": 0.016
+   },
+   {
+    "t": "Despicable Me",
+    "a": [
+     "Mr. Perkins"
+    ],
+    "n": "Mr. Perkins",
+    "w": 0.015
+   },
+   {
+    "t": "Despicable Me",
+    "a": [
+     "Miss Hattie"
+    ],
+    "n": "Miss Hattie",
+    "w": 0.013
+   },
+   {
+    "t": "Despicable Me 2",
+    "a": [
+     "Silas Ramsbottom"
+    ],
+    "n": "Silas Ramsbottom",
+    "w": 0.037
+   },
+   {
+    "t": "Despicable Me 2",
+    "a": [
+     "Antonio Pérez",
+     "Antonio"
+    ],
+    "n": "Antonio Pérez",
+    "w": 0.034
+   },
+   {
+    "t": "Despicable Me 4",
+    "a": [
+     "Maxime Le Mal",
+     "Maxime"
+    ],
+    "n": "Maxime Le Mal",
+    "w": 0.021
+   },
+   {
+    "t": "Despicable Me 4",
+    "a": [
+     "Valentina"
+    ],
+    "n": "Valentina",
+    "w": 0.02
+   },
+   {
+    "t": "Despicable Me 4",
+    "a": [
+     "Gru Jr.",
+     "Gru Junior"
+    ],
+    "n": "Gru Jr.",
+    "w": 0.018
+   },
+   {
+    "t": "Despicable Me 4",
+    "a": [
+     "Mega Minions",
+     "Mega Minion"
+    ],
+    "n": "Mega Minions",
+    "w": 0.017
+   },
+   {
+    "t": "Despicable Me 4",
+    "a": [
+     "Poppy Prescott",
+     "Poppy"
+    ],
+    "n": "Poppy Prescott",
+    "w": 0.016
+   },
+   {
+    "t": "Minions: The Rise of Gru",
+    "a": [
+     "Jean Clawed"
+    ],
+    "n": "Jean Clawed",
+    "w": 0.016
+   },
+   {
+    "t": "Minions: The Rise of Gru",
+    "a": [
+     "Svengeance"
+    ],
+    "n": "Svengeance",
+    "w": 0.015
+   },
+   {
+    "t": "Minions: The Rise of Gru",
+    "a": [
+     "Stronghold"
+    ],
+    "n": "Stronghold",
+    "w": 0.014
+   },
+   {
+    "t": "Minions: The Rise of Gru",
+    "a": [
+     "Nunchuck"
+    ],
+    "n": "Nunchuck",
+    "w": 0.013
+   },
+   {
+    "t": "Despicable Me 3",
+    "a": [
+     "Fritz"
+    ],
+    "n": "Fritz",
+    "w": 0.018
+   },
+   {
+    "t": "Despicable Me 3",
+    "a": [
+     "Mel"
+    ],
+    "n": "Mel",
+    "w": 0.017
+   },
+   {
+    "t": "Despicable Me 3",
+    "a": [
+     "Clive"
+    ],
+    "n": "Clive",
+    "w": 0.016
+   },
+   {
+    "t": "Despicable Me 2",
+    "a": [
+     "Purple Minions",
+     "Evil Minions",
+     "Purple Minion"
+    ],
+    "n": "Purple Minions",
+    "w": 0.013
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Tim"
+    ],
+    "n": "Tim",
+    "w": 0.014
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Carl"
+    ],
+    "n": "Carl",
+    "w": 0.013
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Phil"
+    ],
+    "n": "Phil",
+    "w": 0.012
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Mark"
+    ],
+    "n": "Mark",
+    "w": 0.011
+   },
+   {
+    "t": "Minions (Despicable Me)",
+    "a": [
+     "Norbert"
+    ],
+    "n": "Norbert",
+    "w": 0.01
+   },
+   {
+    "t": "Minions (film)",
+    "a": [
+     "Walter Nelson"
+    ],
+    "n": "Walter Nelson",
+    "w": 0.0048
+   },
+   {
+    "t": "Minions (film)",
+    "a": [
+     "Madge Nelson"
+    ],
+    "n": "Madge Nelson",
+    "w": 0.0045
+   }
+  ]
+ },
+ {
+  "id": "social-media-apps",
+  "q": "Name a social media app or website",
+  "cat": "tech",
+  "level": 1,
+  "since": 13,
+  "items": [
+   {
+    "t": "TikTok"
+   },
+   {
+    "t": "Instagram",
+    "a": [
+     "Insta",
+     "IG"
+    ]
+   },
+   {
+    "t": "Facebook",
+    "a": [
+     "FB"
+    ]
+   },
+   {
+    "t": "YouTube"
+   },
+   {
+    "t": "Twitter",
+    "a": [
+     "X",
+     "X (Twitter)"
+    ]
+   },
+   {
+    "t": "Snapchat",
+    "a": [
+     "Snap"
+    ]
+   },
+   {
+    "t": "WhatsApp"
+   },
+   {
+    "t": "Pinterest"
+   },
+   {
+    "t": "Reddit"
+   },
+   {
+    "t": "LinkedIn"
+   },
+   {
+    "t": "Discord"
+   },
+   {
+    "t": "Tumblr"
+   },
+   {
+    "t": "Threads (social network)",
+    "a": [
+     "Threads"
+    ]
+   },
+   {
+    "t": "Twitch (service)",
+    "a": [
+     "Twitch"
+    ]
+   },
+   {
+    "t": "Telegram (software)",
+    "a": [
+     "Telegram"
+    ]
+   },
+   {
+    "t": "Bluesky"
+   },
+   {
+    "t": "Myspace",
+    "a": [
+     "MySpace"
+    ]
+   },
+   {
+    "t": "BeReal"
+   },
+   {
+    "t": "WeChat"
+   },
+   {
+    "t": "Vine (service)",
+    "a": [
+     "Vine"
+    ]
+   },
+   {
+    "t": "Messenger (software)",
+    "a": [
+     "Messenger",
+     "Facebook Messenger"
+    ]
+   },
+   {
+    "t": "Quora"
+   },
+   {
+    "t": "Clubhouse (app)",
+    "a": [
+     "Clubhouse"
+    ]
+   },
+   {
+    "t": "Weibo",
+    "a": [
+     "Sina Weibo"
+    ]
+   },
+   {
+    "t": "Mastodon (social network)",
+    "a": [
+     "Mastodon"
+    ]
+   },
+   {
+    "t": "Douyin"
+   },
+   {
+    "t": "Kik Messenger",
+    "a": [
+     "Kik"
+    ]
+   },
+   {
+    "t": "Bebo"
+   },
+   {
+    "t": "Friendster"
+   },
+   {
+    "t": "Google+",
+    "a": [
+     "Google Plus"
+    ]
+   },
+   {
+    "t": "Periscope (service)",
+    "a": [
+     "Periscope"
+    ]
+   },
+   {
+    "t": "Musical.ly"
+   },
+   {
+    "t": "Flickr"
+   },
+   {
+    "t": "Tinder (app)",
+    "a": [
+     "Tinder"
+    ]
+   },
+   {
+    "t": "Bumble"
+   },
+   {
+    "t": "Hinge (app)",
+    "a": [
+     "Hinge"
+    ]
+   },
+   {
+    "t": "Signal (software)",
+    "a": [
+     "Signal"
+    ]
+   },
+   {
+    "t": "Viber"
+   },
+   {
+    "t": "Line (software)",
+    "a": [
+     "Line",
+     "LINE"
+    ]
+   },
+   {
+    "t": "VK (service)",
+    "a": [
+     "VK",
+     "VKontakte"
+    ]
+   },
+   {
+    "t": "Truth Social"
+   },
+   {
+    "t": "Parler"
+   },
+   {
+    "t": "Gab (social network)",
+    "a": [
+     "Gab"
+    ]
+   },
+   {
+    "t": "Rumble (company)",
+    "a": [
+     "Rumble"
+    ]
+   },
+   {
+    "t": "Kick (service)",
+    "a": [
+     "Kick"
+    ]
+   },
+   {
+    "t": "Substack"
+   },
+   {
+    "t": "Medium (website)",
+    "a": [
+     "Medium"
+    ]
+   },
+   {
+    "t": "Goodreads"
+   },
+   {
+    "t": "Letterboxd"
+   },
+   {
+    "t": "Strava"
+   },
+   {
+    "t": "Nextdoor"
+   },
+   {
+    "t": "Yik Yak"
+   },
+   {
+    "t": "Ask.fm",
+    "a": [
+     "ASKfm"
+    ]
+   },
+   {
+    "t": "Habbo"
+   },
+   {
+    "t": "Club Penguin"
+   },
+   {
+    "t": "Orkut"
+   },
+   {
+    "t": "Xanga"
+   },
+   {
+    "t": "LiveJournal"
+   },
+   {
+    "t": "DeviantArt"
+   },
+   {
+    "t": "Behance"
+   },
+   {
+    "t": "Dribbble"
+   },
+   {
+    "t": "Vimeo"
+   },
+   {
+    "t": "Dailymotion"
+   },
+   {
+    "t": "Lemon8"
+   },
+   {
+    "t": "Triller (app)",
+    "a": [
+     "Triller"
+    ]
+   },
+   {
+    "t": "Likee"
+   },
+   {
+    "t": "Kuaishou"
+   },
+   {
+    "t": "Xiaohongshu",
+    "a": [
+     "RedNote",
+     "Little Red Book"
+    ]
+   },
+   {
+    "t": "QQ",
+    "a": [
+     "Tencent QQ"
+    ]
+   },
+   {
+    "t": "KakaoTalk",
+    "a": [
+     "Kakao"
+    ]
+   },
+   {
+    "t": "Bilibili"
+   },
+   {
+    "t": "Niconico"
+   },
+   {
+    "t": "Mixi"
+   },
+   {
+    "t": "Imgur"
+   },
+   {
+    "t": "9GAG"
+   },
+   {
+    "t": "4chan"
+   },
+   {
+    "t": "Skype"
+   },
+   {
+    "t": "FaceTime"
+   },
+   {
+    "t": "Social media",
+    "a": [
+     "iMessage"
+    ],
+    "n": "iMessage",
+    "w": 0.079
+   },
+   {
+    "t": "Google Hangouts"
+   },
+   {
+    "t": "Yahoo! Answers"
+   },
+   {
+    "t": "Digg"
+   },
+   {
+    "t": "StumbleUpon"
+   },
+   {
+    "t": "Houseparty (app)",
+    "a": [
+     "Houseparty"
+    ]
+   },
+   {
+    "t": "Patreon"
+   },
+   {
+    "t": "Poparazzi"
+   },
+   {
+    "t": "Social media",
+    "a": [
+     "Locket"
+    ],
+    "n": "Locket",
+    "w": 0.074
+   },
+   {
+    "t": "Yubo"
+   },
+   {
+    "t": "Wattpad"
+   },
+   {
+    "t": "Ravelry"
+   },
+   {
+    "t": "Untappd"
+   },
+   {
+    "t": "Foursquare"
+   },
+   {
+    "t": "Path (social network)",
+    "a": [
+     "Path"
+    ]
+   },
+   {
+    "t": "Hi5"
+   },
+   {
+    "t": "Tagged (website)",
+    "a": [
+     "Tagged"
+    ]
+   },
+   {
+    "t": "Classmates.com"
+   },
+   {
+    "t": "Friends Reunited"
+   }
+  ]
+ },
+ {
+  "id": "landmarks",
+  "q": "Name a famous landmark",
+  "cat": "places",
+  "level": 1,
+  "since": 13,
+  "items": [
+   {
+    "t": "Eiffel Tower"
+   },
+   {
+    "t": "Statue of Liberty"
+   },
+   {
+    "t": "Great Wall of China",
+    "a": [
+     "The Great Wall"
+    ]
+   },
+   {
+    "t": "Taj Mahal"
+   },
+   {
+    "t": "Big Ben",
+    "a": [
+     "Elizabeth Tower"
+    ]
+   },
+   {
+    "t": "Colosseum",
+    "a": [
+     "The Colosseum",
+     "Coliseum"
+    ]
+   },
+   {
+    "t": "Great Pyramid of Giza",
+    "a": [
+     "Pyramids",
+     "Pyramids of Giza",
+     "Pyramid of Giza",
+     "The Pyramids"
+    ]
+   },
+   {
+    "t": "Machu Picchu"
+   },
+   {
+    "t": "Stonehenge"
+   },
+   {
+    "t": "Christ the Redeemer (statue)",
+    "a": [
+     "Christ the Redeemer"
+    ]
+   },
+   {
+    "t": "Sydney Opera House"
+   },
+   {
+    "t": "Golden Gate Bridge"
+   },
+   {
+    "t": "Leaning Tower of Pisa",
+    "a": [
+     "Tower of Pisa"
+    ]
+   },
+   {
+    "t": "Mount Rushmore"
+   },
+   {
+    "t": "Empire State Building"
+   },
+   {
+    "t": "Burj Khalifa"
+   },
+   {
+    "t": "Petra"
+   },
+   {
+    "t": "Acropolis of Athens",
+    "a": [
+     "Acropolis"
+    ]
+   },
+   {
+    "t": "Parthenon"
+   },
+   {
+    "t": "Tower Bridge"
+   },
+   {
+    "t": "Tower of London"
+   },
+   {
+    "t": "Buckingham Palace"
+   },
+   {
+    "t": "London Eye"
+   },
+   {
+    "t": "Arc de Triomphe"
+   },
+   {
+    "t": "Notre-Dame de Paris",
+    "a": [
+     "Notre Dame",
+     "Notre-Dame"
+    ]
+   },
+   {
+    "t": "Louvre",
+    "a": [
+     "The Louvre"
+    ]
+   },
+   {
+    "t": "Sagrada Família",
+    "a": [
+     "Sagrada Familia"
+    ]
+   },
+   {
+    "t": "Kremlin",
+    "a": [
+     "Moscow Kremlin",
+     "The Kremlin"
+    ]
+   },
+   {
+    "t": "Saint Basil's Cathedral",
+    "a": [
+     "St Basil's Cathedral"
+    ]
+   },
+   {
+    "t": "Brandenburg Gate"
+   },
+   {
+    "t": "Neuschwanstein Castle"
+   },
+   {
+    "t": "Angkor Wat"
+   },
+   {
+    "t": "Great Sphinx of Giza",
+    "a": [
+     "Sphinx",
+     "The Sphinx"
+    ]
+   },
+   {
+    "t": "Chichen Itza"
+   },
+   {
+    "t": "Forbidden City"
+   },
+   {
+    "t": "Hollywood Sign"
+   },
+   {
+    "t": "Space Needle"
+   },
+   {
+    "t": "White House",
+    "a": [
+     "The White House"
+    ]
+   },
+   {
+    "t": "Lincoln Memorial"
+   },
+   {
+    "t": "Washington Monument"
+   },
+   {
+    "t": "Gateway Arch"
+   },
+   {
+    "t": "Times Square"
+   },
+   {
+    "t": "Central Park"
+   },
+   {
+    "t": "Grand Canyon"
+   },
+   {
+    "t": "Niagara Falls"
+   },
+   {
+    "t": "Mount Everest"
+   },
+   {
+    "t": "Mount Fuji"
+   },
+   {
+    "t": "Uluru",
+    "a": [
+     "Ayers Rock"
+    ]
+   },
+   {
+    "t": "Sydney Harbour Bridge"
+   },
+   {
+    "t": "CN Tower"
+   },
+   {
+    "t": "Brooklyn Bridge"
+   },
+   {
+    "t": "Alcatraz Island",
+    "a": [
+     "Alcatraz"
+    ]
+   },
+   {
+    "t": "Trevi Fountain"
+   },
+   {
+    "t": "St. Peter's Basilica",
+    "a": [
+     "St Peter's Basilica"
+    ]
+   },
+   {
+    "t": "Sistine Chapel"
+   },
+   {
+    "t": "Vatican City",
+    "a": [
+     "The Vatican"
+    ]
+   },
+   {
+    "t": "Pantheon, Rome",
+    "a": [
+     "Pantheon"
+    ]
+   },
+   {
+    "t": "Rialto Bridge"
+   },
+   {
+    "t": "St Mark's Basilica"
+   },
+   {
+    "t": "Alhambra"
+   },
+   {
+    "t": "Edinburgh Castle"
+   },
+   {
+    "t": "Windsor Castle"
+   },
+   {
+    "t": "Westminster Abbey"
+   },
+   {
+    "t": "Houses of Parliament",
+    "a": [
+     "Palace of Westminster"
+    ]
+   },
+   {
+    "t": "St Paul's Cathedral"
+   },
+   {
+    "t": "The Shard"
+   },
+   {
+    "t": "Blackpool Tower"
+   },
+   {
+    "t": "Angel of the North"
+   },
+   {
+    "t": "Hadrian's Wall"
+   },
+   {
+    "t": "Giant's Causeway"
+   },
+   {
+    "t": "Cliffs of Moher"
+   },
+   {
+    "t": "Palace of Versailles",
+    "a": [
+     "Versailles"
+    ]
+   },
+   {
+    "t": "Mont-Saint-Michel",
+    "a": [
+     "Mont Saint-Michel"
+    ]
+   },
+   {
+    "t": "Sacré-Cœur, Paris",
+    "a": [
+     "Sacré-Cœur",
+     "Sacre Coeur"
+    ]
+   },
+   {
+    "t": "Atomium"
+   },
+   {
+    "t": "Manneken Pis"
+   },
+   {
+    "t": "Landmark",
+    "a": [
+     "Little Mermaid",
+     "The Little Mermaid statue"
+    ],
+    "n": "Little Mermaid",
+    "w": 1.9
+   },
+   {
+    "t": "Charles Bridge"
+   },
+   {
+    "t": "Matterhorn"
+   },
+   {
+    "t": "Hagia Sophia"
+   },
+   {
+    "t": "Blue Mosque",
+    "a": [
+     "Sultan Ahmed Mosque"
+    ]
+   },
+   {
+    "t": "Western Wall"
+   },
+   {
+    "t": "Dome of the Rock"
+   },
+   {
+    "t": "Burj Al Arab"
+   },
+   {
+    "t": "Petronas Towers"
+   },
+   {
+    "t": "Marina Bay Sands"
+   },
+   {
+    "t": "Merlion"
+   },
+   {
+    "t": "Tokyo Tower"
+   },
+   {
+    "t": "Tokyo Skytree"
+   },
+   {
+    "t": "Fushimi Inari-taisha",
+    "a": [
+     "Fushimi Inari"
+    ]
+   },
+   {
+    "t": "Kinkaku-ji",
+    "a": [
+     "Golden Pavilion"
+    ]
+   },
+   {
+    "t": "Terracotta Army"
+   },
+   {
+    "t": "Potala Palace"
+   },
+   {
+    "t": "Oriental Pearl Tower"
+   },
+   {
+    "t": "Taipei 101"
+   },
+   {
+    "t": "Gyeongbokgung"
+   },
+   {
+    "t": "Borobudur"
+   },
+   {
+    "t": "Victoria Falls"
+   },
+   {
+    "t": "Table Mountain"
+   },
+   {
+    "t": "Mount Kilimanjaro",
+    "a": [
+     "Kilimanjaro"
+    ]
+   },
+   {
+    "t": "Iguazu Falls"
+   },
+   {
+    "t": "Easter Island",
+    "a": [
+     "Moai"
+    ]
+   },
+   {
+    "t": "Golden Temple"
+   },
+   {
+    "t": "Gateway of India"
+   },
+   {
+    "t": "Lotus Temple"
+   },
+   {
+    "t": "Red Fort"
+   },
+   {
+    "t": "Hoover Dam"
+   },
+   {
+    "t": "Las Vegas Strip"
+   },
+   {
+    "t": "Old Faithful"
+   },
+   {
+    "t": "Yellowstone National Park",
+    "a": [
+     "Yellowstone"
+    ]
+   },
+   {
+    "t": "One World Trade Center",
+    "a": [
+     "Freedom Tower"
+    ]
+   },
+   {
+    "t": "Chrysler Building"
+   },
+   {
+    "t": "Flatiron Building"
+   },
+   {
+    "t": "Rockefeller Center"
+   },
+   {
+    "t": "Willis Tower",
+    "a": [
+     "Sears Tower"
+    ]
+   },
+   {
+    "t": "Cloud Gate",
+    "a": [
+     "The Bean"
+    ]
+   },
+   {
+    "t": "Alamo Mission in San Antonio",
+    "a": [
+     "The Alamo",
+     "Alamo"
+    ]
+   },
+   {
+    "t": "Panama Canal"
+   },
+   {
+    "t": "Galápagos Islands",
+    "a": [
+     "Galapagos"
+    ]
+   },
+   {
+    "t": "Mount Vesuvius"
+   },
+   {
+    "t": "Pompeii"
+   }
+  ]
+ },
+ {
+  "id": "queen-songs",
+  "q": "Name a Queen song",
+  "cat": "music",
+  "level": 2,
+  "since": 13,
+  "items": [
+   {
+    "t": "Bohemian Rhapsody"
+   },
+   {
+    "t": "We Will Rock You"
+   },
+   {
+    "t": "We Are the Champions"
+   },
+   {
+    "t": "Don't Stop Me Now"
+   },
+   {
+    "t": "Another One Bites the Dust"
+   },
+   {
+    "t": "Under Pressure"
+   },
+   {
+    "t": "Somebody to Love (Queen song)",
+    "a": [
+     "Somebody to Love"
+    ]
+   },
+   {
+    "t": "Radio Ga Ga"
+   },
+   {
+    "t": "I Want to Break Free"
+   },
+   {
+    "t": "Killer Queen"
+   },
+   {
+    "t": "Crazy Little Thing Called Love"
+   },
+   {
+    "t": "The Show Must Go On (Queen song)",
+    "a": [
+     "The Show Must Go On"
+    ]
+   },
+   {
+    "t": "Who Wants to Live Forever"
+   },
+   {
+    "t": "A Kind of Magic (song)",
+    "a": [
+     "A Kind of Magic"
+    ]
+   },
+   {
+    "t": "Fat Bottomed Girls"
+   },
+   {
+    "t": "Bicycle Race"
+   },
+   {
+    "t": "Flash (Queen song)",
+    "a": [
+     "Flash",
+     "Flash's Theme",
+     "Flash Gordon"
+    ]
+   },
+   {
+    "t": "I Want It All"
+   },
+   {
+    "t": "Innuendo (song)",
+    "a": [
+     "Innuendo"
+    ]
+   },
+   {
+    "t": "These Are the Days of Our Lives"
+   },
+   {
+    "t": "Love of My Life (Queen song)",
+    "a": [
+     "Love of My Life"
+    ]
+   },
+   {
+    "t": "You're My Best Friend (Queen song)",
+    "a": [
+     "You're My Best Friend"
+    ]
+   },
+   {
+    "t": "Seven Seas of Rhye"
+   },
+   {
+    "t": "Now I'm Here"
+   },
+   {
+    "t": "Tie Your Mother Down"
+   },
+   {
+    "t": "Spread Your Wings"
+   },
+   {
+    "t": "Play the Game (song)",
+    "a": [
+     "Play the Game"
+    ]
+   },
+   {
+    "t": "Save Me (Queen song)",
+    "a": [
+     "Save Me"
+    ]
+   },
+   {
+    "t": "Hammer to Fall"
+   },
+   {
+    "t": "It's a Hard Life"
+   },
+   {
+    "t": "One Vision"
+   },
+   {
+    "t": "Friends Will Be Friends"
+   },
+   {
+    "t": "Princes of the Universe"
+   },
+   {
+    "t": "Breakthru"
+   },
+   {
+    "t": "The Invisible Man (Queen song)",
+    "a": [
+     "The Invisible Man"
+    ]
+   },
+   {
+    "t": "Headlong (song)",
+    "a": [
+     "Headlong"
+    ]
+   },
+   {
+    "t": "I'm Going Slightly Mad"
+   },
+   {
+    "t": "Too Much Love Will Kill You"
+   },
+   {
+    "t": "Heaven for Everyone"
+   },
+   {
+    "t": "A Winter's Tale (Queen song)",
+    "a": [
+     "A Winter's Tale"
+    ]
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Let Me Live"
+    ],
+    "n": "Let Me Live",
+    "w": 0.39
+   },
+   {
+    "t": "No-One but You (Only the Good Die Young)",
+    "a": [
+     "No-One but You"
+    ]
+   },
+   {
+    "t": "Keep Yourself Alive"
+   },
+   {
+    "t": "Liar (Queen song)",
+    "a": [
+     "Liar"
+    ]
+   },
+   {
+    "t": "Stone Cold Crazy"
+   },
+   {
+    "t": "Brighton Rock (song)",
+    "a": [
+     "Brighton Rock"
+    ]
+   },
+   {
+    "t": "The Prophet's Song"
+   },
+   {
+    "t": "'39",
+    "a": [
+     "39"
+    ]
+   },
+   {
+    "t": "Death on Two Legs"
+   },
+   {
+    "t": "Good Old-Fashioned Lover Boy"
+   },
+   {
+    "t": "Teo Torriatte (Let Us Cling Together)",
+    "a": [
+     "Teo Torriatte"
+    ]
+   },
+   {
+    "t": "Sheer Heart Attack (song)",
+    "a": [
+     "Sheer Heart Attack"
+    ]
+   },
+   {
+    "t": "Jealousy (Queen song)",
+    "a": [
+     "Jealousy"
+    ]
+   },
+   {
+    "t": "Need Your Loving Tonight"
+   },
+   {
+    "t": "Body Language (Queen song)",
+    "a": [
+     "Body Language"
+    ]
+   },
+   {
+    "t": "Las Palabras de Amor"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Back Chat"
+    ],
+    "n": "Back Chat",
+    "w": 0.36
+   },
+   {
+    "t": "Calling All Girls"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Staying Power"
+    ],
+    "n": "Staying Power",
+    "w": 0.34
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Machines"
+    ],
+    "n": "Machines",
+    "w": 0.31
+   },
+   {
+    "t": "Is This the World We Created...?",
+    "a": [
+     "Is This the World We Created"
+    ]
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Gimme the Prize"
+    ],
+    "n": "Gimme the Prize",
+    "w": 0.29
+   },
+   {
+    "t": "Pain Is So Close to Pleasure"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Scandal"
+    ],
+    "n": "Scandal",
+    "w": 0.27
+   },
+   {
+    "t": "The Miracle (song)",
+    "a": [
+     "The Miracle"
+    ]
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Was It All Worth It"
+    ],
+    "n": "Was It All Worth It",
+    "w": 0.25
+   },
+   {
+    "t": "Ride the Wild Wind"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Bijou"
+    ],
+    "n": "Bijou",
+    "w": 0.23
+   },
+   {
+    "t": "Mother Love (song)",
+    "a": [
+     "Mother Love"
+    ]
+   },
+   {
+    "t": "Made in Heaven (song)",
+    "a": [
+     "Made in Heaven"
+    ]
+   },
+   {
+    "t": "You Don't Fool Me"
+   },
+   {
+    "t": "Lazing on a Sunday Afternoon"
+   },
+   {
+    "t": "Seaside Rendezvous"
+   },
+   {
+    "t": "In the Lap of the Gods"
+   },
+   {
+    "t": "Ogre Battle"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "White Queen"
+    ],
+    "n": "White Queen",
+    "w": 0.22
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Father to Son"
+    ],
+    "n": "Father to Son",
+    "w": 0.2
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "March of the Black Queen",
+     "The March of the Black Queen"
+    ],
+    "n": "March of the Black Queen",
+    "w": 0.19
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Tenement Funster"
+    ],
+    "n": "Tenement Funster",
+    "w": 0.18
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Sweet Lady"
+    ],
+    "n": "Sweet Lady",
+    "w": 0.16
+   },
+   {
+    "t": "I'm in Love with My Car"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Long Away"
+    ],
+    "n": "Long Away",
+    "w": 0.15
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Millionaire Waltz",
+     "The Millionaire Waltz"
+    ],
+    "n": "Millionaire Waltz",
+    "w": 0.14
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "White Man"
+    ],
+    "n": "White Man",
+    "w": 0.13
+   },
+   {
+    "t": "Sleeping on the Sidewalk"
+   },
+   {
+    "t": "All Dead, All Dead"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "It's Late"
+    ],
+    "n": "It's Late",
+    "w": 0.12
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "My Melancholy Blues"
+    ],
+    "n": "My Melancholy Blues",
+    "w": 0.11
+   },
+   {
+    "t": "Get Down, Make Love"
+   },
+   {
+    "t": "Mustapha (song)",
+    "a": [
+     "Mustapha"
+    ]
+   },
+   {
+    "t": "Dreamer's Ball"
+   },
+   {
+    "t": "Dead on Time"
+   },
+   {
+    "t": "Don't Lose Your Head"
+   },
+   {
+    "t": "Sail Away Sweet Sister"
+   },
+   {
+    "t": "Dragon Attack"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Rock It"
+    ],
+    "n": "Rock It",
+    "w": 0.11
+   },
+   {
+    "t": "Put Out the Fire"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Cool Cat"
+    ],
+    "n": "Cool Cat",
+    "w": 0.098
+   },
+   {
+    "t": "Man on the Prowl"
+   },
+   {
+    "t": "Keep Passing the Open Windows"
+   },
+   {
+    "t": "Thank God It's Christmas"
+   },
+   {
+    "t": "Face It Alone"
+   },
+   {
+    "t": "List of songs recorded by Queen",
+    "a": [
+     "Mad the Swine"
+    ],
+    "n": "Mad the Swine",
+    "w": 0.091
+   },
+   {
+    "t": "God Save the Queen (Queen song)"
+   }
+  ]
+ },
+ {
+  "id": "doctor-who-chars",
+  "q": "Name a Doctor Who character",
+  "cat": "tv",
+  "level": 2,
+  "since": 13,
+  "items": [
+   {
+    "t": "The Doctor (Doctor Who)",
+    "a": [
+     "The Doctor",
+     "Doctor",
+     "Doctor Who"
+    ]
+   },
+   {
+    "t": "Daleks",
+    "a": [
+     "Dalek",
+     "The Daleks"
+    ]
+   },
+   {
+    "t": "Cybermen",
+    "a": [
+     "Cyberman"
+    ]
+   },
+   {
+    "t": "The Master (Doctor Who)",
+    "a": [
+     "The Master",
+     "Master",
+     "Missy"
+    ]
+   },
+   {
+    "t": "Rose Tyler",
+    "a": [
+     "Rose"
+    ]
+   },
+   {
+    "t": "Clara Oswald",
+    "a": [
+     "Clara"
+    ]
+   },
+   {
+    "t": "Donna Noble",
+    "a": [
+     "Donna"
+    ]
+   },
+   {
+    "t": "Amy Pond",
+    "a": [
+     "Amy"
+    ]
+   },
+   {
+    "t": "Rory Williams",
+    "a": [
+     "Rory"
+    ]
+   },
+   {
+    "t": "River Song (Doctor Who)",
+    "a": [
+     "River Song",
+     "River"
+    ]
+   },
+   {
+    "t": "Martha Jones",
+    "a": [
+     "Martha"
+    ]
+   },
+   {
+    "t": "Captain Jack Harkness",
+    "a": [
+     "Jack Harkness",
+     "Captain Jack"
+    ]
+   },
+   {
+    "t": "Davros"
+   },
+   {
+    "t": "Weeping Angel",
+    "a": [
+     "Weeping Angels",
+     "The Weeping Angels"
+    ]
+   },
+   {
+    "t": "K9 (Doctor Who)",
+    "a": [
+     "K9",
+     "K-9"
+    ]
+   },
+   {
+    "t": "Sarah Jane Smith",
+    "a": [
+     "Sarah Jane"
+    ]
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Bill Potts",
+     "Bill"
+    ],
+    "n": "Bill Potts",
+    "w": 2.9
+   },
+   {
+    "t": "Yasmin Khan (Doctor Who)",
+    "a": [
+     "Yaz",
+     "Yasmin Khan"
+    ]
+   },
+   {
+    "t": "Ryan Sinclair",
+    "a": [
+     "Ryan"
+    ]
+   },
+   {
+    "t": "Graham O'Brien",
+    "a": [
+     "Graham"
+    ]
+   },
+   {
+    "t": "Ruby Sunday",
+    "a": [
+     "Ruby"
+    ]
+   },
+   {
+    "t": "Mickey Smith",
+    "a": [
+     "Mickey"
+    ]
+   },
+   {
+    "t": "Jackie Tyler",
+    "a": [
+     "Jackie"
+    ]
+   },
+   {
+    "t": "Wilfred Mott",
+    "a": [
+     "Wilf"
+    ]
+   },
+   {
+    "t": "Sontaran",
+    "a": [
+     "Sontarans",
+     "Strax"
+    ]
+   },
+   {
+    "t": "Strax (Doctor Who)",
+    "a": [
+     "Strax"
+    ]
+   },
+   {
+    "t": "Madame Vastra",
+    "a": [
+     "Vastra"
+    ]
+   },
+   {
+    "t": "Jenny Flint",
+    "a": [
+     "Jenny"
+    ]
+   },
+   {
+    "t": "Silurian (Doctor Who)",
+    "a": [
+     "Silurians"
+    ]
+   },
+   {
+    "t": "Ood",
+    "a": [
+     "The Ood"
+    ]
+   },
+   {
+    "t": "The Silence (Doctor Who)",
+    "a": [
+     "The Silence",
+     "Silence"
+    ]
+   },
+   {
+    "t": "Zygon",
+    "a": [
+     "Zygons"
+    ]
+   },
+   {
+    "t": "Judoon"
+   },
+   {
+    "t": "Rassilon"
+   },
+   {
+    "t": "Susan Foreman",
+    "a": [
+     "Susan"
+    ]
+   },
+   {
+    "t": "Ian Chesterton",
+    "a": [
+     "Ian"
+    ]
+   },
+   {
+    "t": "Barbara Wright (Doctor Who)",
+    "a": [
+     "Barbara Wright",
+     "Barbara"
+    ]
+   },
+   {
+    "t": "Jamie McCrimmon",
+    "a": [
+     "Jamie"
+    ]
+   },
+   {
+    "t": "Brigadier Lethbridge-Stewart",
+    "a": [
+     "The Brigadier",
+     "Lethbridge-Stewart"
+    ]
+   },
+   {
+    "t": "Jo Grant",
+    "a": [
+     "Jo"
+    ]
+   },
+   {
+    "t": "Leela (Doctor Who)",
+    "a": [
+     "Leela"
+    ]
+   },
+   {
+    "t": "Romana (Doctor Who)",
+    "a": [
+     "Romana"
+    ]
+   },
+   {
+    "t": "Adric"
+   },
+   {
+    "t": "Nyssa (Doctor Who)",
+    "a": [
+     "Nyssa"
+    ]
+   },
+   {
+    "t": "Tegan Jovanka",
+    "a": [
+     "Tegan"
+    ]
+   },
+   {
+    "t": "Peri Brown",
+    "a": [
+     "Peri"
+    ]
+   },
+   {
+    "t": "Ace (Doctor Who)",
+    "a": [
+     "Ace"
+    ]
+   },
+   {
+    "t": "Nardole"
+   },
+   {
+    "t": "Kate Lethbridge-Stewart",
+    "a": [
+     "Kate Stewart"
+    ]
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Osgood"
+    ],
+    "n": "Osgood",
+    "w": 2.7
+   },
+   {
+    "t": "Danny Pink",
+    "a": [
+     "Danny"
+    ]
+   },
+   {
+    "t": "Sutekh"
+   },
+   {
+    "t": "Omega (Doctor Who)",
+    "a": [
+     "Omega"
+    ]
+   },
+   {
+    "t": "The Rani",
+    "a": [
+     "Rani"
+    ]
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Sea Devil",
+     "Sea Devils"
+    ],
+    "n": "Sea Devil",
+    "w": 2.5
+   },
+   {
+    "t": "Autons",
+    "a": [
+     "Auton"
+    ]
+   },
+   {
+    "t": "Ice Warrior",
+    "a": [
+     "Ice Warriors"
+    ]
+   },
+   {
+    "t": "Great Intelligence",
+    "a": [
+     "The Great Intelligence"
+    ]
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Toymaker",
+     "The Toymaker",
+     "Celestial Toymaker"
+    ],
+    "n": "Toymaker",
+    "w": 2.3
+   },
+   {
+    "t": "Slitheen"
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Adipose"
+    ],
+    "n": "Adipose",
+    "w": 2.2
+   },
+   {
+    "t": "Face of Boe"
+   },
+   {
+    "t": "Lady Cassandra",
+    "a": [
+     "Cassandra"
+    ]
+   },
+   {
+    "t": "Vashta Nerada"
+   },
+   {
+    "t": "The Beast (Doctor Who)",
+    "a": [
+     "The Beast"
+    ]
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Racnoss"
+    ],
+    "n": "Racnoss",
+    "w": 2
+   },
+   {
+    "t": "Sycorax"
+   },
+   {
+    "t": "Abzorbaloff"
+   },
+   {
+    "t": "Tardis",
+    "a": [
+     "TARDIS"
+    ]
+   },
+   {
+    "t": "Belinda Chandra",
+    "a": [
+     "Belinda"
+    ]
+   },
+   {
+    "t": "Mel Bush",
+    "a": [
+     "Mel"
+    ]
+   },
+   {
+    "t": "Grace Holloway",
+    "a": [
+     "Grace"
+    ]
+   },
+   {
+    "t": "Harriet Jones"
+   },
+   {
+    "t": "Liz Shaw"
+   },
+   {
+    "t": "Zoe Heriot",
+    "a": [
+     "Zoe"
+    ]
+   },
+   {
+    "t": "Victoria Waterfield",
+    "a": [
+     "Victoria"
+    ]
+   },
+   {
+    "t": "Polly (Doctor Who)",
+    "a": [
+     "Polly"
+    ]
+   },
+   {
+    "t": "Ben Jackson (Doctor Who)",
+    "a": [
+     "Ben Jackson"
+    ]
+   },
+   {
+    "t": "Vicki (Doctor Who)",
+    "a": [
+     "Vicki"
+    ]
+   },
+   {
+    "t": "Steven Taylor (Doctor Who)",
+    "a": [
+     "Steven Taylor"
+    ]
+   },
+   {
+    "t": "Dodo Chaplet",
+    "a": [
+     "Dodo"
+    ]
+   },
+   {
+    "t": "Harry Sullivan (Doctor Who)",
+    "a": [
+     "Harry Sullivan"
+    ]
+   },
+   {
+    "t": "Kamelion"
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Tasha Lem"
+    ],
+    "n": "Tasha Lem",
+    "w": 1.9
+   },
+   {
+    "t": "Ashildr",
+    "a": [
+     "Me"
+    ]
+   },
+   {
+    "t": "Paternoster Gang"
+   },
+   {
+    "t": "Dan Lewis (Doctor Who)",
+    "a": [
+     "Dan Lewis",
+     "Dan"
+    ]
+   },
+   {
+    "t": "Fugitive Doctor"
+   },
+   {
+    "t": "War Doctor"
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Pting"
+    ],
+    "n": "Pting",
+    "w": 1.8
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Tzim-Sha",
+     "Tim Shaw"
+    ],
+    "n": "Tzim-Sha",
+    "w": 1.6
+   },
+   {
+    "t": "Mrs Flood"
+   },
+   {
+    "t": "Maestro (Doctor Who)",
+    "a": [
+     "Maestro"
+    ]
+   },
+   {
+    "t": "Valeyard",
+    "a": [
+     "The Valeyard"
+    ]
+   },
+   {
+    "t": "List of Doctor Who characters",
+    "a": [
+     "Morbius"
+    ],
+    "n": "Morbius",
+    "w": 1.5
+   }
+  ]
+ },
+ {
+  "id": "fnaf-chars",
+  "q": "Name a Five Nights at Freddy's character",
+  "cat": "games",
+  "level": 2,
+  "since": 13,
+  "items": [
+   {
+    "t": "Freddy Fazbear",
+    "a": [
+     "Freddy"
+    ]
+   },
+   {
+    "t": "Five Nights at Freddy's (video game)",
+    "a": [
+     "Bonnie"
+    ],
+    "n": "Bonnie",
+    "w": 0.25
+   },
+   {
+    "t": "Five Nights at Freddy's (video game)",
+    "a": [
+     "Chica"
+    ],
+    "n": "Chica",
+    "w": 0.23
+   },
+   {
+    "t": "Foxy (Five Nights at Freddy's)",
+    "a": [
+     "Foxy"
+    ]
+   },
+   {
+    "t": "Five Nights at Freddy's 3",
+    "a": [
+     "Springtrap",
+     "William Afton"
+    ],
+    "n": "Springtrap",
+    "w": 0.6
+   },
+   {
+    "t": "Five Nights at Freddy's",
+    "a": [
+     "William Afton",
+     "Purple Guy",
+     "The Purple Guy"
+    ],
+    "n": "William Afton",
+    "w": 0.063
+   },
+   {
+    "t": "Five Nights at Freddy's (video game)",
+    "a": [
+     "Golden Freddy"
+    ],
+    "n": "Golden Freddy",
+    "w": 0.18
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "The Puppet",
+     "Puppet",
+     "Marionette",
+     "The Marionette"
+    ],
+    "n": "The Puppet",
+    "w": 0.42
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Mangle",
+     "The Mangle"
+    ],
+    "n": "Mangle",
+    "w": 0.39
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Balloon Boy",
+     "BB"
+    ],
+    "n": "Balloon Boy",
+    "w": 0.36
+   },
+   {
+    "t": "Five Nights at Freddy's: Sister Location",
+    "a": [
+     "Circus Baby",
+     "Baby"
+    ],
+    "n": "Circus Baby",
+    "w": 0.4
+   },
+   {
+    "t": "Five Nights at Freddy's: Sister Location",
+    "a": [
+     "Ennard"
+    ],
+    "n": "Ennard",
+    "w": 0.37
+   },
+   {
+    "t": "Five Nights at Freddy's: Security Breach",
+    "a": [
+     "Glamrock Freddy"
+    ],
+    "n": "Glamrock Freddy",
+    "w": 0.22
+   },
+   {
+    "t": "Five Nights at Freddy's: Security Breach",
+    "a": [
+     "Montgomery Gator",
+     "Monty"
+    ],
+    "n": "Montgomery Gator",
+    "w": 0.21
+   },
+   {
+    "t": "Five Nights at Freddy's: Security Breach",
+    "a": [
+     "Roxanne Wolf",
+     "Roxy"
+    ],
+    "n": "Roxanne Wolf",
+    "w": 0.19
+   },
+   {
+    "t": "Five Nights at Freddy's: Security Breach",
+    "a": [
+     "Glamrock Chica"
+    ],
+    "n": "Glamrock Chica",
+    "w": 0.18
+   },
+   {
+    "t": "Five Nights at Freddy's: Security Breach",
+    "a": [
+     "Vanny"
+    ],
+    "n": "Vanny",
+    "w": 0.17
+   },
+   {
+    "t": "Five Nights at Freddy's: Security Breach",
+    "a": [
+     "Sun and Moon",
+     "Sundrop",
+     "Moondrop",
+     "Sun",
+     "Moon",
+     "Daycare Attendant"
+    ],
+    "n": "Sun and Moon",
+    "w": 0.15
+   },
+   {
+    "t": "Five Nights at Freddy's: Security Breach",
+    "a": [
+     "Gregory"
+    ],
+    "n": "Gregory",
+    "w": 0.14
+   },
+   {
+    "t": "Five Nights at Freddy's (video game)",
+    "a": [
+     "Phone Guy"
+    ],
+    "n": "Phone Guy",
+    "w": 0.071
+   },
+   {
+    "t": "Five Nights at Freddy's (film)",
+    "a": [
+     "Mike Schmidt",
+     "Mike"
+    ],
+    "n": "Mike Schmidt",
+    "w": 0.023
+   },
+   {
+    "t": "Five Nights at Freddy's (film)",
+    "a": [
+     "Abby Schmidt",
+     "Abby"
+    ],
+    "n": "Abby Schmidt",
+    "w": 0.022
+   },
+   {
+    "t": "Five Nights at Freddy's (film)",
+    "a": [
+     "Vanessa Shelly",
+     "Vanessa"
+    ],
+    "n": "Vanessa Shelly",
+    "w": 0.02
+   },
+   {
+    "t": "Five Nights at Freddy's (video game)",
+    "a": [
+     "Cupcake",
+     "Mr. Cupcake"
+    ],
+    "n": "Cupcake",
+    "w": 0.053
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Toy Freddy"
+    ],
+    "n": "Toy Freddy",
+    "w": 0.12
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Toy Bonnie"
+    ],
+    "n": "Toy Bonnie",
+    "w": 0.11
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Toy Chica"
+    ],
+    "n": "Toy Chica",
+    "w": 0.11
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Withered Freddy"
+    ],
+    "n": "Withered Freddy",
+    "w": 0.098
+   },
+   {
+    "t": "Five Nights at Freddy's 4",
+    "a": [
+     "Nightmare Fredbear",
+     "Fredbear"
+    ],
+    "n": "Nightmare Fredbear",
+    "w": 0.11
+   },
+   {
+    "t": "Five Nights at Freddy's 4",
+    "a": [
+     "Nightmare"
+    ],
+    "n": "Nightmare",
+    "w": 0.098
+   },
+   {
+    "t": "Five Nights at Freddy's 4",
+    "a": [
+     "Plushtrap"
+    ],
+    "n": "Plushtrap",
+    "w": 0.091
+   },
+   {
+    "t": "Five Nights at Freddy's 4",
+    "a": [
+     "Crying Child",
+     "The Crying Child"
+    ],
+    "n": "Crying Child",
+    "w": 0.085
+   },
+   {
+    "t": "Five Nights at Freddy's 4",
+    "a": [
+     "Nightmare Bonnie"
+    ],
+    "n": "Nightmare Bonnie",
+    "w": 0.079
+   },
+   {
+    "t": "Five Nights at Freddy's 4",
+    "a": [
+     "Nightmare Foxy"
+    ],
+    "n": "Nightmare Foxy",
+    "w": 0.074
+   },
+   {
+    "t": "Five Nights at Freddy's 4",
+    "a": [
+     "Nightmare Chica"
+    ],
+    "n": "Nightmare Chica",
+    "w": 0.068
+   },
+   {
+    "t": "Five Nights at Freddy's: Sister Location",
+    "a": [
+     "Ballora"
+    ],
+    "n": "Ballora",
+    "w": 0.065
+   },
+   {
+    "t": "Five Nights at Freddy's: Sister Location",
+    "a": [
+     "Funtime Freddy"
+    ],
+    "n": "Funtime Freddy",
+    "w": 0.061
+   },
+   {
+    "t": "Five Nights at Freddy's: Sister Location",
+    "a": [
+     "Funtime Foxy"
+    ],
+    "n": "Funtime Foxy",
+    "w": 0.057
+   },
+   {
+    "t": "Five Nights at Freddy's: Sister Location",
+    "a": [
+     "Bidybab",
+     "Bidybabs"
+    ],
+    "n": "Bidybab",
+    "w": 0.053
+   },
+   {
+    "t": "Five Nights at Freddy's: Sister Location",
+    "a": [
+     "Michael Afton"
+    ],
+    "n": "Michael Afton",
+    "w": 0.049
+   },
+   {
+    "t": "Freddy Fazbear's Pizzeria Simulator",
+    "a": [
+     "Molten Freddy"
+    ],
+    "n": "Molten Freddy",
+    "w": 0.58
+   },
+   {
+    "t": "Freddy Fazbear's Pizzeria Simulator",
+    "a": [
+     "Scrap Baby"
+    ],
+    "n": "Scrap Baby",
+    "w": 0.54
+   },
+   {
+    "t": "Freddy Fazbear's Pizzeria Simulator",
+    "a": [
+     "Lefty"
+    ],
+    "n": "Lefty",
+    "w": 0.51
+   },
+   {
+    "t": "Freddy Fazbear's Pizzeria Simulator",
+    "a": [
+     "Henry Emily",
+     "Henry"
+    ],
+    "n": "Henry Emily",
+    "w": 0.47
+   },
+   {
+    "t": "Five Nights at Freddy's",
+    "a": [
+     "Charlotte Emily",
+     "Charlie",
+     "Charlotte"
+    ],
+    "n": "Charlotte Emily",
+    "w": 0.004
+   },
+   {
+    "t": "Five Nights at Freddy's",
+    "a": [
+     "Elizabeth Afton",
+     "Elizabeth"
+    ],
+    "n": "Elizabeth Afton",
+    "w": 0.004
+   },
+   {
+    "t": "Five Nights at Freddy's 3",
+    "a": [
+     "Phantom Freddy"
+    ],
+    "n": "Phantom Freddy",
+    "w": 0.028
+   },
+   {
+    "t": "Five Nights at Freddy's 3",
+    "a": [
+     "Phantom Foxy"
+    ],
+    "n": "Phantom Foxy",
+    "w": 0.026
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Shadow Freddy"
+    ],
+    "n": "Shadow Freddy",
+    "w": 0.021
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Shadow Bonnie",
+     "RWQFSFASXC"
+    ],
+    "n": "Shadow Bonnie",
+    "w": 0.02
+   },
+   {
+    "t": "Five Nights at Freddy's: Help Wanted",
+    "a": [
+     "Glitchtrap"
+    ],
+    "n": "Glitchtrap",
+    "w": 0.033
+   },
+   {
+    "t": "Five Nights at Freddy's: Security Breach",
+    "a": [
+     "Burntrap"
+    ],
+    "n": "Burntrap",
+    "w": 0.013
+   },
+   {
+    "t": "Five Nights at Freddy's: Security Breach",
+    "a": [
+     "Music Man"
+    ],
+    "n": "Music Man",
+    "w": 0.012
+   },
+   {
+    "t": "Five Nights at Freddy's (video game)",
+    "a": [
+     "Endo",
+     "Endoskeleton"
+    ],
+    "n": "Endo",
+    "w": 0.0061
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Jeremy Fitzgerald"
+    ],
+    "n": "Jeremy Fitzgerald",
+    "w": 0.014
+   },
+   {
+    "t": "Five Nights at Freddy's 2",
+    "a": [
+     "Fritz Smith"
+    ],
+    "n": "Fritz Smith",
+    "w": 0.013
+   },
+   {
+    "t": "Freddy Fazbear's Pizzeria Simulator",
+    "a": [
+     "Old Man Consequences"
+    ],
+    "n": "Old Man Consequences",
+    "w": 0.18
+   },
+   {
+    "t": "Ultimate Custom Night",
+    "a": [
+     "Dee Dee"
+    ],
+    "n": "Dee Dee",
+    "w": 0.35
+   },
+   {
+    "t": "Five Nights at Freddy's",
+    "a": [
+     "Mimic",
+     "The Mimic"
+    ],
+    "n": "Mimic",
+    "w": 0.004
+   },
+   {
+    "t": "Five Nights at Freddy's",
+    "a": [
+     "Cassie"
+    ],
+    "n": "Cassie",
+    "w": 0.004
+   }
+  ]
+ },
+ {
+  "id": "rick-morty-chars",
+  "q": "Name a Rick and Morty character",
+  "cat": "tv",
+  "level": 2,
+  "since": 13,
+  "items": [
+   {
+    "t": "Rick Sanchez",
+    "a": [
+     "Rick"
+    ]
+   },
+   {
+    "t": "Morty Smith",
+    "a": [
+     "Morty"
+    ]
+   },
+   {
+    "t": "Summer Smith",
+    "a": [
+     "Summer"
+    ]
+   },
+   {
+    "t": "Beth Smith",
+    "a": [
+     "Beth"
+    ]
+   },
+   {
+    "t": "Jerry Smith",
+    "a": [
+     "Jerry"
+    ]
+   },
+   {
+    "t": "Mr. Meeseeks",
+    "a": [
+     "Meeseeks",
+     "Mr Meeseeks"
+    ]
+   },
+   {
+    "t": "Pickle Rick"
+   },
+   {
+    "t": "Birdperson"
+   },
+   {
+    "t": "Squanchy"
+   },
+   {
+    "t": "Mr. Poopybutthole",
+    "a": [
+     "Mr Poopybutthole"
+    ]
+   },
+   {
+    "t": "Evil Morty"
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Unity"
+    ],
+    "n": "Unity",
+    "w": 0.83
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Tammy Guetermann",
+     "Tammy"
+    ],
+    "n": "Tammy Guetermann",
+    "w": 0.77
+   },
+   {
+    "t": "Krombopulos Michael"
+   },
+   {
+    "t": "Scary Terry"
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Abradolf Lincler"
+    ],
+    "n": "Abradolf Lincler",
+    "w": 0.72
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Noob-Noob",
+     "Noob Noob"
+    ],
+    "n": "Noob-Noob",
+    "w": 0.67
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Gearhead"
+    ],
+    "n": "Gearhead",
+    "w": 0.62
+   },
+   {
+    "t": "Mr. Goldenfold",
+    "a": [
+     "Goldenfold"
+    ]
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Principal Vagina",
+     "Gene Vagina"
+    ],
+    "n": "Principal Vagina",
+    "w": 0.58
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Jessica"
+    ],
+    "n": "Jessica",
+    "w": 0.54
+   },
+   {
+    "t": "Space Beth"
+   },
+   {
+    "t": "Snuffles",
+    "a": [
+     "Snowball"
+    ]
+   },
+   {
+    "t": "Mr. Nimbus",
+    "a": [
+     "Nimbus"
+    ]
+   },
+   {
+    "t": "Rick Prime"
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Doofus Rick"
+    ],
+    "n": "Doofus Rick",
+    "w": 0.5
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Mr. President",
+     "The President",
+     "President Curtis"
+    ],
+    "n": "Mr. President",
+    "w": 0.46
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Phoenixperson"
+    ],
+    "n": "Phoenixperson",
+    "w": 0.43
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Ethan"
+    ],
+    "n": "Ethan",
+    "w": 0.4
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Revolio Clockberg Jr.",
+     "Gearhead"
+    ],
+    "n": "Revolio Clockberg Jr.",
+    "w": 0.37
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Glootie"
+    ],
+    "n": "Glootie",
+    "w": 0.35
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Sleepy Gary"
+    ],
+    "n": "Sleepy Gary",
+    "w": 0.32
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Hamurai"
+    ],
+    "n": "Hamurai",
+    "w": 0.3
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Cromulons",
+     "Cromulon",
+     "Head in the sky",
+     "Show me what you got"
+    ],
+    "n": "Cromulons",
+    "w": 0.28
+   },
+   {
+    "t": "Diane Sanchez"
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Jaguar"
+    ],
+    "n": "Jaguar",
+    "w": 0.26
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Gazorpazorpfield"
+    ],
+    "n": "Gazorpazorpfield",
+    "w": 0.24
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Million Ants"
+    ],
+    "n": "Million Ants",
+    "w": 0.22
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Supernova"
+    ],
+    "n": "Supernova",
+    "w": 0.21
+   },
+   {
+    "t": "Vindicators",
+    "a": [
+     "The Vindicators"
+    ]
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Planetina"
+    ],
+    "n": "Planetina",
+    "w": 0.19
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Mr. Beauregard"
+    ],
+    "n": "Mr. Beauregard",
+    "w": 0.18
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Fart"
+    ],
+    "n": "Fart",
+    "w": 0.17
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Shleemypants"
+    ],
+    "n": "Shleemypants",
+    "w": 0.16
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Story Lord"
+    ],
+    "n": "Story Lord",
+    "w": 0.15
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Toxic Rick",
+     "Toxic Morty"
+    ],
+    "n": "Toxic Rick",
+    "w": 0.14
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Simple Rick"
+    ],
+    "n": "Simple Rick",
+    "w": 0.13
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Tiny Rick"
+    ],
+    "n": "Tiny Rick",
+    "w": 0.12
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Morty Jr."
+    ],
+    "n": "Morty Jr.",
+    "w": 0.11
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Ants in My Eyes Johnson"
+    ],
+    "n": "Ants in My Eyes Johnson",
+    "w": 0.1
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Baby Legs"
+    ],
+    "n": "Baby Legs",
+    "w": 0.094
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Uncle Steve"
+    ],
+    "n": "Uncle Steve",
+    "w": 0.088
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Zeep Xanflorp"
+    ],
+    "n": "Zeep Xanflorp",
+    "w": 0.081
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Shrimply Pibbles"
+    ],
+    "n": "Shrimply Pibbles",
+    "w": 0.076
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Gromflomites",
+     "Gromflomite"
+    ],
+    "n": "Gromflomites",
+    "w": 0.07
+   },
+   {
+    "t": "Galactic Federation"
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Council of Ricks"
+    ],
+    "n": "Council of Ricks",
+    "w": 0.066
+   },
+   {
+    "t": "Citadel of Ricks",
+    "a": [
+     "The Citadel"
+    ]
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Blim Blam"
+    ],
+    "n": "Blim Blam",
+    "w": 0.061
+   },
+   {
+    "t": "Concerto"
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Dr. Xenon Bloom"
+    ],
+    "n": "Dr. Xenon Bloom",
+    "w": 0.057
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Hemorrhage"
+    ],
+    "n": "Hemorrhage",
+    "w": 0.053
+   },
+   {
+    "t": "Zick Zack"
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Arthricia"
+    ],
+    "n": "Arthricia",
+    "w": 0.049
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Mr. Needful"
+    ],
+    "n": "Mr. Needful",
+    "w": 0.046
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Balthromaw"
+    ],
+    "n": "Balthromaw",
+    "w": 0.042
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Testicle Monster",
+     "Testicle Monsters"
+    ],
+    "n": "Testicle Monster",
+    "w": 0.039
+   },
+   {
+    "t": "List of Rick and Morty characters",
+    "a": [
+     "Shy Pooper"
+    ],
+    "n": "Shy Pooper",
+    "w": 0.037
+   }
+  ]
+ },
+ {
+  "id": "fast-furious-chars",
+  "q": "Name a Fast & Furious character",
+  "cat": "film",
+  "level": 2,
+  "since": 13,
+  "items": [
+   {
+    "t": "Dominic Toretto",
+    "a": [
+     "Dom",
+     "Dom Toretto",
+     "Dominic"
+    ]
+   },
+   {
+    "t": "Brian O'Conner",
+    "a": [
+     "Brian"
+    ]
+   },
+   {
+    "t": "Letty Ortiz",
+    "a": [
+     "Letty"
+    ]
+   },
+   {
+    "t": "Luke Hobbs",
+    "a": [
+     "Hobbs"
+    ]
+   },
+   {
+    "t": "Deckard Shaw",
+    "a": [
+     "Shaw"
+    ]
+   },
+   {
+    "t": "Roman Pearce",
+    "a": [
+     "Roman"
+    ]
+   },
+   {
+    "t": "Tej Parker",
+    "a": [
+     "Tej"
+    ]
+   },
+   {
+    "t": "Han Lue",
+    "a": [
+     "Han",
+     "Han Seoul-Oh"
+    ]
+   },
+   {
+    "t": "Mia Toretto",
+    "a": [
+     "Mia"
+    ]
+   },
+   {
+    "t": "Gisele Yashar",
+    "a": [
+     "Gisele"
+    ]
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Ramsey"
+    ],
+    "n": "Ramsey",
+    "w": 0.15
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Cipher"
+    ],
+    "n": "Cipher",
+    "w": 0.14
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Mr. Nobody"
+    ],
+    "n": "Mr. Nobody",
+    "w": 0.13
+   },
+   {
+    "t": "Jakob Toretto",
+    "a": [
+     "Jakob"
+    ]
+   },
+   {
+    "t": "Dante Reyes",
+    "a": [
+     "Dante"
+    ]
+   },
+   {
+    "t": "Owen Shaw"
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Hattie Shaw"
+    ],
+    "n": "Hattie Shaw",
+    "w": 0.12
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Magdalene Shaw",
+     "Queenie"
+    ],
+    "n": "Magdalene Shaw",
+    "w": 0.12
+   },
+   {
+    "t": "Sean Boswell",
+    "a": [
+     "Sean"
+    ]
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Brixton Lore",
+     "Brixton"
+    ],
+    "n": "Brixton Lore",
+    "w": 0.11
+   },
+   {
+    "t": "Elena Neves",
+    "a": [
+     "Elena"
+    ]
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Vince"
+    ],
+    "n": "Vince",
+    "w": 0.1
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Jesse"
+    ],
+    "n": "Jesse",
+    "w": 0.093
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Leon"
+    ],
+    "n": "Leon",
+    "w": 0.087
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Monica Fuentes",
+     "Monica"
+    ],
+    "n": "Monica Fuentes",
+    "w": 0.081
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Carter Verone",
+     "Verone"
+    ],
+    "n": "Carter Verone",
+    "w": 0.075
+   },
+   {
+    "t": "Johnny Tran",
+    "a": [
+     "Tran"
+    ]
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Twinkie"
+    ],
+    "n": "Twinkie",
+    "w": 0.07
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Takashi",
+     "D.K.",
+     "Drift King"
+    ],
+    "n": "Takashi",
+    "w": 0.065
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Neela"
+    ],
+    "n": "Neela",
+    "w": 0.06
+   },
+   {
+    "t": "Hernan Reyes",
+    "a": [
+     "Reyes"
+    ]
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Arturo Braga",
+     "Braga"
+    ],
+    "n": "Arturo Braga",
+    "w": 0.056
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Riley Hicks",
+     "Riley"
+    ],
+    "n": "Riley Hicks",
+    "w": 0.052
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Little Nobody",
+     "Tess"
+    ],
+    "n": "Little Nobody",
+    "w": 0.048
+   },
+   {
+    "t": "Abuelita"
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Samantha Hobbs",
+     "Sam Hobbs"
+    ],
+    "n": "Samantha Hobbs",
+    "w": 0.045
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Little Brian",
+     "Brian Marcos"
+    ],
+    "n": "Little Brian",
+    "w": 0.042
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Suki"
+    ],
+    "n": "Suki",
+    "w": 0.039
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Jonah Hobbs"
+    ],
+    "n": "Jonah Hobbs",
+    "w": 0.036
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Mose Jakande",
+     "Jakande"
+    ],
+    "n": "Mose Jakande",
+    "w": 0.034
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Kiet"
+    ],
+    "n": "Kiet",
+    "w": 0.031
+   },
+   {
+    "t": "Isabel"
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Tego Leo"
+    ],
+    "n": "Tego Leo",
+    "w": 0.029
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Rico Santos"
+    ],
+    "n": "Rico Santos",
+    "w": 0.027
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Edwin"
+    ],
+    "n": "Edwin",
+    "w": 0.025
+   },
+   {
+    "t": "List of Fast & Furious characters",
+    "a": [
+     "Hector"
+    ],
+    "n": "Hector",
+    "w": 0.023
+   }
+  ]
+ },
+ {
+  "id": "adventure-time-chars",
+  "q": "Name an Adventure Time character",
+  "cat": "tv",
+  "level": 2,
+  "since": 13,
+  "items": [
+   {
+    "t": "Finn the Human",
+    "a": [
+     "Finn"
+    ]
+   },
+   {
+    "t": "Jake the Dog",
+    "a": [
+     "Jake"
+    ]
+   },
+   {
+    "t": "Princess Bubblegum",
+    "a": [
+     "PB",
+     "Bonnibel Bubblegum",
+     "Bonnibel"
+    ]
+   },
+   {
+    "t": "Marceline the Vampire Queen",
+    "a": [
+     "Marceline"
+    ]
+   },
+   {
+    "t": "Ice King",
+    "a": [
+     "Simon Petrikov",
+     "Simon"
+    ]
+   },
+   {
+    "t": "BMO",
+    "a": [
+     "Beemo"
+    ]
+   },
+   {
+    "t": "Lumpy Space Princess",
+    "a": [
+     "LSP"
+    ]
+   },
+   {
+    "t": "Flame Princess",
+    "a": [
+     "Phoebe"
+    ]
+   },
+   {
+    "t": "Lady Rainicorn"
+   },
+   {
+    "t": "Gunter (Adventure Time)",
+    "a": [
+     "Gunter"
+    ]
+   },
+   {
+    "t": "The Lich",
+    "a": [
+     "Lich"
+    ]
+   },
+   {
+    "t": "Peppermint Butler"
+   },
+   {
+    "t": "Tree Trunks"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Earl of Lemongrab",
+     "Lemongrab"
+    ],
+    "n": "Earl of Lemongrab",
+    "w": 0.55
+   },
+   {
+    "t": "Fionna and Cake",
+    "a": [
+     "Fionna",
+     "Cake",
+     "Fionna the Human",
+     "Cake the Cat"
+    ]
+   },
+   {
+    "t": "Hunson Abadeer"
+   },
+   {
+    "t": "Magic Man"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Billy"
+    ],
+    "n": "Billy",
+    "w": 0.51
+   },
+   {
+    "t": "Susan Strong"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Banana Guards",
+     "Banana Guard"
+    ],
+    "n": "Banana Guards",
+    "w": 0.48
+   },
+   {
+    "t": "Choose Goose"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Cinnamon Bun"
+    ],
+    "n": "Cinnamon Bun",
+    "w": 0.44
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Prismo"
+    ],
+    "n": "Prismo",
+    "w": 0.41
+   },
+   {
+    "t": "Betty Grof",
+    "a": [
+     "Betty"
+    ]
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Martin Mertens",
+     "Martin"
+    ],
+    "n": "Martin Mertens",
+    "w": 0.38
+   },
+   {
+    "t": "Golb"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Orgalorg"
+    ],
+    "n": "Orgalorg",
+    "w": 0.36
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Gumbald"
+    ],
+    "n": "Gumbald",
+    "w": 0.33
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Starchy"
+    ],
+    "n": "Starchy",
+    "w": 0.31
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Mr. Cupcake"
+    ],
+    "n": "Mr. Cupcake",
+    "w": 0.29
+   },
+   {
+    "t": "Huntress Wizard"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Breakfast Princess"
+    ],
+    "n": "Breakfast Princess",
+    "w": 0.27
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Slime Princess"
+    ],
+    "n": "Slime Princess",
+    "w": 0.25
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Hot Dog Princess"
+    ],
+    "n": "Hot Dog Princess",
+    "w": 0.23
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Wildberry Princess"
+    ],
+    "n": "Wildberry Princess",
+    "w": 0.21
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Shelby"
+    ],
+    "n": "Shelby",
+    "w": 0.2
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Neptr",
+     "NEPTR"
+    ],
+    "n": "Neptr",
+    "w": 0.19
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Kim Kil Whan"
+    ],
+    "n": "Kim Kil Whan",
+    "w": 0.17
+   },
+   {
+    "t": "Jermaine (Adventure Time)",
+    "a": [
+     "Jermaine"
+    ]
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Joshua and Margaret",
+     "Joshua",
+     "Margaret"
+    ],
+    "n": "Joshua and Margaret",
+    "w": 0.16
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Sweet P"
+    ],
+    "n": "Sweet P",
+    "w": 0.15
+   },
+   {
+    "t": "Cosmic Owl"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Death"
+    ],
+    "n": "Death",
+    "w": 0.14
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Abracadaniel"
+    ],
+    "n": "Abracadaniel",
+    "w": 0.13
+   },
+   {
+    "t": "Root Beer Guy"
+   },
+   {
+    "t": "Princess Monster Wife"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Ricardio"
+    ],
+    "n": "Ricardio",
+    "w": 0.12
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Gumball",
+     "Prince Gumball"
+    ],
+    "n": "Gumball",
+    "w": 0.11
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Marshall Lee"
+    ],
+    "n": "Marshall Lee",
+    "w": 0.1
+   },
+   {
+    "t": "Bronwyn"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Charlie"
+    ],
+    "n": "Charlie",
+    "w": 0.096
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Viola"
+    ],
+    "n": "Viola",
+    "w": 0.09
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "T.V."
+    ],
+    "n": "T.V.",
+    "w": 0.083
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Kee-Oth"
+    ],
+    "n": "Kee-Oth",
+    "w": 0.078
+   },
+   {
+    "t": "Grob Gob Glob Grod"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Patience St. Pim"
+    ],
+    "n": "Patience St. Pim",
+    "w": 0.072
+   },
+   {
+    "t": "Shoko"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Tiffany Oiler"
+    ],
+    "n": "Tiffany Oiler",
+    "w": 0.067
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Ash"
+    ],
+    "n": "Ash",
+    "w": 0.062
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Bubble"
+    ],
+    "n": "Bubble",
+    "w": 0.058
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Me-Mow"
+    ],
+    "n": "Me-Mow",
+    "w": 0.054
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Party God"
+    ],
+    "n": "Party God",
+    "w": 0.05
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Party Pat"
+    ],
+    "n": "Party Pat",
+    "w": 0.047
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Ghost Princess"
+    ],
+    "n": "Ghost Princess",
+    "w": 0.043
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Toronto"
+    ],
+    "n": "Toronto",
+    "w": 0.04
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Duke of Nuts"
+    ],
+    "n": "Duke of Nuts",
+    "w": 0.038
+   },
+   {
+    "t": "Hambo"
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Scarab",
+     "The Scarab"
+    ],
+    "n": "Scarab",
+    "w": 0.035
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Cuber"
+    ],
+    "n": "Cuber",
+    "w": 0.032
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Glob"
+    ],
+    "n": "Glob",
+    "w": 0.03
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Fern the Human",
+     "Fern"
+    ],
+    "n": "Fern the Human",
+    "w": 0.028
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Lemonhope"
+    ],
+    "n": "Lemonhope",
+    "w": 0.026
+   },
+   {
+    "t": "List of Adventure Time characters",
+    "a": [
+     "Cherry Cream Soda"
+    ],
+    "n": "Cherry Cream Soda",
+    "w": 0.024
+   },
+   {
+    "t": "Mr. Pig"
+   },
+   {
+    "t": "Normal Man",
+    "a": [
+     "King of Mars"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fonts",
+  "q": "Name a font, like Arial",
+  "cat": "tech",
+  "level": 2,
+  "since": 13,
+  "items": [
+   {
+    "t": "Comic Sans",
+    "a": [
+     "Comic Sans MS"
+    ]
+   },
+   {
+    "t": "Times New Roman",
+    "a": [
+     "Times"
+    ]
+   },
+   {
+    "t": "Helvetica"
+   },
+   {
+    "t": "Arial"
+   },
+   {
+    "t": "Calibri"
+   },
+   {
+    "t": "Papyrus (typeface)",
+    "a": [
+     "Papyrus"
+    ]
+   },
+   {
+    "t": "Wingdings"
+   },
+   {
+    "t": "Garamond"
+   },
+   {
+    "t": "Futura (typeface)",
+    "a": [
+     "Futura"
+    ]
+   },
+   {
+    "t": "Courier (typeface)",
+    "a": [
+     "Courier",
+     "Courier New"
+    ]
+   },
+   {
+    "t": "Verdana"
+   },
+   {
+    "t": "Georgia (typeface)",
+    "a": [
+     "Georgia"
+    ]
+   },
+   {
+    "t": "Impact (typeface)",
+    "a": [
+     "Impact"
+    ]
+   },
+   {
+    "t": "Gill Sans"
+   },
+   {
+    "t": "Baskerville"
+   },
+   {
+    "t": "Bodoni"
+   },
+   {
+    "t": "Roboto"
+   },
+   {
+    "t": "Open Sans"
+   },
+   {
+    "t": "Cambria (typeface)",
+    "a": [
+     "Cambria"
+    ]
+   },
+   {
+    "t": "Tahoma (typeface)",
+    "a": [
+     "Tahoma"
+    ]
+   },
+   {
+    "t": "Trebuchet MS",
+    "a": [
+     "Trebuchet"
+    ]
+   },
+   {
+    "t": "Century Gothic"
+   },
+   {
+    "t": "Lucida (typeface)",
+    "a": [
+     "Lucida",
+     "Lucida Sans",
+     "Lucida Grande"
+    ]
+   },
+   {
+    "t": "Palatino"
+   },
+   {
+    "t": "Franklin Gothic"
+   },
+   {
+    "t": "Gotham (typeface)",
+    "a": [
+     "Gotham"
+    ]
+   },
+   {
+    "t": "Frutiger (typeface)",
+    "a": [
+     "Frutiger"
+    ]
+   },
+   {
+    "t": "Univers"
+   },
+   {
+    "t": "Avenir (typeface)",
+    "a": [
+     "Avenir"
+    ]
+   },
+   {
+    "t": "Didot (typeface)",
+    "a": [
+     "Didot"
+    ]
+   },
+   {
+    "t": "Rockwell (typeface)",
+    "a": [
+     "Rockwell"
+    ]
+   },
+   {
+    "t": "Optima"
+   },
+   {
+    "t": "Myriad (typeface)",
+    "a": [
+     "Myriad",
+     "Myriad Pro"
+    ]
+   },
+   {
+    "t": "Segoe",
+    "a": [
+     "Segoe UI"
+    ]
+   },
+   {
+    "t": "San Francisco (sans-serif typeface)",
+    "a": [
+     "San Francisco",
+     "SF Pro"
+    ]
+   },
+   {
+    "t": "Johnston (typeface)",
+    "a": [
+     "Johnston"
+    ]
+   },
+   {
+    "t": "Transport (typeface)",
+    "a": [
+     "Transport"
+    ]
+   },
+   {
+    "t": "Clearview (typeface)",
+    "a": [
+     "Clearview"
+    ]
+   },
+   {
+    "t": "Highway Gothic"
+   },
+   {
+    "t": "DIN 1451",
+    "a": [
+     "DIN"
+    ]
+   },
+   {
+    "t": "Cooper Black"
+   },
+   {
+    "t": "Brush Script"
+   },
+   {
+    "t": "Typeface",
+    "a": [
+     "Lobster"
+    ],
+    "n": "Lobster",
+    "w": 0.47
+   },
+   {
+    "t": "Trajan (typeface)",
+    "a": [
+     "Trajan"
+    ]
+   },
+   {
+    "t": "Copperplate Gothic",
+    "a": [
+     "Copperplate"
+    ]
+   },
+   {
+    "t": "Bauhaus (typeface)",
+    "a": [
+     "Bauhaus"
+    ]
+   },
+   {
+    "t": "Blackletter",
+    "a": [
+     "Gothic script",
+     "Old English"
+    ]
+   },
+   {
+    "t": "Fraktur"
+   },
+   {
+    "t": "Zapfino"
+   },
+   {
+    "t": "Zapf Dingbats"
+   },
+   {
+    "t": "Webdings"
+   },
+   {
+    "t": "Symbol (typeface)",
+    "a": [
+     "Symbol"
+    ]
+   },
+   {
+    "t": "Consolas"
+   },
+   {
+    "t": "Monaco (typeface)",
+    "a": [
+     "Monaco"
+    ]
+   },
+   {
+    "t": "Menlo (typeface)",
+    "a": [
+     "Menlo"
+    ]
+   },
+   {
+    "t": "Fira Sans",
+    "a": [
+     "Fira"
+    ]
+   },
+   {
+    "t": "Source Sans Pro",
+    "a": [
+     "Source Sans"
+    ]
+   },
+   {
+    "t": "Lato (typeface)",
+    "a": [
+     "Lato"
+    ]
+   },
+   {
+    "t": "Montserrat (typeface)",
+    "a": [
+     "Montserrat"
+    ]
+   },
+   {
+    "t": "Noto fonts",
+    "a": [
+     "Noto"
+    ]
+   },
+   {
+    "t": "Inter (typeface)",
+    "a": [
+     "Inter"
+    ]
+   },
+   {
+    "t": "Ubuntu (typeface)",
+    "a": [
+     "Ubuntu"
+    ]
+   },
+   {
+    "t": "Liberation fonts",
+    "a": [
+     "Liberation Sans"
+    ]
+   },
+   {
+    "t": "Book Antiqua"
+   },
+   {
+    "t": "Bookman",
+    "a": [
+     "Bookman Old Style"
+    ]
+   },
+   {
+    "t": "Century Schoolbook",
+    "a": [
+     "Century"
+    ]
+   },
+   {
+    "t": "Caslon"
+   },
+   {
+    "t": "Bembo"
+   },
+   {
+    "t": "Sabon"
+   },
+   {
+    "t": "Minion (typeface)",
+    "a": [
+     "Minion"
+    ]
+   },
+   {
+    "t": "Perpetua (typeface)",
+    "a": [
+     "Perpetua"
+    ]
+   },
+   {
+    "t": "Albertus (typeface)",
+    "a": [
+     "Albertus"
+    ]
+   },
+   {
+    "t": "Eurostile"
+   },
+   {
+    "t": "Microgramma (typeface)",
+    "a": [
+     "Microgramma"
+    ]
+   },
+   {
+    "t": "OCR-A",
+    "a": [
+     "OCR A"
+    ]
+   },
+   {
+    "t": "Westminster (typeface)",
+    "a": [
+     "Westminster"
+    ]
+   },
+   {
+    "t": "ITC Benguiat",
+    "a": [
+     "Benguiat"
+    ]
+   },
+   {
+    "t": "Souvenir (typeface)",
+    "a": [
+     "Souvenir"
+    ]
+   },
+   {
+    "t": "Hobo (typeface)",
+    "a": [
+     "Hobo"
+    ]
+   },
+   {
+    "t": "Typeface",
+    "a": [
+     "Curlz MT",
+     "Curlz"
+    ],
+    "n": "Curlz MT",
+    "w": 0.43
+   },
+   {
+    "t": "Jokerman (typeface)",
+    "a": [
+     "Jokerman"
+    ]
+   },
+   {
+    "t": "Typeface",
+    "a": [
+     "Chiller"
+    ],
+    "n": "Chiller",
+    "w": 0.4
+   },
+   {
+    "t": "Algerian (typeface)",
+    "a": [
+     "Algerian"
+    ]
+   },
+   {
+    "t": "Broadway (typeface)",
+    "a": [
+     "Broadway"
+    ]
+   },
+   {
+    "t": "Comic Neue"
+   },
+   {
+    "t": "Sassoon (typeface)",
+    "a": [
+     "Sassoon"
+    ]
+   },
+   {
+    "t": "Avant Garde Gothic",
+    "a": [
+     "ITC Avant Garde",
+     "Avant Garde"
+    ]
+   },
+   {
+    "t": "Akzidenz-Grotesk"
+   },
+   {
+    "t": "Neue Haas Grotesk"
+   },
+   {
+    "t": "Proxima Nova"
+   },
+   {
+    "t": "Product Sans",
+    "a": [
+     "Google Sans"
+    ]
+   },
+   {
+    "t": "Hoefler Text"
+   },
+   {
+    "t": "Chicago (typeface)",
+    "a": [
+     "Chicago"
+    ]
+   },
+   {
+    "t": "Geneva (typeface)",
+    "a": [
+     "Geneva"
+    ]
+   },
+   {
+    "t": "Typeface",
+    "a": [
+     "Marker Felt"
+    ],
+    "n": "Marker Felt",
+    "w": 0.37
+   }
+  ]
+ }
+]

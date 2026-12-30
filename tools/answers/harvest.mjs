@@ -150,6 +150,11 @@ export const HARVEST = {
   'mythical-places': [{ cat: 'Mythological places', depth: 1, skip: SKIP }],
   'trojan-war': [{ cat: 'Characters in the Iliad' }, { cat: 'People of the Trojan War' }, { cat: 'Achaean Leaders' }, { cat: 'Trojans' }],
   'japanese-folklore': [{ cat: 'Yōkai', depth: 1, skip: SKIP }, { cat: 'Japanese legendary creatures' }],
+  /* ---- new prompts for 31 Dec (easy/new-dec31.json) ---- */
+  'beatles-songs': [{ cat: 'The Beatles songs', depth: 0, skip: SKIP }],
+  'adventure-time-chars': [{ cat: 'Adventure Time characters', depth: 0, skip: SKIP }, { cat: 'Characters', host: 'adventuretime.fandom.com', depth: 1, skip: SKIP }],
+  'fnaf-chars': [{ cat: "Five Nights at Freddy's characters", depth: 0, skip: SKIP }, { cat: 'Characters', host: 'freddy-fazbears-pizza.fandom.com', depth: 1, skip: SKIP }],
+  'despicable-me-chars': [{ cat: 'Despicable Me characters', depth: 0, skip: SKIP }, { cat: 'Characters', host: 'despicableme.fandom.com', depth: 1, skip: SKIP }],
   /* ---- new prompts for 29 Dec (easy/new-dec29.json) ---- */
   'board-games': [{ cat: 'Board games', depth: 0, skip: SKIP }],
   'sonic-chars': [{ cat: 'Sonic the Hedgehog characters', depth: 0, skip: SKIP }, { cat: 'Characters', host: 'sonic.fandom.com', depth: 1, skip: SKIP }],
@@ -213,7 +218,8 @@ export const FICTIONAL_ONLY = new Set(['chars-harry-potter', 'chars-seuss', 'cha
   'chars-austen', 'chars-dickens', 'chars-shakespeare', 'chars-discworld', 'chars-christie', 'bond-characters', 'xmen-characters',
   'european-comics', 'archie-characters', 'pixar-chars', 'starwars-chars', 'simpsons-chars', 'spongebob-chars', 'looney-tunes', 'scooby-doo', 'muppets',
   'kinds-ducks', 'kinds-lions', 'kinds-elephants', 'kinds-owls', 'kinds-aliens', 'mad-scientists', 'kinds-foxes', 'kinds-frogs', 'kinds-apes', 'thomas-chars', 'startrek-chars', 'mr-men', 'stranger-things-chars', 'mario-chars', 'friends-chars', 'kinds-ships', 'kinds-places', 'kinds-spies', 'manga-characters',
-  'addams-family-chars', 'avatar-tla-chars', 'kung-fu-panda-chars', 'bluey-chars', 'sonic-chars', 'zelda-chars', 'breaking-bad-chars', 'sanrio-chars']);
+  'addams-family-chars', 'avatar-tla-chars', 'kung-fu-panda-chars', 'bluey-chars', 'sonic-chars', 'zelda-chars', 'breaking-bad-chars', 'sanrio-chars',
+  'adventure-time-chars', 'fnaf-chars', 'despicable-me-chars']);
 
 // answers checked by hand and found wrong for one prompt, whatever source brought them in (regex on the name):
 // a category drags in its neighbours (Ranulph Fiennes wrote about Arabia, L. Frank Baum also wrote Santa Claus)
@@ -305,7 +311,8 @@ export const PEOPLE_OK = new Set(['japanese-folklore', 'legendary-heroes', 'holi
 export const WORKS_OK = new Set(['dystopian-books', 'books-scary', 'books-kids-series', 'picture-books', 'christmas-stories', 'fairy-tale-titles', 'nursery-rhymes', 'aesop-fables',
   'disney-songs', 'manga-series', 'comic-strips', 'superhero-movies', 'famous-graphic-novels', 'european-comics', 'ghibli', 'kinds-cars', 'magic-spells', 'mcu-films',
   'taylor-swift-songs', 'musicals', 'sitcoms', 'tim-burton-films', 'best-picture', 'brand-mascots',
-  'board-games', 'toys', 'game-shows', 'goosebumps-books', 'fictional-companies', 'schools-fiction']);
+  'board-games', 'toys', 'game-shows', 'goosebumps-books', 'fictional-companies', 'schools-fiction',
+  'beatles-songs', 'dinosaurs-real', 'game-consoles', 'theme-parks', 'fast-food-chains', 'magazines', 'famous-paintings', 'dance-crazes', 'social-media-apps', 'landmarks', 'fonts']);
 
 // a Wikidata label that isn't what anyone calls the character (the item behind "Miss Trunchbull" is labelled "Madame Legourdin"):
 // [new name, ...aliases]
