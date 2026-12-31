@@ -16,8 +16,9 @@
     ]
    },
    {
-    "t": "Yesterday (Beatles song)",
+    "t": "Yesterday (song)",
     "a": [
+     "Yesterday",
      "Yesterday"
     ]
    },
@@ -128,7 +129,10 @@
     "t": "Day Tripper"
    },
    {
-    "t": "Drive My Car"
+    "t": "Drive My Car (song)",
+    "a": [
+     "Drive My Car"
+    ]
    },
    {
     "t": "Norwegian Wood (This Bird Has Flown)",
@@ -423,7 +427,10 @@
     "t": "It's All Too Much"
    },
    {
-    "t": "Glass Onion"
+    "t": "Glass Onion (song)",
+    "a": [
+     "Glass Onion"
+    ]
    },
    {
     "t": "Martha My Dear"
@@ -1504,8 +1511,9 @@
     "t": "Lady with an Ermine"
    },
    {
-    "t": "Salvator Mundi (Leonardo)",
+    "t": "Salvator Mundi (painting)",
     "a": [
+     "Salvator Mundi",
      "Salvator Mundi"
     ]
    },
@@ -1642,8 +1650,9 @@
     ]
    },
    {
-    "t": "The Lady of Shalott (painting)",
+    "t": "The Lady of Shalott (Waterhouse)",
     "a": [
+     "The Lady of Shalott",
      "The Lady of Shalott"
     ]
    },
@@ -1651,7 +1660,10 @@
     "t": "The Blue Boy"
    },
    {
-    "t": "Washington Crossing the Delaware"
+    "t": "Washington Crossing the Delaware (1851 paintings)",
+    "a": [
+     "Washington Crossing the Delaware"
+    ]
    },
    {
     "t": "The Death of Marat",
@@ -1786,8 +1798,9 @@
     ]
    },
    {
-    "t": "Golconda (painting)",
+    "t": "Golconda (Magritte)",
     "a": [
+     "Golconda",
      "Golconda"
     ]
    },
@@ -1854,7 +1867,10 @@
     "t": "Venus of Urbino"
    },
    {
-    "t": "Sleeping Venus"
+    "t": "Sleeping Venus (Giorgione)",
+    "a": [
+     "Sleeping Venus"
+    ]
    }
   ]
  },
@@ -1866,8 +1882,9 @@
   "since": 13,
   "items": [
    {
-    "t": "Macarena (song)",
+    "t": "Macarena",
     "a": [
+     "Macarena",
      "Macarena",
      "The Macarena"
     ]
@@ -2285,7 +2302,10 @@
     "w": 0.31
    },
    {
-    "t": "Cotton Eye Joe"
+    "t": "Cotton Eye Joe (Rednex song)",
+    "a": [
+     "Cotton Eye Joe"
+    ]
    },
    {
     "t": "Boot Scootin' Boogie"
@@ -3226,7 +3246,10 @@
     "t": "Untappd"
    },
    {
-    "t": "Foursquare"
+    "t": "Foursquare (company)",
+    "a": [
+     "Foursquare"
+    ]
    },
    {
     "t": "Path (social network)",
@@ -3956,8 +3979,9 @@
     ]
    },
    {
-    "t": "Neo Geo (system)",
+    "t": "Neo Geo",
     "a": [
+     "Neo Geo",
      "Neo Geo"
     ]
    },
@@ -4258,16 +4282,22 @@
     ]
    },
    {
-    "t": "Islands of Adventure",
+    "t": "Amusement park",
     "a": [
+     "Islands of Adventure",
      "Universal's Islands of Adventure"
-    ]
+    ],
+    "n": "Islands of Adventure",
+    "w": 0.57
    },
    {
-    "t": "Epic Universe",
+    "t": "Amusement park",
     "a": [
+     "Epic Universe",
      "Universal Epic Universe"
-    ]
+    ],
+    "n": "Epic Universe",
+    "w": 0.53
    },
    {
     "t": "SeaWorld"
@@ -4412,7 +4442,12 @@
     "t": "Prater"
    },
    {
-    "t": "Bakken"
+    "t": "Amusement park",
+    "a": [
+     "Bakken"
+    ],
+    "n": "Bakken",
+    "w": 0.5
    },
    {
     "t": "Walibi"
@@ -4538,16 +4573,34 @@
     "t": "Aquaventure"
    },
    {
-    "t": "Siam Park"
+    "t": "Siam Park (Tenerife)",
+    "a": [
+     "Siam Park"
+    ]
    },
    {
-    "t": "Typhoon Lagoon"
+    "t": "Amusement park",
+    "a": [
+     "Typhoon Lagoon"
+    ],
+    "n": "Typhoon Lagoon",
+    "w": 0.46
    },
    {
-    "t": "Blizzard Beach"
+    "t": "Amusement park",
+    "a": [
+     "Blizzard Beach"
+    ],
+    "n": "Blizzard Beach",
+    "w": 0.43
    },
    {
-    "t": "Volcano Bay"
+    "t": "Amusement park",
+    "a": [
+     "Volcano Bay"
+    ],
+    "n": "Volcano Bay",
+    "w": 0.4
    },
    {
     "t": "The Wizarding World of Harry Potter",
@@ -4572,10 +4625,13 @@
     "t": "Sanrio Puroland"
    },
    {
-    "t": "Kidzania",
+    "t": "Amusement park",
     "a": [
+     "Kidzania",
      "KidZania"
-    ]
+    ],
+    "n": "Kidzania",
+    "w": 0.37
    },
    {
     "t": "Wonderla"
@@ -4788,7 +4844,10 @@
     "t": "Zaxby's"
    },
    {
-    "t": "Bojangles"
+    "t": "Bojangles (restaurant)",
+    "a": [
+     "Bojangles"
+    ]
    },
    {
     "t": "Church's Texas Chicken",
@@ -4927,7 +4986,10 @@
     "t": "Yoshinoya"
    },
    {
-    "t": "Sukiya"
+    "t": "Sukiya (restaurant chain)",
+    "a": [
+     "Sukiya"
+    ]
    },
    {
     "t": "CoCo Ichibanya"
@@ -5011,7 +5073,10 @@
     ]
    },
    {
-    "t": "Smashburger"
+    "t": "Smashburger (restaurant chain)",
+    "a": [
+     "Smashburger"
+    ]
    },
    {
     "t": "Fatburger"
@@ -5108,8 +5173,9 @@
     ]
    },
    {
-    "t": "National Geographic (magazine)",
+    "t": "National Geographic",
     "a": [
+     "National Geographic",
      "National Geographic",
      "Nat Geo"
     ]
@@ -5122,9 +5188,6 @@
    },
    {
     "t": "Rolling Stone"
-   },
-   {
-    "t": "Playboy"
    },
    {
     "t": "Cosmopolitan (magazine)",
@@ -5648,10 +5711,13 @@
   "since": 13,
   "items": [
    {
-    "t": "Freddy Fazbear",
+    "t": "Five Nights at Freddy's (video game)",
     "a": [
+     "Freddy Fazbear",
      "Freddy"
-    ]
+    ],
+    "n": "Freddy Fazbear",
+    "w": 0.25
    },
    {
     "t": "Five Nights at Freddy's (video game)",
@@ -5659,7 +5725,7 @@
      "Bonnie"
     ],
     "n": "Bonnie",
-    "w": 0.25
+    "w": 0.23
    },
    {
     "t": "Five Nights at Freddy's (video game)",
@@ -5667,13 +5733,15 @@
      "Chica"
     ],
     "n": "Chica",
-    "w": 0.23
+    "w": 0.21
    },
    {
-    "t": "Foxy (Five Nights at Freddy's)",
+    "t": "Five Nights at Freddy's (video game)",
     "a": [
      "Foxy"
-    ]
+    ],
+    "n": "Foxy",
+    "w": 0.2
    },
    {
     "t": "Five Nights at Freddy's 3",
@@ -5682,7 +5750,7 @@
      "William Afton"
     ],
     "n": "Springtrap",
-    "w": 0.6
+    "w": 0.52
    },
    {
     "t": "Five Nights at Freddy's",
@@ -5692,7 +5760,7 @@
      "The Purple Guy"
     ],
     "n": "William Afton",
-    "w": 0.063
+    "w": 0.055
    },
    {
     "t": "Five Nights at Freddy's (video game)",
@@ -5700,7 +5768,7 @@
      "Golden Freddy"
     ],
     "n": "Golden Freddy",
-    "w": 0.18
+    "w": 0.16
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -5711,7 +5779,7 @@
      "The Marionette"
     ],
     "n": "The Puppet",
-    "w": 0.42
+    "w": 0.36
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -5720,7 +5788,7 @@
      "The Mangle"
     ],
     "n": "Mangle",
-    "w": 0.39
+    "w": 0.34
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -5729,7 +5797,7 @@
      "BB"
     ],
     "n": "Balloon Boy",
-    "w": 0.36
+    "w": 0.31
    },
    {
     "t": "Five Nights at Freddy's: Sister Location",
@@ -5738,7 +5806,7 @@
      "Baby"
     ],
     "n": "Circus Baby",
-    "w": 0.4
+    "w": 0.35
    },
    {
     "t": "Five Nights at Freddy's: Sister Location",
@@ -5746,7 +5814,7 @@
      "Ennard"
     ],
     "n": "Ennard",
-    "w": 0.37
+    "w": 0.32
    },
    {
     "t": "Five Nights at Freddy's: Security Breach",
@@ -5754,7 +5822,7 @@
      "Glamrock Freddy"
     ],
     "n": "Glamrock Freddy",
-    "w": 0.22
+    "w": 0.19
    },
    {
     "t": "Five Nights at Freddy's: Security Breach",
@@ -5763,7 +5831,7 @@
      "Monty"
     ],
     "n": "Montgomery Gator",
-    "w": 0.21
+    "w": 0.18
    },
    {
     "t": "Five Nights at Freddy's: Security Breach",
@@ -5772,7 +5840,7 @@
      "Roxy"
     ],
     "n": "Roxanne Wolf",
-    "w": 0.19
+    "w": 0.17
    },
    {
     "t": "Five Nights at Freddy's: Security Breach",
@@ -5780,7 +5848,7 @@
      "Glamrock Chica"
     ],
     "n": "Glamrock Chica",
-    "w": 0.18
+    "w": 0.15
    },
    {
     "t": "Five Nights at Freddy's: Security Breach",
@@ -5788,7 +5856,7 @@
      "Vanny"
     ],
     "n": "Vanny",
-    "w": 0.17
+    "w": 0.14
    },
    {
     "t": "Five Nights at Freddy's: Security Breach",
@@ -5801,7 +5869,7 @@
      "Daycare Attendant"
     ],
     "n": "Sun and Moon",
-    "w": 0.15
+    "w": 0.13
    },
    {
     "t": "Five Nights at Freddy's: Security Breach",
@@ -5809,7 +5877,7 @@
      "Gregory"
     ],
     "n": "Gregory",
-    "w": 0.14
+    "w": 0.12
    },
    {
     "t": "Five Nights at Freddy's (video game)",
@@ -5817,7 +5885,7 @@
      "Phone Guy"
     ],
     "n": "Phone Guy",
-    "w": 0.071
+    "w": 0.062
    },
    {
     "t": "Five Nights at Freddy's (film)",
@@ -5826,7 +5894,7 @@
      "Mike"
     ],
     "n": "Mike Schmidt",
-    "w": 0.023
+    "w": 0.02
    },
    {
     "t": "Five Nights at Freddy's (film)",
@@ -5835,7 +5903,7 @@
      "Abby"
     ],
     "n": "Abby Schmidt",
-    "w": 0.022
+    "w": 0.019
    },
    {
     "t": "Five Nights at Freddy's (film)",
@@ -5844,7 +5912,7 @@
      "Vanessa"
     ],
     "n": "Vanessa Shelly",
-    "w": 0.02
+    "w": 0.017
    },
    {
     "t": "Five Nights at Freddy's (video game)",
@@ -5853,7 +5921,7 @@
      "Mr. Cupcake"
     ],
     "n": "Cupcake",
-    "w": 0.053
+    "w": 0.046
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -5861,7 +5929,7 @@
      "Toy Freddy"
     ],
     "n": "Toy Freddy",
-    "w": 0.12
+    "w": 0.11
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -5869,7 +5937,7 @@
      "Toy Bonnie"
     ],
     "n": "Toy Bonnie",
-    "w": 0.11
+    "w": 0.098
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -5877,7 +5945,7 @@
      "Toy Chica"
     ],
     "n": "Toy Chica",
-    "w": 0.11
+    "w": 0.091
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -5885,7 +5953,7 @@
      "Withered Freddy"
     ],
     "n": "Withered Freddy",
-    "w": 0.098
+    "w": 0.085
    },
    {
     "t": "Five Nights at Freddy's 4",
@@ -5894,7 +5962,7 @@
      "Fredbear"
     ],
     "n": "Nightmare Fredbear",
-    "w": 0.11
+    "w": 0.091
    },
    {
     "t": "Five Nights at Freddy's 4",
@@ -5902,7 +5970,7 @@
      "Nightmare"
     ],
     "n": "Nightmare",
-    "w": 0.098
+    "w": 0.085
    },
    {
     "t": "Five Nights at Freddy's 4",
@@ -5910,7 +5978,7 @@
      "Plushtrap"
     ],
     "n": "Plushtrap",
-    "w": 0.091
+    "w": 0.079
    },
    {
     "t": "Five Nights at Freddy's 4",
@@ -5919,7 +5987,7 @@
      "The Crying Child"
     ],
     "n": "Crying Child",
-    "w": 0.085
+    "w": 0.074
    },
    {
     "t": "Five Nights at Freddy's 4",
@@ -5927,7 +5995,7 @@
      "Nightmare Bonnie"
     ],
     "n": "Nightmare Bonnie",
-    "w": 0.079
+    "w": 0.068
    },
    {
     "t": "Five Nights at Freddy's 4",
@@ -5935,7 +6003,7 @@
      "Nightmare Foxy"
     ],
     "n": "Nightmare Foxy",
-    "w": 0.074
+    "w": 0.064
    },
    {
     "t": "Five Nights at Freddy's 4",
@@ -5943,7 +6011,7 @@
      "Nightmare Chica"
     ],
     "n": "Nightmare Chica",
-    "w": 0.068
+    "w": 0.059
    },
    {
     "t": "Five Nights at Freddy's: Sister Location",
@@ -5951,7 +6019,7 @@
      "Ballora"
     ],
     "n": "Ballora",
-    "w": 0.065
+    "w": 0.057
    },
    {
     "t": "Five Nights at Freddy's: Sister Location",
@@ -5959,7 +6027,7 @@
      "Funtime Freddy"
     ],
     "n": "Funtime Freddy",
-    "w": 0.061
+    "w": 0.053
    },
    {
     "t": "Five Nights at Freddy's: Sister Location",
@@ -5967,7 +6035,7 @@
      "Funtime Foxy"
     ],
     "n": "Funtime Foxy",
-    "w": 0.057
+    "w": 0.049
    },
    {
     "t": "Five Nights at Freddy's: Sister Location",
@@ -5976,7 +6044,7 @@
      "Bidybabs"
     ],
     "n": "Bidybab",
-    "w": 0.053
+    "w": 0.045
    },
    {
     "t": "Five Nights at Freddy's: Sister Location",
@@ -5984,7 +6052,7 @@
      "Michael Afton"
     ],
     "n": "Michael Afton",
-    "w": 0.049
+    "w": 0.042
    },
    {
     "t": "Freddy Fazbear's Pizzeria Simulator",
@@ -5992,7 +6060,7 @@
      "Molten Freddy"
     ],
     "n": "Molten Freddy",
-    "w": 0.58
+    "w": 0.51
    },
    {
     "t": "Freddy Fazbear's Pizzeria Simulator",
@@ -6000,7 +6068,7 @@
      "Scrap Baby"
     ],
     "n": "Scrap Baby",
-    "w": 0.54
+    "w": 0.47
    },
    {
     "t": "Freddy Fazbear's Pizzeria Simulator",
@@ -6008,7 +6076,7 @@
      "Lefty"
     ],
     "n": "Lefty",
-    "w": 0.51
+    "w": 0.44
    },
    {
     "t": "Freddy Fazbear's Pizzeria Simulator",
@@ -6017,7 +6085,7 @@
      "Henry"
     ],
     "n": "Henry Emily",
-    "w": 0.47
+    "w": 0.41
    },
    {
     "t": "Five Nights at Freddy's",
@@ -6044,7 +6112,7 @@
      "Phantom Freddy"
     ],
     "n": "Phantom Freddy",
-    "w": 0.028
+    "w": 0.024
    },
    {
     "t": "Five Nights at Freddy's 3",
@@ -6052,7 +6120,7 @@
      "Phantom Foxy"
     ],
     "n": "Phantom Foxy",
-    "w": 0.026
+    "w": 0.023
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -6060,7 +6128,7 @@
      "Shadow Freddy"
     ],
     "n": "Shadow Freddy",
-    "w": 0.021
+    "w": 0.018
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -6069,7 +6137,7 @@
      "RWQFSFASXC"
     ],
     "n": "Shadow Bonnie",
-    "w": 0.02
+    "w": 0.017
    },
    {
     "t": "Five Nights at Freddy's: Help Wanted",
@@ -6077,7 +6145,7 @@
      "Glitchtrap"
     ],
     "n": "Glitchtrap",
-    "w": 0.033
+    "w": 0.028
    },
    {
     "t": "Five Nights at Freddy's: Security Breach",
@@ -6085,7 +6153,7 @@
      "Burntrap"
     ],
     "n": "Burntrap",
-    "w": 0.013
+    "w": 0.011
    },
    {
     "t": "Five Nights at Freddy's: Security Breach",
@@ -6093,7 +6161,7 @@
      "Music Man"
     ],
     "n": "Music Man",
-    "w": 0.012
+    "w": 0.01
    },
    {
     "t": "Five Nights at Freddy's (video game)",
@@ -6102,7 +6170,7 @@
      "Endoskeleton"
     ],
     "n": "Endo",
-    "w": 0.0061
+    "w": 0.0052
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -6110,7 +6178,7 @@
      "Jeremy Fitzgerald"
     ],
     "n": "Jeremy Fitzgerald",
-    "w": 0.014
+    "w": 0.012
    },
    {
     "t": "Five Nights at Freddy's 2",
@@ -6118,7 +6186,7 @@
      "Fritz Smith"
     ],
     "n": "Fritz Smith",
-    "w": 0.013
+    "w": 0.011
    },
    {
     "t": "Freddy Fazbear's Pizzeria Simulator",
@@ -6126,7 +6194,7 @@
      "Old Man Consequences"
     ],
     "n": "Old Man Consequences",
-    "w": 0.18
+    "w": 0.16
    },
    {
     "t": "Ultimate Custom Night",
@@ -6134,7 +6202,7 @@
      "Dee Dee"
     ],
     "n": "Dee Dee",
-    "w": 0.35
+    "w": 0.3
    },
    {
     "t": "Five Nights at Freddy's",
@@ -6196,31 +6264,47 @@
     ]
    },
    {
-    "t": "BMO",
+    "t": "Adventure Time",
     "a": [
+     "BMO",
      "Beemo"
-    ]
+    ],
+    "n": "BMO",
+    "w": 0.11
    },
    {
-    "t": "Lumpy Space Princess",
+    "t": "Adventure Time",
     "a": [
+     "Lumpy Space Princess",
      "LSP"
-    ]
+    ],
+    "n": "Lumpy Space Princess",
+    "w": 0.1
    },
    {
-    "t": "Flame Princess",
+    "t": "Adventure Time",
     "a": [
+     "Flame Princess",
      "Phoebe"
-    ]
+    ],
+    "n": "Flame Princess",
+    "w": 0.096
    },
    {
-    "t": "Lady Rainicorn"
+    "t": "Adventure Time",
+    "a": [
+     "Lady Rainicorn"
+    ],
+    "n": "Lady Rainicorn",
+    "w": 0.09
    },
    {
-    "t": "Gunter (Adventure Time)",
+    "t": "Adventure Time",
     "a": [
      "Gunter"
-    ]
+    ],
+    "n": "Gunter",
+    "w": 0.083
    },
    {
     "t": "The Lich",
@@ -6229,10 +6313,20 @@
     ]
    },
    {
-    "t": "Peppermint Butler"
+    "t": "Adventure Time",
+    "a": [
+     "Peppermint Butler"
+    ],
+    "n": "Peppermint Butler",
+    "w": 0.078
    },
    {
-    "t": "Tree Trunks"
+    "t": "Adventure Time",
+    "a": [
+     "Tree Trunks"
+    ],
+    "n": "Tree Trunks",
+    "w": 0.072
    },
    {
     "t": "List of Adventure Time characters",
@@ -6241,19 +6335,27 @@
      "Lemongrab"
     ],
     "n": "Earl of Lemongrab",
-    "w": 0.55
+    "w": 0.33
    },
    {
-    "t": "Fionna and Cake",
+    "t": "Adventure Time",
     "a": [
+     "Fionna and Cake",
      "Fionna",
      "Cake",
      "Fionna the Human",
      "Cake the Cat"
-    ]
+    ],
+    "n": "Fionna and Cake",
+    "w": 0.062
    },
    {
-    "t": "Hunson Abadeer"
+    "t": "Adventure Time",
+    "a": [
+     "Hunson Abadeer"
+    ],
+    "n": "Hunson Abadeer",
+    "w": 0.058
    },
    {
     "t": "Magic Man"
@@ -6264,10 +6366,15 @@
      "Billy"
     ],
     "n": "Billy",
-    "w": 0.51
+    "w": 0.27
    },
    {
-    "t": "Susan Strong"
+    "t": "Adventure Time",
+    "a": [
+     "Susan Strong"
+    ],
+    "n": "Susan Strong",
+    "w": 0.05
    },
    {
     "t": "List of Adventure Time characters",
@@ -6276,10 +6383,15 @@
      "Banana Guard"
     ],
     "n": "Banana Guards",
-    "w": 0.48
+    "w": 0.23
    },
    {
-    "t": "Choose Goose"
+    "t": "Adventure Time",
+    "a": [
+     "Choose Goose"
+    ],
+    "n": "Choose Goose",
+    "w": 0.043
    },
    {
     "t": "List of Adventure Time characters",
@@ -6287,7 +6399,7 @@
      "Cinnamon Bun"
     ],
     "n": "Cinnamon Bun",
-    "w": 0.44
+    "w": 0.2
    },
    {
     "t": "List of Adventure Time characters",
@@ -6295,13 +6407,16 @@
      "Prismo"
     ],
     "n": "Prismo",
-    "w": 0.41
+    "w": 0.19
    },
    {
-    "t": "Betty Grof",
+    "t": "Adventure Time",
     "a": [
+     "Betty Grof",
      "Betty"
-    ]
+    ],
+    "n": "Betty Grof",
+    "w": 0.035
    },
    {
     "t": "List of Adventure Time characters",
@@ -6310,10 +6425,15 @@
      "Martin"
     ],
     "n": "Martin Mertens",
-    "w": 0.38
+    "w": 0.16
    },
    {
-    "t": "Golb"
+    "t": "Adventure Time",
+    "a": [
+     "Golb"
+    ],
+    "n": "Golb",
+    "w": 0.03
    },
    {
     "t": "List of Adventure Time characters",
@@ -6321,7 +6441,7 @@
      "Orgalorg"
     ],
     "n": "Orgalorg",
-    "w": 0.36
+    "w": 0.14
    },
    {
     "t": "List of Adventure Time characters",
@@ -6329,7 +6449,7 @@
      "Gumbald"
     ],
     "n": "Gumbald",
-    "w": 0.33
+    "w": 0.13
    },
    {
     "t": "List of Adventure Time characters",
@@ -6337,7 +6457,7 @@
      "Starchy"
     ],
     "n": "Starchy",
-    "w": 0.31
+    "w": 0.12
    },
    {
     "t": "List of Adventure Time characters",
@@ -6345,10 +6465,15 @@
      "Mr. Cupcake"
     ],
     "n": "Mr. Cupcake",
-    "w": 0.29
+    "w": 0.11
    },
    {
-    "t": "Huntress Wizard"
+    "t": "Adventure Time",
+    "a": [
+     "Huntress Wizard"
+    ],
+    "n": "Huntress Wizard",
+    "w": 0.021
    },
    {
     "t": "List of Adventure Time characters",
@@ -6356,7 +6481,7 @@
      "Breakfast Princess"
     ],
     "n": "Breakfast Princess",
-    "w": 0.27
+    "w": 0.096
    },
    {
     "t": "List of Adventure Time characters",
@@ -6364,7 +6489,7 @@
      "Slime Princess"
     ],
     "n": "Slime Princess",
-    "w": 0.25
+    "w": 0.09
    },
    {
     "t": "List of Adventure Time characters",
@@ -6372,7 +6497,7 @@
      "Hot Dog Princess"
     ],
     "n": "Hot Dog Princess",
-    "w": 0.23
+    "w": 0.083
    },
    {
     "t": "List of Adventure Time characters",
@@ -6380,7 +6505,7 @@
      "Wildberry Princess"
     ],
     "n": "Wildberry Princess",
-    "w": 0.21
+    "w": 0.078
    },
    {
     "t": "List of Adventure Time characters",
@@ -6388,7 +6513,7 @@
      "Shelby"
     ],
     "n": "Shelby",
-    "w": 0.2
+    "w": 0.072
    },
    {
     "t": "List of Adventure Time characters",
@@ -6397,7 +6522,7 @@
      "NEPTR"
     ],
     "n": "Neptr",
-    "w": 0.19
+    "w": 0.067
    },
    {
     "t": "List of Adventure Time characters",
@@ -6405,13 +6530,15 @@
      "Kim Kil Whan"
     ],
     "n": "Kim Kil Whan",
-    "w": 0.17
+    "w": 0.062
    },
    {
-    "t": "Jermaine (Adventure Time)",
+    "t": "Adventure Time",
     "a": [
      "Jermaine"
-    ]
+    ],
+    "n": "Jermaine",
+    "w": 0.012
    },
    {
     "t": "List of Adventure Time characters",
@@ -6421,7 +6548,7 @@
      "Margaret"
     ],
     "n": "Joshua and Margaret",
-    "w": 0.16
+    "w": 0.054
    },
    {
     "t": "List of Adventure Time characters",
@@ -6429,10 +6556,15 @@
      "Sweet P"
     ],
     "n": "Sweet P",
-    "w": 0.15
+    "w": 0.05
    },
    {
-    "t": "Cosmic Owl"
+    "t": "Adventure Time",
+    "a": [
+     "Cosmic Owl"
+    ],
+    "n": "Cosmic Owl",
+    "w": 0.0095
    },
    {
     "t": "List of Adventure Time characters",
@@ -6440,7 +6572,7 @@
      "Death"
     ],
     "n": "Death",
-    "w": 0.14
+    "w": 0.043
    },
    {
     "t": "List of Adventure Time characters",
@@ -6448,13 +6580,23 @@
      "Abracadaniel"
     ],
     "n": "Abracadaniel",
-    "w": 0.13
+    "w": 0.04
    },
    {
-    "t": "Root Beer Guy"
+    "t": "Adventure Time",
+    "a": [
+     "Root Beer Guy"
+    ],
+    "n": "Root Beer Guy",
+    "w": 0.0076
    },
    {
-    "t": "Princess Monster Wife"
+    "t": "Adventure Time",
+    "a": [
+     "Princess Monster Wife"
+    ],
+    "n": "Princess Monster Wife",
+    "w": 0.0071
    },
    {
     "t": "List of Adventure Time characters",
@@ -6462,7 +6604,7 @@
      "Ricardio"
     ],
     "n": "Ricardio",
-    "w": 0.12
+    "w": 0.032
    },
    {
     "t": "List of Adventure Time characters",
@@ -6471,7 +6613,7 @@
      "Prince Gumball"
     ],
     "n": "Gumball",
-    "w": 0.11
+    "w": 0.03
    },
    {
     "t": "List of Adventure Time characters",
@@ -6479,7 +6621,7 @@
      "Marshall Lee"
     ],
     "n": "Marshall Lee",
-    "w": 0.1
+    "w": 0.028
    },
    {
     "t": "Bronwyn"
@@ -6490,7 +6632,7 @@
      "Charlie"
     ],
     "n": "Charlie",
-    "w": 0.096
+    "w": 0.026
    },
    {
     "t": "List of Adventure Time characters",
@@ -6498,7 +6640,7 @@
      "Viola"
     ],
     "n": "Viola",
-    "w": 0.09
+    "w": 0.024
    },
    {
     "t": "List of Adventure Time characters",
@@ -6506,7 +6648,7 @@
      "T.V."
     ],
     "n": "T.V.",
-    "w": 0.083
+    "w": 0.023
    },
    {
     "t": "List of Adventure Time characters",
@@ -6514,10 +6656,15 @@
      "Kee-Oth"
     ],
     "n": "Kee-Oth",
-    "w": 0.078
+    "w": 0.021
    },
    {
-    "t": "Grob Gob Glob Grod"
+    "t": "Adventure Time",
+    "a": [
+     "Grob Gob Glob Grod"
+    ],
+    "n": "Grob Gob Glob Grod",
+    "w": 0.004
    },
    {
     "t": "List of Adventure Time characters",
@@ -6525,10 +6672,15 @@
      "Patience St. Pim"
     ],
     "n": "Patience St. Pim",
-    "w": 0.072
+    "w": 0.018
    },
    {
-    "t": "Shoko"
+    "t": "Adventure Time",
+    "a": [
+     "Shoko"
+    ],
+    "n": "Shoko",
+    "w": 0.004
    },
    {
     "t": "List of Adventure Time characters",
@@ -6536,7 +6688,7 @@
      "Tiffany Oiler"
     ],
     "n": "Tiffany Oiler",
-    "w": 0.067
+    "w": 0.016
    },
    {
     "t": "List of Adventure Time characters",
@@ -6544,7 +6696,7 @@
      "Ash"
     ],
     "n": "Ash",
-    "w": 0.062
+    "w": 0.015
    },
    {
     "t": "List of Adventure Time characters",
@@ -6552,7 +6704,7 @@
      "Bubble"
     ],
     "n": "Bubble",
-    "w": 0.058
+    "w": 0.014
    },
    {
     "t": "List of Adventure Time characters",
@@ -6560,7 +6712,7 @@
      "Me-Mow"
     ],
     "n": "Me-Mow",
-    "w": 0.054
+    "w": 0.013
    },
    {
     "t": "List of Adventure Time characters",
@@ -6568,7 +6720,7 @@
      "Party God"
     ],
     "n": "Party God",
-    "w": 0.05
+    "w": 0.012
    },
    {
     "t": "List of Adventure Time characters",
@@ -6576,7 +6728,7 @@
      "Party Pat"
     ],
     "n": "Party Pat",
-    "w": 0.047
+    "w": 0.011
    },
    {
     "t": "List of Adventure Time characters",
@@ -6584,7 +6736,7 @@
      "Ghost Princess"
     ],
     "n": "Ghost Princess",
-    "w": 0.043
+    "w": 0.01
    },
    {
     "t": "List of Adventure Time characters",
@@ -6592,7 +6744,7 @@
      "Toronto"
     ],
     "n": "Toronto",
-    "w": 0.04
+    "w": 0.0095
    },
    {
     "t": "List of Adventure Time characters",
@@ -6600,10 +6752,15 @@
      "Duke of Nuts"
     ],
     "n": "Duke of Nuts",
-    "w": 0.038
+    "w": 0.0088
    },
    {
-    "t": "Hambo"
+    "t": "Adventure Time",
+    "a": [
+     "Hambo"
+    ],
+    "n": "Hambo",
+    "w": 0.004
    },
    {
     "t": "List of Adventure Time characters",
@@ -6612,7 +6769,7 @@
      "The Scarab"
     ],
     "n": "Scarab",
-    "w": 0.035
+    "w": 0.0076
    },
    {
     "t": "List of Adventure Time characters",
@@ -6620,7 +6777,7 @@
      "Cuber"
     ],
     "n": "Cuber",
-    "w": 0.032
+    "w": 0.0071
    },
    {
     "t": "List of Adventure Time characters",
@@ -6628,7 +6785,7 @@
      "Glob"
     ],
     "n": "Glob",
-    "w": 0.03
+    "w": 0.0066
    },
    {
     "t": "List of Adventure Time characters",
@@ -6637,7 +6794,7 @@
      "Fern"
     ],
     "n": "Fern the Human",
-    "w": 0.028
+    "w": 0.0061
    },
    {
     "t": "List of Adventure Time characters",
@@ -6645,7 +6802,7 @@
      "Lemonhope"
     ],
     "n": "Lemonhope",
-    "w": 0.026
+    "w": 0.0057
    },
    {
     "t": "List of Adventure Time characters",
@@ -6653,16 +6810,24 @@
      "Cherry Cream Soda"
     ],
     "n": "Cherry Cream Soda",
-    "w": 0.024
+    "w": 0.0053
    },
    {
-    "t": "Mr. Pig"
-   },
-   {
-    "t": "Normal Man",
+    "t": "Adventure Time",
     "a": [
+     "Mr. Pig"
+    ],
+    "n": "Mr. Pig",
+    "w": 0.004
+   },
+   {
+    "t": "Adventure Time",
+    "a": [
+     "Normal Man",
      "King of Mars"
-    ]
+    ],
+    "n": "Normal Man",
+    "w": 0.004
    }
   ]
  },
@@ -6772,8 +6937,9 @@
     "t": "Century Gothic"
    },
    {
-    "t": "Lucida (typeface)",
+    "t": "Lucida",
     "a": [
+     "Lucida",
      "Lucida",
      "Lucida Sans",
      "Lucida Grande"
@@ -6992,8 +7158,9 @@
     "t": "Book Antiqua"
    },
    {
-    "t": "Bookman",
+    "t": "Bookman (typeface)",
     "a": [
+     "Bookman",
      "Bookman Old Style"
     ]
    },

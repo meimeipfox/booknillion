@@ -1686,5 +1686,103 @@ window.PROMPTS = [
   "pool": "sequel",
   "cat": "movies",
   "since": 8
+ },
+ {
+  "id": "beatles-songs",
+  "q": "Name a Beatles song",
+  "pool": "daily",
+  "cat": "music",
+  "since": 13
+ },
+ {
+  "id": "dinosaurs-real",
+  "q": "Name a real dinosaur species, like Triceratops",
+  "pool": "daily",
+  "cat": "nature",
+  "since": 13
+ },
+ {
+  "id": "famous-paintings",
+  "q": "Name a famous painting",
+  "pool": "daily",
+  "cat": "art",
+  "since": 13
+ },
+ {
+  "id": "dance-crazes",
+  "q": "Name a dance craze, like the Macarena",
+  "pool": "daily",
+  "cat": "music",
+  "since": 13
+ },
+ {
+  "id": "despicable-me-chars",
+  "q": "Name a character from the Despicable Me films",
+  "pool": "daily",
+  "cat": "film",
+  "since": 13
+ },
+ {
+  "id": "social-media-apps",
+  "q": "Name a social media app or website",
+  "pool": "daily",
+  "cat": "tech",
+  "since": 13
+ },
+ {
+  "id": "landmarks",
+  "q": "Name a famous landmark",
+  "pool": "daily",
+  "cat": "places",
+  "since": 13
+ },
+ {
+  "id": "game-consoles",
+  "q": "Name a video game console",
+  "pool": "sequel",
+  "cat": "games",
+  "since": 13
+ },
+ {
+  "id": "theme-parks",
+  "q": "Name a theme park",
+  "pool": "sequel",
+  "cat": "places",
+  "since": 13
+ },
+ {
+  "id": "fast-food-chains",
+  "q": "Name a fast food chain",
+  "pool": "sequel",
+  "cat": "food",
+  "since": 13
+ },
+ {
+  "id": "magazines",
+  "q": "Name a magazine",
+  "pool": "sequel",
+  "cat": "media",
+  "since": 13
+ },
+ {
+  "id": "fnaf-chars",
+  "q": "Name a character from the Five Nights at Freddy's video games",
+  "pool": "sequel",
+  "cat": "games",
+  "since": 13
+ },
+ {
+  "id": "adventure-time-chars",
+  "q": "Name a character from the cartoon Adventure Time",
+  "pool": "sequel",
+  "cat": "tv",
+  "since": 13
+ },
+ {
+  "id": "fonts",
+  "q": "Name a font, like Arial",
+  "pool": "sequel",
+  "cat": "tech",
+  "since": 13
  }
 ];
