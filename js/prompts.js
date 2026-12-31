@@ -1784,5 +1784,103 @@ window.PROMPTS = [
   "pool": "sequel",
   "cat": "tech",
   "since": 13
+ },
+ {
+  "id": "capital-cities",
+  "q": "Name a capital city",
+  "pool": "daily",
+  "cat": "places",
+  "since": 14
+ },
+ {
+  "id": "musical-instruments",
+  "q": "Name a musical instrument",
+  "pool": "daily",
+  "cat": "music",
+  "since": 14
+ },
+ {
+  "id": "olympic-sports",
+  "q": "Name an Olympic sport",
+  "pool": "daily",
+  "cat": "sport",
+  "since": 14
+ },
+ {
+  "id": "books-one-word",
+  "q": "Name a book with a one-word title, like Dracula",
+  "pool": "daily",
+  "cat": "books",
+  "since": 14
+ },
+ {
+  "id": "chocolate-bars",
+  "q": "Name a chocolate bar",
+  "pool": "daily",
+  "cat": "food",
+  "since": 14
+ },
+ {
+  "id": "the-office-chars",
+  "q": "Name a character from the US TV show The Office",
+  "pool": "daily",
+  "cat": "tv",
+  "since": 14
+ },
+ {
+  "id": "dreamworks-films",
+  "q": "Name an animated film made by DreamWorks",
+  "pool": "daily",
+  "cat": "film",
+  "since": 14
+ },
+ {
+  "id": "cheeses",
+  "q": "Name a type of cheese",
+  "pool": "sequel",
+  "cat": "food",
+  "since": 14
+ },
+ {
+  "id": "flowers",
+  "q": "Name a flower",
+  "pool": "sequel",
+  "cat": "nature",
+  "since": 14
+ },
+ {
+  "id": "cocktails",
+  "q": "Name a cocktail",
+  "pool": "sequel",
+  "cat": "drink",
+  "since": 14
+ },
+ {
+  "id": "horror-films",
+  "q": "Name a horror film",
+  "pool": "sequel",
+  "cat": "film",
+  "since": 14
+ },
+ {
+  "id": "book-genres",
+  "q": "Name a type of book, like a cookbook or a mystery",
+  "pool": "sequel",
+  "cat": "books",
+  "since": 14
+ },
+ {
+  "id": "family-guy-chars",
+  "q": "Name a character from the cartoon Family Guy",
+  "pool": "sequel",
+  "cat": "tv",
+  "since": 14
+ },
+ {
+  "id": "hairstyles",
+  "q": "Name a hairstyle, like a bob",
+  "pool": "sequel",
+  "cat": "fashion",
+  "since": 14
  }
 ];

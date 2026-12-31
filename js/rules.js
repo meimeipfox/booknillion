@@ -242,6 +242,9 @@
     // 31 Dec: new topics (easy/new-dec31.json), none asked on any day before
     13: { daily: ['beatles-songs', 'dinosaurs-real', 'famous-paintings', 'dance-crazes', 'despicable-me-chars', 'social-media-apps', 'landmarks'],
           sequel: ['game-consoles', 'theme-parks', 'fast-food-chains', 'magazines', 'fnaf-chars', 'adventure-time-chars', 'fonts'] },
+    // 1 Jan: new topics (easy/new-jan01.json), none asked on any day before; one book question in each fall
+    14: { daily: ['capital-cities', 'musical-instruments', 'books-one-word', 'olympic-sports', 'the-office-chars', 'chocolate-bars', 'dreamworks-films'],
+          sequel: ['cheeses', 'flowers', 'book-genres', 'horror-films', 'cocktails', 'family-guy-chars', 'hairstyles'] },
   };
   // From NO_REPEAT_DAY a day not picked by hand never asks a prompt that was asked on any day before, nor one of the same
   // family (a villain prompt after any villain prompt, a myth after any myth...). If nothing new is left, it says so in the
