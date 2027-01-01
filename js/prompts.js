@@ -1882,5 +1882,61 @@ window.PROMPTS = [
   "pool": "sequel",
   "cat": "fashion",
   "since": 14
+ },
+ {
+  "id": "netflix-series",
+  "q": "Name a Netflix original TV series",
+  "pool": "daily",
+  "cat": "tv",
+  "since": 14
+ },
+ {
+  "id": "video-games",
+  "q": "Name a video game",
+  "pool": "daily",
+  "cat": "games",
+  "since": 14
+ },
+ {
+  "id": "romcom-films",
+  "q": "Name a romantic comedy film",
+  "pool": "daily",
+  "cat": "film",
+  "since": 14
+ },
+ {
+  "id": "books-place-title",
+  "q": "Name a book with a place in its title, like Treasure Island",
+  "pool": "daily",
+  "cat": "books",
+  "since": 14
+ },
+ {
+  "id": "wimpy-kid-chars",
+  "q": "Name a character from the Diary of a Wimpy Kid books",
+  "pool": "sequel",
+  "cat": "books",
+  "since": 14
+ },
+ {
+  "id": "tom-hanks-films",
+  "q": "Name a film with Tom Hanks in it",
+  "pool": "sequel",
+  "cat": "film",
+  "since": 14
+ },
+ {
+  "id": "nickelodeon-shows",
+  "q": "Name a Nickelodeon TV show",
+  "pool": "sequel",
+  "cat": "tv",
+  "since": 14
+ },
+ {
+  "id": "ice-age-chars",
+  "q": "Name a character from the Ice Age films",
+  "pool": "sequel",
+  "cat": "film",
+  "since": 14
  }
 ];

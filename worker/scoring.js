@@ -33,6 +33,12 @@ async function answerList(env, request, id) {
   return byName;
 }
 
+// Was a saved fall played on the set that day has now? (false: on one that was replaced partway through the day)
+export async function onCurrentSet(env, request, mode, day, answers) {
+  const now = RULES.promptsFor(await prompts(env, request), mode, day);
+  return now.every((p, i) => (answers[i] || {}).p === p.id);
+}
+
 // answers: [{ p: promptId, name: canonical answer name, or null for "too late", h: true if a hint was used }]
 // — exactly the day's seven, in order. hinted: prompt ids the account paid a hint for that day.
 // A hinted answer scores no better than the commonest tier (trusting a.h can only lower a score).
@@ -40,7 +46,9 @@ export async function scoreFall(env, request, mode, day, answers, hinted = new S
   if (mode !== 'daily' && mode !== 'sequel') throw new HttpError('bad_mode');
   if (!Number.isInteger(day) || day < 1 || day > 100000) throw new HttpError('bad_day');
   if (!Array.isArray(answers) || answers.length !== 7) throw new HttpError('bad_answers');
-  const expected = RULES.promptsFor(await prompts(env, request), mode, day);
+  // a day's set can change partway (rules.js REPLACED): a fall counts on whichever whole set it was played on
+  const sets = RULES.setsFor(await prompts(env, request), mode, day);
+  const expected = sets.find((ps) => ps.every((p, i) => (answers[i] || {}).p === p.id)) || sets[0];
   let miles = 0, score = 0;
   const clean = [], tiers = [];
   for (let i = 0; i < 7; i++) {
@@ -67,5 +75,5 @@ export async function scoreFall(env, request, mode, day, answers, hinted = new S
     clean.push(hint ? { p: p.id, name, h: true } : { p: p.id, name });
     tiers.push(tier.id);
   }
-  return { miles, score, answers: clean, tiers };
+  return { miles, score, answers: clean, tiers, current: expected === sets[0] };
 }

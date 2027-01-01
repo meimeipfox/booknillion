@@ -96,7 +96,7 @@
     const done = onAccount(), results = [];
     for (const { mode, day, rec } of playedKeys()) {
       if (done.has(`${mode}:${day}`)) continue;
-      const ids = G().promptIds(mode, day);
+      const ids = G().promptIds(mode, day, rec);
       results.push({ mode, day, answers: rec.answers.map((a, i) => ({ p: ids[i], name: a.tier === 'timeout' || a.name === '\u2014' ? null : a.name, ...(a.hint ? { h: true } : {}) })) });
     }
     if (results.length) {

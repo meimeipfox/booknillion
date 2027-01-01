@@ -98,7 +98,10 @@
   const GENERIC = new Set(['chars', 'books', 'animals', 'kinds', 'kids', 'screen', 'myth', 'comics', 'heroes', 'spooky']);
   const topicSet = (ps) => new Set(ps.flatMap(themesOf).filter((t) => !GENERIC.has(t)));
   const themeSet = (ps) => new Set(ps.flatMap(themesOf));
+  // general trivia, not books, films or pop culture: never dealt (asked once, on the morning of 1 Jan)
+  const OFF_THEME = new Set(['capital-cities', 'musical-instruments', 'olympic-sports', 'chocolate-bars', 'cheeses', 'flowers', 'cocktails', 'hairstyles']);
   function inDeck(p, which, day) {
+    if (OFF_THEME.has(p.id)) return false;
     if ((p.since || NEW_DAY) > day) return false;
     if (day >= EASY_DAY && HARD.has(p.id)) return false;
     // from SEQUEL_APART_DAY the Sequel may take any prompt not in today's daily deck that no daily fall ever asked (see jointDay)
@@ -242,7 +245,12 @@
     // 31 Dec: new topics (easy/new-dec31.json), none asked on any day before
     13: { daily: ['beatles-songs', 'dinosaurs-real', 'famous-paintings', 'dance-crazes', 'despicable-me-chars', 'social-media-apps', 'landmarks'],
           sequel: ['game-consoles', 'theme-parks', 'fast-food-chains', 'magazines', 'fnaf-chars', 'adventure-time-chars', 'fonts'] },
-    // 1 Jan: new topics (easy/new-jan01.json), none asked on any day before; one book question in each fall
+    // 1 Jan: new topics (easy/new-jan01.json and new-jan01b.json), all books, films and pop culture; changed during the day (see REPLACED)
+    14: { daily: ['netflix-series', 'books-one-word', 'dreamworks-films', 'video-games', 'books-place-title', 'the-office-chars', 'romcom-films'],
+          sequel: ['tom-hanks-films', 'wimpy-kid-chars', 'nickelodeon-shows', 'horror-films', 'book-genres', 'ice-age-chars', 'family-guy-chars'] },
+  };
+  // A day whose set was changed after people had started it: the set it had before. Falls played on that one still count.
+  const REPLACED = {
     14: { daily: ['capital-cities', 'musical-instruments', 'books-one-word', 'olympic-sports', 'the-office-chars', 'chocolate-bars', 'dreamworks-films'],
           sequel: ['cheeses', 'flowers', 'book-genres', 'horror-films', 'cocktails', 'family-guy-chars', 'hairstyles'] },
   };
@@ -301,6 +309,13 @@
     if (day >= NO_REPEAT_DAY) return freshDay(prompts, day)[mode === 'sequel' ? 'sequel' : 'daily'];
     if (day >= NEW_DAY) return deckDay(prompts, mode === 'sequel' ? 'sequel' : 'daily', day);
     return mode === 'sequel' ? pickSequel(prompts, day) : pickPrompts(prompts, day, true);
+  };
+
+  // every set a day has had: today's first, then the one it replaced (if any)
+  const setsFor = (prompts, mode, day) => {
+    const old = REPLACED[day] && REPLACED[day][mode === 'sequel' ? 'sequel' : 'daily'];
+    const ps = (old || []).map((id) => prompts.find((p) => p.id === id)).filter(Boolean);
+    return [promptsFor(prompts, mode, day), ...(ps.length === 7 ? [ps] : [])];
   };
 
   // an answer file's text ("Name|alias:pct; …") → [{ name, pct, names }]
@@ -395,5 +410,5 @@
   // how rare a book off the list counts as, by its Open Library reading logs (a % that falls in a tier)
   const offListPct = (logs) => (logs >= 1000 ? 0.7 : logs >= 200 ? 0.2 : logs >= 20 ? 0.05 : 0.01);
 
-  root.BK_RULES = { themesOf, OPEN, normTitle, openFits, offListPct, NEW_DAY, BOOKS, booksFor, hintAnswer, hintName, capHinted, TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, parseList };
+  root.BK_RULES = { themesOf, OPEN, normTitle, openFits, offListPct, NEW_DAY, BOOKS, booksFor, hintAnswer, hintName, capHinted, TIERS, TIMEOUT, tierFor, LAUNCH, dayFromDate, rng, pickPrompts, pickSequel, promptsFor, setsFor, parseList };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,7 +1,7 @@
 // The player's account: profile and stats, nickname, saving falls, importing old falls, deleting everything.
 import { json, fail, readJson, sameOrigin, now, serverDay, HttpError } from './http.js';
 import { requireUser, currentUser } from './auth.js';
-import { RULES, scoreFall } from './scoring.js';
+import { RULES, scoreFall, onCurrentSet, prompts } from './scoring.js';
 import { awardFall, hintedPrompts, grantStarter } from './books.js';
 import { owned } from './purchases.js';
 
@@ -79,7 +79,17 @@ async function saveFall(env, request, userId, mode, day, answers) {
   const r = await env.DB.prepare(
     'INSERT OR IGNORE INTO results (user_id, mode, day, miles, score, answers, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(userId, mode, day, s.miles, s.score, JSON.stringify(s.answers), now()).run();
-  const saved = r.meta.changes > 0;
+  let saved = r.meta.changes > 0;
+  // the day's set was replaced after they finished it: their first fall on the new set takes the old one's place, once
+  // (Books for a day's fall are still paid only once: see awardFall)
+  if (!saved && s.current && RULES.setsFor(await prompts(env, request), mode, day).length > 1) {
+    const old = await env.DB.prepare('SELECT answers FROM results WHERE user_id = ? AND mode = ? AND day = ?').bind(userId, mode, day).first();
+    if (old && !(await onCurrentSet(env, request, mode, day, JSON.parse(old.answers)))) {
+      const up = await env.DB.prepare('UPDATE results SET miles = ?, score = ?, answers = ?, created_at = ? WHERE user_id = ? AND mode = ? AND day = ? AND answers = ?')
+        .bind(s.miles, s.score, JSON.stringify(s.answers), now(), userId, mode, day, old.answers).run();
+      saved = up.meta.changes > 0;
+    }
+  }
   return { ...s, saved, earned: saved ? await awardFall(env, userId, mode, day, s.tiers) : 0 };
 }
 

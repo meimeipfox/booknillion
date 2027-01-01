@@ -36,7 +36,7 @@
     (k.length >= 5 && n.startsWith(k + ' ')) || (n.length >= 8 && n.split(' ').length >= 2 && k.startsWith(n + ' '));
 
   // Answer lists are built offline (tools/answers/build.mjs) and loaded only for the prompts being played.
-  const ANS_V = '16';
+  const ANS_V = '17';
   const loading = {};
   function loadList(p) {
     if (p.list) return Promise.resolve();
@@ -210,6 +210,11 @@
   const pickPrompts = (seed, daily) => R_.pickPrompts(window.PROMPTS, seed, daily);
   const pickSequel = (day) => R_.pickSequel(window.PROMPTS, day);
   const promptsFor = (mode, day) => R_.promptsFor(window.PROMPTS, mode, day);
+  // the set a fall was played on: a day's set can change partway (rules.js REPLACED), so match the questions already answered
+  const playedSet = (mode, day, fits) => { const sets = R_.setsFor(window.PROMPTS, mode, day); return sets.find(fits) || sets[0]; };
+  // today's fall already finished — on today's set: one finished on a set that was replaced since doesn't count, so the new set can be played too
+  const doneToday = (mode) => { const d = (mode === 'sequel' ? store.seq : store.days)[G.day]; return d && sameQs(d.answers)(promptsFor(mode, G.day)) ? d : null; };
+  const sameQs = (answers) => (ps) => (answers || []).every((a, i) => !a || !ps[i] || a.q === ps[i].q);
   const STORE_KEY = 'bookillion.v1';
   const store = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } })();
   store.days = store.days || {};
@@ -351,11 +356,11 @@
 
   /* ------------------------------------------------------------ flow */
   function refreshStart() {
-    const done = store.days[G.day];
+    const done = doneToday('daily');
     $('#fallNo').textContent = `FALL #${G.day} \u00b7 STREAK ${store.streak || 0}`;
-    const pd = !done && readPaused('daily'), ps = !store.seq[G.day] && readPaused('sequel');
+    const pd = !done && readPaused('daily'), ps = !doneToday('sequel') && readPaused('sequel');
     const at = (p) => `${Math.min(7, p.i + 1)}/7`;                    // the prompt they'll be on
-    const label = done ? 'SEE TODAY\u2019S FALL' : pd ? `CONTINUE YOUR FALL \u00b7 ${at(pd)}` : 'FOLLOW THE WHITE RABBIT', sp = '<i class="spade" aria-hidden="true"></i>';
+    const label = done ? 'SEE TODAY\u2019S FALL' : pd ? `CONTINUE YOUR FALL \u00b7 ${at(pd)}` : store.days[G.day] ? 'PLAY TODAY\u2019S NEW SET' : 'FOLLOW THE WHITE RABBIT', sp = '<i class="spade" aria-hidden="true"></i>';
     $('#sequelBtn').innerHTML = `<img class="bfIcon" src="assets/butterfly.png" alt="">${ps ? `CONTINUE SEQUEL \u00b7 ${at(ps)}` : 'SEQUEL PACK'}`;
     $('#startBtn').innerHTML = `${sp} ${label} ${sp}`;
   }
@@ -540,13 +545,12 @@
     if (dayNo() !== G.day) { location.reload(); return; }   // the server's clock says it's another day: load that one
     if (mode === 'sequel' && !hasSequel()) { document.getElementById('shopBtn').click(); return; }
     SND.beep(880, 0.1);
-    if (results(mode)[G.day]) { G.mode = mode; W_.SCENE_TOP.room = mode === 'sequel'; return showStoredEnd(); }
-    const prompts = promptsFor(mode, G.day);
+    if (doneToday(mode)) { G.mode = mode; W_.SCENE_TOP.room = mode === 'sequel'; return showStoredEnd(); }
+    const paused = readPaused(mode), prompts = paused ? playedSet(mode, G.day, sameQs(paused.answers)) : promptsFor(mode, G.day);
     starting = true;
     try { await ensureLists(prompts); } catch (e) { starting = false; alert('Sorry, the prompts could not load. Please check your connection and try again.'); return; }
     starting = false;
     G.mode = mode; G.prompts = prompts;
-    const paused = readPaused(mode);
     if (paused) return resumeFall(paused);
     G.i = 0; G.miles = 0; G.milesShown = 0; G.score = 0; G.scoreShown = 0; G.answers = []; G.hints = []; phys.v = 0; phys.phase = 'idle'; G.surpriseShown = false; G.zone = -1;
     show($('#start'), false); show($('#end'), false);
@@ -737,13 +741,15 @@
       return runSurprise({ name: 'the centre of the earth', tier: TIERS[7], centre: true }, finish);
     }
     const rec = { miles: G.miles, score: G.score, answers: G.answers.map((a) => ({ q: a.q, name: a.name, pct: a.pct, src: a.src, tier: a.tier.id, ...(a.hint ? { hint: true } : {}) })) };
-    if (G.mode === 'daily' && !store.days[G.day]) {
-      store.streak = store.lastDay === G.day - 1 ? (store.streak || 0) + 1 : 1;
+    // the first fall of the day counts; if the day's set was replaced since, the first one on the new set takes its place
+    const had = results(G.mode)[G.day], first = !had || (!doneToday(G.mode) && sameQs(rec.answers)(promptsFor(G.mode, G.day)));
+    if (G.mode === 'daily' && first) {
+      if (!had) store.streak = store.lastDay === G.day - 1 ? (store.streak || 0) + 1 : 1;
       store.lastDay = G.day;
       store.best = Math.max(store.best || 0, G.miles);
       store.days[G.day] = rec; save();
     }
-    if (G.mode === 'sequel' && !store.seq[G.day]) { store.seq[G.day] = rec; save(); }   // the sequel never touches the streak
+    if (G.mode === 'sequel' && first) { store.seq[G.day] = rec; save(); }   // the sequel never touches the streak
     // signed in? save it to the account too (js/account.js re-checks it on the server for the leaderboard)
     countPlay('finish');
     if (window.gtag) gtag('event', 'fall_complete', { mode: G.mode, miles: G.miles });
@@ -755,7 +761,7 @@
     const d = results(G.mode)[G.day];
     G.miles = G.milesShown = d.miles; G.score = G.scoreShown = d.score; phys.v = 0; phys.phase = 'idle'; prevBaseY = null;
     G.answers = d.answers.map((a) => ({ ...a, tier: TIERS.find((t) => t.id === a.tier) || TIMEOUT }));
-    G.prompts = promptsFor(G.mode, G.day); G.i = G.prompts.length;
+    G.prompts = playedSet(G.mode, G.day, sameQs(d.answers)); G.i = G.prompts.length;
     show($('#start'), false);
     alice.x = 0; cam.y = W_.yOf(G.miles) - 0.22 * Hu;
     showEnd();
@@ -1736,7 +1742,7 @@
   window.BK_GAME = {
     day: () => G.day,
     store: () => store,
-    promptIds: (mode, day) => promptsFor(mode, day).map((p) => p.id),
+    promptIds: (mode, day, rec) => playedSet(mode, day, sameQs(rec && rec.answers)).map((p) => p.id),
     toast: (t) => toast(t),
     // what the signed-in account owns: { sequel: true | false, outfits: [ids] }
     // the server counted this fall's Books: remember them with the fall and show them on the end screen
@@ -1750,9 +1756,11 @@
     setPlayed: async (rows) => {
       let added = false;
       for (const r of rows) {
-        if ((r.mode !== 'daily' && r.mode !== 'sequel') || r.day !== G.day || results(r.mode)[r.day]) continue;
+        if ((r.mode !== 'daily' && r.mode !== 'sequel') || r.day !== G.day || doneToday(r.mode)) continue;
         if (G.state !== 'start' && G.state !== 'end' && G.mode === r.mode) continue;   // playing it right now: leave it be
-        const prompts = promptsFor(r.mode, r.day);
+        const prompts = playedSet(r.mode, r.day, (ps) => (r.answers || []).every((a, i) => !a || !a.p || (ps[i] && a.p === ps[i].id)));
+        const had = results(r.mode)[r.day];
+        if (had && prompts[0].id !== promptsFor(r.mode, r.day)[0].id) continue;   // both on the set that was replaced: keep this device's
         try { await ensureLists(prompts); } catch (e) { continue; }
         const answers = prompts.map((p, i) => {
           const a = (r.answers || [])[i] || {};

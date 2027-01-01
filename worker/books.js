@@ -2,7 +2,7 @@
 // (unique per user + reason + ref, so nothing is ever paid twice) and users.books keeps the running balance.
 import { json, fail, readJson, sameOrigin, now, serverDay } from './http.js';
 import { requireUser } from './auth.js';
-import { RULES, prompts } from './scoring.js';
+import { RULES, prompts, onCurrentSet } from './scoring.js';
 
 const B = RULES.BOOKS;
 const books1 = (n) => (n === 1 ? '1 Book' : `${n} Books`);
@@ -62,7 +62,7 @@ async function badHint(request, env, mode, day, p) {
   const today = serverDay(RULES);
   if (mode !== 'daily' && mode !== 'sequel') return fail('bad_mode');
   if (!Number.isInteger(day) || day < today - 1 || day > today) return fail('bad_day');
-  if (p !== undefined && !RULES.promptsFor(await prompts(env, request), mode, day).some((x) => x.id === p)) return fail('wrong_prompt');
+  if (p !== undefined && !RULES.setsFor(await prompts(env, request), mode, day).flat().some((x) => x.id === p)) return fail('wrong_prompt');
   return null;
 }
 
@@ -90,7 +90,8 @@ export async function buyHint({ request, env }) {
   if (typeof p !== 'string') return fail('wrong_prompt');
   const bad = await badHint(request, env, mode, day, p);
   if (bad) return bad;
-  if (await env.DB.prepare('SELECT 1 FROM results WHERE user_id = ? AND mode = ? AND day = ?').bind(u.id, mode, day).first())
+  const played = await env.DB.prepare('SELECT answers FROM results WHERE user_id = ? AND mode = ? AND day = ?').bind(u.id, mode, day).first();
+  if (played && await onCurrentSet(env, request, mode, day, JSON.parse(played.answers)))   // finished on a set replaced since: the new one is still to play
     return fail('already_played', 409, { message: 'You already finished this fall on your account (maybe on another device), so reveals are off for it. Go back to the menu to see your result.' });
   const shown = Number.isInteger(maxCost) && maxCost > 0 ? maxCost : 0;
 
