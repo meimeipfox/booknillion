@@ -248,6 +248,9 @@
     // 1 Jan: new topics (easy/new-jan01.json and new-jan01b.json), all books, films and pop culture; changed during the day (see REPLACED)
     14: { daily: ['netflix-series', 'books-one-word', 'dreamworks-films', 'video-games', 'books-place-title', 'the-office-chars', 'romcom-films'],
           sequel: ['tom-hanks-films', 'wimpy-kid-chars', 'nickelodeon-shows', 'horror-films', 'book-genres', 'ice-age-chars', 'family-guy-chars'] },
+    // 2 Jan: new topics (easy/new-jan02.json), none asked on any day before; one book question in each fall
+    15: { daily: ['film-sequels', 'singers', 'book-heroines', 'reality-tv', 'scifi-films', 'crime-tv-shows', 'sports-films'],
+          sequel: ['actresses', 'rock-bands', 'books-name-title', 'films-number-title', 'period-dramas', 'comedians', 'war-films'] },
   };
   // A day whose set was changed after people had started it: the set it had before. Falls played on that one still count.
   const REPLACED = {
