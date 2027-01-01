@@ -1660,34 +1660,6 @@ window.PROMPTS = [
   "since": 11
  },
  {
-  "id": "stranger-things-chars",
-  "q": "Name a Stranger Things character",
-  "pool": "daily",
-  "cat": "tv",
-  "since": 8
- },
- {
-  "id": "mario-chars",
-  "q": "Name a Super Mario character",
-  "pool": "daily",
-  "cat": "games",
-  "since": 8
- },
- {
-  "id": "friends-chars",
-  "q": "Name a character from Friends",
-  "pool": "sequel",
-  "cat": "tv",
-  "since": 8
- },
- {
-  "id": "mcu-films",
-  "q": "Name a Marvel Cinematic Universe film",
-  "pool": "sequel",
-  "cat": "movies",
-  "since": 8
- },
- {
   "id": "beatles-songs",
   "q": "Name a Beatles song",
   "pool": "daily",
@@ -1938,5 +1910,131 @@ window.PROMPTS = [
   "pool": "sequel",
   "cat": "film",
   "since": 14
+ },
+ {
+  "id": "book-heroines",
+  "q": "Name a heroine (a girl or woman) from a book",
+  "pool": "daily",
+  "cat": "books",
+  "since": 15
+ },
+ {
+  "id": "film-sequels",
+  "q": "Name a film sequel, like Toy Story 2",
+  "pool": "daily",
+  "cat": "film",
+  "since": 15
+ },
+ {
+  "id": "scifi-films",
+  "q": "Name a science fiction film",
+  "pool": "daily",
+  "cat": "film",
+  "since": 15
+ },
+ {
+  "id": "singers",
+  "q": "Name a famous singer",
+  "pool": "daily",
+  "cat": "music",
+  "since": 15
+ },
+ {
+  "id": "crime-tv-shows",
+  "q": "Name a TV detective or crime drama",
+  "pool": "daily",
+  "cat": "tv",
+  "since": 15
+ },
+ {
+  "id": "sports-films",
+  "q": "Name a film about sport",
+  "pool": "daily",
+  "cat": "film",
+  "since": 15
+ },
+ {
+  "id": "reality-tv",
+  "q": "Name a reality TV show",
+  "pool": "daily",
+  "cat": "tv",
+  "since": 15
+ },
+ {
+  "id": "books-name-title",
+  "q": "Name a book with a person's name in its title, like Matilda",
+  "pool": "sequel",
+  "cat": "books",
+  "since": 15
+ },
+ {
+  "id": "films-number-title",
+  "q": "Name a film with a number in its title, like 101 Dalmatians",
+  "pool": "sequel",
+  "cat": "film",
+  "since": 15
+ },
+ {
+  "id": "actresses",
+  "q": "Name a famous actress",
+  "pool": "sequel",
+  "cat": "film",
+  "since": 15
+ },
+ {
+  "id": "rock-bands",
+  "q": "Name a rock band",
+  "pool": "sequel",
+  "cat": "music",
+  "since": 15
+ },
+ {
+  "id": "comedians",
+  "q": "Name a famous comedian",
+  "pool": "sequel",
+  "cat": "pop",
+  "since": 15
+ },
+ {
+  "id": "war-films",
+  "q": "Name a war film",
+  "pool": "sequel",
+  "cat": "film",
+  "since": 15
+ },
+ {
+  "id": "period-dramas",
+  "q": "Name a period drama, like Downton Abbey",
+  "pool": "sequel",
+  "cat": "tv",
+  "since": 15
+ },
+ {
+  "id": "stranger-things-chars",
+  "q": "Name a Stranger Things character",
+  "pool": "daily",
+  "cat": "tv",
+  "since": 8
+ },
+ {
+  "id": "mario-chars",
+  "q": "Name a Super Mario character",
+  "pool": "daily",
+  "cat": "games",
+  "since": 8
+ },
+ {
+  "id": "friends-chars",
+  "q": "Name a character from Friends",
+  "pool": "sequel",
+  "cat": "tv",
+  "since": 8
+ },
+ {
+  "id": "mcu-films",
+  "q": "Name a Marvel Cinematic Universe film",
+  "pool": "sequel",
+  "cat": "movies",
+  "since": 8
  }
 ];
