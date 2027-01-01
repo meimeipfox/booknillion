@@ -871,13 +871,6 @@
     show($('#hud'), true); setHUD();
     $('#eZone').textContent = W_.ZONES[zi].name;
     $('#eStats').innerHTML = `<b>${fmt(G.miles)}</b> miles down \u00b7 <b>${fmt(G.score)}</b> pts`;
-    const quips = [
-      '\u201cI wonder how many miles I\u2019ve fallen by this time?\u201d',
-      '\u201cCuriouser and curiouser!\u201d',
-      '\u201cIt\u2019s no use going back to yesterday, because I was a different person then.\u201d',
-      '\u201cWhy, sometimes I\u2019ve believed as many as six impossible things before breakfast.\u201d',
-    ];
-    $('#eQuip').textContent = quips[Math.min(quips.length - 1, Math.floor(zi / 2))];
     $('#eList').innerHTML = G.answers.map((a) =>
       `<li><canvas class="em" data-tier="${a.tier.id}" role="img" aria-label="${a.tier.name}"></canvas><span class="eq">${esc(a.q)}</span><span class="ea">${a.hint ? '\ud83d\udca1 ' : ''}${esc(a.name)}</span><span class="et" style="color:${a.tier.color}">${a.tier.name}</span></li>`).join('');
     // each answer's tier, drawn with the same pixel art as the result card (mouse, card, hare, watch…)

@@ -150,7 +150,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen&family=VT323&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=114">
+  <link rel="stylesheet" href="css/style.css?v=116">
 </head>
 <body>
   <canvas id="bg"></canvas>
@@ -268,7 +268,12 @@
     <h2 id="eZone"></h2>
     <div id="eStats"></div>
     <div id="eBooks" class="eBooks" aria-live="polite"></div>
-    <div id="eQuip"></div>
+    <!-- our other game: shown to everyone, Sequel Pack owners too (it is not one of the ads the pack turns off) -->
+    <a class="promo" href="https://animellion.fun/" target="_blank" rel="noopener">
+      <img src="assets/animellion-fox.svg" alt="" width="54" height="54">
+      <span class="promoText"><small>NEW FROM US</small><b>Animellion</b><span>The daily anime game.<span class="promoMore"> Rarer answers, deeper falls.</span></span></span>
+      <span class="promoBtn">Play<span class="promoName"> Animellion</span> <i aria-hidden="true"></i></span>
+    </a>
     <div class="eListWrap">
       <ol id="eList"></ol>
       <div class="eMore" id="eMore" aria-hidden="true">▾ SCROLL FOR ALL 7</div>
@@ -281,12 +286,6 @@
     </div>
     <div id="eAcct" class="eAcct" aria-live="polite"></div>
     <div id="eNext"></div>
-    <!-- our other game: shown to everyone, Sequel Pack owners too (it is not one of the ads the pack turns off) -->
-    <a class="promo" href="https://animellion.fun/" target="_blank" rel="noopener">
-      <img src="assets/animellion-fox.svg" alt="" width="54" height="54">
-      <span class="promoText"><small>NEW FROM US</small><b>Animellion</b><span>The daily anime game.<span class="promoMore"> Rarer answers, deeper falls.</span></span></span>
-      <span class="promoBtn">Play<span class="promoName"> Animellion</span> <i aria-hidden="true"></i></span>
-    </a>
   </section>
 
   <!-- ============ ??? ============ -->
@@ -416,7 +415,7 @@
   <script src="js/pixel.js?v=96"></script>
   <script src="js/sprites.js?v=103"></script>
   <script src="js/world.js?v=96"></script>
-  <script src="js/game.js?v=137"></script>
+  <script src="js/game.js?v=138"></script>
   <script src="js/account.js?v=112"></script>
   <script src="js/consent.js?v=3" defer></script>
   <!-- Ezoic: side ads in the empty space beside the game on wide screens (css: .side-ad), then start the ads.
